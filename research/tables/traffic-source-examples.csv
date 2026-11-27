@@ -1,0 +1,13 @@
+﻿clip_id,country,conditions,reference_si_sdri_mean_db,projected_source_gain_mean_db,inference_note
+bell_inspector,,36,,,single source example; not a country population estimate
+bell_nikiforov,,36,,,single source example; not a country population estimate
+bell_panos,,36,,,single source example; not a country population estimate
+bicycle_bell,,36,,,single source example; not a country population estimate
+car_horn1,,36,-12.649359317836165,-39.85729975269901,single source example; not a country population estimate
+car_horn2,,36,-0.9282079092409532,-6.910921727198501,single source example; not a country population estimate
+esc_car_horn_f2_1,,36,-13.885767939276764,-27.17847152801626,single source example; not a country population estimate
+esc_car_horn_f5_1,,36,-21.142048561215148,-40.45545164135809,single source example; not a country population estimate
+japan_kyoto,Japan,36,0.4159915070047107,-6.303509312508763,single source example; not a country population estimate
+japan_kyoto2,Japan,36,1.4063357684935147,-2.921121057133295,single source example; not a country population estimate
+siren_uk_british,United Kingdom,36,1.9412320753708932,-2.715527995227423,single source example; not a country population estimate
+siren_us_manhattan,United States,36,1.433690215504334,-2.5944168038669497,single source example; not a country population estimate

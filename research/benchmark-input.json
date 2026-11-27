@@ -1,0 +1,49 @@
+{
+  "kind": "artificial mixture regenerated from licensed independent recordings; not real three-vehicle scene",
+  "configuration": {
+    "family": "multi_target",
+    "components": [
+      {
+        "clip_id": "japan_kyoto",
+        "type": "siren"
+      },
+      {
+        "clip_id": "car_horn1",
+        "type": "car_horn"
+      },
+      {
+        "clip_id": "bicycle_bell",
+        "type": "bicycle_bell"
+      }
+    ],
+    "backgrounds": [
+      "rain"
+    ],
+    "snr_db": 5,
+    "seconds": 2.5,
+    "strategy": "joint",
+    "channel_mode": "original",
+    "simulated_source_rate": 44100,
+    "input_gain": 1,
+    "transform": "none",
+    "case_id": "C0435-b9139bba07",
+    "seed": 20261562
+  },
+  "construction": {
+    "source_crop_start_seconds": {
+      "japan_kyoto": 4.75,
+      "car_horn1": 0.0,
+      "bicycle_bell": 0.5
+    },
+    "safety_scale": 0.862462214683046,
+    "input_gain_effective": 0.862462214683046,
+    "snr_scope": "whole scene",
+    "actual_scene_component_snr_db": 4.999999659391308,
+    "simulated_acoustics": false,
+    "not_true_binaural": true
+  },
+  "file": ".runtime/test-fixtures/three-warning-mix.wav",
+  "sha256": "df809238c48f8b41c9932ab9a33d484f299cfd173abe2bf53f2b7557e5c93617",
+  "format": "PCM16 stereo 44100 Hz",
+  "physical_audio_opened": false
+}

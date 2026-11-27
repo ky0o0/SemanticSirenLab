@@ -28,6 +28,11 @@ def main():
     for source in (ROOT/'experiments').rglob('*'):
         if not source.is_file() or not(source.suffix=='.csv' or source.name in ALLOWED_NAMES):continue
         relative=source.relative_to(ROOT/'experiments')
+        # Configured experiments may contain private user-selected file names or derived data.
+        policies=[parent/'research-policy.json' for parent in (source.parent,*source.parents) if parent.is_relative_to(ROOT/'experiments')]
+        policy=next((p for p in policies if p.is_file()),None)
+        if policy is not None and not json.loads(policy.read_text(encoding='utf-8-sig')).get('public_export_allowed',False):continue
+        if relative.parts[0]=='configured' and policy is None:continue
         # Live会话可能涉及私人活动；默认不发布。Test只发布已知公开项目样本的实验。
         if relative.parts[0]=='sessions':continue
         if relative.parts[0] in ('tests','performance'):

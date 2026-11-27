@@ -4,14 +4,17 @@ from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def source_snapshot():
-    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
+    result={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
             for sub in ('java/src/lab','backend','tests','scripts') for p in (ROOT/sub).glob('*') if p.suffix in ('.py','.java','.ps1')}
+    for p in list((ROOT/'config').glob('*.json'))+list((ROOT/'vendor').glob('*manifest.json'))+[ROOT/'samples/dataset/manifest.json']:
+        result[p.relative_to(ROOT).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+    return result
 
 def main():
     folder=ROOT/'research/verification'/datetime.now().strftime('%Y%m%d-%H%M%S');folder.mkdir(parents=True,exist_ok=False)
     command=['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'scripts/test.ps1')]
     before=source_snapshot()
-    run=subprocess.run(command,cwd=ROOT,capture_output=True,timeout=300)
+    run=subprocess.run(command,cwd=ROOT,capture_output=True,timeout=600)
     text=run.stdout.decode('utf-8',errors='replace')+'\nSTDERR:\n'+run.stderr.decode('utf-8',errors='replace')
     (folder/'test-log.txt').write_text(text,encoding='utf-8')
     code=source_snapshot();stable=before==code

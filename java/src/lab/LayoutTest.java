@@ -6,18 +6,20 @@ import java.nio.file.*;
 /** 自有Swing组件的尺寸回归：不操作桌面、不打开音频设备。 */
 final class LayoutTest {
     static void run(Path root)throws Exception{
-        SwingUtilities.invokeAndWait(()->{
+        System.setProperty("lab.testMode","true");SwingUtilities.invokeAndWait(()->{
             Main app=new Main(root);
             try{
                 app.addNotify();JTabbedPane tabs=findTabs(app.getContentPane());
-                for(int[] size:new int[][]{{1000,720},{1180,860},{1600,1000}}){
+                for(String language:new String[]{"zh","ja","en"})for(boolean dark:new boolean[]{false,true})for(int[] size:new int[][]{{1000,720},{1180,860},{1600,1000}}){
+                    Ui.language=language;Ui.dark=dark;Ui.applyDefaults();Ui.apply(app.getContentPane());
                     app.setSize(size[0],size[1]);
                     for(int tab=0;tab<tabs.getTabCount();tab++){
-                        tabs.setSelectedIndex(tab);app.validate();layout(app.getContentPane());
+                        tabs.setSelectedIndex(tab);app.validate();layout(app.getContentPane());layout(app.getContentPane());
                         check(app.getContentPane(),size[0]+"x"+size[1]+" / "+tabs.getTitleAt(tab));
                     }
                 }
-                System.out.println("Responsive layout: 3 pages x 3 window sizes PASS");
+                SelfTest.check(Ui.missing.isEmpty(),"Missing localization keys: "+Ui.missing);
+                System.out.println("Responsive layout: 4 pages x 3 languages x 2 themes x 3 sizes PASS");
             }finally{app.dispatchEvent(new WindowEvent(app,WindowEvent.WINDOW_CLOSING));}
         });
     }

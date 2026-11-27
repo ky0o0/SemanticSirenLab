@@ -9,6 +9,10 @@ $javaUtf8='-Dfile.encoding=UTF-8'
 if ($LASTEXITCODE -ne 0) { throw 'Java/backend tests failed' }
 & (Join-Path $LabJdk 'bin\java.exe') $javaUtf8 "-Dlab.root=$ProjectRoot" -jar (Join-Path $ProjectRoot 'build\SemanticSirenLab.jar') --lifecycle-test
 if ($LASTEXITCODE -ne 0) { throw 'Lifecycle tests failed' }
+if(Test-Path (Join-Path $ProjectRoot '.venv-yamnet\Scripts\python.exe')){
+    & (Join-Path $LabJdk 'bin\java.exe') $javaUtf8 "-Dlab.root=$ProjectRoot" -jar (Join-Path $ProjectRoot 'build\SemanticSirenLab.jar') --module-test
+    if($LASTEXITCODE -ne 0){throw 'Optional real-model module regressions failed'}
+}else{Write-Host 'SKIP optional YAMNet module tests: environment absent'}
 # Real recorded-file regression, when licensed local samples are available.
 # AI OFF and default mute are checked; this is not an automatic siren classifier.
 foreach($sample in @('esc50-siren.wav','esc50-rain.wav')){

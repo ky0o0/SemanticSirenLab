@@ -54,6 +54,11 @@ def main():
             if mask<=0 or mask>=(1<<len(labels())):raise ValueError('Invalid target mask')
             model.set_targets([name for i,name in enumerate(labels()) if mask&(1<<i)])
             continue
+        if command==6:
+            strategy,=struct.unpack('>i',read_exact(source,4))
+            if strategy not in (0,1):raise ValueError('Invalid extraction strategy')
+            model.strategy='independent' if strategy else 'joint';model.set_targets(model.targets)
+            continue
         if command not in (1,5):
             raise ValueError("Invalid IPC command")
         sequence,=struct.unpack('>q',read_exact(source,8))

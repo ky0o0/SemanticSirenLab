@@ -1,0 +1,41 @@
+{
+  "complete": true,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+    "backend/yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "backend/yamnet_live_worker.py": "cf99a1664bee5aa3dca07a4e57ce384eaca438fe2f9942a62cb717ef8da60d80",
+    "java/src/lab/PipelineBenchmark.java": "0a8b21372ac64ef0a88007dede7cf8d6d4419d329c252dc5bc0f0928ee7556c3",
+    "java/src/lab/BellBackend.java": "f37335afea54789696b309570efc609dd94f2f37b265775e758cc0aee1979095",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3"
+  },
+  "jar_sha256": "c80ee7e8d09d3003d466a00db78e55068cde7ae8972b0338aeb5a88c96a5423d",
+  "completed": [
+    "low_latency_siren",
+    "low_latency_horn",
+    "low_latency_two_joint",
+    "low_latency_two_independent",
+    "low_latency_bell",
+    "low_latency_three_joint",
+    "low_latency_three_independent",
+    "balanced_siren",
+    "balanced_horn",
+    "balanced_two_joint",
+    "balanced_two_independent",
+    "balanced_bell",
+    "balanced_three_joint",
+    "balanced_three_independent",
+    "low_power_siren",
+    "low_power_horn",
+    "low_power_two_joint",
+    "low_power_two_independent",
+    "low_power_bell",
+    "low_power_three_joint",
+    "low_power_three_independent"
+  ],
+  "failures": [],
+  "physical_audio_opened": false,
+  "seconds_per_case": 30,
+  "source_unchanged_during_run": true,
+  "elapsed_seconds": 899.6355059146881
+}

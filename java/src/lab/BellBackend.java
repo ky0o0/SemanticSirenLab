@@ -1,0 +1,55 @@
+package lab;
+import java.io.*;
+import java.nio.*;
+import java.nio.file.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import java.util.function.*;
+
+/** One optional classifier process; 975ms input context, ~480ms hop, no separated audio. */
+final class BellBackend implements AutoCloseable {
+    static final int WINDOW=42998,HOP=21168;
+    record Score(long inputEndFrame,double modelMs,double resampleMs,double cpuPercent,double rssBytes,double siren,double horn,double bell,long receivedNanos,long skippedWindows,double softwareWindowMs){}
+    private record Window(long generation,long endFrame,float[] mono,long queuedNanos){}
+    private final Process process;private final DataInputStream input;private final DataOutputStream output;
+    private final ScheduledExecutorService watchdog;private final ArrayBlockingQueue<Window> queue=new ArrayBlockingQueue<>(1);
+    private final AtomicBoolean closed=new AtomicBoolean();private volatile long deadline;private volatile Score latest;private volatile String error;
+    private final float[] ring=new float[WINDOW];private int write,filled;private long total,next=WINDOW,generation,skipped,sequence,offered,completed;private boolean enabled=true;
+    private final Thread thread;private final ByteBuffer bytes=ByteBuffer.allocate(WINDOW*4).order(ByteOrder.LITTLE_ENDIAN);
+    BellBackend(Path root,BooleanSupplier cancelled)throws Exception{
+        Path python=root.resolve(".venv-yamnet/Scripts/python.exe");if(!Files.isRegularFile(python))throw new IOException("Run AuxSetup.cmd for optional bicycle bell classification");
+        Files.createDirectories(root.resolve("experiments/logs"));
+        ProcessBuilder builder=new ProcessBuilder(python.toString(),"-X","utf8","-u",root.resolve("backend/yamnet_live_worker.py").toString());builder.directory(root.toFile());
+        builder.environment().put("CUDA_VISIBLE_DEVICES","-1");builder.redirectError(ProcessBuilder.Redirect.appendTo(root.resolve("experiments/logs/classifier.log").toFile()));
+        process=builder.start();input=new DataInputStream(new BufferedInputStream(process.getInputStream(),32768));output=new DataOutputStream(new BufferedOutputStream(process.getOutputStream(),262144));
+        watchdog=Executors.newSingleThreadScheduledExecutor(r->{Thread t=new Thread(r,"bell-watchdog");t.setDaemon(true);return t;});deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(60);
+        watchdog.scheduleAtFixedRate(()->{if(cancelled.getAsBoolean()||(deadline!=0&&System.nanoTime()>deadline))kill();},25,25,TimeUnit.MILLISECONDS);
+        try{if(input.readInt()!=0x594c3031||input.readInt()!=WINDOW||input.readInt()!=44100||input.readInt()!=198)throw new IOException("YL01 classifier format mismatch");deadline=0;}
+        catch(Exception failure){close();throw failure;}
+        thread=new Thread(this::run,"bell-classifier-client");thread.setDaemon(true);thread.start();
+    }
+    synchronized void enabled(boolean value){if(enabled!=value){enabled=value;generation++;write=filled=0;total=0;next=WINDOW;queue.clear();latest=null;}}
+    synchronized void offer(float[] stereo,int offset,int frames){offer(stereo,offset,frames,total);}
+    synchronized void offer(float[] stereo,int offset,int frames,long inputStartFrame){
+        if(!enabled||closed.get()||error!=null)return;
+        for(int i=0;i<frames;i++){ring[write]=(stereo[offset+i*2]+stereo[offset+i*2+1])*.5f;write=(write+1)%WINDOW;filled=Math.min(WINDOW,filled+1);}total+=frames;
+        if(filled<WINDOW||total<next)return;while(next<=total)next+=HOP;
+        float[] mono=new float[WINDOW];int tail=WINDOW-write;System.arraycopy(ring,write,mono,0,tail);System.arraycopy(ring,0,mono,tail,write);
+        offered++;Window item=new Window(generation,inputStartFrame+frames,mono,System.nanoTime());if(!queue.offer(item)){if(queue.poll()!=null)skipped++;queue.offer(item);}
+    }
+    private void run(){
+        try{while(!closed.get()){
+            Window window=queue.poll(100,TimeUnit.MILLISECONDS);if(window==null)continue;
+            synchronized(this){if(window.generation()!=generation||!enabled)continue;}
+            long id=sequence++;deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
+            output.writeInt(1);output.writeLong(id);bytes.clear();bytes.asFloatBuffer().put(window.mono());output.write(bytes.array());output.flush();
+            if(input.readLong()!=id)throw new IOException("Classifier sequence mismatch");double ms=input.readDouble(),pre=input.readDouble(),cpu=input.readDouble(),rss=input.readDouble(),siren=input.readDouble(),horn=input.readDouble(),bell=input.readDouble();deadline=0;
+            for(double number:new double[]{ms,pre,cpu,rss,siren,horn,bell})if(!Double.isFinite(number))throw new IOException("Nonfinite classification result");
+            if(siren<0||siren>1||horn<0||horn>1||bell<0||bell>1)throw new IOException("Classifier score outside sigmoid range");
+            long now=System.nanoTime();synchronized(this){completed++;if(window.generation()==generation&&enabled)latest=new Score(window.endFrame(),ms,pre,cpu,rss,siren,horn,bell,now,skipped,(now-window.queuedNanos())/1e6);}
+        }}catch(Exception failure){if(!closed.get()){error=failure.toString();latest=null;kill();}}
+    }
+    Score latest(){return latest;}String error(){return error;}synchronized long skipped(){return skipped;}synchronized long offered(){return offered;}synchronized long completed(){return completed;}long pid(){return process.pid();}
+    private void kill(){process.descendants().forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();}
+    @Override public void close(){if(!closed.compareAndSet(false,true))return;watchdog.shutdownNow();kill();try{input.close();}catch(IOException ignored){}try{output.close();}catch(IOException ignored){}queue.clear();}
+}

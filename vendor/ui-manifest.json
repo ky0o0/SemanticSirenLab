@@ -1,0 +1,10 @@
+{
+  "name": "FlatLaf",
+  "version": "3.8",
+  "url": "https://repo.maven.apache.org/maven2/com/formdev/flatlaf/3.8/flatlaf-3.8.jar",
+  "sha256": "8d8489dee6b9512a669be7670fd2d010f6a7dcfb23b622329ce3c61f8529e76b",
+  "license": "Apache-2.0",
+  "source": "https://github.com/JFormDesigner/FlatLaf/tree/3.8",
+  "license_file": "vendor/licenses/FlatLaf-LICENSE.txt",
+  "note": "Digest pinned from the first official Maven Central HTTPS download; not a separate publisher signature. Java8+ compatible."
+}

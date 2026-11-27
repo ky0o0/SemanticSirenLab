@@ -5,70 +5,46 @@ import java.nio.file.*;
 import java.time.*;
 import java.util.*;
 
+/** File-only research preview. Playback requires a separate explicit click. */
 final class TestPanel extends JPanel implements AutoCloseable {
     private final Path root;private final Main app;private final ProcessTask task=new ProcessTask();private final SafePlayer player=new SafePlayer();
-    private final JButton load=new JButton("导入音频…"),run=new JButton("运行官方 AI"),raw=new JButton("试听原音"),extracted=new JButton("试听AI结果"),stop=new JButton("停止试听"),cancel=new JButton("取消任务"),save=new JButton("保存AI音频…"),csv=new JButton("导出逐块CSV…"),bench=new JButton("60秒性能测试"),latency=new JButton("端到端录音分析…");
+    private final TargetControls targets=new TargetControls();
+    private final JButton load=new JButton(Ui.t("file.import")),run=new JButton(Ui.t("test.run")),raw=new JButton(Ui.t("play.raw")),extracted=new JButton(Ui.t("play.result")),stop=new JButton(Ui.t("play.stop")),cancel=new JButton(Ui.t("task.cancel")),save=new JButton(Ui.t("save.audio")),csv=new JButton(Ui.t("save.csv")),bench=new JButton(Ui.t("test.benchmark")),latency=new JButton(Ui.t("test.latency"));
     private final JComboBox<AudioEngine.Device> outputs=new JComboBox<>();private final JSlider volume=new JSlider(0,25,10);
-    private final JComboBox<Integer> blocks=new JComboBox<>(new Integer[]{832,416,1664});private final JSpinner threads=new JSpinner(new SpinnerNumberModel(2,1,12,1));
-    private final JButton refreshOutputs=new JButton("刷新输出设备");
-    private final JLabel fileLabel=new JLabel("尚未导入音频"),state=new JLabel("输出关闭 · 不自动试听"),stats=new JLabel("尚无AI结果");
-    private final PlotPanel waveform=new PlotPanel("波形对比（左声道包络）",false),spectrum=new PlotPanel("频谱对比（实际样本，前30秒）",true);
-    private final JTextArea log=new JTextArea(5,60);private Path selected,input,output,directory;
+    private final JComboBox<String> stem=new JComboBox<>(new String[]{Ui.t("combined"),"siren","car_horn"});
+    private final JSpinner start=new JSpinner(new SpinnerNumberModel(0.0,0.0,600.0,.1)),end=new JSpinner(new SpinnerNumberModel(1.0,.01,600.0,.1));
+    private final JTextArea fileLabel=new JTextArea(2,20),state=new JTextArea(2,25),stats=new JTextArea(3,50),log=new JTextArea(4,60);
+    private final PlotPanel waveform=new PlotPanel(Ui.t("plot.wave"),false),spectrum=new PlotPanel(Ui.t("plot.spectrum"),true),siren=new PlotPanel(Ui.t("target.siren"),false),horn=new PlotPanel(Ui.t("target.horn"),false);
+    private final JTabbedPane plots=new JTabbedPane();private Path selected,input,output,directory;private double sourceSeconds,displayOffset;
     TestPanel(Path root,Main app){
-        super(new BorderLayout(12,12));this.root=root;this.app=app;setBorder(BorderFactory.createEmptyBorder(16,16,16,16));
-        JPanel controls=new JPanel();controls.setLayout(new BoxLayout(controls,BoxLayout.Y_AXIS));controls.add(Main.row(load,run,bench,cancel,new JLabel("线程"),threads,new JLabel("帧/块"),blocks,refreshOutputs));
-        outputs.setPreferredSize(new Dimension(270,30));volume.setPreferredSize(new Dimension(140,30));controls.add(Main.row(raw,extracted,stop,new JLabel("输出"),outputs,new JLabel("试听音量%"),volume));controls.add(Main.row(save,csv,latency));controls.add(Main.row(fileLabel));controls.add(Main.row(state));controls.add(Main.row(stats));add(controls,BorderLayout.NORTH);
-        JPanel plots=new JPanel(new GridLayout(2,1,0,12));plots.add(waveform);plots.add(spectrum);add(plots,BorderLayout.CENTER);
-        log.setEditable(false);log.setLineWrap(true);log.setFont(new Font(Font.MONOSPACED,Font.PLAIN,11));add(new JScrollPane(log),BorderLayout.SOUTH);
-        for(var d:AudioEngine.devices(false))outputs.addItem(d);setReady(false);
-        load.addActionListener(e->{JFileChooser picker=new JFileChooser(root.resolve("samples").toFile());picker.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("音频 WAV / MP3 / FLAC / OGG","wav","mp3","flac","ogg"));if(picker.showOpenDialog(this)==JFileChooser.APPROVE_OPTION)importAudio(picker.getSelectedFile().toPath());});
-        run.addActionListener(e->runAi());raw.addActionListener(e->play(input));extracted.addActionListener(e->play(output));stop.addActionListener(e->mute());cancel.addActionListener(e->{task.cancel();state.setText("正在取消；输出关闭");mute();});
-        save.addActionListener(e->copyFile(output,"AI提取.wav"));csv.addActionListener(e->copyFile(directory.resolve("blocks.csv"),"blocks.csv"));bench.addActionListener(e->benchmark());latency.addActionListener(e->latency());
-        volume.addChangeListener(e->player.setGain(volume.getValue()/100.0));
-        refreshOutputs.addActionListener(e->{mute();outputs.removeAllItems();for(var device:AudioEngine.devices(false))outputs.addItem(device);state.setText("输出设备已刷新；试听仍关闭");});
+        super(new BorderLayout(12,12));this.root=root;this.app=app;setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
+        JPanel sidebar=new StackPanel();
+        sidebar.add(Main.row(load,run,cancel));fileLabel.setEditable(false);fileLabel.setLineWrap(true);sidebar.add(fileLabel);sidebar.add(targets);
+        sidebar.add(Main.row(new JLabel(Ui.t("interval.start")),start,new JLabel(Ui.t("interval.end")),end));
+        sidebar.add(Main.row(raw,extracted,stop));sidebar.add(Main.row(new JLabel(Ui.t("stem")),stem));outputs.setPreferredSize(new Dimension(280,28));sidebar.add(Main.row(new JLabel(Ui.t("output.device"))));sidebar.add(Main.row(outputs));
+        JButton refresh=new JButton(Ui.t("output.refresh"));refresh.addActionListener(e->{mute();outputs.removeAllItems();for(var d:AudioEngine.devices(false))outputs.addItem(d);});sidebar.add(Main.row(refresh));volume.setPreferredSize(new Dimension(160,28));sidebar.add(Main.row(new JLabel(Ui.t("preview.volume")),volume));sidebar.add(Main.row(save,csv));sidebar.add(Main.row(bench,latency));
+        JButton png=new JButton(Ui.t("save.plot"));png.addActionListener(e->Ui.savePlot((JComponent)plots.getSelectedComponent()));sidebar.add(Main.row(png));for(JTextArea a:new JTextArea[]{state,stats}){a.setEditable(false);a.setLineWrap(true);a.setWrapStyleWord(true);a.setOpaque(false);sidebar.add(a);}
+        JScrollPane controls=new JScrollPane(sidebar);controls.setPreferredSize(new Dimension(345,0));controls.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);controls.addHierarchyListener(e->{if((e.getChangeFlags()&java.awt.event.HierarchyEvent.SHOWING_CHANGED)!=0&&controls.isShowing())SwingUtilities.invokeLater(()->controls.getVerticalScrollBar().setValue(0));});add(controls,BorderLayout.WEST);plots.addTab(Ui.t("plot.wave"),waveform);plots.addTab(Ui.t("plot.spectrum"),spectrum);plots.addTab(Ui.t("target.siren"),siren);plots.addTab(Ui.t("target.horn"),horn);add(plots,BorderLayout.CENTER);
+        log.setEditable(false);log.setLineWrap(true);add(new JScrollPane(log),BorderLayout.SOUTH);for(var d:AudioEngine.devices(false))outputs.addItem(d);state.setText(Ui.t("output.off"));setReady(false);waveform.selection((a,b)->{start.setValue(Math.min(599.99,displayOffset+a));end.setValue(Math.min(600,displayOffset+b));});
+        load.addActionListener(e->{JFileChooser c=new JFileChooser(root.resolve("samples").toFile());if(c.showOpenDialog(this)==JFileChooser.APPROVE_OPTION)importAudio(c.getSelectedFile().toPath());});run.addActionListener(e->runAi());raw.addActionListener(e->play(input));extracted.addActionListener(e->play(resultAudio()));stop.addActionListener(e->mute());cancel.addActionListener(e->{task.cancel();mute();});save.addActionListener(e->copyFile(resultAudio(),"extracted.wav"));csv.addActionListener(e->copyFile(directory==null?null:directory.resolve(Files.isRegularFile(directory.resolve("blocks.csv"))?"blocks.csv":"bell-predictions.csv"),"measurements.csv"));bench.addActionListener(e->benchmark());latency.addActionListener(e->latency());volume.addChangeListener(e->player.setGain(volume.getValue()/100.0));
     }
-    boolean busy(){return task.busy();}
-    void mute(){player.stop();state.setText("试听输出已关闭");}
-    private void setReady(boolean busy){load.setEnabled(!busy);run.setEnabled(!busy&&selected!=null);bench.setEnabled(!busy&&input!=null);raw.setEnabled(!busy&&input!=null);extracted.setEnabled(!busy&&output!=null);save.setEnabled(!busy&&output!=null);csv.setEnabled(!busy&&directory!=null&&Files.exists(directory.resolve("blocks.csv")));cancel.setEnabled(busy);latency.setEnabled(!busy);threads.setEnabled(!busy);blocks.setEnabled(!busy);refreshOutputs.setEnabled(!busy);}
-    private java.util.List<String> python(String file,String... args){var command=new ArrayList<String>();command.add(root.resolve(".venv/Scripts/python.exe").toString());command.add("-X");command.add("utf8");command.add("-u");command.add(root.resolve("backend/"+file).toString());command.addAll(Arrays.asList(args));return command;}
-    private boolean permitted(){if(app.liveRunning()){state.setText("请先Stop Live；避免资源争用");return false;}return !task.busy();}
-    void importAudio(Path file){
-        if(!permitted())return;mute();selected=file;input=null;output=null;directory=root.resolve("experiments/previews").resolve(Instant.now().toString().replace(':','-'));fileLabel.setText(file.toString());
-        waveform.setData(null,null);spectrum.setData(null,null);stats.setText("正在读取所选文件；尚无本次结果");
-        execute(python("audio_tool.py",file.toString(),directory.toString()),()->{input=directory.resolve("input.wav");loadAnalysis(directory);stats.setText("已按模型要求转为44.1kHz；原声道/采样率保留在元数据中");});
-    }
-    private void runAi(){
-        if(selected==null||!permitted())return;mute();Path runDir=root.resolve("experiments/tests").resolve(Instant.now().toString().replace(':','-'));
-        output=null;directory=runDir;waveform.setData(null,null);spectrum.setData(null,null);stats.setText("正在运行本次官方AI；结果尚未生成");
-        execute(python("experiment.py",selected.toString(),"--threads",threads.getValue().toString(),"--block",blocks.getSelectedItem().toString(),"--output",runDir.toString()),()->{directory=runDir;input=runDir.resolve("input.wav");output=runDir.resolve("output.wav");loadAnalysis(runDir);showStats(runDir);app.refreshResults();});
-    }
-    private void execute(java.util.List<String> command,Runnable success){
-        mute();setReady(true);state.setText("后台任务运行中 · 输出关闭");log.setText("");
-        task.run(command,root,text->{if(log.getDocument().getLength()<30000)log.append(text+"\n");},(exit,text)->{
-            if(exit==0){try{state.setText("处理完成 · 输出仍关闭；试听需点击按钮");success.run();}catch(Exception e){state.setText("读取结果失败："+e.getMessage());}}
-            else state.setText(exit==-2?"任务已取消 · 输出关闭":"任务失败（退出码"+exit+"）；详情见日志");setReady(false);
-        });
-    }
-    @SuppressWarnings("unchecked") private void loadAnalysis(Path folder){
-        try{Map<String,Object> data=(Map<String,Object>)Json.parse(Files.readString(folder.resolve("analysis.json")));waveform.setData((java.util.List<?>)data.get("input_envelope"),(java.util.List<?>)data.get("output_envelope"));spectrum.setData((java.util.List<?>)data.get("input_spectrum"),(java.util.List<?>)data.get("output_spectrum"));}catch(Exception e){throw new IllegalStateException(e);}
-    }
-    @SuppressWarnings("unchecked") private void showStats(Path folder){
-        try{Map<String,Object> s=(Map<String,Object>)Json.parse(Files.readString(folder.resolve("summary.json")));stats.setText(String.format(Locale.ROOT,"平均 %.2f ms   P50 %.2f   P95 %.2f   P99 %.2f   最大 %.2f   RTF %.3f   超预算 %s",s.get("mean_ms"),s.get("p50_ms"),s.get("p95_ms"),s.get("p99_ms"),s.get("max_ms"),s.get("rtf"),s.get("deadline_misses")));}catch(Exception e){stats.setText("统计读取失败："+e.getMessage());}
-    }
-    private void play(Path file){if(file==null)return;if(app.liveRunning()){state.setText("请先停止Live，再试听，避免声学反馈");return;}player.play(file,(AudioEngine.Device)outputs.getSelectedItem(),volume.getValue()/100.0,text->SwingUtilities.invokeLater(()->state.setText(text)));}
-    private void copyFile(Path from,String name){
-        if(from==null||!Files.isRegularFile(from)){state.setText("没有可导出的结果");return;}JFileChooser choose=new JFileChooser();choose.setSelectedFile(new java.io.File(name));if(choose.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path to=choose.getSelectedFile().toPath();
-        if(Files.exists(to)&&JOptionPane.showConfirmDialog(this,"覆盖目标文件？","保存",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;
-        new SwingWorker<Void,Void>(){protected Void doInBackground()throws Exception{Files.copy(from,to,StandardCopyOption.REPLACE_EXISTING);return null;}protected void done(){try{get();state.setText("已保存："+to);}catch(Exception e){state.setText("保存失败："+e.getMessage());}}}.execute();
-    }
-    private void benchmark(){
-        if(!permitted()||input==null)return;Path out=root.resolve("experiments/performance").resolve(Instant.now().toString().replace(':','-'));
-        java.util.List<String> command=new ArrayList<>(java.util.List.of(Path.of(System.getProperty("java.home"),"bin/java.exe").toString(),"-Xmx256m","-Dlab.root="+root,"-cp",System.getProperty("java.class.path"),"lab.Main","--benchmark","60",threads.getValue().toString(),blocks.getSelectedItem().toString(),out.toString(),input.toString()));
-        execute(command,()->{showStats(out);app.refreshResults();});
-    }
-    private void latency(){
-        if(!permitted())return;JFileChooser picker=new JFileChooser();picker.setDialogTitle("双通道同步声学录音：左参考，右耳机实际声学输出");if(picker.showOpenDialog(this)!=JFileChooser.APPROVE_OPTION)return;
-        execute(python("latency.py",picker.getSelectedFile().getAbsolutePath()),()->state.setText("候选延迟见日志；不能自动视为已验证声学端到端"));
-    }
+    boolean busy(){return task.busy();}void mute(){player.stop();state.setText(Ui.t("output.off"));}
+    private Path resultAudio(){if(output==null)return null;if(stem.getSelectedIndex()==0)return output;Path candidate=directory.resolve(stem.getSelectedIndex()==1?"siren.wav":"car_horn.wav");return Files.isRegularFile(candidate)?candidate:null;}
+    private void setReady(boolean busy){load.setEnabled(!busy);run.setEnabled(!busy&&selected!=null);bench.setEnabled(!busy&&input!=null);raw.setEnabled(!busy&&input!=null);extracted.setEnabled(!busy&&output!=null);save.setEnabled(!busy&&output!=null);csv.setEnabled(!busy&&directory!=null&&(Files.isRegularFile(directory.resolve("blocks.csv"))||Files.isRegularFile(directory.resolve("bell-predictions.csv"))));cancel.setEnabled(busy);latency.setEnabled(!busy);targets.controlsEnabled(!busy);start.setEnabled(!busy);end.setEnabled(!busy);}
+    private java.util.List<String> python(String file,String... args){var c=new ArrayList<String>();Collections.addAll(c,root.resolve(".venv/Scripts/python.exe").toString(),"-X","utf8","-u",root.resolve("backend/"+file).toString());Collections.addAll(c,args);return c;}
+    private boolean permitted(){if(app.liveRunning()||app.experimentBusy()){state.setText(Ui.t("task.conflict"));return false;}return !busy();}
+    void importAudio(Path file){if(!permitted())return;mute();selected=file;input=output=null;directory=root.resolve("experiments/previews").resolve(id());fileLabel.setText(file.toString());clearPlots();stats.setText(Ui.t("no.data"));execute(python("audio_tool.py",file.toString(),directory.toString()),()->{input=directory.resolve("input.wav");loadAnalysis(directory,0);sourceSeconds=readSeconds(directory);start.setValue(0.0);end.setValue(Math.min(600,sourceSeconds));});}
+    private static String id(){return Instant.now().toString().replace(':','-');}
+    private void runAi(){if(selected==null||!permitted())return;if(!targets.any()){state.setText(Ui.t("target.required"));return;}double a=((Number)start.getValue()).doubleValue(),b=((Number)end.getValue()).doubleValue();if(a>=b||b>sourceSeconds+.001){state.setText(Ui.t("interval.invalid"));return;}Path dir=root.resolve("experiments/tests").resolve(id());directory=dir;output=null;clearPlots();stats.setText(Ui.t("no.data"));var c=python("experiment.py",selected.toString(),"--threads",""+targets.threads(),"--block",""+targets.frames(),"--targets",targets.extraction(),"--strategy",targets.independent()?"independent":"joint","--start",""+a,"--end",""+b,"--output",dir.toString());if(targets.bell.isSelected())c.add("--bell");execute(c,()->{input=dir.resolve("input.wav");output=Files.isRegularFile(dir.resolve("output.wav"))?dir.resolve("output.wav"):null;loadAnalysis(dir,a);showStats(dir);app.refreshResults();});}
+    private void clearPlots(){for(var p:new PlotPanel[]{waveform,spectrum,siren,horn})p.setData(null,null);}
+    private void execute(java.util.List<String> command,Runnable success){mute();setReady(true);state.setText(Ui.t("task.running"));log.setText("");task.run(command,root,text->{if(log.getDocument().getLength()<30000)log.append(text+"\n");},(exit,text)->{if(exit==0)try{success.run();state.setText(Ui.t("task.complete"));}catch(Exception e){state.setText(Ui.t("task.failed")+e);}else state.setText((exit==-2?Ui.t("task.cancelled"):Ui.t("task.failed"))+" ("+exit+")");setReady(false);});}
+    @SuppressWarnings("unchecked") private static Map<String,Object> read(Path f){try{return (Map<String,Object>)Json.parse(Files.readString(f));}catch(Exception e){throw new IllegalStateException(e);}}
+    private double readSeconds(Path d){return ((Number)read(d.resolve("analysis.json")).get("seconds")).doubleValue();}
+    private void loadAnalysis(Path folder,double offset){Map<String,Object>d=read(folder.resolve("analysis.json"));displayOffset=offset;waveform.setData((java.util.List<?>)d.get("input_envelope"),(java.util.List<?>)d.get("output_envelope"));spectrum.setData((java.util.List<?>)d.get("input_spectrum"),(java.util.List<?>)d.get("output_spectrum"));double seconds=((Number)d.get("seconds")).doubleValue();for(var p:new PlotPanel[]{waveform,siren,horn})p.timeline(seconds);Map<?,?> stems=d.get("independent_stems")instanceof Map<?,?> m?m:Map.of();siren.setData((java.util.List<?>)stems.get("siren"),null);horn.setData((java.util.List<?>)stems.get("car_horn"),null);}
+    private void showStats(Path folder){Map<String,Object>s=read(folder.resolve("summary.json"));String info=s.get("mean_ms")instanceof Number?String.format(Locale.ROOT,"Mean %.2f ms · P50 %.2f · P95 %.2f · P99 %.2f · max %.2f · RTF %.3f · misses %s",s.get("mean_ms"),s.get("p50_ms"),s.get("p95_ms"),s.get("p99_ms"),s.get("max_ms"),s.get("rtf"),s.get("deadline_misses")):Ui.t("classification.only");if(s.get("classifier_mean_ms")instanceof Number n)info+=String.format(Locale.ROOT,"\nYAMNet %.2f ms / 975 ms context",n.doubleValue());stats.setText(info);}
+    private void play(Path file){if(file==null){state.setText(Ui.t("no.stem"));return;}if(app.liveRunning()||app.experimentBusy()){state.setText(Ui.t("task.conflict"));return;}player.play(file,(AudioEngine.Device)outputs.getSelectedItem(),volume.getValue()/100.0,text->SwingUtilities.invokeLater(()->state.setText(text)));}
+    private void copyFile(Path from,String name){if(from==null||!Files.isRegularFile(from)){state.setText(Ui.t("no.stem"));return;}JFileChooser c=new JFileChooser();c.setSelectedFile(new java.io.File(name));if(c.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path to=c.getSelectedFile().toPath();if(Files.exists(to)&&JOptionPane.showConfirmDialog(this,Ui.t("overwrite"),Ui.t("save.audio"),JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;try{Files.copy(from,to,StandardCopyOption.REPLACE_EXISTING);state.setText(to.toString());}catch(Exception e){state.setText(e.toString());}}
+    private void benchmark(){if(!permitted()||input==null||!targets.any())return;Path out=root.resolve("experiments/pipeline-ui").resolve(id()),config=root.resolve(".runtime/benchmark-"+id()+".json");try{Files.createDirectories(config.getParent());Map<String,Object>c=new LinkedHashMap<>();c.put("source",input.toString());c.put("output",out.toString());c.put("seconds",60);c.put("frames",targets.frames());c.put("threads",targets.threads());c.put("targets",targets.extraction());c.put("independent",targets.independent());c.put("bell",targets.bell.isSelected());c.put("profile",new String[]{"low_latency","balanced","low_power"}[targets.profile.getSelectedIndex()]);c.put("public_export_allowed",false);Files.writeString(config,Json.stringify(c));execute(java.util.List.of(Path.of(System.getProperty("java.home"),"bin/java.exe").toString(),"-Xmx256m","-Dlab.root="+root,"-cp",System.getProperty("java.class.path"),"lab.Main","--pipeline-benchmark",config.toString()),()->{showStats(out);app.refreshResults();});}catch(Exception e){state.setText(e.toString());}}
+    private void latency(){if(!permitted())return;JFileChooser c=new JFileChooser();c.setDialogTitle(Ui.t("latency.recording"));if(c.showOpenDialog(this)==JFileChooser.APPROVE_OPTION)execute(python("latency.py",c.getSelectedFile().getAbsolutePath()),()->state.setText(Ui.t("latency.unverified")));}
     @Override public void close(){player.close();task.close();}
 }

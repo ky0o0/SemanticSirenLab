@@ -1,0 +1,32 @@
+{
+  "runs": 726,
+  "unique_input_target_strategy_conditions": 714,
+  "distinct_input_sample_hashes": 678,
+  "families": {
+    "snr": 432,
+    "multi_target": 72,
+    "simulated_acoustics": 72,
+    "short_event": 48,
+    "input_compatibility": 42,
+    "input_level": 36,
+    "synthetic_probe": 24
+  },
+  "source_groups_used": 18,
+  "source_partitions": {
+    "held_out": 392,
+    "cross_partition_exploratory": 298,
+    "parameter_selection": 36
+  },
+  "source_group_partition_overlap": 0,
+  "numerical_silent_outputs": 0,
+  "verified_semantic_precision": null,
+  "verified_semantic_recall": null,
+  "verified_semantic_f1": null,
+  "verified_semantic_fpr": null,
+  "verified_semantic_fnr": null,
+  "original_source_commit": "705bc054122da5b5640f833315364573d4d02ea3",
+  "raw_preexisting_git_commit_is_base": true,
+  "quality_scope": "whole field-recording source component; not clean siren truth; synthetic probes separate",
+  "matched_strategy_pairs": 36,
+  "independent_minus_joint_si_sdri_mean_db": 4.9886373554359915
+}

@@ -32,7 +32,8 @@
       "traffic_target_types_from_source": [
         "siren"
       ],
-      "country_from_source": "Japan"
+      "country_from_source": "Japan",
+      "download_url": "https://cdn.freesound.org/previews/168/168621_2843367-hq.mp3"
     },
     {
       "id": "esc_siren",
@@ -55,7 +56,8 @@
       "source_group": "freesound:150409",
       "traffic_target_types_from_source": [
         "siren"
-      ]
+      ],
+      "download_url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-150409-A-42.wav"
     },
     {
       "id": "rain",
@@ -76,7 +78,8 @@
       "file": "samples/esc50-rain.wav",
       "manually_audited_target_presence": null,
       "source_group": "freesound:17367",
-      "traffic_target_types_from_source": []
+      "traffic_target_types_from_source": [],
+      "download_url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17367-A-10.wav"
     },
     {
       "id": "japan_chiba",

@@ -1,0 +1,12 @@
+{
+  "frames": 1664.0,
+  "threads": 1.0,
+  "seconds": 30.0,
+  "targets": "",
+  "independent": false,
+  "bell": true,
+  "profile": "low_power",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/pipeline-profiles-v1/low_power_bell",
+  "public_export_allowed": true
+}

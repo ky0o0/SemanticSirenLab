@@ -14,6 +14,9 @@ def active_jobs(root):
         try:
             if process.pid in ignore or process.info['name'].lower() not in ('python.exe','pythonw.exe','java.exe','javaw.exe'):continue
             command=' '.join(process.info['cmdline'] or []).replace('/','\\').casefold()
+            # Coordination inspectors are not audio/development workloads. The transaction
+            # lock arbitrates their simultaneous claims; counting each other can deny both.
+            if any(Path(arg).name.casefold()=='development_guard.py' for arg in (process.info['cmdline'] or [])):continue
             if marker in command:found.append(dict(pid=process.pid,name=process.info['name']))
         except (psutil.NoSuchProcess,psutil.AccessDenied):continue
     return found

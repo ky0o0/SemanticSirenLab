@@ -31,5 +31,11 @@ class TargetExtractionTest(unittest.TestCase):
         x=np.random.default_rng(83).normal(0,.02,(896,2)).astype(np.float32)
         a=self.model.fork('siren');a.step(x);a.set_targets('car_horn')
         np.testing.assert_array_equal(a.step(x),self.model.fork('car_horn').step(x))
+    def test_shared_weight_fork_supports_different_application_blocks(self):
+        x=np.random.default_rng(84).normal(0,.02,(1664*2+17,2)).astype(np.float32)
+        reference=self.model.fork('car_horn',416).audio(x)
+        for frames in (832,1664):
+            branch=self.model.fork('car_horn',frames);self.assertIs(branch.model,self.model.model)
+            np.testing.assert_allclose(branch.audio(x),reference,atol=1e-4,rtol=1e-4)
 
 if __name__=='__main__':unittest.main()

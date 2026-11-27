@@ -7,3 +7,5 @@
 *.cmd text eol=crlf
 # Matplotlib's generated SVG path coordinates contain insignificant trailing spaces.
 *.svg text eol=lf whitespace=-blank-at-eol
+# Preserve captured diagnostic formatting; raw local test logs remain excluded.
+research/verification/**/test-log-redacted.txt text eol=lf whitespace=-blank-at-eol

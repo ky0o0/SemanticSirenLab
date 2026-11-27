@@ -1,4 +1,6 @@
+. "$PSScriptRoot\hash.ps1"
 # 所有运行时只写本项目；无管理员权限、不改 PATH/JAVA_HOME/执行策略。
+param([switch]$WithYamnet)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot -Parent
@@ -6,7 +8,7 @@ $manifest = Get-Content (Join-Path $root 'vendor\manifest.json') -Raw | ConvertF
 $runtime = Join-Path $root '.runtime'
 New-Item -ItemType Directory -Force $runtime | Out-Null
 function Check-Hash($Path, $Expected) {
-    if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Expected) { throw "SHA256 mismatch: $Path" }
+    if ((Get-LabFileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Expected) { throw "SHA256 mismatch: $Path" }
 }
 function Run-Python($Python, $Arguments) {
     & $Python -X utf8 @Arguments
@@ -64,5 +66,7 @@ Run-Python $python @((Join-Path $PSScriptRoot 'bootstrap_sources.py'),$wheel)
 Push-Location (Join-Path $root 'backend')
 try { Run-Python $python @('-c','from model import Extractor; import numpy as np; m=Extractor(); print(m.step(np.zeros((480,2),np.float32)).shape)') }
 finally { Pop-Location }
+& "$PSScriptRoot\setup_jdk.ps1"
 & "$PSScriptRoot\build.ps1"
+if($WithYamnet){& "$PSScriptRoot\setup_yamnet.ps1"}
 Write-Host 'Setup complete. Run Start.cmd. Audio output remains off by default.'

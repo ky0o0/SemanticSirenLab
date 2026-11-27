@@ -1,3 +1,4 @@
+. "$PSScriptRoot\hash.ps1"
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot -Parent
@@ -11,6 +12,6 @@ $files=@(
 foreach ($item in $files) {
     $path=Join-Path $samples $item[0]
     if (!(Test-Path $path)) { Invoke-WebRequest -UseBasicParsing $item[1] -OutFile $path }
-    if ((Get-FileHash -LiteralPath $path).Hash -ne $item[2]) { throw "Sample hash mismatch: $path" }
+    if ((Get-LabFileHash -LiteralPath $path).Hash -ne $item[2]) { throw "Sample hash mismatch: $path" }
 }
 Write-Host 'Research samples ready. See samples/SOURCES.md for attribution and limitations.'

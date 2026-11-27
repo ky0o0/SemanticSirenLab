@@ -16,7 +16,7 @@ final class Backend implements AutoCloseable {
     final int frames;
     private final ByteBuffer request,response;
     private final float[] audio;
-    private final float[] sirenStem,hornStem;private final boolean independent;private int targetMask;
+    private final float[] sirenStem,hornStem;private boolean independent;private int targetMask;
     record Result(float[] audio,double modelMs,double cpuPercent,double rssBytes,float[] siren,float[] horn) {
         Result(float[] audio,double modelMs,double cpuPercent,double rssBytes){this(audio,modelMs,cpuPercent,rssBytes,null,null);}
     }
@@ -29,7 +29,7 @@ final class Backend implements AutoCloseable {
         if(frames!=416 && frames!=832 && frames!=1664)throw new IllegalArgumentException("Invalid block size");
         this.frames=frames;
         this.independent=independent;this.targetMask=mask(targets);
-        sirenStem=independent?new float[frames*2]:null;hornStem=independent?new float[frames*2]:null;
+        sirenStem=new float[frames*2];hornStem=new float[frames*2];
         Path python=root.resolve(".venv/Scripts/python.exe");
         if(!Files.isRegularFile(python))throw new IOException("Run Setup.cmd first");
         Files.createDirectories(root.resolve("experiments/logs"));
@@ -46,7 +46,7 @@ final class Backend implements AutoCloseable {
         response=ByteBuffer.allocate(frames*8).order(ByteOrder.LITTLE_ENDIAN);audio=new float[frames*2];
         watchdog=Executors.newSingleThreadScheduledExecutor(r->{Thread t=new Thread(r,"backend-watchdog");t.setDaemon(true);return t;});
         deadlineNanos=System.nanoTime()+TimeUnit.SECONDS.toNanos(30);
-        watchdog.scheduleAtFixedRate(()->{long limit=deadlineNanos;if(cancelled.getAsBoolean() || (limit!=0 && System.nanoTime()>limit))process.destroyForcibly();},25,25,TimeUnit.MILLISECONDS);
+        watchdog.scheduleAtFixedRate(()->{long limit=deadlineNanos;if(cancelled.getAsBoolean() || (limit!=0 && System.nanoTime()>limit))kill();},25,25,TimeUnit.MILLISECONDS);
         try {
             if(input.readInt()!=0x53483032 || input.readInt()!=frames || input.readInt()!=44100)throw new IOException("SH02 protocol/format mismatch");
             deadlineNanos=0;
@@ -76,6 +76,7 @@ final class Backend implements AutoCloseable {
         int value=0;for(String name:names.split(",")){int bit=switch(name.trim()){case "siren"->1<<16;case "car_horn"->1<<4;default->throw new IllegalArgumentException("Unsupported extraction target: "+name);};if((value&bit)!=0)throw new IllegalArgumentException("Duplicate extraction target");value|=bit;}return value;
     }
     void setTargets(String names)throws IOException{int value=mask(names);if(closed.get())throw new IOException("Backend closed");if(value!=targetMask){output.writeInt(4);output.writeInt(value);output.flush();targetMask=value;}}
+    void setIndependent(boolean value)throws IOException{if(closed.get())throw new IOException("Backend closed");if(value!=independent){output.writeInt(6);output.writeInt(value?1:0);output.flush();independent=value;}}
     private void readStem(float[] stem)throws IOException{input.readFully(response.array());response.clear();response.asFloatBuffer().get(stem);for(float v:stem)if(!Float.isFinite(v))throw new IOException("Nonfinite stem");}
     long pid(){return process.pid();}
     boolean alive(){return process.isAlive();}
@@ -85,8 +86,9 @@ final class Backend implements AutoCloseable {
     }
     @Override public void close(){
         if(!closed.compareAndSet(false,true))return;
-        watchdog.shutdownNow();process.destroyForcibly();
+        watchdog.shutdownNow();kill();
         try{input.close();}catch(IOException ignored){}
         try{output.close();}catch(IOException ignored){}
     }
+    private void kill(){process.descendants().forEach(ProcessHandle::destroyForcibly);process.destroyForcibly();}
 }

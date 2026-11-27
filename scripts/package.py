@@ -4,15 +4,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'SemanticSirenLab-migration.zip');p.add_argument('--data',action='store_true');args=p.parse_args()
-    roots=['backend','java','scripts','tests','docs','research','samples','vendor/licenses','vendor/speechbrain']
+    roots=['backend','java','scripts','tests','config','docs','research','samples','vendor/licenses','vendor/speechbrain']
     files=[f for f in ROOT.iterdir() if f.is_file() and f.suffix in ('.md','.cmd','.txt','.json')]
     files += [ROOT/'.gitignore',ROOT/'.gitattributes',ROOT/'vendor/manifest.json']
+    files += list((ROOT/'vendor').glob('*manifest.json'))
     for folder in roots:
         for current,dirs,names in os.walk(ROOT/folder):
             dirs[:]=[d for d in dirs if d not in ('__pycache__','.git')]
             for name in names:
                 path=Path(current)/name
-                if path.suffix not in ('.pyc','.html','.wav','.mp3','.flac','.ogg','.dpapi','.log') and name!='test-log.txt' and not name.startswith('.'):files.append(path)
+                if path.suffix.lower() not in ('.pyc','.html','.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.h5','.tflite','.ckpt','.pb','.dpapi','.log') and name!='test-log.txt' and not name.startswith('.'):files.append(path)
     if args.data:
         files=[f for sub in ('research/data','research/tables','research/figures','research/verification','research/tail-analysis')
                for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.png','.svg')]
@@ -22,7 +23,7 @@ def main():
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(args.output) as z:
         if z.testzip() is not None:raise RuntimeError('ZIP CRC failed')
-        forbidden={'.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.dpapi','.pem','.key'}
+        forbidden={'.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.h5','.tflite','.ckpt','.pb','.dpapi','.pem','.key'}
         if any('/.venv/' in n or '/.runtime/' in n or Path(n).suffix.lower() in forbidden for n in z.namelist()):
             raise RuntimeError('Nonportable or restricted asset included')
     print(json.dumps(dict(file=str(args.output),bytes=args.output.stat().st_size,sha256=hashlib.sha256(args.output.read_bytes()).hexdigest())))

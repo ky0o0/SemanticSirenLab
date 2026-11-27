@@ -1,3 +1,4 @@
+. "$PSScriptRoot\hash.ps1"
 # Optional, interactive device authorization for this project only. Never called by Setup.
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
@@ -8,7 +9,7 @@ $cli=Join-Path $tool 'bin\gh.exe'
 if(!(Test-Path $cli)){
     $zip=Join-Path $root '.runtime\tools\gh.zip';New-Item -ItemType Directory -Force (Split-Path $zip -Parent)|Out-Null
     Invoke-WebRequest -UseBasicParsing 'https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_amd64.zip' -OutFile $zip
-    if((Get-FileHash -LiteralPath $zip).Hash -ne 'D406F442CA0BAA3D3E9C695E9CDED1AA48E67DAD3294B8947E5AB84F980B4844'){throw 'GitHub CLI hash mismatch'}
+    if((Get-LabFileHash -LiteralPath $zip).Hash -ne 'D406F442CA0BAA3D3E9C695E9CDED1AA48E67DAD3294B8947E5AB84F980B4844'){throw 'GitHub CLI hash mismatch'}
     Expand-Archive -LiteralPath $zip -DestinationPath $tool -Force
 }
 if(Test-Path (Join-Path $auth 'token.dpapi')){
