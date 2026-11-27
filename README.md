@@ -43,6 +43,7 @@ Python自动测试、Java协议/限幅/异常/取消/生命周期、正常UI启�
 - [BENCHMARK.md](BENCHMARK.md)：真实预算、分位数、RTF、资源、超时与长时限制。
 - [RESULTS.md](RESULTS.md)：混合/负样本/兼容性结果；没有纯净警笛参考时不伪造质量真值。
 - [RESEARCH.md](RESEARCH.md)：原论文页码/章节、官方硬件和结果，与本项目的区别。
+- [RESEARCH_PLAN.md](RESEARCH_PLAN.md)：目标机、独立参考、盲听、空间线索与真实声学延迟的后续室内方案。
 - [CHANGELOG.md](CHANGELOG.md)、[TODO.md](TODO.md)、[docs/PROGRESS.md](docs/PROGRESS.md)：修复、未验证事项和恢复开发记录。
 - research/figures：发表用SVG/PNG；research/tables与research/data：真实汇总和路径脱敏CSV/JSON。
 

@@ -12,8 +12,19 @@ def clean(value):
     if isinstance(value,list):return [clean(v) for v in value]
     if isinstance(value,dict):return {redact_text(str(k)):clean(v) for k,v in value.items()}
     return value
+def public_sources():
+    manifest=ROOT/'samples/dataset/manifest.json'
+    if not manifest.exists():return {}
+    return {str((ROOT/clip['file']).resolve()).casefold():clip['sha256'].lower()
+            for clip in json.loads(manifest.read_text(encoding='utf-8-sig'))['clips']}
+
+def public_test(metadata,known):
+    origin=metadata.get('input_file',metadata.get('source_file',''))
+    digest=metadata.get('input_sha256',metadata.get('source_sha256',''))
+    return bool(origin and digest and known.get(str(Path(origin).resolve()).casefold())==str(digest).lower())
+
 def main():
-    OUT.mkdir(parents=True,exist_ok=True);records=[]
+    OUT.mkdir(parents=True,exist_ok=True);records=[];known=public_sources()
     for source in (ROOT/'experiments').rglob('*'):
         if not source.is_file() or not(source.suffix=='.csv' or source.name in ALLOWED_NAMES):continue
         relative=source.relative_to(ROOT/'experiments')
@@ -22,8 +33,9 @@ def main():
         if relative.parts[0] in ('tests','performance'):
             summary=source.parent/'summary.json'
             if not summary.exists():continue
-            metadata=json.loads(summary.read_text(encoding='utf-8-sig'));origin=metadata.get('input_file',metadata.get('source_file',''))
-            if not origin or not str(origin).replace('\\','/').startswith((ROOT/'samples').as_posix()+'/'):continue
+            metadata=json.loads(summary.read_text(encoding='utf-8-sig'))
+            # Folder name alone is not provenance: require manifest path AND input SHA256.
+            if not public_test(metadata,known):continue
         destination=OUT/relative;destination.parent.mkdir(parents=True,exist_ok=True)
         try:
             if source.suffix=='.json':destination.write_text(json.dumps(clean(json.loads(source.read_text(encoding='utf-8-sig'))),ensure_ascii=False,indent=2),encoding='utf-8')

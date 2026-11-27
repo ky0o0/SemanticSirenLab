@@ -15,7 +15,13 @@ function Find-LabJdk {
         $candidates += Get-ChildItem -LiteralPath $wpi -Directory | ForEach-Object { Join-Path $_.FullName 'jdk' }
     }
     foreach ($candidate in $candidates | Select-Object -Unique) {
-        if (Test-Path (Join-Path $candidate 'bin\javac.exe')) { return $candidate }
+        $javac=Join-Path $candidate 'bin\javac.exe'
+        if (Test-Path $javac) {
+            try {
+                $compilerVersion=(& $javac -version 2>&1|Out-String).Trim()
+                if($LASTEXITCODE -eq 0 -and $compilerVersion -match '^javac\s+(\d+)' -and [int]$Matches[1] -ge 17){return $candidate}
+            }catch{}
+        }
     }
     throw 'No JDK found. Set LAB_JAVA_HOME in this PowerShell session to your JDK 17 or newer directory.'
 }
