@@ -1,0 +1,17 @@
+{
+  "captured_date": "2026-11-27 Asia/Tokyo",
+  "cpu": "AMD Ryzen 5 5600X 6-Core Processor             ",
+  "logical_processors": 12,
+  "ram_bytes": 17098838016,
+  "os": "Microsoft Windows 11 Home",
+  "os_build": "26300",
+  "java_used": "WPILib bundled Temurin 17.0.16, read-only reuse",
+  "java25": "Not located in PATH or checked standard locations; not modified",
+  "python": "Project-local official CPython NuGet 3.10.11 + venv",
+  "git": "git version 2.56.0.windows.4",
+  "vscode": "Existing VS Code detected; no extension packages installed",
+  "global_environment_modified": false,
+  "gpu_used": false,
+  "microphone_hardware_tested": false,
+  "acoustic_playback_tested": false
+}

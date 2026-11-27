@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-11-27T10:52:34.713847+00:00",
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "<PROJECT_ROOT>\\scripts\\test.ps1"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "python_unit_tests": [
+    12
+  ],
+  "source_sha256": {
+    "java\\src\\lab\\AudioDsp.java": "07ae38bd35eda019d6d2bda5a30b1f7f57c83b6dff072b0ccba1cabb4f3ad341",
+    "java\\src\\lab\\AudioEngine.java": "bbed4c4d818b0809fb4a25eb52a5696b7c26263447dc58b7aa7e73b4e3a9c44d",
+    "java\\src\\lab\\Backend.java": "379772b934860ab17514a007de508027560c134c5bbe1c3c22dc47671f2a5c5d",
+    "java\\src\\lab\\Benchmark.java": "6ed7966b3c1b2fb4327222ea5641faf9b91f074b570a6827019eddd50a12e695",
+    "java\\src\\lab\\Diagnostics.java": "31e5bc72cf72a86b80677860428909312f367b17c861c8534527cf0e6a6f8c59",
+    "java\\src\\lab\\Json.java": "463806dbaf6bb80c0835dca586c310e4a08398738496e7cb30fa640e6d0ba17a",
+    "java\\src\\lab\\LifecycleTest.java": "7a407998d36161822968fc47534cfc9564bbf06d5862e704d4bc6bf043b9551f",
+    "java\\src\\lab\\LivePanel.java": "eb46ebb6cc6cca36fe13f651060c4cbcca7b01b55850c2b9dca195444ccbf748",
+    "java\\src\\lab\\Main.java": "d54c9c11358a316ac8dd931608437fb0c79af37248ba647aa7c407d34e740d37",
+    "java\\src\\lab\\PlotPanel.java": "e2cc0cbc4fe6076335c8aa42f00d6ee3a1c94591813b47c02f29bfc9e56520a8",
+    "java\\src\\lab\\ProcessTask.java": "d33f5493d44dce4d60c8fc777a9b40bf658108343a33905749713b703f473a92",
+    "java\\src\\lab\\ResultsPanel.java": "8f3ac48bb477ddb7635fef9301f858d6cbfc5bc05390b94c777209642005876a",
+    "java\\src\\lab\\SafePlayer.java": "ce7f75a7e7f3104624a391a1d2fc1107fc0d03a5e703264df2120a3b986c22fb",
+    "java\\src\\lab\\SelfTest.java": "d2a6e3a44217bc7dd20121fe5940ee4297c44fa2f38e159cddc9618f26353f0d",
+    "java\\src\\lab\\SessionLog.java": "5c4b83cacfc28ecc12081e8ff6bc1ff5cf62738f61624a8802269729eed92139",
+    "java\\src\\lab\\TestPanel.java": "2b3f02f9803415b112dd1c60031180f2012bf58f980d09b61a801ba4631c28ee",
+    "backend\\audio_tool.py": "ed572fa724cd6fb54ef6668973a4d4463e78de22b6cb046955f5b84f5c464390",
+    "backend\\diagnose.py": "b5c1f84f7c6b593d6dcb50e0a036cbdeb96449d330c7b903e9c4b173a7ecb97d",
+    "backend\\evaluate_annotations.py": "2707b0631741c3e0026f350b010d2b90d58bf47f61d586a1cb10d758a903ba76",
+    "backend\\experiment.py": "33d40a6cb0d5c61e1b8d946c43df72fb28903cc2f5bee951eb51615d4d78baa7",
+    "backend\\latency.py": "e81ca918e9885a9a2b4529dc40aa6623cf4725ded7de3672d6684adc25ef357e",
+    "backend\\mixture_experiment.py": "54a6507d3c92e66c828b5289b2e7afae03e4bfd3177114eea68db77c5f827f14",
+    "backend\\model.py": "4d12ce22e95d362c0c65a3495eb849deaba8c9d7caf651cb7648d5e22477105f",
+    "backend\\soak.py": "ac88b8815dbfeb24e4c58661039a872b63f642fd5e14574090f1f987bbab19b0",
+    "backend\\study.py": "a56820d1c9814a68848c4027ef465c47d65506b33b54702be50e3e99c5085bb5",
+    "backend\\tune.py": "221acaf6da6ab698f38f6180f5b366a89d48c0a3f2dd751d97324e4413877600",
+    "backend\\validate.py": "660714208a528322a6a6d3a411cd4e3cdc4deed9622b02935a97468393dce1bd",
+    "backend\\worker.py": "3f7a5d929cdd206d954b6f9b347b9458a6e227f47aad0776133a66644c396e79",
+    "tests\\test_extended.py": "c0116b2f83f5029b2dab5cf8a67e40aed7487676db463bfb83082a4f2912db41",
+    "tests\\test_inference.py": "8b4bb8041d064cd40ab61b6ea58f7aa81985e4458edc13b4cc52f034d66b9909"
+  },
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "java_class_major": 61,
+  "physical_audio_devices_tested": false,
+  "acoustic_e2e_verified": false,
+  "absolute_user_paths_redacted": true
+}

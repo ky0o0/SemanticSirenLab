@@ -1,0 +1,14 @@
+{
+  "updated_client_date": "2026-11-28 Asia/Tokyo",
+  "original_history_preserved": true,
+  "github_repository": "https://github.com/ky0o0/SemanticSirenLab",
+  "github_private": true,
+  "github_sync": "pending sanitized initial backup",
+  "long_tests": "all durations completed; 60min has queue overflow and is not accepted as real-time stable",
+  "remaining": [
+    "finish benchmark/results docs",
+    "CPU wait-policy comparison",
+    "final tests and migration packages",
+    "sanitized Git backup"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "model-only paced file soak; not hardware or full-app stability",
+  "requested_seconds": 120.0,
+  "wall_seconds": 120.0150896999985,
+  "threads": 2,
+  "blocks": 12722,
+  "mean_ms": 6.97981093364427,
+  "p95_ms": 8.118880004622042,
+  "max_ms": 30.077100032940507,
+  "deadline_misses": 59,
+  "rss_start": 289849344,
+  "rss_end": 292933632,
+  "rss_max": 292933632,
+  "cpu_one_core_pct": 172.73869520759322,
+  "acoustic_e2e_ms": null,
+  "all_outputs_finite": true
+}

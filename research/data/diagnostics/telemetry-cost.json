@@ -1,0 +1,362 @@
+[
+  {
+    "call": 0,
+    "operation": "getCpuLoad",
+    "ms": 443.6558,
+    "value": 0.0
+  },
+  {
+    "call": 1,
+    "operation": "getCpuLoad",
+    "ms": 0.0023,
+    "value": 0.0
+  },
+  {
+    "call": 2,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 3,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 4,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 5,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 6,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 7,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 8,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 9,
+    "operation": "getCpuLoad",
+    "ms": 0.0001,
+    "value": 0.0
+  },
+  {
+    "call": 10,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 11,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 12,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 13,
+    "operation": "getCpuLoad",
+    "ms": 0.0002,
+    "value": 0.0
+  },
+  {
+    "call": 14,
+    "operation": "getCpuLoad",
+    "ms": 0.0001,
+    "value": 0.0
+  },
+  {
+    "call": 15,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 16,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 17,
+    "operation": "getCpuLoad",
+    "ms": 0.0009,
+    "value": 0.0
+  },
+  {
+    "call": 18,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 19,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 20,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 21,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 22,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 23,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 24,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 25,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 26,
+    "operation": "getCpuLoad",
+    "ms": 0.0004,
+    "value": 0.0
+  },
+  {
+    "call": 27,
+    "operation": "getCpuLoad",
+    "ms": 0.0022,
+    "value": 0.0
+  },
+  {
+    "call": 28,
+    "operation": "getCpuLoad",
+    "ms": 0.0007,
+    "value": 0.0
+  },
+  {
+    "call": 29,
+    "operation": "getCpuLoad",
+    "ms": 0.0003,
+    "value": 0.0
+  },
+  {
+    "call": 0,
+    "operation": "getProcessCpuTime",
+    "ms": 0.1056,
+    "value": 562500000
+  },
+  {
+    "call": 1,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0024,
+    "value": 562500000
+  },
+  {
+    "call": 2,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0011,
+    "value": 562500000
+  },
+  {
+    "call": 3,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0011,
+    "value": 562500000
+  },
+  {
+    "call": 4,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0009,
+    "value": 562500000
+  },
+  {
+    "call": 5,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 6,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 7,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0009,
+    "value": 562500000
+  },
+  {
+    "call": 8,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0009,
+    "value": 562500000
+  },
+  {
+    "call": 9,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 10,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 11,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 12,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 13,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 14,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 15,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0008,
+    "value": 562500000
+  },
+  {
+    "call": 16,
+    "operation": "getProcessCpuTime",
+    "ms": 0.001,
+    "value": 562500000
+  },
+  {
+    "call": 17,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0011,
+    "value": 562500000
+  },
+  {
+    "call": 18,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 19,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 20,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 21,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 22,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 23,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 24,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 25,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0007,
+    "value": 562500000
+  },
+  {
+    "call": 26,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 27,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 28,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  },
+  {
+    "call": 29,
+    "operation": "getProcessCpuTime",
+    "ms": 0.0006,
+    "value": 562500000
+  }
+]

@@ -1,0 +1,73 @@
+"""专用子进程 stdin/stdout 二进制 IPC；音频不经过网络或磁盘。"""
+import argparse
+import struct
+import sys
+import time
+import numpy as np
+import psutil
+import torch
+from model import Extractor
+
+
+def read_exact(stream, n):
+    result = bytearray()
+    while len(result) < n:
+        part = stream.read(n-len(result))
+        if not part:
+            raise EOFError("Parent pipe closed")
+        result.extend(part)
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--block", type=int, default=416)
+    args = p.parse_args()
+    torch.set_num_interop_threads(1)
+    model = Extractor(threads=args.threads, block_frames=args.block)
+    model.step(np.zeros((args.block+64, 2), np.float32))
+    model.reset()
+    proc = psutil.Process()
+    cpu_origin, wall_origin = time.process_time(), time.perf_counter()
+    cpu_pct, rss = 0.0, proc.memory_info().rss
+    input_bytes=bytearray((args.block+64)*2*4)
+    view=memoryview(input_bytes)
+    x=np.frombuffer(input_bytes,dtype='<f4').reshape(args.block+64,2)
+    source, sink = sys.stdin.buffer, sys.stdout.buffer
+    sink.write(b"SH02"+struct.pack('>ii',args.block,44100))
+    sink.flush()
+    while True:
+        command, = struct.unpack(">i", read_exact(source,4))
+        if command == 3:
+            break
+        if command == 2:
+            model.reset()
+            continue
+        if command != 1:
+            raise ValueError("Invalid IPC command")
+        sequence,=struct.unpack('>q',read_exact(source,8))
+        filled=0
+        while filled<len(view):
+            count=source.readinto(view[filled:])
+            if not count: raise EOFError('Incomplete audio frame')
+            filled+=count
+        start = time.perf_counter()
+        y = model.step(x)
+        model_ms = (time.perf_counter()-start)*1000
+        now=time.perf_counter()
+        if now-wall_origin>=.5:
+            current_cpu=time.process_time()
+            cpu_pct=(current_cpu-cpu_origin)/(now-wall_origin)*100
+            cpu_origin,wall_origin=current_cpu,now
+            rss=proc.memory_info().rss
+        sink.write(struct.pack(">qddd",sequence,model_ms,cpu_pct,rss))
+        sink.write(y.tobytes(order='C'))
+        sink.flush()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except EOFError:
+        pass

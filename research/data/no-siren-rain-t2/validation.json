@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-11-27T10:04:59.369420+00:00",
+  "torch": "1.13.1+cpu",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "threads": 2,
+  "input_file": "<PROJECT_ROOT>\\samples\\esc50-rain.wav",
+  "input_sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+  "original_rate": 44100,
+  "original_channels": 1,
+  "target": "siren",
+  "warmup_ms": 9.573299961630255,
+  "stream_vs_whole_max_abs_error": 9.953510016202927e-09,
+  "cases": [
+    {
+      "case": "mono duplicated",
+      "samples": 220500,
+      "seconds": 5.0,
+      "channels": 2,
+      "block_frames": 416,
+      "lookahead_frames": 32,
+      "inference_mean_ms": 5.665410168731161,
+      "inference_p95_ms": 6.652200012467802,
+      "inference_max_ms": 7.506499998271465,
+      "deadline_misses": 0,
+      "blocks": 531,
+      "offline_wall_seconds": 3.0275644999928772,
+      "cpu_seconds": 5.953125,
+      "process_cpu_percent_one_core": 196.63082322487284,
+      "rss_bytes": 213065728,
+      "input_rms": 0.08767279982566833,
+      "output_rms": 0.004308100789785385,
+      "output_peak": 0.050498686730861664,
+      "acoustic_e2e_ms": null,
+      "detection_rate": null,
+      "false_positive_rate": null,
+      "note": "RMS is not detection accuracy. No isolated ground truth; no separation quality score."
+    }
+  ]
+}

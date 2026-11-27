@@ -1,0 +1,17 @@
+{
+  "official_commit": "07e9786c7a741f0a7c722dcde66a2679ca068c50",
+  "checkpoint_url": "https://semantichearing.cs.washington.edu/39.pt",
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "speechbrain_version": "0.5.14",
+  "speechbrain_wheel_sha256": "f1982de5a2bd4e1e285156b329c20448f4fe98771e086b50c1fbef773cf4498d",
+  "source_sha256": {
+    "src/training/dcc_tf_binaural.py": "ebd88b00c68ae0c566f13593741b5d26528ad2d60dc0e9392ba964d60c39e2a3",
+    "experiments/dc_waveformer/config.json": "84874698c9e02addf5a9026a23b62b9580a7f854868d79ab4a73ab39c7cc06ba",
+    "src/training/dcc_tf.py": "db1e2579240dbcb8b690fcf8e71413344db695ae445bd98a5b504909306ef3ef",
+    "src/training/datasets/curated_binaural.py": "ab14b97325a50daa5edf518e198cdb755f07fce6cb336eab424fe4eeea1cd5bf"
+  },
+  "positional_source_sha256": "5541dc8dcff3f43e5ab6bb79276618e67bc56e10c5339733d0bb053bb825bfbf",
+  "source_hash_mode": "SHA256 after CRLF to LF normalization",
+  "source_archive_url": "https://codeload.github.com/vb000/SemanticHearing/zip/07e9786c7a741f0a7c722dcde66a2679ca068c50",
+  "source_archive_sha256": "457e9593e596397b58b1feda7498780f2535e77f24a8aed194eed34b20854c61"
+}

@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.java text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.cmd text eol=crlf
+# Matplotlib's generated SVG path coordinates contain insignificant trailing spaces.
+*.svg text eol=lf whitespace=-blank-at-eol

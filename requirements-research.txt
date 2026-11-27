@@ -1,0 +1,12 @@
+# Research plotting only, not AI training. Live inference uses requirements-inference.txt.
+matplotlib==3.7.5
+contourpy==1.3.2
+cycler==0.12.1
+fonttools==4.65.0
+kiwisolver==1.5.1
+packaging==26.4
+pillow==12.3.0
+pyparsing==3.3.3
+python-dateutil==3.0.0
+six==1.17.0
+tzdata==2026.6

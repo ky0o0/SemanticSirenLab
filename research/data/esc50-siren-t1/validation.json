@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-11-27T10:04:54.088914+00:00",
+  "torch": "1.13.1+cpu",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "threads": 1,
+  "input_file": "<PROJECT_ROOT>\\samples\\esc50-siren.wav",
+  "input_sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+  "original_rate": 44100,
+  "original_channels": 1,
+  "target": "siren",
+  "warmup_ms": 10.960499988868833,
+  "stream_vs_whole_max_abs_error": 3.3527612686157227e-07,
+  "cases": [
+    {
+      "case": "mono duplicated",
+      "samples": 220500,
+      "seconds": 5.0,
+      "channels": 2,
+      "block_frames": 416,
+      "lookahead_frames": 32,
+      "inference_mean_ms": 7.135535404217656,
+      "inference_p95_ms": 8.127949986374006,
+      "inference_max_ms": 10.430599970277399,
+      "deadline_misses": 1,
+      "blocks": 531,
+      "offline_wall_seconds": 3.809189799998421,
+      "cpu_seconds": 3.796875,
+      "process_cpu_percent_one_core": 99.67670815462053,
+      "rss_bytes": 212422656,
+      "input_rms": 0.1960183084011078,
+      "output_rms": 0.11280982196331024,
+      "output_peak": 0.47869497537612915,
+      "acoustic_e2e_ms": null,
+      "detection_rate": null,
+      "false_positive_rate": null,
+      "note": "RMS is not detection accuracy. No isolated ground truth; no separation quality score."
+    }
+  ]
+}
