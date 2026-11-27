@@ -1,0 +1,76 @@
+{
+  "csv_integrity_passed": true,
+  "runs": [
+    {
+      "run": "stability-v2/01min",
+      "rows": 3181,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 5,
+      "summary_deadline_misses": 5,
+      "model_alone_exceeded_budget": 5,
+      "model_time_share_of_missed_ipc_mean": 0.9913292203227216,
+      "ipc_minus_model_mean_ms": 0.15975554856963217,
+      "ipc_minus_model_p99_ms": 0.37356,
+      "model_host_cpu_pearson_r": 0.08512568816178159
+    },
+    {
+      "run": "stability-v2/05min",
+      "rows": 15902,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 5,
+      "summary_deadline_misses": 5,
+      "model_alone_exceeded_budget": 5,
+      "model_time_share_of_missed_ipc_mean": 0.9920355615356483,
+      "ipc_minus_model_mean_ms": 0.15308849830210036,
+      "ipc_minus_model_p99_ms": 0.3097950000000008,
+      "model_host_cpu_pearson_r": 0.47312464789233233
+    },
+    {
+      "run": "stability-v2/15min",
+      "rows": 47705,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 67,
+      "summary_deadline_misses": 67,
+      "model_alone_exceeded_budget": 64,
+      "model_time_share_of_missed_ipc_mean": 0.991753254306008,
+      "ipc_minus_model_mean_ms": 0.15702815847395452,
+      "ipc_minus_model_p99_ms": 0.2688960000000003,
+      "model_host_cpu_pearson_r": 0.08404224144830194
+    },
+    {
+      "run": "stability-v2/30min",
+      "rows": 95409,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 43,
+      "summary_deadline_misses": 43,
+      "model_alone_exceeded_budget": 41,
+      "model_time_share_of_missed_ipc_mean": 0.9879516416780426,
+      "ipc_minus_model_mean_ms": 0.12430222934943244,
+      "ipc_minus_model_p99_ms": 0.25680000000000014,
+      "model_host_cpu_pearson_r": 0.3558924535762712
+    },
+    {
+      "run": "stability-v2/60min",
+      "rows": 190818,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 2258,
+      "summary_deadline_misses": 2258,
+      "model_alone_exceeded_budget": 2023,
+      "model_time_share_of_missed_ipc_mean": 0.986958780571723,
+      "ipc_minus_model_mean_ms": 0.2044390833149912,
+      "ipc_minus_model_p99_ms": 1.0186659999999965,
+      "model_host_cpu_pearson_r": 0.6816367163574351
+    }
+  ],
+  "note": "CSV sequence and finite checksums verify software records only, not physical audio continuity. IPC includes model step. Repeated 0.5-second CPU samples and temporal autocorrelation make Pearson r descriptive only; no causal process attribution or significance claim. Rounded CSV times may affect boundary comparisons."
+}

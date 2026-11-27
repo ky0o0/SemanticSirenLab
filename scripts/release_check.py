@@ -16,12 +16,28 @@ def inspect(name,data):
     return [dict(file=name,issue=i) for i in issues]
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--zip',type=Path,action='append',default=[]);p.add_argument('--output',type=Path);args=p.parse_args()
-    run=subprocess.run(['git','-C',str(ROOT),'ls-files','--cached','--others','--exclude-standard','-z'],check=True,capture_output=True)
-    names=set(n.decode('utf-8') for n in run.stdout.split(b'\0') if n);issues=[];count=0
-    for name in sorted(names):
-        file=ROOT/name
-        if file.is_file():issues+=inspect(name,file.read_bytes());count+=1
+    p=argparse.ArgumentParser();p.add_argument('--zip',type=Path,action='append',default=[]);p.add_argument('--output',type=Path)
+    p.add_argument('--ref',help='Audit committed tree bytes, e.g. HEAD; no ignored runtime files are read');args=p.parse_args()
+    issues=[];count=0;commit=None
+    if args.ref:
+        if args.ref.startswith('-') or not re.fullmatch(r'[A-Za-z0-9_./-]+',args.ref):raise ValueError('Invalid Git ref')
+        commit=subprocess.run(['git','-C',str(ROOT),'rev-parse','--verify',args.ref+'^{commit}'],check=True,capture_output=True,text=True).stdout.strip()
+        run=subprocess.run(['git','-C',str(ROOT),'ls-tree','-r','--name-only','-z',commit],check=True,capture_output=True)
+        names=[n.decode('utf-8') for n in run.stdout.split(b'\0') if n]
+        requests=''.join(commit+':'+name+'\n' for name in names).encode('utf-8')
+        objects=subprocess.run(['git','-C',str(ROOT),'cat-file','--batch'],input=requests,check=True,capture_output=True).stdout
+        at=0
+        for name in names:
+            end=objects.index(b'\n',at);header=objects[at:end].split();length=int(header[-1]);at=end+1
+            if header[-2]!=b'blob':raise ValueError('Expected Git blob')
+            issues+=inspect(name,objects[at:at+length]);count+=1;at+=length+1
+        if at!=len(objects):raise ValueError('Git object boundary mismatch')
+    else:
+        run=subprocess.run(['git','-C',str(ROOT),'ls-files','--cached','--others','--exclude-standard','-z'],check=True,capture_output=True)
+        names=set(n.decode('utf-8') for n in run.stdout.split(b'\0') if n)
+        for name in sorted(names):
+            file=ROOT/name
+            if file.is_file():issues+=inspect(name,file.read_bytes());count+=1
     archives=[]
     for file in args.zip:
         with zipfile.ZipFile(file) as z:
@@ -30,7 +46,7 @@ def main():
             for entry in z.infolist():
                 if not entry.is_dir():issues+=inspect(entry.filename,z.read(entry))
             archives.append(dict(file=file.name,entries=len(z.infolist()),bytes=file.stat().st_size,sha256=hashlib.sha256(file.read_bytes()).hexdigest()))
-    result=dict(passed=not issues,git_candidate_files=count,archives=archives,issues=issues,
+    result=dict(passed=not issues,git_candidate_files=count,committed_tree=commit,archives=archives,issues=issues,
                 scope='Current project Git candidate files and explicitly named ZIPs only; ignored runtime credentials are not read.')
     if args.output:args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False));raise SystemExit(0 if not issues else 1)

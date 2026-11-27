@@ -1,5 +1,5 @@
 """SNR、负样本及通道/采样率实验。指标区分目标录音轨与不存在的纯净警笛真值。"""
-import csv,json,time
+import argparse,csv,json,time
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -28,7 +28,10 @@ def save_table(path,rows):
     with path.open('w',newline='',encoding='utf-8-sig') as f:w=csv.DictWriter(f,keys);w.writeheader();w.writerows(rows)
 
 def main():
-    root=ROOT/'experiments/study-v2';root.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'experiments/study-v2')
+    args=parser.parse_args();root=args.output
+    if root.exists() and any(root.iterdir()):raise FileExistsError('Use a new output directory; existing research is preserved: '+str(root))
+    root.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((ROOT/'samples/dataset/manifest.json').read_text(encoding='utf-8'))
     clips={r['id']:r for r in manifest['clips']};model=Extractor(threads=2,block_frames=832);model.step(np.zeros((896,2),np.float32))
     negatives=[];rows=[];compatible=[]

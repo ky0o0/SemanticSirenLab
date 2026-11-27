@@ -43,7 +43,7 @@ final class TestPanel extends JPanel implements AutoCloseable {
         execute(python("experiment.py",selected.toString(),"--threads",threads.getValue().toString(),"--block",blocks.getSelectedItem().toString(),"--output",runDir.toString()),()->{directory=runDir;input=runDir.resolve("input.wav");output=runDir.resolve("output.wav");loadAnalysis(runDir);showStats(runDir);app.refreshResults();});
     }
     private void execute(java.util.List<String> command,Runnable success){
-        setReady(true);state.setText("后台任务运行中 · 输出关闭");log.setText("");
+        mute();setReady(true);state.setText("后台任务运行中 · 输出关闭");log.setText("");
         task.run(command,root,text->{if(log.getDocument().getLength()<30000)log.append(text+"\n");},(exit,text)->{
             if(exit==0){try{state.setText("处理完成 · 输出仍关闭；试听需点击按钮");success.run();}catch(Exception e){state.setText("读取结果失败："+e.getMessage());}}
             else state.setText(exit==-2?"任务已取消 · 输出关闭":"任务失败（退出码"+exit+"）；详情见日志");setReady(false);

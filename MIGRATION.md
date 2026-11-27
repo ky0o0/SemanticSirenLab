@@ -9,6 +9,7 @@
 | Start.cmd | 启动三页桌面App；输出默认关闭 |
 | Test.cmd | 官方模型、流式/多块、采样率、协议、异常/资源关闭等自动测试；不播放 |
 | Benchmark.cmd | 1分钟有状态Java/Python静音通信测试，结果保存到新目录 |
+| Research.cmd | 全套混合/负样本/采样率实验，按需下载许可素材，每次新目录；-Tune追加CPU矩阵 |
 | GitHubLogin.cmd | 可选：仅在需要备份的新电脑上本人授权；安装和启动不要求GitHub登录 |
 
 长测试：`Benchmark.cmd -Long`运行1、5、15、30分钟；再加`-Include60`追加60分钟。每次测试使用冻结JAR副本和新目录，保留退出码/失败文件，不覆盖以前的测试。

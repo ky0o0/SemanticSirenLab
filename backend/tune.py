@@ -32,6 +32,7 @@ def child(args):
     if result['max_abs_error_vs_whole']>1e-4: raise RuntimeError('Quality equivalence failed')
     directory=Path(args.out); directory.mkdir(parents=True,exist_ok=True)
     stem=f"t{args.threads}-b{frames}-legacy{args.legacy}-mkl{args.mkldnn}"
+    if (directory/(stem+'.csv')).exists() or (directory/(stem+'.json')).exists():raise FileExistsError('Configuration results already exist; use a new --out directory')
     with (directory/(stem+'.csv')).open('w',newline='') as f:
         w=csv.writer(f); w.writerow(['block','wall_ms','cpu_ms','deadline_ms']); w.writerows((i,t,c,deadline) for i,(t,c) in enumerate(zip(wall,cpu)))
     (directory/(stem+'.json')).write_text(json.dumps(result,indent=2)); print(json.dumps(result))
@@ -42,6 +43,8 @@ def main():
     p.add_argument('--steps',type=int,default=350); p.add_argument('--out',default=str(ROOT/'experiments/tuning-v2'))
     args=p.parse_args()
     if args.child: child(args); return
+    out=Path(args.out)
+    if out.exists() and any(out.iterdir()):raise FileExistsError('Existing tuning results are preserved; use a new --out directory')
     configs=[(2,416,1,1)] + [(t,b,0,1) for b in (416,832,1664) for t in (1,2,4)] + [(2,416,0,0),(2,832,0,0)]
     results=[]
     for t,b,legacy,mkl in configs:

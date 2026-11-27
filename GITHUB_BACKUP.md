@@ -4,7 +4,7 @@
 
 原本地main历史中曾包含公开警笛音频。为保留原历史，同时确保远端不包含音频历史，远端main采用独立的`github-backup`线性快照分支；每个备份提交注明对应本地源码提交。原main及其所有旧提交继续保留在本机，没有reset、过滤或改写。
 
-阶段步骤：运行必要测试→导出脱敏CSV/JSON→更新文档→本地main创建commit→执行`scripts/backup.ps1 -Message '阶段说明'`。脚本检查账号、指定remote、private状态与远端SHA，仅做普通fast-forward push。若认证或远端状态不符合预期，保留本地commit并停止这次推送。
+阶段步骤：运行必要测试→导出脱敏CSV/JSON→更新文档→本地main创建commit→执行`scripts/backup.ps1 -Message '阶段说明'`。脚本先审计**HEAD已提交的真实blob字节**，不以可能不同的工作区文件代替；然后检查账号、指定remote、private状态与远端SHA，仅做普通fast-forward push。若发现音频、模型、常见凭证格式、私人绝对路径，或认证/远端状态不符合预期，保留本地commit并停止这次推送。`scripts/release_check.py --zip 路径`还可独立检查源码/数据包的CRC与同样的排除规则；这些检查不替代对新加入数据的来源审阅。
 
 上传代码、依赖、脚本、非敏感数值实验、图表及文档；不上传音频、模型、虚拟环境、缓存、原始私人路径日志或凭据。`scripts/export_research.py`只制作研究发布副本：删除绝对用户路径，不修改数值；原始录音和实验文件仍留本地。模型通过官方地址和校验值重新下载。
 

@@ -14,7 +14,7 @@ def main():
                 path=Path(current)/name
                 if path.suffix not in ('.pyc','.html','.wav','.mp3','.flac','.ogg','.dpapi','.log') and name!='test-log.txt' and not name.startswith('.'):files.append(path)
     if args.data:
-        files=[f for sub in ('research/data','research/tables','research/figures','research/verification')
+        files=[f for sub in ('research/data','research/tables','research/figures','research/verification','research/tail-analysis')
                for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.png','.svg')]
         files += [ROOT/name for name in ('RESULTS.md','BENCHMARK.md','DATASET.md','RESEARCH.md','AUDIT.md') if (ROOT/name).exists()]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:

@@ -1,0 +1,12 @@
+{
+  "package_sha256": "2d2a2f883125a987b9c4da8dc4573fb33efecce6cd9aeee6fea113abc5ef81dd",
+  "exit_code": 0,
+  "python_tests_run": 13,
+  "python_tests_skipped": 1,
+  "skip_reason": "Licensed audio excluded from source package",
+  "java_protocol_lifecycle_layout_ui_exit_passed": true,
+  "physical_audio_opened": false,
+  "environment_reused_via_project_local_junctions": true,
+  "fresh_environment": false,
+  "scope": "Source-only package extracted at a different directory; runtime/checkpoint shared read-only for this smoke test. Prior fresh-venv installation is a separate verification."
+}

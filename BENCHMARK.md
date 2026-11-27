@@ -75,6 +75,8 @@ KMP_BLOCKTIME=0仅作用于Python子进程，不改系统环境或FRC。对照�
 - PyTorch CPU profiler（30步，带探针，不能作普通延迟成绩）显示卷积及相关矩阵/归一化运算为主要计算成本；IPC额外开销相对小。5分钟测试最慢块的27.72ms中约27.51ms在模型step边界，不能仅通过管道优化解决。
 - 原生416帧仅9.43ms预算，偶发Windows抢占、后台竞争、运行时等待和分配成本会越界；合并块提供余量，但不是硬实时保证。未改系统优先级、电源策略、安全设置、模型结构或权重。
 
+逐块复核见research/tail-analysis：旧60分钟2258个超预算块中2023个仅模型step边界就已超预算；超预算块平均约98.7%的IPC时间位于模型step，IPC减模型的全程均值约0.204ms。模型step也包含被系统抢占的等待，不能把这些时间全称为算子CPU计算。模型时间与同期全机CPU的描述性Pearson r约0.682，0.5秒CPU样本重复且时序自相关，不作显著性/因果结论。旧五轮CSV的块序号、输入帧序号和有限输出校验值连续检查通过；这不是物理声卡连续性或听感验证。`scripts/analyze_tail.py`可重算每分钟P99、负载/RSS曲线和最慢块。
+
 复现：`Benchmark.cmd`默认1分钟；`Benchmark.cmd -Long -Include60`顺序1/5/15/30/60分钟；`backend/tune.py`生成模型配置矩阵。原始本地experiments保留；Git用research/data脱敏副本及research/tables、SVG/PNG，数字不改。
 
 ![配置比较](research/figures/cpu-configurations.png)

@@ -5,6 +5,11 @@ $repository='ky0o0/SemanticSirenLab'
 $auth=Join-Path $root '.runtime\github'
 $gh=Join-Path $root '.runtime\tools\gh\bin\gh.exe'
 if(!(Test-Path $gh)-or !(Test-Path (Join-Path $auth 'token.dpapi'))){throw 'Project GitHub login is unavailable; local commits remain safe.'}
+# Audit exact committed bytes before any network push, independent of working-tree edits.
+$python=Join-Path $root '.venv\Scripts\python.exe'
+if(!(Test-Path $python)){throw 'Project Python is needed for the committed-tree privacy audit'}
+& $python -X utf8 (Join-Path $PSScriptRoot 'release_check.py') --ref HEAD --output (Join-Path $auth 'release-audit.json')|Out-Null
+if($LASTEXITCODE -ne 0){throw 'Committed-tree privacy audit failed; local commit retained, nothing pushed'}
 $oldToken=$env:GH_TOKEN;$oldPath=$env:PATH;$oldPrompt=$env:GIT_TERMINAL_PROMPT
 try{
     $encrypted=(Get-Content -LiteralPath (Join-Path $auth 'token.dpapi') -Raw).Trim()

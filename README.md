@@ -29,6 +29,7 @@ Python自动测试、Java协议/限幅/异常/取消/生命周期、正常UI启�
 | Start.cmd | 启动桌面App |
 | Test.cmd | 基础模型、流式/多块/采样率、协议、异常、启动关闭测试；不播放 |
 | Benchmark.cmd | 1分钟录音文件静音性能测试；-Long -Include60运行1/5/15/30/60分钟 |
+| Research.cmd | 按需取得许可录音，重做120混合/9负样本/15兼容案例；-Tune再加CPU配置矩阵，静音且每次新目录 |
 
 迁移包不含无法跨机器使用的venv，也不含模型、凭据或音频。新电脑解压后先Setup，再Check、Test、Start；需要已有JDK17或更新JDK，不需要RTX/CUDA，也不强制安装Git。JDK路径不在标准位置时，可仅在当前PowerShell设置 `$env:LAB_JAVA_HOME='JDK目录'`。完整说明见 [MIGRATION.md](MIGRATION.md)。
 
