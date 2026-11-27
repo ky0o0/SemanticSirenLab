@@ -1,0 +1,21 @@
+{
+  "family": "simulated_acoustics",
+  "components": [
+    {
+      "clip_id": "japan_kyoto",
+      "type": "siren"
+    }
+  ],
+  "backgrounds": [
+    "music_guitar"
+  ],
+  "snr_db": 20,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "reverb_0.6",
+  "case_id": "C0513-167b1004f9",
+  "seed": 20261640
+}

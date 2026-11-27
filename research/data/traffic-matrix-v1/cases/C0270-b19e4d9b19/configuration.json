@@ -1,0 +1,21 @@
+{
+  "family": "snr",
+  "components": [
+    {
+      "clip_id": "esc_car_horn_f5_1",
+      "type": "car_horn"
+    }
+  ],
+  "backgrounds": [
+    "engine1"
+  ],
+  "snr_db": 20,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0270-b19e4d9b19",
+  "seed": 20261397
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "bicycle bell classification only; no separated audio",
+  "has_extraction_output": false,
+  "mean_ms": null,
+  "p50_ms": null,
+  "p95_ms": null,
+  "p99_ms": null,
+  "max_ms": null,
+  "rtf": null,
+  "deadline_misses": null,
+  "case_id": "C0344-75854c4dd0",
+  "family": "snr",
+  "snr_db": -5,
+  "targets": [],
+  "requested_target_types": [
+    "bicycle_bell"
+  ],
+  "extraction_strategy": "joint",
+  "source_partition": "cross_partition_exploratory",
+  "input_mode": "original",
+  "source_sample_rate": 44100,
+  "artificial_additive_mixture": true,
+  "synthetic_probe": false,
+  "reference_scope": "known source recording component including original ambience; synthetic probes separately identified",
+  "clean_siren_si_sdr": null,
+  "input_samples_sha256": "c37fed6ccd31824548fdcde26396d9bdc29ba17064dc22c8e6a20300c0c1a999",
+  "inference_input_identity": "5e6e6590f215cd998578c021742200d3f690a4440a9df51060c59c87d6711058",
+  "same_input_invariance_control_of": null,
+  "source_provenance": [
+    {
+      "id": "bell_inspector",
+      "file": "samples/dataset/bell_inspector.mp3",
+      "sha256": "e81ec8684da394304ee587fb6a639947efb93171c261fd0cd56f29f465f369d9",
+      "source_url": "https://freesound.org/people/InspectorJ/sounds/484344/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_group": "freesound:484344",
+      "country_from_source": null,
+      "recording_type": "real recording; lossy public HQ preview; not original master",
+      "training_overlap": "unknown",
+      "source_partition": "held_out"
+    },
+    {
+      "id": "crowd",
+      "file": "samples/dataset/crowd.mp3",
+      "sha256": "75cebe8e950ee613b640037c5f8dc33dea386a9ff175c51c9226f64f3fcd866c",
+      "source_url": "https://freesound.org/people/nincamindza07/sounds/845919/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_group": "freesound:845919",
+      "country_from_source": null,
+      "recording_type": "real field/mechanical recording; lossy public preview, not original master",
+      "training_overlap": "post-2023 upload; recording provenance still requires independent verification",
+      "source_partition": "parameter_selection"
+    }
+  ],
+  "software_source_hashes": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "973f784170d3ed429dc1b0ae8fe4602806ad542d326585b901823392969b650c",
+    "study.py": "213f5d47affa6fdb7674cdf2d3bbac6493994b827c5538526044d4e93f8b2249",
+    "classifier_client.py": "a1bf34345222d9128133ba0777f049f1cafa78c7e876a87a8b5ab073010d7117",
+    "yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "research_batch.py": "3a1cd149698a8c83c8b03af0ac56a529b1df4b4e9ebc53dd9b78711a8b005a0c"
+  },
+  "git_commit": "e38991c663014df69fbd0ff1abc068f7fe6c153e",
+  "random_seed": 20261471,
+  "audio_files_saved": false,
+  "source_crop_start_seconds": {
+    "bell_inspector": 0.0
+  },
+  "safety_scale": 1,
+  "input_gain_effective": 1,
+  "snr_scope": "whole scene",
+  "actual_scene_component_snr_db": -5.000000629188598,
+  "simulated_acoustics": false,
+  "not_true_binaural": true,
+  "classifier_mean_ms": 9.01077501475811,
+  "classifier_max_ms": 10.213900008238852,
+  "classifier_context_seconds": 0.975,
+  "classifier_hop_seconds": 0.48,
+  "classifier_peak_rss": 428429312.0,
+  "classifier_max_scores": {
+    "siren": 0.0002721945638768375,
+    "car_horn": 6.104394560679793e-05,
+    "bicycle_bell": 1.1364844567651744e-06
+  },
+  "classifier_precision": null,
+  "classifier_recall": null,
+  "classifier_f1": null,
+  "classifier_false_positive_rate": null,
+  "score_note": "Uncalibrated classifier scores, not probabilities; verified semantic labels and held-out threshold not supplied",
+  "acoustic_e2e_ms": null
+}

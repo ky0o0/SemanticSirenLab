@@ -1,0 +1,21 @@
+{
+  "family": "simulated_acoustics",
+  "components": [
+    {
+      "clip_id": "esc_car_horn_f5_1",
+      "type": "car_horn"
+    }
+  ],
+  "backgrounds": [
+    "music_guitar"
+  ],
+  "snr_db": 20,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "reverb_0.6",
+  "case_id": "C0549-2bd948d5c6",
+  "seed": 20261676
+}

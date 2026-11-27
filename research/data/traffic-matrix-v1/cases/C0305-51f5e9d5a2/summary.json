@@ -1,0 +1,93 @@
+{
+  "kind": "bicycle bell classification only; no separated audio",
+  "has_extraction_output": false,
+  "mean_ms": null,
+  "p50_ms": null,
+  "p95_ms": null,
+  "p99_ms": null,
+  "max_ms": null,
+  "rtf": null,
+  "deadline_misses": null,
+  "case_id": "C0305-51f5e9d5a2",
+  "family": "snr",
+  "snr_db": 10,
+  "targets": [],
+  "requested_target_types": [
+    "bicycle_bell"
+  ],
+  "extraction_strategy": "joint",
+  "source_partition": "parameter_selection",
+  "input_mode": "original",
+  "source_sample_rate": 44100,
+  "artificial_additive_mixture": true,
+  "synthetic_probe": false,
+  "reference_scope": "known source recording component including original ambience; synthetic probes separately identified",
+  "clean_siren_si_sdr": null,
+  "input_samples_sha256": "9eea543451fb25c25747af07fbe102bcc1b8cf3716b608828bb0a71d8bcf1b02",
+  "inference_input_identity": "95233b296ddd6568ff95a8dd58eebae96668082506610e7beb769b926f10e24c",
+  "same_input_invariance_control_of": null,
+  "source_provenance": [
+    {
+      "id": "bicycle_bell",
+      "file": "samples/dataset/bicycle_bell.mp3",
+      "sha256": "f85f83e5443d0224e9da62a09101f9587dceee9dfcc70e4c21229ea570dcff98",
+      "source_url": "https://freesound.org/people/nolan.creative/sounds/789743/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_group": "freesound:789743",
+      "country_from_source": null,
+      "recording_type": "real field/mechanical recording; lossy public preview, not original master",
+      "training_overlap": "post-2023 upload; recording provenance still requires independent verification",
+      "source_partition": "parameter_selection"
+    },
+    {
+      "id": "engine1",
+      "file": "samples/dataset/1-18527-A-44.wav",
+      "sha256": "83eb3e6065246fd87d1acbbe414aa5bfb7c2081a57c188713cdc017819ffc38f",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "source_group": "freesound:18527",
+      "country_from_source": null,
+      "recording_type": "real field recording excerpt",
+      "training_overlap": "possible / unknown",
+      "source_partition": "parameter_selection"
+    }
+  ],
+  "software_source_hashes": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "973f784170d3ed429dc1b0ae8fe4602806ad542d326585b901823392969b650c",
+    "study.py": "213f5d47affa6fdb7674cdf2d3bbac6493994b827c5538526044d4e93f8b2249",
+    "classifier_client.py": "a1bf34345222d9128133ba0777f049f1cafa78c7e876a87a8b5ab073010d7117",
+    "yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "research_batch.py": "3a1cd149698a8c83c8b03af0ac56a529b1df4b4e9ebc53dd9b78711a8b005a0c"
+  },
+  "git_commit": "e38991c663014df69fbd0ff1abc068f7fe6c153e",
+  "random_seed": 20261432,
+  "audio_files_saved": false,
+  "source_crop_start_seconds": {
+    "bicycle_bell": 0.5
+  },
+  "safety_scale": 0.9842808333087341,
+  "input_gain_effective": 0.9842808333087341,
+  "snr_scope": "whole scene",
+  "actual_scene_component_snr_db": 9.99999997653172,
+  "simulated_acoustics": false,
+  "not_true_binaural": true,
+  "classifier_mean_ms": 7.4624250119086355,
+  "classifier_max_ms": 8.005000010598451,
+  "classifier_context_seconds": 0.975,
+  "classifier_hop_seconds": 0.48,
+  "classifier_peak_rss": 428429312.0,
+  "classifier_max_scores": {
+    "siren": 0.00636122515425086,
+    "car_horn": 0.03460926562547684,
+    "bicycle_bell": 0.03749309852719307
+  },
+  "classifier_precision": null,
+  "classifier_recall": null,
+  "classifier_f1": null,
+  "classifier_false_positive_rate": null,
+  "score_note": "Uncalibrated classifier scores, not probabilities; verified semantic labels and held-out threshold not supplied",
+  "acoustic_e2e_ms": null
+}

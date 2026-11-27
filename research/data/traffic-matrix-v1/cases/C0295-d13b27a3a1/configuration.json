@@ -1,0 +1,21 @@
+{
+  "family": "snr",
+  "components": [
+    {
+      "clip_id": "bicycle_bell",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "wind1"
+  ],
+  "snr_db": -10,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0295-d13b27a3a1",
+  "seed": 20261422
+}

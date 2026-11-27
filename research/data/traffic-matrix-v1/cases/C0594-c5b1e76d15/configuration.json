@@ -1,0 +1,23 @@
+{
+  "family": "short_event",
+  "components": [
+    {
+      "clip_id": "siren_uk_british",
+      "type": "siren"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "event_seconds": 1.0,
+  "event_onset_seconds": 0.7,
+  "case_id": "C0594-c5b1e76d15",
+  "seed": 20261721
+}

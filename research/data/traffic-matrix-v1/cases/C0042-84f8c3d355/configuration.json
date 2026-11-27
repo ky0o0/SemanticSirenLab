@@ -1,0 +1,21 @@
+{
+  "family": "snr",
+  "components": [
+    {
+      "clip_id": "japan_kyoto2",
+      "type": "siren"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 20,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0042-84f8c3d355",
+  "seed": 20261169
+}

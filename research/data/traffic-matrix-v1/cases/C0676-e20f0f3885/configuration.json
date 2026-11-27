@@ -1,0 +1,21 @@
+{
+  "family": "input_level",
+  "components": [
+    {
+      "clip_id": "car_horn1",
+      "type": "car_horn"
+    }
+  ],
+  "backgrounds": [
+    "wind1"
+  ],
+  "snr_db": 20,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 2,
+  "transform": "none",
+  "case_id": "C0676-e20f0f3885",
+  "seed": 20261803
+}

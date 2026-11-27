@@ -1,0 +1,21 @@
+{
+  "family": "simulated_acoustics",
+  "components": [
+    {
+      "clip_id": "bicycle_bell",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "music_guitar"
+  ],
+  "snr_db": -5,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "time_warp",
+  "case_id": "C0553-ed78603e4c",
+  "seed": 20261680
+}

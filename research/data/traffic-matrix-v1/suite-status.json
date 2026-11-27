@@ -1,0 +1,26 @@
+{
+  "kind": "bounded offline multi-target research; no physical audio",
+  "started_utc": "2026-11-27T22:57:42.997570+00:00",
+  "planned": 726,
+  "completed": 726,
+  "git_commit": "e38991c663014df69fbd0ff1abc068f7fe6c153e",
+  "source_hashes": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "973f784170d3ed429dc1b0ae8fe4602806ad542d326585b901823392969b650c",
+    "study.py": "213f5d47affa6fdb7674cdf2d3bbac6493994b827c5538526044d4e93f8b2249",
+    "classifier_client.py": "a1bf34345222d9128133ba0777f049f1cafa78c7e876a87a8b5ab073010d7117",
+    "yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "research_batch.py": "3a1cd149698a8c83c8b03af0ac56a529b1df4b4e9ebc53dd9b78711a8b005a0c"
+  },
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "host": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "physical_audio_opened": false,
+  "unique_actual_input_conditions": 714,
+  "last_case": "C0726-8ae7781f9e",
+  "elapsed_seconds": 642.894177899987,
+  "complete": true,
+  "source_unchanged_during_run": true,
+  "changed_sources": [],
+  "finished_utc": "2026-11-27T23:08:26.361298+00:00"
+}

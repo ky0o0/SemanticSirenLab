@@ -1,5 +1,7 @@
 # Semantic Siren Lab
 
+> 2026-11-28深度开发进行中：已扩充49段录音并完成726条件矩阵，正在接入多目标UI与Experiment模式。当前新功能/剩余工作见[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)、[TASK_QUEUE.md](TASK_QUEUE.md)。下面及旧FINAL_REPORT保留上一轮交付基线，不能作为本轮所有新增功能已经验收的声明。
+
 Windows11室内研究原型：Java17桌面 + 本地Python/PyTorch CPU + Semantic Hearing官方39.pt。网络和权重不修改，不训练AI。**尚未证明可靠检出日本救护车；不用于道路安全保障。**
 
 ## 启动与三页功能

@@ -1,0 +1,29 @@
+{
+  "family": "multi_target",
+  "components": [
+    {
+      "clip_id": "japan_kyoto",
+      "type": "siren"
+    },
+    {
+      "clip_id": "car_horn1",
+      "type": "car_horn"
+    },
+    {
+      "clip_id": "bicycle_bell",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "music_guitar"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "independent",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0442-b338d0b908",
+  "seed": 20261569
+}

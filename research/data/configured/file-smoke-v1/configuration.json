@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "mode": "file",
+  "input_file": "samples/dataset/1-17124-A-43.wav",
+  "background_file": "samples/esc50-rain.wav",
+  "targets": [
+    "siren",
+    "car_horn"
+  ],
+  "bell": true,
+  "strategy": "independent",
+  "profile": "balanced",
+  "start_seconds": 0,
+  "end_seconds": 2.5,
+  "source_rate": 48000,
+  "channel_mode": "original",
+  "snr_db": 5,
+  "repeats": 1,
+  "seed": 20261128
+}

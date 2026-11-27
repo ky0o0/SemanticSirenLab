@@ -1,0 +1,29 @@
+{
+  "family": "multi_target",
+  "components": [
+    {
+      "clip_id": "siren_uk_british",
+      "type": "siren"
+    },
+    {
+      "clip_id": "car_horn1",
+      "type": "car_horn"
+    },
+    {
+      "clip_id": "bicycle_bell",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "independent",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0484-ff6a1e404e",
+  "seed": 20261611
+}

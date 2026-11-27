@@ -1,0 +1,23 @@
+{
+  "family": "short_event",
+  "components": [
+    {
+      "clip_id": "bell_nikiforov",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "event_seconds": 1.0,
+  "event_onset_seconds": 0.7,
+  "case_id": "C0624-7e2c4be98e",
+  "seed": 20261751
+}

@@ -1,0 +1,23 @@
+{
+  "family": "short_event",
+  "components": [
+    {
+      "clip_id": "car_horn1",
+      "type": "car_horn"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "event_seconds": 0.3,
+  "event_onset_seconds": 0.7,
+  "case_id": "C0598-72892390e6",
+  "seed": 20261725
+}

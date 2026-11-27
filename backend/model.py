@@ -94,12 +94,14 @@ class Extractor:
         self.targets=names
         if reset:self.reset()
 
-    def fork(self,targets):
+    def fork(self,targets,block_frames=None):
         """Share immutable eval weights; retain independent label/input/stream state."""
         branch=object.__new__(Extractor)
-        branch.block_frames=self.block_frames;branch.legacy_copy=self.legacy_copy;branch.model=self.model
+        frames=self.block_frames if block_frames is None else block_frames
+        if frames not in (416,832,1664):raise ValueError('Unsupported fork block size')
+        branch.block_frames=frames;branch.legacy_copy=self.legacy_copy;branch.model=self.model
         branch.label=torch.zeros_like(self.label);branch.targets=();branch.set_targets(targets,reset=False)
-        branch._input=torch.empty_like(self._input);branch._input_view=branch._input[0].numpy().T;branch.reset()
+        branch._input=torch.empty((1,2,frames+64),dtype=torch.float32);branch._input_view=branch._input[0].numpy().T;branch.reset()
         return branch
 
     def reset(self):
@@ -134,10 +136,10 @@ class Extractor:
 
 class ExtractionBank:
     """One weight load, joint multi-hot or separate conditional states. No bell separation."""
-    def __init__(self,targets='siren',strategy='joint',threads=2,block_frames=832):
+    def __init__(self,targets='siren',strategy='joint',threads=2,block_frames=832,base=None):
         if strategy not in ('joint','independent'):raise ValueError('Unknown extraction strategy')
         self.strategy=strategy;self.block_frames=block_frames
-        self.base=Extractor(targets,threads,block_frames);self.branches={};self.stems={}
+        self.base=Extractor(targets,threads,block_frames) if base is None else base.fork(targets,block_frames);self.branches={};self.stems={}
         self._mix=np.zeros((block_frames,2),np.float32);self.set_targets(targets)
     def set_targets(self,targets):
         self.targets=target_names(targets);self.base.set_targets(self.targets)

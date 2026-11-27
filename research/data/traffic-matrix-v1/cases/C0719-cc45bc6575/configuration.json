@@ -1,0 +1,21 @@
+{
+  "family": "synthetic_probe",
+  "components": [
+    {
+      "clip_id": "synthetic:bicycle_bell",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": -10,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0719-cc45bc6575",
+  "seed": 20261846
+}

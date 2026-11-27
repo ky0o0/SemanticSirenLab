@@ -1,0 +1,93 @@
+{
+  "kind": "bicycle bell classification only; no separated audio",
+  "has_extraction_output": false,
+  "mean_ms": null,
+  "p50_ms": null,
+  "p95_ms": null,
+  "p99_ms": null,
+  "max_ms": null,
+  "rtf": null,
+  "deadline_misses": null,
+  "case_id": "C0361-651f5c7c6e",
+  "family": "snr",
+  "snr_db": -10,
+  "targets": [],
+  "requested_target_types": [
+    "bicycle_bell"
+  ],
+  "extraction_strategy": "joint",
+  "source_partition": "held_out",
+  "input_mode": "original",
+  "source_sample_rate": 44100,
+  "artificial_additive_mixture": true,
+  "synthetic_probe": false,
+  "reference_scope": "known source recording component including original ambience; synthetic probes separately identified",
+  "clean_siren_si_sdr": null,
+  "input_samples_sha256": "e49cbc6614ff1c4ae793a6f781cd142dee18b2be95388e4877dbcc8854e5a8f5",
+  "inference_input_identity": "f097115f9f61946b5b91380fee77f57e8de1645d17521f7752b5f5ba9583aeac",
+  "same_input_invariance_control_of": null,
+  "source_provenance": [
+    {
+      "id": "bell_nikiforov",
+      "file": "samples/dataset/bell_nikiforov.mp3",
+      "sha256": "f3f45cc854f6d6492cc690a3b2eaf8e7cdff86675e35b964002bed6788a7447d",
+      "source_url": "https://freesound.org/people/nikiforov5000/sounds/330956/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_group": "freesound:330956",
+      "country_from_source": null,
+      "recording_type": "real recording; lossy public HQ preview; not original master",
+      "training_overlap": "unknown",
+      "source_partition": "held_out"
+    },
+    {
+      "id": "rain",
+      "file": "samples/esc50-rain.wav",
+      "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-10 CC BY 3.0; source CC0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_group": "freesound:17367",
+      "country_from_source": null,
+      "recording_type": "field recording; ESC-50 excerpt",
+      "training_overlap": "possible / unknown",
+      "source_partition": "held_out"
+    }
+  ],
+  "software_source_hashes": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "973f784170d3ed429dc1b0ae8fe4602806ad542d326585b901823392969b650c",
+    "study.py": "213f5d47affa6fdb7674cdf2d3bbac6493994b827c5538526044d4e93f8b2249",
+    "classifier_client.py": "a1bf34345222d9128133ba0777f049f1cafa78c7e876a87a8b5ab073010d7117",
+    "yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "research_batch.py": "3a1cd149698a8c83c8b03af0ac56a529b1df4b4e9ebc53dd9b78711a8b005a0c"
+  },
+  "git_commit": "e38991c663014df69fbd0ff1abc068f7fe6c153e",
+  "random_seed": 20261488,
+  "audio_files_saved": false,
+  "source_crop_start_seconds": {
+    "bell_nikiforov": 12.75
+  },
+  "safety_scale": 0.7548235169312926,
+  "input_gain_effective": 0.7548235169312926,
+  "snr_scope": "whole scene",
+  "actual_scene_component_snr_db": -10.00000040027219,
+  "simulated_acoustics": false,
+  "not_true_binaural": true,
+  "classifier_mean_ms": 8.398600009968504,
+  "classifier_max_ms": 9.134399995673448,
+  "classifier_context_seconds": 0.975,
+  "classifier_hop_seconds": 0.48,
+  "classifier_peak_rss": 428429312.0,
+  "classifier_max_scores": {
+    "siren": 0.00262580718845129,
+    "car_horn": 0.005235185381025076,
+    "bicycle_bell": 3.709173597599147e-06
+  },
+  "classifier_precision": null,
+  "classifier_recall": null,
+  "classifier_f1": null,
+  "classifier_false_positive_rate": null,
+  "score_note": "Uncalibrated classifier scores, not probabilities; verified semantic labels and held-out threshold not supplied",
+  "acoustic_e2e_ms": null
+}

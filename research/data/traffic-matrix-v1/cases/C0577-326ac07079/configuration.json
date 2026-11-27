@@ -1,0 +1,23 @@
+{
+  "family": "short_event",
+  "components": [
+    {
+      "clip_id": "japan_kyoto",
+      "type": "siren"
+    }
+  ],
+  "backgrounds": [
+    "rain"
+  ],
+  "snr_db": 5,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "event_seconds": 0.1,
+  "event_onset_seconds": 0.2,
+  "case_id": "C0577-326ac07079",
+  "seed": 20261704
+}

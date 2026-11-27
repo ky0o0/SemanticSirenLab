@@ -1,0 +1,21 @@
+{
+  "family": "snr",
+  "components": [
+    {
+      "clip_id": "bell_inspector",
+      "type": "bicycle_bell"
+    }
+  ],
+  "backgrounds": [
+    "wind1"
+  ],
+  "snr_db": 10,
+  "seconds": 2.5,
+  "strategy": "joint",
+  "channel_mode": "original",
+  "simulated_source_rate": 44100,
+  "input_gain": 1,
+  "transform": "none",
+  "case_id": "C0335-cebe18d200",
+  "seed": 20261462
+}
