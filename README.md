@@ -1,69 +1,68 @@
 # Semantic Siren Lab
 
-Windows 11 / Java 17 + 本地 Python CPU 推理的室内研究原型。官方 Semantic Hearing `39.pt` 已实际加载，并完成真实录音、状态流式一致性和Java集成验证。**尚未验证真实麦克风→有线XM6的声学链路，也未证明可靠检出日本救护车。**
+Windows11室内研究原型：Java17桌面 + 本地Python/PyTorch CPU + Semantic Hearing官方39.pt。网络和权重不修改，不训练AI。**尚未证明可靠检出日本救护车；不用于道路安全保障。**
 
-## 现在启动
+## 启动与三页功能
 
-双击项目根目录 **Start.cmd**。当前电脑已配置环境，无需重复安装。输出始终默认关闭。
+本机直接双击 **Start.cmd**；声音输出默认关闭。所有无人值守实验均使用录音文件、保持静音，不开启麦克风或试听。
 
-1. 没有麦克风时，点“选择 WAV”，选 `experiments/japan-baseline-t2/original_channels/input.wav` 或 `samples/esc50-siren.wav`。
-2. 点Start；界面显示真实逐块推理波形、耗时和资源使用。文件按实时节奏读取，不是播放预先提取的输出。
-3. 初次只做静音分析。之后在室内确认耳机连接、音量最低，再显式勾选“开启低音量输出”。音量默认10%，上限25%，另有0.15数字峰值硬限幅。数字限幅不能保证不同耳机/系统音量下的实际声压。
-4. “立即静音”关闭并清空播放线路；Stop停止整个会话。AI OFF为静音，不作原音直通；不控制耳机ANC。
+- **Live**：麦克风/输出设备、Start/Stop、AI开关、限量音量、实时双波形、电平、模型/IPC/软件队列时间、CPU/RSS、异常提示。没有麦克风时可选“录音文件模拟”。AI OFF会静音，不控制耳机ANC。
+- **Test**：导入WAV/MP3/FLAC/OGG，运行真实官方AI，比较实际波形与Welch频谱，查看P50/P95/P99/RTF，保存输出WAV与逐块CSV，运行静音性能测试和声学录音候选延迟分析。试听按钮只有本人明确点击才打开低音量输出；本轮未进行物理播放验收。
+- **Results**：从保存的JSON读取历史实验，按条件筛选、数值排序、画图、导出CSV。未测量值为空，不生成模拟演示数据。
 
-当前检测没有可用音频采集设备，保留文件实验路径。若接入麦克风后点击“刷新设备”；输入优先44100Hz/16bit双通道，硬件不支持时尝试单通道并在界面说明复制限制；不支持44100Hz会清楚报错。不会硬编码设备名称。3.5mm耳机可能显示为系统扬声器/Realtek音频设备，不一定显示Sony名称。
+顶部“立即停止所有音频输出”始终可用。默认增益10%，最大25%，另有0.15数字峰值限制；这不能保证不同设备/系统音量下的实际声压。真实耳机验证必须在室内低音量完成。
 
-## 已实现与已验证
+## 当前证据与重要限制
 
-| 功能 | 状态 |
+14段许可明确的公开录音；120组标注的人工混合、9段负样本、15种通道/采样率测试已经执行。1、5、15、30、60分钟有状态Java/Python通信测试均运行完成，但旧60分钟测试发生虚拟队列超限，**不能称实时稳定通过**。完整数字和后续低空转配置验证见 [RESULTS.md](RESULTS.md)、[BENCHMARK.md](BENCHMARK.md)。
+
+Python自动测试、Java协议/限幅/异常/取消/生命周期、正常UI启动关闭、不同目录新建venv安装均已实际执行；原始日志保留本地，脱敏验证结果在research/verification。没有打开真实麦克风、播放声音或修改FRC/系统安全配置。
+
+当前桌面无可用采集设备；ThinkPad X14、内置麦克风、3.5mm XM6/ANC、拔插、音乐共享及真实声学端到端延迟仍待硬件验证。普通立体声和复制声道都不是真实耳位双耳。模型是声音提取器，不返回救护车分类置信度。
+
+## 一键入口与迁移
+
+| 入口 | 用途 |
 |---|---|
-| 官方checkpoint严格加载、siren标签、CPU推理 | 已实测；权重与网络未修改 |
-| 416帧流式状态、32帧前看、与原forward对齐 | 已实测 |
-| Java/Python本地二进制管道、单次加载、AI切换复位 | 已实测 |
-| 文件逐块实时管线、默认静音、界面波形和数据更新 | 已实测 |
-| Java17编译与运行 | 已在Temurin17.0.16运行；class major61 |
-| 麦克风采集、设备选择、播放、音量、立即静音、错误关闭 | 已编写；物理音频链路待设备实测 |
-| CSV日志、CPU/RSS监测、输入输出软件队列估计 | 文件模式已产生真实数据；有声缓冲行为待测 |
-| 声学端到端录音分析 | 分析工具与已知移位测试完成；实际声学测量未完成 |
-| 日本警笛检出率/误报率/多场景分离效果 | 待独立数据与听评；提供标注统计脚本 |
-| 120秒模型有状态运行 | 已测；不是整机长时或真实麦克风稳定性验证 |
+| Setup.cmd | 项目内Python环境、固定CPU依赖、官方源码/权重下载校验、Java17目标编译 |
+| Check.cmd | 环境、模型完整性、输入输出设备枚举；不打开音频设备 |
+| Start.cmd | 启动桌面App |
+| Test.cmd | 基础模型、流式/多块/采样率、协议、异常、启动关闭测试；不播放 |
+| Benchmark.cmd | 1分钟录音文件静音性能测试；-Long -Include60运行1/5/15/30/60分钟 |
 
-真实数据和限制见 [实验报告](docs/RESULTS.md)、[进度记录](docs/PROGRESS.md)。
+迁移包不含无法跨机器使用的venv，也不含模型、凭据或音频。新电脑解压后先Setup，再Check、Test、Start；需要已有JDK17或更新JDK，不需要RTX/CUDA，也不强制安装Git。JDK路径不在标准位置时，可仅在当前PowerShell设置 `$env:LAB_JAVA_HOME='JDK目录'`。完整说明见 [MIGRATION.md](MIGRATION.md)。
 
-## 环境与迁移
+公开样本按需取得：`scripts/dataset.ps1`。没有下载音频时，数据集媒体哈希测试会明确跳过；基础官方模型和数字输入回归仍可执行。所有下载来源/作者/许可见 [DATASET.md](DATASET.md)。
 
-本机复用现有Git、VS Code和WPILib自带JDK17；未改FRC文件、JDK25或全局环境变量。独立Python来自官方CPython NuGet3.10.11，放在`.runtime`，依赖放在`.venv`。只安装PyTorch1.13.1+cpu、NumPy、SciPy、SoundFile、psutil等推理依赖；未安装Anaconda、Miniconda、TensorFlow、CUDA或训练数据/训练工具。VS Code扩展包非运行必需，本轮未安装，也未自动接受其第三方许可证。
+## 架构、性能与研究资料
 
-在另一台电脑双击 **Setup.cmd**，然后 **Start.cmd**。需要可用Git、JDK17或更新JDK和联网下载依赖；完整步骤见 [ThinkPad迁移](docs/THINKPAD.md)。脚本只在项目内配置，不提升管理员权限；缺少需要安装的软件时给出明确错误，不自动接受系统安装器许可证。
+默认832帧/44.1kHz（18.866ms音频），内部原生decoder仍13×32=416帧，另有32帧前看。2线程、子进程KMP_BLOCKTIME=0降低空转；不改全局环境。模型推理时间、IPC往返、软件队列和真实声学端到端延迟分别记录；后者未测时为null。
 
-如果JDK不在标准位置，可仅在当前PowerShell会话设置：
+- [ARCHITECTURE.md](ARCHITECTURE.md)：数据流、状态、线程、安全输出与生命周期。
+- [BENCHMARK.md](BENCHMARK.md)：真实预算、分位数、RTF、资源、超时与长时限制。
+- [RESULTS.md](RESULTS.md)：混合/负样本/兼容性结果；没有纯净警笛参考时不伪造质量真值。
+- [RESEARCH.md](RESEARCH.md)：原论文页码/章节、官方硬件和结果，与本项目的区别。
+- [CHANGELOG.md](CHANGELOG.md)、[TODO.md](TODO.md)、[docs/PROGRESS.md](docs/PROGRESS.md)：修复、未验证事项和恢复开发记录。
+- research/figures：发表用SVG/PNG；research/tables与research/data：真实汇总和路径脱敏CSV/JSON。
 
-```powershell
-$env:LAB_JAVA_HOME = '你的JDK目录'
-.\scripts\start.ps1
-```
+原始音频、逐块数据和旧版本基线在本地experiments；Git私有备份只上传非敏感数值副本，不上传声音、模型或私人路径日志。公开录音也不自动上传。
 
-所有Java编译统一 `javac --release 17`；Swing和Java Sound使用JDK标准库。启动脚本仅在源码比JAR新时重建；修改源码后应先关闭正在运行的App，避免Windows锁定JAR。
+## GitHub与版本管理
 
-## 文件结构
+唯一授权私有仓库：[ky0o0/SemanticSirenLab](https://github.com/ky0o0/SemanticSirenLab)。每个重要阶段验证、提交并以普通fast-forward推送。原本地main历史完整保留；为避免旧历史中的音频进入远端，远端使用独立线性快照，详见 [GITHUB_BACKUP.md](GITHUB_BACKUP.md)。最新核对状态在本地BACKUP_STATUS.json，不含凭据。
+
+## 目录
 
 ```text
-java/src/lab/        界面、Java Sound音频、子进程IPC、无硬件集成测试
-backend/            原版网络加载、流式worker、文件验证、延迟/标注分析
-scripts/            环境安装、构建、启动、测试、示例下载
-vendor/             上游仓库、SpeechBrain原文件、许可证、固定版本和SHA256
-samples/            带署名的公开实录测试素材；SOURCES.md说明许可和局限
-experiments/        实际输入/输出、逐块CSV、JSON；sessions为App性能日志
-docs/               事实来源、实验结果、迁移、方法、开发进度
-tests/              状态对齐、坏输入、延迟分析的实质测试
-.runtime/ .venv/    本机私有运行时，不直接迁移虚拟环境
-build/              --release17 编译产物
+java/src/lab/        Java17界面、Java Sound、IPC、日志、测试
+backend/            原网络加载、worker、文件实验、指标/延迟分析
+scripts/            环境、构建、测试、性能、数据、图表和私有备份
+vendor/manifest.json 固定官方版本、URL和SHA256
+samples/            本地公开音频与来源清单；媒体排除于Git
+experiments/        本地原始输入/输出和逐块实测
+research/           脱敏发布数据、图表、验证记录
+.runtime/ .venv/    本机运行时/缓存/加密凭据，全部排除于Git和源码包
+build/              --release17构建产物
 ```
 
-## 研究边界
-
-原始神经网络、权重、20类定义与声音提取技术属于Semantic Hearing作者。本项目新增Java桌面、Java Sound采集播放、本地IPC、安全输出控制、轻量原码加载和实验记录工具。模型只按`siren`类别提取，不区分日本救护车/其他警笛，也不是声音存在性分类器。单声道复制与普通立体声都不能冒充耳位双耳录音。
-
-实时麦克风音频只在内存和子进程管道中流转，不上传，也不长期保存；CSV是性能数据。离线验证会保存所选公开录音的输入和输出，方便重现实验。Windows共享混音通过标准Java Sound设备进行，不主动使用独占API；与音乐应用共存仍须在实际声卡/耳机上测试。
-
-上游署名、依赖边界、模型许可证信息见 [技术来源](docs/TECHNICAL_SOURCES.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
+Semantic Hearing网络、训练方法、39.pt和20类定义属于原作者。本项目新增桌面与研究基础设施，不夸大算法原创性。上游完整署名和许可见THIRD_PARTY_NOTICES.md、docs/TECHNICAL_SOURCES.md。

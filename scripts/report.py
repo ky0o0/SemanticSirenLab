@@ -18,6 +18,14 @@ def main():
     axes[0].bar(labels,[r['rtf'] for r in selected],color=['#8194a5','#4287d7','#12a186','#e7ad42']);axes[0].axhline(1,color='r',ls='--');axes[0].set_ylabel('Model processing RTF (lower is faster)')
     axes[1].bar(labels,[r['p99_ms'] for r in selected],color='#4287d7');axes[1].scatter(range(len(selected)),[r['deadline_ms'] for r in selected],color='#c43c3c',label='Block duration');axes[1].set_ylabel('P99 model step time (ms)');axes[1].legend();fig.suptitle('Official 39.pt CPU configuration study (400 measured blocks/config)');save(fig,'cpu-configurations')
     shutil.copyfile(ROOT/'experiments/tuning-v2/comparison.csv',TABLE/'cpu-configurations.csv')
+    wait_files=sorted((ROOT/'experiments/wait-policy-v3').glob('*/summary.json'))
+    if wait_files:
+        wait_data=[dict(configuration=p.parent.name,**json.loads(p.read_text()))for p in wait_files]
+        with (TABLE/'cpu-wait-policy.csv').open('w',newline='',encoding='utf-8-sig')as f:
+            keys=list(dict.fromkeys(k for row in wait_data for k in row));w=csv.DictWriter(f,keys);w.writeheader();w.writerows(wait_data)
+        fig,axes=plt.subplots(1,2,figsize=(11,4.5));labels=[r['configuration'].replace('-t','\nt').replace('-b',' b')for r in wait_data]
+        axes[0].bar(labels,[r['backend_cpu_mean_one_core_pct']for r in wait_data],color='#12a186');axes[0].set_ylabel('Backend mean CPU (%; one core = 100%)')
+        axes[1].bar(labels,[r['p99_ms']for r in wait_data],color='#4287d7');axes[1].scatter(range(len(wait_data)),[r['deadline_ms']for r in wait_data],color='#c43c3c',label='Block duration');axes[1].set_ylabel('IPC P99 (ms)');axes[1].legend();fig.suptitle('One-minute wait-policy trade-off (sequential, host load not identical)');save(fig,'cpu-wait-policy')
     snr=read(ROOT/'experiments/study-v2/snr.csv');levels=[-10,-5,0,5,10,20]
     fig,ax=plt.subplots(figsize=(8,4.8))
     for target in sorted(set(r['clip_id'] for r in snr)):
@@ -41,6 +49,14 @@ def main():
             for key,label in [('p50_ms','P50'),('p95_ms','P95'),('p99_ms','P99'),('max_ms','Max')]:axes[0].plot(x,[r[key] for r in data],'o-',label=label)
             axes[0].axhline(832/44100*1000,color='red',ls='--',label='18.866 ms block');axes[0].set(xlabel='Completed test duration (min)',ylabel='IPC round-trip time (ms)');axes[0].legend()
             axes[1].plot(x,[r['backend_rss_start']/1048576 for r in data],'o-',label='Start RSS');axes[1].plot(x,[r['backend_rss_end']/1048576 for r in data],'o-',label='End RSS');axes[1].set(xlabel='Completed test duration (min)',ylabel='Backend RSS (MiB)');axes[1].legend();fig.suptitle('Muted recorded-audio Java/Python IPC stability; physical devices not tested');save(fig,'stability-summary')
+    passive=ROOT/'experiments/stability-passive-v3/60min/summary.json'
+    if passive.exists():
+        old=json.loads((ROOT/'experiments/stability-v2/60min/summary.json').read_text());new=json.loads(passive.read_text());data=[dict(configuration='old wait policy; higher host load',**old),dict(configuration='blocktime 0; later measured host load',**new)]
+        with (TABLE/'one-hour-comparison.csv').open('w',newline='',encoding='utf-8-sig')as f:
+            keys=list(dict.fromkeys(k for row in data for k in row));w=csv.DictWriter(f,keys);w.writeheader();w.writerows(data)
+        fig,axes=plt.subplots(1,3,figsize=(12,4));names=['Old','Blocktime 0']
+        for ax,key,label in zip(axes,['p99_ms','backend_cpu_mean_one_core_pct','simulated_queue_overflow_events'],['IPC P99 (ms)','Backend CPU (%; 1 core = 100%)','Virtual queue overflow events']):ax.bar(names,[row[key]for row in data],color=['#8194a5','#12a186']);ax.set_ylabel(label)
+        fig.suptitle('One-hour runs: different host loads; not a controlled causal comparison');save(fig,'one-hour-comparison')
     shutil.copyfile(ROOT/'samples/dataset/manifest.csv',TABLE/'dataset.csv')
     print('Generated actual-data SVG/PNG and CSV in',OUT)
 if __name__=='__main__':main()

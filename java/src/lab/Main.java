@@ -33,6 +33,7 @@ public final class Main extends JFrame {
         }
         if(args.length>0&&args[0].equals("--file-test")){SelfTest.fileTest(root,Path.of(args[1]));return;}
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());Font font=new Font("Microsoft YaHei UI",Font.PLAIN,12);for(Object key:UIManager.getDefaults().keySet().toArray())if(key.toString().endsWith(".font"))UIManager.put(key,font);
+        if(args.length>0&&args[0].equals("--layout-test")){LayoutTest.run(root);return;}
         SwingUtilities.invokeLater(()->{Main app=new Main(root);app.setVisible(true);if(args.length>1&&args[0].equals("--open-test")){((JTabbedPane)((JPanel)app.getContentPane()).getComponent(1)).setSelectedIndex(1);app.test.importAudio(Path.of(args[1]));}});
     }
 }

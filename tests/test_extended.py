@@ -56,6 +56,24 @@ class ExtendedTest(unittest.TestCase):
             stdout,stderr=p.communicate(payload,timeout=15);self.assertNotEqual(p.returncode,0);self.assertIn(b'ValueError',stderr);self.assertEqual(stdout,b'')
         finally:
             if p.poll() is None:p.kill();p.wait()
+    def test_wait_policy_preserves_model_output(self):
+        import os,struct
+        windows=np.random.default_rng(71).normal(0,.025,(16,896,2)).astype(np.float32)
+        all_outputs=[]
+        for policy in ('0','200'):
+            env=os.environ.copy();env['KMP_BLOCKTIME']=policy
+            p=subprocess.Popen([sys.executable,str(ROOT/'backend/worker.py'),'--block','832'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
+            try:
+                self.assertEqual(p.stdout.read(12),b'SH02'+struct.pack('>ii',832,44100));output=[]
+                for i,window in enumerate(windows):
+                    p.stdin.write(struct.pack('>iq',1,i)+window.tobytes());p.stdin.flush()
+                    header=p.stdout.read(32);self.assertEqual(len(header),32);self.assertEqual(struct.unpack('>qddd',header)[0],i)
+                    audio=p.stdout.read(832*8);self.assertEqual(len(audio),832*8);output.append(np.frombuffer(audio,dtype='<f4').copy())
+                p.stdin.write(struct.pack('>i',3));p.stdin.flush();p.communicate(timeout=15);self.assertEqual(p.returncode,0)
+                all_outputs.append(np.stack(output))
+            finally:
+                if p.poll() is None:p.kill();p.wait()
+        np.testing.assert_array_equal(all_outputs[0],all_outputs[1])
     def test_dataset_manifest_has_real_sources_and_hashes(self):
         path=ROOT/'samples/dataset/manifest.json'
         if not path.exists():self.skipTest('Run scripts/build_dataset.py to acquire licensed dataset')

@@ -26,6 +26,9 @@ final class Backend implements AutoCloseable {
         if(!Files.isRegularFile(python))throw new IOException("Run Setup.cmd first");
         Files.createDirectories(root.resolve("experiments/logs"));
         ProcessBuilder builder=new ProcessBuilder(python.toString(),"-X","utf8","-u",root.resolve("backend/worker.py").toString(),"--threads",Integer.toString(threads),"--block",Integer.toString(frames));
+        // 仅设置这个子进程，避免OpenMP线程在块间空转；不改系统/FRC环境。
+        String blocktime=System.getProperty("lab.kmpBlocktime","0");
+        if(!blocktime.equals("inherit"))builder.environment().put("KMP_BLOCKTIME",blocktime);
         builder.directory(root.toFile());
         builder.redirectError(ProcessBuilder.Redirect.appendTo(root.resolve("experiments/logs/backend.log").toFile()));
         process=builder.start();

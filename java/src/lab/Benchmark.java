@@ -60,6 +60,7 @@ final class Benchmark {
         double wall=(System.nanoTime()-started)/1e9,budget=frames*1000.0/44100,sum=Arrays.stream(ipcTimes).sum(),modelSum=Arrays.stream(modelTimes).sum();
         Arrays.sort(modelTimes);Arrays.sort(ipcTimes);Map<String,Object> result=new LinkedHashMap<>();
         result.put("kind","Java-Python paced recorded-audio IPC soak; muted; no physical devices");
+        result.put("kmp_blocktime",System.getProperty("lab.kmpBlocktime","inherited runtime value"));
         result.put("requested_seconds",seconds);result.put("wall_seconds",wall);result.put("threads",threads);result.put("block_frames",frames);result.put("deadline_ms",budget);
         result.put("expected_blocks",count);result.put("completed_blocks",completed);result.put("dropped_blocks",count-completed);result.put("protocol_errors",0);result.put("crashes",0);
         result.put("deadline_misses",misses);result.put("late_arrivals_over_1ms",lateArrivals);result.put("simulated_queue_overflow_events",overflow);result.put("max_backlog_ms",maxBacklog/44.1);

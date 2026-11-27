@@ -3,12 +3,13 @@
   "original_history_preserved": true,
   "github_repository": "https://github.com/ky0o0/SemanticSirenLab",
   "github_private": true,
-  "github_sync": "pending sanitized initial backup",
+  "github_sync": "verified first private push",
   "long_tests": "all durations completed; 60min has queue overflow and is not accepted as real-time stable",
   "remaining": [
-    "finish benchmark/results docs",
-    "CPU wait-policy comparison",
-    "final tests and migration packages",
-    "sanitized Git backup"
-  ]
+    "complete passive one-hour validation",
+    "finish consolidated results/benchmark docs",
+    "final source and data packages",
+    "final tests and private sync"
+  ],
+  "current_work": "KMP_BLOCKTIME=0 60-minute validation in progress; finish documents, charts and packages afterward"
 }

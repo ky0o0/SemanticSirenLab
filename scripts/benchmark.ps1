@@ -1,6 +1,9 @@
 param([switch]$Long, [switch]$Include60)
 . "$PSScriptRoot\java-common.ps1"
 & "$PSScriptRoot\build.ps1"
+if(!(Test-Path (Join-Path $ProjectRoot 'samples\esc50-siren.wav')) -and !(Test-Path (Join-Path $ProjectRoot 'experiments\japan-baseline-t2\original_channels\input.wav'))){
+    & "$PSScriptRoot\download-samples.ps1"
+}
 $id=Get-Date -Format 'yyyyMMdd-HHmmss'
 $out=Join-Path $ProjectRoot ('experiments\performance-suite\'+$id)
 New-Item -ItemType Directory -Force $out | Out-Null

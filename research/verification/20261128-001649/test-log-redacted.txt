@@ -1,0 +1,45 @@
+Built with --release 17: <PROJECT_ROOT>\build\SemanticSirenLab.jar
+Real backend: 7.571 ms; PCM / reset / finite output PASS
+
+Backend failure propagation PASS
+
+Lifecycle / DSP / JSON / IPC formats / startup cancel / unavailable-device error PASS (no physical devices opened)
+
+UI startup / normal close / process exit: PASS
+
+STDERR:
+test_batching_and_copy_optimization_preserve_output_and_weights (test_extended.ExtendedTest) ... ok
+
+test_dataset_manifest_has_real_sources_and_hashes (test_extended.ExtendedTest) ... ok
+
+test_human_annotations_exclude_unknown (test_extended.ExtendedTest) ... ok
+
+test_rates_and_mono_stereo (test_extended.ExtendedTest) ... ok
+
+test_sdr_reference_metrics_known_sources (test_extended.ExtendedTest) ... ok
+
+test_short_tails_and_reset (test_extended.ExtendedTest) ... ok
+
+test_wait_policy_preserves_model_output (test_extended.ExtendedTest) ... ok
+
+test_worker_rejects_nan_input (test_extended.ExtendedTest) ... ok
+
+test_latency_algorithm_known_delay_is_not_physical_measurement (test_inference.InferenceTest) ... ok
+
+test_latency_silence_rejected (test_inference.InferenceTest) ... ok
+
+test_malformed_or_nonfinite_input_rejected (test_inference.InferenceTest) ... ok
+
+test_official_label_order (test_inference.InferenceTest) ... ok
+
+test_stateful_stream_matches_official_whole_forward (test_inference.InferenceTest) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 13 tests in 5.629s
+
+
+
+OK

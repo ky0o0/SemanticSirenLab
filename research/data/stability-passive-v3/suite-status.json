@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-11-27T15:13:06.258187+00:00",
+  "plan_minutes": [
+    60
+  ],
+  "threads": 2,
+  "block_frames": 832,
+  "kmp_blocktime": "0",
+  "runs": [
+    {
+      "minutes": 60,
+      "started_utc": "2026-11-27T15:13:06.261425+00:00",
+      "status": "running",
+      "pid": 38128
+    }
+  ],
+  "source_hashes": {
+    "backend\\model.py": "4d12ce22e95d362c0c65a3495eb849deaba8c9d7caf651cb7648d5e22477105f",
+    "backend\\worker.py": "252322afde47020dd3babbc6e0b4430442c0aa7e05af145cebba1de53ef69057"
+  },
+  "jar_sha256": "8ecb36121034ed80386254a7eedaece941b9107d0602787520136a649bd272fc"
+}

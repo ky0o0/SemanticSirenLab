@@ -1,5 +1,6 @@
 """专用子进程 stdin/stdout 二进制 IPC；音频不经过网络或磁盘。"""
 import argparse
+import os
 import struct
 import sys
 import time
@@ -24,6 +25,8 @@ def main():
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--block", type=int, default=416)
     args = p.parse_args()
+    # Java默认传入0；单独启动worker也采用实测的低空转配置，尊重显式环境覆盖。
+    os.environ.setdefault('KMP_BLOCKTIME','0')
     torch.set_num_interop_threads(1)
     model = Extractor(threads=args.threads, block_frames=args.block)
     model.step(np.zeros((args.block+64, 2), np.float32))

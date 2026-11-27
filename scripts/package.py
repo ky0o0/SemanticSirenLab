@@ -6,7 +6,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'SemanticSirenLab-migration.zip');p.add_argument('--data',action='store_true');args=p.parse_args()
     roots=['backend','java','scripts','tests','docs','research','samples','vendor/licenses','vendor/speechbrain']
     files=[f for f in ROOT.iterdir() if f.is_file() and f.suffix in ('.md','.cmd','.txt','.json')]
-    files += [ROOT/'.gitignore',ROOT/'vendor/manifest.json']
+    files += [ROOT/'.gitignore',ROOT/'.gitattributes',ROOT/'vendor/manifest.json']
     for folder in roots:
         for current,dirs,names in os.walk(ROOT/folder):
             dirs[:]=[d for d in dirs if d not in ('__pycache__','.git')]

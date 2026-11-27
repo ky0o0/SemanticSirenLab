@@ -30,21 +30,34 @@ final class ResultsPanel extends JPanel {
         filter.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){public void insertUpdate(javax.swing.event.DocumentEvent e){change();}public void removeUpdate(javax.swing.event.DocumentEvent e){change();}public void changedUpdate(javax.swing.event.DocumentEvent e){change();}private void change(){sorter.setRowFilter(RowFilter.regexFilter("(?i)"+Pattern.quote(filter.getText())));chart.repaint();}});
         table.getSelectionModel().addListSelectionListener(e->{if(!e.getValueIsAdjusting())showSelection();});
     }
+    static Map<String,Path> resultFiles(Path root)throws java.io.IOException{
+        Map<String,Path> result=new TreeMap<>();
+        // 迁移包保留research/data；本机存在原始experiments时优先使用，避免重复统计。
+        for(String base:new String[]{"research/data","experiments"}){
+            Path folder=root.resolve(base);if(!Files.isDirectory(folder))continue;
+            try(var walk=Files.walk(folder,7)){
+                for(Path path:walk.filter(p->p.getFileName().toString().equals("summary.json")||p.getFileName().toString().equals("reference_metrics.json")).sorted().toList()){
+                    if(path.getFileName().toString().equals("summary.json")&&Files.isRegularFile(path.resolveSibling("reference_metrics.json")))continue;
+                    result.put(folder.relativize(path.getParent()).toString(),path);
+                }
+            }
+        }return result;
+    }
     @SuppressWarnings("unchecked") void refresh(){
         if(loading)return;loading=true;status.setText("后台读取保存的真实JSON记录…");
         new SwingWorker<java.util.List<Entry>,Void>(){
+            private final java.util.List<String> warnings=new ArrayList<>();
             protected java.util.List<Entry> doInBackground()throws Exception{
-                var entries=new ArrayList<Entry>();Path folder=root.resolve("experiments");if(!Files.isDirectory(folder))return entries;
-                try(var walk=Files.walk(folder,7)){
-                    for(Path path:walk.filter(p->p.getFileName().toString().equals("summary.json")||p.getFileName().toString().equals("reference_metrics.json")).sorted().toList()){
-                        if(path.getFileName().toString().equals("summary.json")&&Files.isRegularFile(path.resolveSibling("reference_metrics.json")))continue;
-                        try{Object parsed=Json.parse(Files.readString(path));if(parsed instanceof Map<?,?> map){Map<String,Object> s=(Map<String,Object>)map;
+                var entries=new ArrayList<Entry>();
+                    for(Path path:resultFiles(root).values()){
+                        try{if(Files.size(path)>2_000_000)throw new IllegalArgumentException("Summary too large");Object parsed=Json.parse(Files.readString(path));if(parsed instanceof Map<?,?> map){Map<String,Object> s=(Map<String,Object>)map;
                             Object[] row={root.relativize(path.getParent()).toString(),s.get("snr_db"),pick(s,"input_mode","channels_mode","case"),pick(s,"mean_ms","inference_mean_ms"),pick(s,"p50_ms"),pick(s,"p95_ms","inference_p95_ms"),pick(s,"p99_ms"),pick(s,"max_ms","inference_max_ms"),pick(s,"rtf","compute_rtf"),pick(s,"backend_cpu_mean_one_core_pct","cpu_mean_one_core_pct","process_cpu_percent_one_core","cpu_one_core_pct"),mib(pick(s,"backend_rss_peak","rss_peak","rss_bytes","rss_max")),s.get("deadline_misses"),pick(s,"component_reference_si_sdr_improvement_db","reference_si_sdr_improvement_db")};entries.add(new Entry(path,row));}
-                        }catch(Exception ignored){/* 写到一半的记录不会伪造成零值，下次刷新重试。 */}
+                            else throw new IllegalArgumentException("JSON root must be an object");
+                        }catch(Exception invalid){warnings.add(root.relativize(path)+": "+invalid.getClass().getSimpleName());}
                     }
-                }return entries;
+                return entries;
             }
-            protected void done(){try{var entries=get();model.setRowCount(0);files.clear();for(Entry item:entries){files.add(item.path());model.addRow(item.values());}status.setText("已载入 "+entries.size()+" 份保存结果；空白表示未测量。图表显示当前筛选前12项。实际声学延迟仍需独立测量。");chart.repaint();}catch(Exception e){status.setText("读取失败："+e.getMessage());}finally{loading=false;}}
+            protected void done(){try{var entries=get();model.setRowCount(0);files.clear();for(Entry item:entries){files.add(item.path());model.addRow(item.values());}status.setText("已载入 "+entries.size()+" 份结果；"+warnings.size()+" 份无效/写入中未加载。空白为未测；图表显示筛选前12项；声学端到端未测。");status.setToolTipText(warnings.isEmpty()?null:String.join("; ",warnings));chart.repaint();}catch(Exception e){status.setText("读取失败："+e.getMessage());}finally{loading=false;}}
         }.execute();
     }
     private record Entry(Path path,Object[] values){}

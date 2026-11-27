@@ -7,6 +7,11 @@
       "export_sha256": "9b91e7185bc05e412186d6ab5d7a18b67d9d649810025720091f7ecd051d52a4"
     },
     {
+      "file": "quality-assessment.json",
+      "original_sha256": "f6f9695ad907b72da82d8fb3ad91d5f1d5a715c687ec154f2512f5804aeb33ca",
+      "export_sha256": "f6f9695ad907b72da82d8fb3ad91d5f1d5a715c687ec154f2512f5804aeb33ca"
+    },
+    {
       "file": "ui-export-results.csv",
       "original_sha256": "aad3c996130e45279e59aed003fadffa0e4d6a20149827e9418c126273b61d1a",
       "export_sha256": "e9fb81692f5d1b6dfcee4b5a2f6958b23f8e621029bd94cbc390a944f21235dd"
@@ -147,31 +152,6 @@
       "export_sha256": "620c5328cadc00f54eb6ccffad8fd5199df2d78b63436398c16f9efc0fc13abd"
     },
     {
-      "file": "sessions/2026-11-27T19-05-24.855915.csv",
-      "original_sha256": "c8ee8228ba04462ebcf41839ca3e502cbdaa78f9bd5fd1e5c455a9f6ffb130f3",
-      "export_sha256": "25fd8e90dd62b2e3a0337576e14432ee24ae56ffa23d9c0d06cdbba0b8da42e1"
-    },
-    {
-      "file": "sessions/2026-11-27T19-07-40.814298700.csv",
-      "original_sha256": "c6bbd1802827526075bd06e1d998b526769489a084c101a739f5c6ed85b4a985",
-      "export_sha256": "d66f0db4d56c21f466ae66ea72f292bdfb5051fdee4a64bdcc22ca12e5530de7"
-    },
-    {
-      "file": "sessions/2026-11-27T19-14-59.764470600.csv",
-      "original_sha256": "5d8d8071dfab2c4fcb625717d1ed08ce31c1540943ad21ff2bc76acca10b6262",
-      "export_sha256": "44bb8056fad0f2b87138691657d3898df2a241d141db165d9eefbe8e794e9090"
-    },
-    {
-      "file": "sessions/2026-11-27T19-16-59.908262100.csv",
-      "original_sha256": "4435909f4f125e08e9a2314ab312828e7a9df2e90bd78ad5338d048028a825ab",
-      "export_sha256": "9c7a708b2121392f7002cfa607e4210f2dd9889cbfb8f3f557277691327fcb23"
-    },
-    {
-      "file": "sessions/2026-11-27T19-32-08.924689600.csv",
-      "original_sha256": "1ce9c35e75c0b209ec98c98ebe33731c279a55aa9a386f67ed4ac4f8318119f2",
-      "export_sha256": "976a9ffda712ba62d871b40accd3fdc7888e039f4f3b3faee0554f11ed521763"
-    },
-    {
       "file": "soak-120s-t2/blocks.csv",
       "original_sha256": "d44089c8745e5bbfb5805249bb3fa4c15cba83675aa4423034cb7d262cf17b6f",
       "export_sha256": "72a55174cdf780a6812f0638f3bb9377f7eb8afae02c88cbc5a3df5ecd2584bd"
@@ -180,6 +160,16 @@
       "file": "soak-120s-t2/summary.json",
       "original_sha256": "c1cec03be2757be5086d2a60b04260047103b8f908f0076a21046e9ffe1186b7",
       "export_sha256": "c1cec03be2757be5086d2a60b04260047103b8f908f0076a21046e9ffe1186b7"
+    },
+    {
+      "file": "stability-passive-v3/suite-status.json",
+      "original_sha256": "d8c0774881aeb458ac7d6ee39bbdcc9a4f0233605cfa4a38bf170c2d6ccac961",
+      "export_sha256": "d8c0774881aeb458ac7d6ee39bbdcc9a4f0233605cfa4a38bf170c2d6ccac961"
+    },
+    {
+      "file": "stability-passive-v3/60min/blocks.csv",
+      "original_sha256": "ee70b05694a669680ad65a2e873dffe350417cee98aa51a536f3aa088d24ea35",
+      "export_sha256": "c80bcc3a4e3179ca7f3c2dc626de7d4aa3909637f1beb81352fcc703eaaadbbd"
     },
     {
       "file": "stability-v2/suite-status.json",
@@ -1788,13 +1778,63 @@
     },
     {
       "file": "wait-policy-v3/baseline-t2-b832/blocks.csv",
-      "original_sha256": "c899a061c562e0425f37a2484a0894c19a3777454ba5e8b4655067fbd816c223",
-      "export_sha256": "b1d052a64c953affd1ee38a49fcab53502e607e6fb008481297af87c18ec882f"
+      "original_sha256": "7bae34ff05ddd31f986ee12a5a824003878220030948045f096a0ea15fc7d3d9",
+      "export_sha256": "f347abaaf3e5ab0e1d25a989cba9c6ea271b83a9b1f2deadf94edf5d415655a1"
     },
     {
       "file": "wait-policy-v3/baseline-t2-b832/configuration.json",
       "original_sha256": "699dfc6faa1fecaf21c13c8c4b2e9d90a9835807f14af3123b56b158a581689a",
       "export_sha256": "8d6e597a8bb35fc7890d05f9f37e06f7cf5703e0cba091dac357fb6b83d8d5c5"
+    },
+    {
+      "file": "wait-policy-v3/baseline-t2-b832/summary.json",
+      "original_sha256": "4ae2d3bbd37c33f99ea464f3d47588c95ab4b980003e85a5630c035a2ff540e9",
+      "export_sha256": "0478e8d31db4de4655ed37ebbde9a4d05ac9b29b8b3cea38d7653237d210de9a"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b1664/blocks.csv",
+      "original_sha256": "e086edd17ec2cbbdbc6638c9f0a5fe6b2f8b13214869edac6d2ff3582dda6acb",
+      "export_sha256": "436a016a887fa86fa6c310ecf21534ab1de8591c7fe2df0a8655a8612fab0888"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b1664/configuration.json",
+      "original_sha256": "03e488131710fe8eb63382d6765726714de928888182273e8a09e083631f3d66",
+      "export_sha256": "c847a1a15ff3c8fe932a81deca1769451d648fbaa74563daaa2ecd93eb621fa2"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b1664/summary.json",
+      "original_sha256": "af5c2fe8c1983ee4fd6a791a4546d548e04eb565bb7d18b2d56a6a64fda2dc63",
+      "export_sha256": "ca6763b8c78a82749cb40ca70c06b501f62db15fdecbe9d79960e1cb8c1384ce"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b832/blocks.csv",
+      "original_sha256": "b0dee7d40c917002be66cadf70eba9c5884f89daa0a3a7d881078ad54d0a9693",
+      "export_sha256": "60a6e186645f5d164bb94e47feeaf66312c73e3e790682275096d08a6c809fd1"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b832/configuration.json",
+      "original_sha256": "16d4462a3b53733f1bd8f91d746c2a418fc28adee6fd0ed4f0d3c01b4eb33836",
+      "export_sha256": "d4d06c0332e83d8ad16056c50b6c49d31b1efad2e35de9a090419cd352a8dd49"
+    },
+    {
+      "file": "wait-policy-v3/blocktime0-t2-b832/summary.json",
+      "original_sha256": "7aee74c6fe938094fe8b954917bcf21978fdea26fce0cbccd00365d67ff30396",
+      "export_sha256": "189d307dddd197de381308f07520e2bc2725137b6ec555ea29cd0b649ee9eb84"
+    },
+    {
+      "file": "wait-policy-v3/single-t1-b832/blocks.csv",
+      "original_sha256": "e62f7c024adffbfd5b8aafff0bbf4ffe5b8d6c5d93f1ae7627775b831f574496",
+      "export_sha256": "7c0262787f90ad3341a84f739d2f2087133d495da28fd22b162648af99c5cf33"
+    },
+    {
+      "file": "wait-policy-v3/single-t1-b832/configuration.json",
+      "original_sha256": "d1c4d362ea59c042918c6ce6a032e45dd5415f3e51dd4fb2da4da9c6f46015af",
+      "export_sha256": "0fe6827f4fa17e9c0113f7c84896bc82859d9dbb114e83404cbfc17615fb7a8d"
+    },
+    {
+      "file": "wait-policy-v3/single-t1-b832/summary.json",
+      "original_sha256": "298c75a2bb6e1ad20ffb86cf1881ca33e82d0b7e75d78a944d112bf2269389fb",
+      "export_sha256": "8311b303b5418764af8ac91721feb020ec19bc5eba2f20666f9790cc05caf3fd"
     }
   ]
 }

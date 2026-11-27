@@ -5,10 +5,20 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
 final class LifecycleTest {
     static void run(Path root)throws Exception{
+        Path fallback=root.resolve(".runtime/test-fixtures/results-fallback-"+UUID.randomUUID());
+        Path exported=fallback.resolve("research/data/run/summary.json"),local=fallback.resolve("experiments/run/summary.json");
+        Files.createDirectories(exported.getParent());Files.createDirectories(local.getParent());
+        String measured=Files.readString(root.resolve("tests/fixtures/measured-one-minute-summary.json"));
+        Files.writeString(exported,measured);
+        SelfTest.check(ResultsPanel.resultFiles(fallback).size()==1,"Migrated Results fallback failed");
+        Files.writeString(local,measured);
+        SelfTest.check(ResultsPanel.resultFiles(fallback).size()==1&&ResultsPanel.resultFiles(fallback).get("run").equals(local),"Results duplicates or local priority failed");
         AudioDsp dsp=new AudioDsp();float[] signal=new float[1664],out=new float[1664];Arrays.fill(signal,10);
         int limited=dsp.render(signal,out,.25,true);SelfTest.check(limited>0,"Limiter not activated");
         for(int i=0;i<out.length;i+=2){SelfTest.check(Math.abs(out[i])<=.150001,"Peak limit");SelfTest.check(out[i]==out[i+1],"Equal channel gain");}
         dsp.render(signal,out,.25,false);for(float v:out)SelfTest.check(v==0,"Disabled audio");
+        Arrays.fill(signal,1);for(int i=0;i<8;i++)dsp.render(signal,out,.02,true);
+        SelfTest.check(Math.abs(out[out.length-1]-.02)<.001,"Volume decrease did not reach requested low gain");
         try{dsp.render(signal,out,Double.NaN,true);throw new AssertionError("NaN gain accepted");}catch(IllegalArgumentException expected){}
         Object json=Json.parse("{\"path\":\"C:\\\\日本\\nfile\",\"x\":[1,true,null,-2.5]}");SelfTest.check(Json.parse(Json.stringify(json)) instanceof Map,"JSON roundtrip");
         try{Json.parse("{\"x\":1}oops");throw new AssertionError("Trailing JSON accepted");}catch(IllegalArgumentException expected){}
