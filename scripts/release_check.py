@@ -3,7 +3,7 @@ import argparse,hashlib,json,re,subprocess,zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-DENIED={'.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.dpapi','.pem','.key'}
+DENIED={'.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.h5','.tflite','.ckpt','.pb','.dpapi','.pem','.key'}
 SECRETS=re.compile(rb'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{24,}')
 PRIVATE=re.compile(rb'(?i)[a-z]:[\\/]+users[\\/]+kyojo')
 

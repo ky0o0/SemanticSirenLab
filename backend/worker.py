@@ -7,7 +7,7 @@ import time
 import numpy as np
 import psutil
 import torch
-from model import Extractor
+from model import ExtractionBank,labels
 
 
 def read_exact(stream, n):
@@ -24,11 +24,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--block", type=int, default=416)
+    p.add_argument('--targets',default='siren')
+    p.add_argument('--strategy',choices=['joint','independent'],default='joint')
     args = p.parse_args()
     # Java默认传入0；单独启动worker也采用实测的低空转配置，尊重显式环境覆盖。
     os.environ.setdefault('KMP_BLOCKTIME','0')
     torch.set_num_interop_threads(1)
-    model = Extractor(threads=args.threads, block_frames=args.block)
+    model = ExtractionBank(args.targets,args.strategy,threads=args.threads,block_frames=args.block)
     model.step(np.zeros((args.block+64, 2), np.float32))
     model.reset()
     proc = psutil.Process()
@@ -47,7 +49,12 @@ def main():
         if command == 2:
             model.reset()
             continue
-        if command != 1:
+        if command==4:
+            mask,=struct.unpack('>i',read_exact(source,4))
+            if mask<=0 or mask>=(1<<len(labels())):raise ValueError('Invalid target mask')
+            model.set_targets([name for i,name in enumerate(labels()) if mask&(1<<i)])
+            continue
+        if command not in (1,5):
             raise ValueError("Invalid IPC command")
         sequence,=struct.unpack('>q',read_exact(source,8))
         filled=0
@@ -65,7 +72,13 @@ def main():
             cpu_origin,wall_origin=current_cpu,now
             rss=proc.memory_info().rss
         sink.write(struct.pack(">qddd",sequence,model_ms,cpu_pct,rss))
+        if command==5:
+            mask=sum(1<<labels().index(name) for name in model.stems)
+            sink.write(struct.pack('>i',mask))
         sink.write(y.tobytes(order='C'))
+        if command==5:
+            for name in labels():
+                if name in model.stems:sink.write(model.stems[name].tobytes(order='C'))
         sink.flush()
 
 

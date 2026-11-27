@@ -1,0 +1,41 @@
+{
+  "kind": "official YAMNet classification only; no audio separation or notification sound",
+  "input_file": "<PROJECT_ROOT>\\samples\\dataset\\bicycle_bell.mp3",
+  "input_sha256": "f85f83e5443d0224e9da62a09101f9587dceee9dfcc70e4c21229ea570dcff98",
+  "frames": 88416,
+  "sample_rate": 16000,
+  "context_seconds": 0.975,
+  "feature_patch_seconds": 0.96,
+  "hop_seconds": 0.48,
+  "windows": 11,
+  "mean_ms": 7.53510000967336,
+  "p50_ms": 7.568700006231666,
+  "p95_ms": 8.59984999988228,
+  "p99_ms": 9.126530005596578,
+  "max_ms": 9.258200007025152,
+  "cpu_mean_one_core_pct": 93.89109954762618,
+  "rss_end": 436678656,
+  "score_semantics": "independent sigmoid scores; not calibrated probabilities; no verified threshold",
+  "class_indices": {
+    "siren": 390,
+    "car_horn": 302,
+    "bicycle_bell": 198
+  },
+  "mean_scores": {
+    "siren": 0.0009223056098645346,
+    "car_horn": 0.0004950107994855815,
+    "bicycle_bell": 0.17433354586283525
+  },
+  "max_scores": {
+    "siren": 0.004211554303765297,
+    "car_horn": 0.002860220381990075,
+    "bicycle_bell": 0.9105377793312073
+  },
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "false_positive_rate": null,
+  "reason_metrics_unavailable": "No independently verified semantic labels and held-out threshold supplied",
+  "has_extraction_output": false,
+  "acoustic_e2e_ms": null
+}

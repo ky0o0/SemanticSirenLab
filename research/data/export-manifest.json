@@ -1840,6 +1840,16 @@
       "file": "wait-policy-v3/single-t1-b832/summary.json",
       "original_sha256": "298c75a2bb6e1ad20ffb86cf1881ca33e82d0b7e75d78a944d112bf2269389fb",
       "export_sha256": "8311b303b5418764af8ac91721feb020ec19bc5eba2f20666f9790cc05caf3fd"
+    },
+    {
+      "file": "yamnet-proof-v1/bicycle/predictions.csv",
+      "original_sha256": "1475b8aa774f10f53af967d8537b3cfa9d514a90ec975b8931e0752f3450af0c",
+      "export_sha256": "1475b8aa774f10f53af967d8537b3cfa9d514a90ec975b8931e0752f3450af0c"
+    },
+    {
+      "file": "yamnet-proof-v1/bicycle/summary.json",
+      "original_sha256": "698eb33f8de56854c0ab124708281f11ad98199564bc84aa6f19b57486a4113e",
+      "export_sha256": "541829e379bd1aaee32c103c4260354666598112b24af530c9028451fa68ddf0"
     }
   ]
 }

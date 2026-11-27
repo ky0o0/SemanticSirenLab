@@ -4,6 +4,11 @@ build/
 __pycache__/
 *.pyc
 vendor/SemanticHearing/
+vendor/yamnet/
+*.h5
+*.tflite
+*.ckpt
+*.pb
 experiments/*/
 samples/**/*.wav
 samples/**/*.mp3

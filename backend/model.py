@@ -52,9 +52,17 @@ def labels():
     return ast.literal_eval(next(n.value for n in cls.body if isinstance(n, ast.Assign)
                                 and any(isinstance(t, ast.Name) and t.id == "labels" for t in n.targets)))
 
+def target_names(value):
+    names=value.split(',') if isinstance(value,str) else list(value)
+    names=[n.strip() for n in names]
+    if not names or any(not n or n not in labels() for n in names) or len(names)!=len(set(names)):
+        raise ValueError('Targets must be unique official class names; bicycle_bell is not supported by 39.pt')
+    return tuple(sorted(names,key=labels().index))
+
 
 class Extractor:
     def __init__(self, target="siren", threads=2, block_frames=416, legacy_copy=False):
+        names=target_names(target)
         if block_frames not in (416, 832, 1664):
             raise ValueError("block_frames must be 416, 832 or 1664 (whole decoder chunks)")
         if not 1 <= threads <= 12:
@@ -72,10 +80,27 @@ class Extractor:
         state = torch.load(checkpoint, map_location="cpu")
         self.model.load_state_dict(state["model_state_dict"], strict=True)
         self.label = torch.zeros(1, len(labels()))
-        self.label[0, labels().index(target)] = 1
+        self.targets=()
+        self.set_targets(names,reset=False)
         self._input = torch.empty((1, 2, block_frames+64), dtype=torch.float32)
         self._input_view = self._input[0].numpy().T
         self.reset()
+
+    def set_targets(self,targets,reset=True):
+        names=target_names(targets)
+        if names==self.targets:return
+        self.label.zero_()
+        for name in names:self.label[0,labels().index(name)]=1
+        self.targets=names
+        if reset:self.reset()
+
+    def fork(self,targets):
+        """Share immutable eval weights; retain independent label/input/stream state."""
+        branch=object.__new__(Extractor)
+        branch.block_frames=self.block_frames;branch.legacy_copy=self.legacy_copy;branch.model=self.model
+        branch.label=torch.zeros_like(self.label);branch.targets=();branch.set_targets(targets,reset=False)
+        branch._input=torch.empty_like(self._input);branch._input_view=branch._input[0].numpy().T;branch.reset()
+        return branch
 
     def reset(self):
         # 每个独立实验/Start/AI 切换重置；连续音频块之间保留全部状态。
@@ -106,3 +131,29 @@ class Extractor:
         self.reset()
         return np.concatenate([self.step(padded[s:s+block+2*CONTEXT])
                                for s in range(0, n, block)])[:n]
+
+class ExtractionBank:
+    """One weight load, joint multi-hot or separate conditional states. No bell separation."""
+    def __init__(self,targets='siren',strategy='joint',threads=2,block_frames=832):
+        if strategy not in ('joint','independent'):raise ValueError('Unknown extraction strategy')
+        self.strategy=strategy;self.block_frames=block_frames
+        self.base=Extractor(targets,threads,block_frames);self.branches={};self.stems={}
+        self._mix=np.zeros((block_frames,2),np.float32);self.set_targets(targets)
+    def set_targets(self,targets):
+        self.targets=target_names(targets);self.base.set_targets(self.targets)
+        if self.strategy=='independent':
+            for name in self.targets:
+                if name not in self.branches:self.branches[name]=self.base.fork(name)
+        self.reset()
+    def reset(self):
+        self.base.reset()
+        for branch in self.branches.values():branch.reset()
+        self.stems={}
+    def step(self,window):
+        if self.strategy=='joint':
+            self.stems={};return self.base.step(window)
+        self._mix.fill(0);self.stems={}
+        for name in self.targets:
+            output=self.branches[name].step(window);self.stems[name]=output
+            np.add(self._mix,output,out=self._mix)
+        return self._mix

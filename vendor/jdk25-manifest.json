@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+  "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+  "license": "GPL v2 with Classpath Exception; license files retained in downloaded JDK",
+  "project_relative_path": ".runtime\\jdk25"
+}

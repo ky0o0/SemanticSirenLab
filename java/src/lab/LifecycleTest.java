@@ -28,6 +28,14 @@ final class LifecycleTest {
             Backend.Result result=backend.process(new float[(frames+64)*2]);SelfTest.check(result.audio().length==frames*2,"Frame protocol");for(float v:result.audio())SelfTest.check(v==0,"Zero response");
             long pid=backend.pid();backend.close();waitDead(pid);SelfTest.check(!ProcessHandle.of(pid).map(ProcessHandle::isAlive).orElse(false),"Child alive");
         }
+        float[] probe=new float[896*2];Random rng=new Random(78);for(int i=0;i<probe.length;i++)probe[i]=(rng.nextFloat()-.5f)*.03f;
+        try(Backend bank=new Backend(root,2,832,()->false,"siren,car_horn",true)){
+            Backend.Result mixed=bank.process(probe);SelfTest.check(mixed.siren()!=null&&mixed.horn()!=null,"Independent stems missing");
+            for(int i=0;i<mixed.audio().length;i++)SelfTest.check(Math.abs(mixed.audio()[i]-mixed.siren()[i]-mixed.horn()[i])<1e-6,"Stem sum mismatch");
+            bank.setTargets("siren");float[] first=bank.process(probe).audio().clone();bank.setTargets("car_horn");SelfTest.check(bank.process(probe).siren()==null,"Deselected stem remained visible");
+            bank.setTargets("siren");SelfTest.check(Arrays.equals(first,bank.process(probe).audio()),"Target switch failed to reset state");
+        }
+        try{Backend.mask("bicycle_bell");throw new AssertionError("Bell accepted as extraction class");}catch(IllegalArgumentException expected){}
         AtomicBoolean cancel=new AtomicBoolean();AtomicReference<Throwable> failure=new AtomicReference<>();
         Thread loading=new Thread(()->{try(Backend ignored=new Backend(root,2,832,cancel::get)){failure.set(new AssertionError("Cancelled load succeeded"));}catch(Exception expected){}});
         loading.start();Thread.sleep(40);cancel.set(true);loading.join(4000);SelfTest.check(!loading.isAlive(),"Cancelled startup hung");SelfTest.check(failure.get()==null,"Cancel failure");

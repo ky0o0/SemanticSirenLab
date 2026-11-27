@@ -3,6 +3,8 @@ $script:ProjectRoot = Split-Path $PSScriptRoot -Parent
 function Find-LabJdk {
     $candidates = @()
     if ($env:LAB_JAVA_HOME) { $candidates += $env:LAB_JAVA_HOME }
+    $privateJdk=Join-Path $ProjectRoot '.runtime\jdk25'
+    if(Test-Path -LiteralPath $privateJdk){$candidates += Get-ChildItem -LiteralPath $privateJdk -Directory|Select-Object -ExpandProperty FullName}
     if ($env:JAVA_HOME) { $candidates += $env:JAVA_HOME }
     $compiler = Get-Command javac -ErrorAction SilentlyContinue
     if ($compiler) { $candidates += (Split-Path (Split-Path $compiler.Source -Parent) -Parent) }
