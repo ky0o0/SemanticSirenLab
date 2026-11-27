@@ -32,7 +32,7 @@ def main():
     for name,r in waits:lines.append(f"|{name}|{f(r['mean_ms'])}|{f(r['p99_ms'])}|{f(r['rtf'])}|{f(r['backend_cpu_mean_one_core_pct'],1)}%|{r['deadline_misses']}|{r['simulated_queue_overflow_events']}|{f(r['host_cpu_mean_fraction']*100,1)}%|")
     lines+=['','KMP_BLOCKTIME=0仅作用于Python子进程，不改系统环境或FRC。对照中CPU从约138%降到61%，计算延迟略升；16块协议回归比较0/200设置时输出逐值相同。4块模式更省CPU但算法等待更大，因此保留2块/832帧作为默认。此处只改变线程等待，不训练或修改网络。','',
         '## 长时间Java/Python真实通信测试','',
-        '固定实录循环只占固定输入内存；输入序号递增、真实官方模型、有状态、静音、不打开物理设备。每次测试新建后端并加载一次权重，记录冻结JAR/源码哈希、退出码和逐块CSV。v2为旧等待策略，passive-v3为低空转策略。','',
+        '固定实录循环只占固定输入内存；输入序号递增、真实官方模型、有状态、静音、不打开物理设备。循环边界本身可能突变，这类耐久测试不作为自然实景音质连续性的证据。每次测试新建后端并加载一次权重，记录冻结JAR/源码哈希、退出码和逐块CSV。v2为旧等待策略，passive-v3为低空转策略。','',
         '|版本/分钟|完成块|均值ms|P50|P95|P99|最大|RTF|超预算块|','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for name,m,r in long:lines.append(f"|{name}/{m}|{r['completed_blocks']}|{f(r['mean_ms'])}|{f(r['p50_ms'])}|{f(r['p95_ms'])}|{f(r['p99_ms'])}|{f(r['max_ms'])}|{f(r['rtf'])}|{r['deadline_misses']}|")
     lines+=['','|版本/分钟|丢请求块|协议错误/崩溃|模拟队列超限|最大积压ms|CPU均值/0.5秒峰值|RSS开始→结束MiB|全机CPU均值|','|---|---:|---:|---:|---:|---|---|---:|']

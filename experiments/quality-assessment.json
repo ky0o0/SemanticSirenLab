@@ -65,6 +65,19 @@
       "simulated_queue_capacity_criterion_met": false,
       "hard_realtime_guarantee": false,
       "physical_audio_tested": false
+    },
+    {
+      "suite": "stability-passive-v3",
+      "minutes": 60,
+      "execution_completed": true,
+      "requests_complete": true,
+      "dropped_blocks": 0,
+      "crashes": 0,
+      "deadline_misses": 88,
+      "simulated_queue_overflow_events": 0,
+      "simulated_queue_capacity_criterion_met": true,
+      "hard_realtime_guarantee": false,
+      "physical_audio_tested": false
     }
   ]
 }

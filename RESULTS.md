@@ -47,7 +47,7 @@
 |stability-v2|15|是|满足（仍有尾延迟）|
 |stability-v2|30|是|满足（仍有尾延迟）|
 |stability-v2|60|是|不满足|
-|stability-passive-v3 / 60分钟：running|—|运行中|未作结论|
+|stability-passive-v3|60|是|满足（仍有尾延迟）|
 
 ## 未验证与结论边界
 

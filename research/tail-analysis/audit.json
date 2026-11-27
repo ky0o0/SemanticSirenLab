@@ -70,6 +70,20 @@
       "ipc_minus_model_mean_ms": 0.2044390833149912,
       "ipc_minus_model_p99_ms": 1.0186659999999965,
       "model_host_cpu_pearson_r": 0.6816367163574351
+    },
+    {
+      "run": "stability-passive-v3/60min",
+      "rows": 190818,
+      "matches_summary_count": true,
+      "block_and_input_frame_sequence_contiguous": true,
+      "numeric_output_checksums_finite": true,
+      "deadline_misses": 88,
+      "summary_deadline_misses": 88,
+      "model_alone_exceeded_budget": 81,
+      "model_time_share_of_missed_ipc_mean": 0.9903474758016153,
+      "ipc_minus_model_mean_ms": 0.10943594996279175,
+      "ipc_minus_model_p99_ms": 0.20180000000000042,
+      "model_host_cpu_pearson_r": 0.37394640046843786
     }
   ],
   "note": "CSV sequence and finite checksums verify software records only, not physical audio continuity. IPC includes model step. Repeated 0.5-second CPU samples and temporal autocorrelation make Pearson r descriptive only; no causal process attribution or significance claim. Rounded CSV times may affect boundary comparisons."
