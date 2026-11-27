@@ -1,5 +1,7 @@
 # 本轮实测结果
 
+> 这是保留的第一轮基线记录。最新完整实验与失败判定见根目录[RESULTS](../RESULTS.md)、[BENCHMARK](../BENCHMARK.md)。不要把本页416帧设置当作当前默认832帧，也不要把旧60分钟退出码0解释为实时稳定。
+
 日期：2026-11-27，日本时间。CPU Ryzen5 5600X，12逻辑处理器，约16GiB RAM；使用CPU，不使用RTX显卡。Python3.10.11、torch1.13.1+cpu；Java使用现有Temurin17.0.16，编译`--release17`，class major61。环境详见environment.json。
 
 ## 模型与真实录音

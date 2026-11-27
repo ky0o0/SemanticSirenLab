@@ -1,4 +1,4 @@
-"""迁移源码包：排除venv/运行时，保留元数据、图表和公开样本；上游资产按哈希重建。"""
+"""迁移源码或脱敏研究数据包：不包含录音、凭证、运行时或模型。"""
 import argparse,hashlib,json,os,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -14,12 +14,16 @@ def main():
                 path=Path(current)/name
                 if path.suffix not in ('.pyc','.html','.wav','.mp3','.flac','.ogg','.dpapi','.log') and name!='test-log.txt' and not name.startswith('.'):files.append(path)
     if args.data:
-        files=[f for f in (ROOT/'experiments').rglob('*') if f.is_file() and f.suffix not in ('.jar','.log')]
+        files=[f for sub in ('research/data','research/tables','research/figures','research/verification')
+               for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.png','.svg')]
+        files += [ROOT/name for name in ('RESULTS.md','BENCHMARK.md','DATASET.md','RESEARCH.md','AUDIT.md') if (ROOT/name).exists()]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(args.output) as z:
         if z.testzip() is not None:raise RuntimeError('ZIP CRC failed')
-        if any('/.venv/' in n or '/.runtime/' in n for n in z.namelist()):raise RuntimeError('Nonportable environment included')
+        forbidden={'.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.dpapi','.pem','.key'}
+        if any('/.venv/' in n or '/.runtime/' in n or Path(n).suffix.lower() in forbidden for n in z.namelist()):
+            raise RuntimeError('Nonportable or restricted asset included')
     print(json.dumps(dict(file=str(args.output),bytes=args.output.stat().st_size,sha256=hashlib.sha256(args.output.read_bytes()).hexdigest())))
 if __name__=='__main__':main()

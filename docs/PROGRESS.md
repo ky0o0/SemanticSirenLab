@@ -12,7 +12,13 @@
 | 6 测试 | 真实单次线程比较、负对照、已知混合、120秒模型持续状态、5个Python测试、JavaIPC/文件测试 | 单线程省CPU但超时较多，保留2线程；混合实验SI-SDR仅+0.414dB；长时硬件和检出指标未测 | 不改变网络/权重，继续测调度和缓冲；人工标注 |
 | 7 交付 | 中文README、来源许可、数据、锁定版本、构建/安装/启动/样本脚本、迁移说明 | JDK17与PowerShell5.1本机通过；新机一键安装待到货验证 | 按THINKPAD执行，不把桌面结果当ThinkPad结果 |
 
-## 架构与不变量
+## 2026-11-28恢复说明
+
+上表及后文为第一轮原始开发记录，保留历史语境。当前已实现Live/Test/Results、13项Python与Java生命周期回归、14段实录元数据、120混合/9负样本/15兼容实验，旧1/5/15/30/60分钟均已完成。默认现为832帧、2线程、子进程KMP_BLOCKTIME=0，原生decoder仍416帧。旧60分钟729次模拟队列超限明确判为未满足容量标准；低空转一小时复测进度保存在experiments/stability-passive-v3，不预填结果。最新根目录README、RESULTS、BENCHMARK、CHANGELOG和TODO优先。
+
+GitHub私有备份已建立：https://github.com/ky0o0/SemanticSirenLab 。本地原始main历史保留，远程仅脱敏快照线性历史；详见GITHUB_BACKUP.md。恢复操作未开启实际麦克风或播放声音。
+
+## 架构与不变量（第一轮历史设置）
 
 - Java17标准Swing+Java Sound，无Java第三方依赖；所有编译--release17。
 - 官方Net参数由原config读出，label来自原dataset顺序，siren零基16；不可改权重、替换模型或训练。

@@ -13,6 +13,8 @@ final class LifecycleTest {
         SelfTest.check(ResultsPanel.resultFiles(fallback).size()==1,"Migrated Results fallback failed");
         Files.writeString(local,measured);
         SelfTest.check(ResultsPanel.resultFiles(fallback).size()==1&&ResultsPanel.resultFiles(fallback).get("run").equals(local),"Results duplicates or local priority failed");
+        @SuppressWarnings("unchecked")Map<String,Object> overloaded=(Map<String,Object>)Json.parse(Files.readString(root.resolve("tests/fixtures/measured-overloaded-one-hour-summary.json")));
+        SelfTest.check(ResultsPanel.assessment(overloaded).startsWith("不满足"),"Overloaded run presented as stable");
         AudioDsp dsp=new AudioDsp();float[] signal=new float[1664],out=new float[1664];Arrays.fill(signal,10);
         int limited=dsp.render(signal,out,.25,true);SelfTest.check(limited>0,"Limiter not activated");
         for(int i=0;i<out.length;i+=2){SelfTest.check(Math.abs(out[i])<=.150001,"Peak limit");SelfTest.check(out[i]==out[i+1],"Equal channel gain");}

@@ -168,8 +168,8 @@
     },
     {
       "file": "stability-passive-v3/60min/blocks.csv",
-      "original_sha256": "ee70b05694a669680ad65a2e873dffe350417cee98aa51a536f3aa088d24ea35",
-      "export_sha256": "c80bcc3a4e3179ca7f3c2dc626de7d4aa3909637f1beb81352fcc703eaaadbbd"
+      "original_sha256": "d03006f57fd6a97a5e35ed66ed7c28696251cc7a3542889bfeaeb72e904041e8",
+      "export_sha256": "b3993099b813417d4f4b9769de6136838b2360e7958ad6f1950a4ddf75eb8a52"
     },
     {
       "file": "stability-v2/suite-status.json",

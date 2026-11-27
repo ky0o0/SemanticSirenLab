@@ -27,4 +27,6 @@
 - 研究素材含非商业许可，若未来公开商业分发须单独处理音频许可；官方checkpoint没有另列清楚的独立权重许可，不自动当作论文CC许可。
 - 历史Python/PyTorch兼容环境只作本地固定模型研究；升级需保持基线和回归，不盲目替换。
 
-长期测试进度与实际完成数据以`experiments/stability-v2/suite-status.json`为准；未完成时不能因表格预列时长就宣称通过。最终BENCHMARK/RESULTS由实际文件更新。
+## 长时测试判定
+
+旧等待策略的1、5、15、30、60分钟均已真实完成。旧60分钟存在729次模拟队列超限，不能判为实时稳定；其余四轮未出现队列超限，但仍有单块超预算。降低空转后的60分钟复测以`experiments/stability-passive-v3/suite-status.json`为准，最终BENCHMARK/RESULTS只读取实际完成数据。所有这些都是录音文件与真实模型/IPC，不包含物理声卡连续运行验收。

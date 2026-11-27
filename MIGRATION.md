@@ -9,16 +9,19 @@
 | Start.cmd | 启动三页桌面App；输出默认关闭 |
 | Test.cmd | 官方模型、流式/多块、采样率、协议、异常/资源关闭等自动测试；不播放 |
 | Benchmark.cmd | 1分钟有状态Java/Python静音通信测试，结果保存到新目录 |
+| GitHubLogin.cmd | 可选：仅在需要备份的新电脑上本人授权；安装和启动不要求GitHub登录 |
 
 长测试：`Benchmark.cmd -Long`运行1、5、15、30分钟；再加`-Include60`追加60分钟。每次测试使用冻结JAR副本和新目录，保留退出码/失败文件，不覆盖以前的测试。
 
 ## 迁移源码包
 
-解压`SemanticSirenLab-migration.zip`，进入里面的SemanticSirenLab目录。**不复制桌面`.venv`或`.runtime`作为新机虚拟环境**；Setup会重新创建。包内包括源码、许可、公开样本、真实表格与图表；体积大的完整原始实验目录另打数据包/保留在当前项目中。官方22MB checkpoint按固定URL下载并核验SHA256，不需要RTX或CUDA。
+解压`SemanticSirenLab-migration.zip`，进入里面的SemanticSirenLab目录。**不复制桌面`.venv`或`.runtime`作为新机虚拟环境**；Setup会重新创建。包内包括源码、许可、样本来源与哈希、脱敏真实CSV/JSON和图表，**不含任何录音、模型或登录凭证**。Benchmark首次需要样本时通过固定公开地址下载并核验；完整数据集可运行`scripts/dataset.ps1`。本机完整原始实验与录音保留在experiments、samples。官方22MB checkpoint按固定URL下载并核验SHA256，不需要RTX或CUDA。
 
 目标机需要Windows11和JDK17或更新JDK；编译始终--release17。优先复用已有JDK；标准目录查找失败时，仅在当前PowerShell设置`$env:LAB_JAVA_HOME='你的JDK路径'`。不改全局PATH/JAVA_HOME，不改FRC。若新机没有JDK，安装需要本人处理系统安装器/许可证，当前脚本不会代签许可或提升权限。官方源码可由固定哈希ZIP取得，不再强制要求新机安装Git。
 
-先Setup，再Check、Test，最后Start。Setup失败会停止并给出命令/哈希错误，不替换其他AI模型。源码文本哈希在CRLF→LF后计算以兼容Git换行设置；权重、wheel和下载ZIP按原始字节校验。
+先Setup，再Check、Test，最后Start。Test不要求下载录音：无本地数据集时明确跳过媒体哈希测试，其余模型/协议测试正常执行，不冒充数据集已校验。Results可以直接读取包内research/data的历史结果；本机有原始experiments时优先原始记录并去重。Setup失败会停止并给出命令/哈希错误，不替换其他AI模型。源码文本哈希在CRLF→LF后计算以兼容Git换行设置；权重、wheel和下载ZIP按原始字节校验。
+
+运行时下载目前针对Windows x64；ARM设备及其仿真兼容性未验证。GitHub凭证使用Windows当前用户DPAPI，只留在原电脑；新机若需要push应重新本人授权，详见GITHUB_BACKUP.md。仅运行App不需要Git或GitHub。
 
 ## 本轮验证范围
 
