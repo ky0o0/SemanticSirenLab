@@ -1,0 +1,219 @@
+{
+  "complete": true,
+  "state_controls": {
+    "complete": true,
+    "rows": 36,
+    "sources": 9,
+    "all_state_controls_passed": false,
+    "controls": [
+      {
+        "source": "car_horn1",
+        "state_vs_official_same_history_max_abs_error": 0.04792147874832153,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.159365000028629
+      },
+      {
+        "source": "car_horn2",
+        "state_vs_official_same_history_max_abs_error": 0.02952951192855835,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.1643011000123806
+      },
+      {
+        "source": "esc_car_horn_f2_1",
+        "state_vs_official_same_history_max_abs_error": 0.024816244840621948,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.161272600002121
+      },
+      {
+        "source": "esc_car_horn_f2_2",
+        "state_vs_official_same_history_max_abs_error": 0.05032073333859444,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.272519399994053
+      },
+      {
+        "source": "esc_car_horn_f5_1",
+        "state_vs_official_same_history_max_abs_error": 0.1575041115283966,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.2658833999885246
+      },
+      {
+        "source": "esc_car_horn_f5_2",
+        "state_vs_official_same_history_max_abs_error": 8.67210328578949e-05,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": true,
+        "prefix_plus_event_compute_seconds": 2.215014399960637
+      },
+      {
+        "source": "horn_short_534926",
+        "state_vs_official_same_history_max_abs_error": 0.1553335189819336,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 1.0271600999985822
+      },
+      {
+        "source": "japan_kyoto",
+        "state_vs_official_same_history_max_abs_error": 0.00046613067388534546,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.1434109999681823
+      },
+      {
+        "source": "japan_kyoto2",
+        "state_vs_official_same_history_max_abs_error": 0.0006665885448455811,
+        "reset_vs_cold_max_abs_error": 0.0,
+        "control_passed": false,
+        "prefix_plus_event_compute_seconds": 2.134033599984832
+      }
+    ],
+    "source_sha256": {
+      "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+      "backend/priming_audit.py": "3862e4f9ca3ce3eb6a0c01c06c57bb14dc3ee3a86eb5cc8c17cb4ffafed29b00",
+      "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b"
+    },
+    "source_unchanged": true,
+    "elapsed_seconds": 65.375,
+    "default_profile_changed": false,
+    "weights_or_network_changed": false,
+    "physical_audio_opened": false,
+    "human_listening_performed": false,
+    "scope": "Model state initialization hypothesis, not verified traffic detection or listening quality"
+  },
+  "lookahead_control": {
+    "complete": true,
+    "cases": 9,
+    "all_passed": true,
+    "max_abs_error": 2.1457672119140625e-06,
+    "background_cases": 8,
+    "source_sha256": {
+      "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+      "backend/priming_audit.py": "3862e4f9ca3ce3eb6a0c01c06c57bb14dc3ee3a86eb5cc8c17cb4ffafed29b00",
+      "backend/priming_lookahead_v04.py": "f3ba80c1db0cbf9221efc8225a682b6d8876921c1d687e38456e446c74e547aa"
+    },
+    "source_unchanged": true,
+    "elapsed_seconds": 32.53200000000652,
+    "physical_audio_opened": false,
+    "default_changed": false,
+    "original_primer_failures_preserved": true
+  },
+  "background_energy": [
+    {
+      "source": "gaussian_control",
+      "target": "siren",
+      "mode": "cold",
+      "scope": "generated non-vehicle waveform; no target source inserted; not a field negative",
+      "input_rms": "0.05007473503159603",
+      "output_rms": "0.0015513430639934407",
+      "output_input_rms_db": "-30.17821623215069",
+      "output_peak": "0.014219045639038086",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "gaussian_control",
+      "target": "siren",
+      "mode": "lookahead_aware_primed",
+      "scope": "generated non-vehicle waveform; no target source inserted; not a field negative",
+      "input_rms": "0.05007473503159603",
+      "output_rms": "0.0019139350280399548",
+      "output_input_rms_db": "-28.353829382699402",
+      "output_peak": "0.014219045639038086",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "gaussian_control",
+      "target": "car_horn",
+      "mode": "cold",
+      "scope": "generated non-vehicle waveform; no target source inserted; not a field negative",
+      "input_rms": "0.05007473503159603",
+      "output_rms": "0.0014554292598825181",
+      "output_input_rms_db": "-30.73255116421809",
+      "output_peak": "0.013100697658956051",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "gaussian_control",
+      "target": "car_horn",
+      "mode": "lookahead_aware_primed",
+      "scope": "generated non-vehicle waveform; no target source inserted; not a field negative",
+      "input_rms": "0.05007473503159603",
+      "output_rms": "0.005007055116325164",
+      "output_input_rms_db": "-20.00072575794831",
+      "output_peak": "0.0996832326054573",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "rain_catalogue",
+      "target": "siren",
+      "mode": "cold",
+      "scope": "source catalogue rain; absence of distant siren/horn not independently human verified",
+      "input_rms": "0.08978042642502725",
+      "output_rms": "0.004114158335118667",
+      "output_input_rms_db": "-26.77801324255803",
+      "output_peak": "0.050498709082603455",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "rain_catalogue",
+      "target": "siren",
+      "mode": "lookahead_aware_primed",
+      "scope": "source catalogue rain; absence of distant siren/horn not independently human verified",
+      "input_rms": "0.08978042642502725",
+      "output_rms": "0.010315878966887895",
+      "output_input_rms_db": "-18.79350851531138",
+      "output_peak": "0.15471217036247253",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "rain_catalogue",
+      "target": "car_horn",
+      "mode": "cold",
+      "scope": "source catalogue rain; absence of distant siren/horn not independently human verified",
+      "input_rms": "0.08978042642502725",
+      "output_rms": "0.001204399266088378",
+      "output_input_rms_db": "-37.448223632300355",
+      "output_peak": "0.013570762239396572",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    },
+    {
+      "source": "rain_catalogue",
+      "target": "car_horn",
+      "mode": "lookahead_aware_primed",
+      "scope": "source catalogue rain; absence of distant siren/horn not independently human verified",
+      "input_rms": "0.08978042642502725",
+      "output_rms": "0.004061727323383175",
+      "output_input_rms_db": "-26.889417986618383",
+      "output_peak": "0.07293189316987991",
+      "semantic_false_positive_rate": "",
+      "human_target_audibility_verified": "False"
+    }
+  ],
+  "performance_configurations": 18,
+  "thread_equivalence": {
+    "complete": true,
+    "all_passed": true,
+    "cases": 21,
+    "max_abs_error": 0.0,
+    "source_sha256": {
+      "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+      "backend/thread_quality_v04.py": "02ed7ec8fe76dda13d5bcfab2f710bf6159ecb1675296b5a82fac146abe79a5c"
+    },
+    "source_unchanged": true,
+    "physical_audio_opened": false,
+    "weights_modified": false
+  },
+  "default_history_enabled": false,
+  "live_history_enabled": false,
+  "physical_audio_verified": false,
+  "human_listening_performed": false
+}

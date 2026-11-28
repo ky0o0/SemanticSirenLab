@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "all_passed": true,
+  "cases": 21,
+  "max_abs_error": 0.0,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/thread_quality_v04.py": "02ed7ec8fe76dda13d5bcfab2f710bf6159ecb1675296b5a82fac146abe79a5c"
+  },
+  "source_unchanged": true,
+  "physical_audio_opened": false,
+  "weights_modified": false
+}

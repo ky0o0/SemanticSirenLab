@@ -1,0 +1,11 @@
+{
+  "frames": 832.0,
+  "threads": 1.0,
+  "seconds": 30.0,
+  "targets": "siren",
+  "independent": false,
+  "profile": "extra_cpu_control",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/pipeline-extra-v04-r1/frames832_threads1_siren",
+  "public_export_allowed": true
+}

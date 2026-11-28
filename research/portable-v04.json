@@ -1,0 +1,14 @@
+{
+  "native_exe_exists": true,
+  "bundled_java_cli": true,
+  "official_model_selftest_passed": true,
+  "native_gui_lifecycle_passed": true,
+  "full_regression": "research/verification/20261128-135728/results.json",
+  "python_unit_tests": 52,
+  "packaging_tests": 2,
+  "model_selftest_log_sha256": "921c3dee4a779638b1e101ae2fffb3a8b4679bb739bfb7449451e8c3780e6ffb",
+  "jar_sha256": "8f4831e2f6b3f9efb78aa320f24691015fdeb8ba23e4d1d2fa7f9cd04500028f",
+  "physical_audio_opened": false,
+  "installation_requires_first_setup": true,
+  "ascii_writable_directory_required": true
+}

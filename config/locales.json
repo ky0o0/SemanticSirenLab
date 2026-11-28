@@ -803,5 +803,25 @@
     "部分实录中的喇叭会被严重削弱；不保证可靠保留。",
     "一部の実録音ではクラクションが大きく弱まります。確実な保持は保証できません。",
     "Some real horn recordings are strongly attenuated; reliable preservation is not established."
+  ],
+  "startup.experimental": [
+    "实验性：2秒人工静音历史",
+    "実験：2秒の人工無音履歴",
+    "Experimental silence history (2 s)"
+  ],
+  "startup.note": [
+    "默认关闭，仅文件研究。改变初始状态，可能增加背景漏出；不是实际录到的历史。计算成本另报。",
+    "既定OFF・ファイル実験のみ。初期状態を変え、背景漏れが増える場合がある。実録の過去音ではない。計算時間は別記。",
+    "Off by default, file experiments only. Alters initial state and may increase background leakage. Not recorded prehistory. Compute cost reported separately."
+  ],
+  "startup.stats": [
+    "人工历史 %d 帧；预填充计算 %.2f ms（已计入文件RTF）",
+    "人工履歴 %d フレーム、計算 %.2f ms（ファイルRTFに含む）",
+    "Artificial history %d frames; priming compute %.2f ms (included in file RTF)"
+  ],
+  "startup.benchmark.unsupported": [
+    "性能按钮只测标准流式流程；请关闭人工历史，或查看本次文件实验计时。",
+    "性能ボタンは標準ストリームのみ。人工履歴をOFFにするかファイル実験の時間を確認。",
+    "Benchmark measures the standard stream. Disable artificial history or inspect this file experiment timing."
   ]
 }

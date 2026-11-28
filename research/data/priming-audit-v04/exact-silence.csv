@@ -1,0 +1,5 @@
+﻿target,mode,input,output_rms,output_peak,classification_false_positive_rate
+siren,cold,mathematically exact zero; target absent,0.0,0.0,
+siren,primed,mathematically exact zero; target absent,0.0,0.0,
+car_horn,cold,mathematically exact zero; target absent,0.0,0.0,
+car_horn,primed,mathematically exact zero; target absent,0.0,0.0,

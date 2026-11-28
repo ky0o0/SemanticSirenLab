@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "rows": 36,
+  "sources": 9,
+  "all_state_controls_passed": false,
+  "controls": [
+    {
+      "source": "car_horn1",
+      "state_vs_official_same_history_max_abs_error": 0.04792147874832153,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.159365000028629
+    },
+    {
+      "source": "car_horn2",
+      "state_vs_official_same_history_max_abs_error": 0.02952951192855835,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.1643011000123806
+    },
+    {
+      "source": "esc_car_horn_f2_1",
+      "state_vs_official_same_history_max_abs_error": 0.024816244840621948,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.161272600002121
+    },
+    {
+      "source": "esc_car_horn_f2_2",
+      "state_vs_official_same_history_max_abs_error": 0.05032073333859444,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.272519399994053
+    },
+    {
+      "source": "esc_car_horn_f5_1",
+      "state_vs_official_same_history_max_abs_error": 0.1575041115283966,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.2658833999885246
+    },
+    {
+      "source": "esc_car_horn_f5_2",
+      "state_vs_official_same_history_max_abs_error": 8.67210328578949e-05,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": true,
+      "prefix_plus_event_compute_seconds": 2.215014399960637
+    },
+    {
+      "source": "horn_short_534926",
+      "state_vs_official_same_history_max_abs_error": 0.1553335189819336,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 1.0271600999985822
+    },
+    {
+      "source": "japan_kyoto",
+      "state_vs_official_same_history_max_abs_error": 0.00046613067388534546,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.1434109999681823
+    },
+    {
+      "source": "japan_kyoto2",
+      "state_vs_official_same_history_max_abs_error": 0.0006665885448455811,
+      "reset_vs_cold_max_abs_error": 0.0,
+      "control_passed": false,
+      "prefix_plus_event_compute_seconds": 2.134033599984832
+    }
+  ],
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/priming_audit.py": "3862e4f9ca3ce3eb6a0c01c06c57bb14dc3ee3a86eb5cc8c17cb4ffafed29b00",
+    "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b"
+  },
+  "source_unchanged": true,
+  "elapsed_seconds": 65.375,
+  "default_profile_changed": false,
+  "weights_or_network_changed": false,
+  "physical_audio_opened": false,
+  "human_listening_performed": false,
+  "scope": "Model state initialization hypothesis, not verified traffic detection or listening quality"
+}

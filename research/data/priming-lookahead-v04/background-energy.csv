@@ -1,0 +1,9 @@
+﻿source,target,mode,scope,input_rms,output_rms,output_input_rms_db,output_peak,semantic_false_positive_rate,human_target_audibility_verified
+gaussian_control,siren,cold,generated non-vehicle waveform; no target source inserted; not a field negative,0.05007473503159603,0.0015513430639934407,-30.17821623215069,0.014219045639038086,,False
+gaussian_control,siren,lookahead_aware_primed,generated non-vehicle waveform; no target source inserted; not a field negative,0.05007473503159603,0.0019139350280399548,-28.353829382699402,0.014219045639038086,,False
+gaussian_control,car_horn,cold,generated non-vehicle waveform; no target source inserted; not a field negative,0.05007473503159603,0.0014554292598825181,-30.73255116421809,0.013100697658956051,,False
+gaussian_control,car_horn,lookahead_aware_primed,generated non-vehicle waveform; no target source inserted; not a field negative,0.05007473503159603,0.005007055116325164,-20.00072575794831,0.0996832326054573,,False
+rain_catalogue,siren,cold,source catalogue rain; absence of distant siren/horn not independently human verified,0.08978042642502725,0.004114158335118667,-26.77801324255803,0.050498709082603455,,False
+rain_catalogue,siren,lookahead_aware_primed,source catalogue rain; absence of distant siren/horn not independently human verified,0.08978042642502725,0.010315878966887895,-18.79350851531138,0.15471217036247253,,False
+rain_catalogue,car_horn,cold,source catalogue rain; absence of distant siren/horn not independently human verified,0.08978042642502725,0.001204399266088378,-37.448223632300355,0.013570762239396572,,False
+rain_catalogue,car_horn,lookahead_aware_primed,source catalogue rain; absence of distant siren/horn not independently human verified,0.08978042642502725,0.004061727323383175,-26.889417986618383,0.07293189316987991,,False

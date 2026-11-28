@@ -21,3 +21,24 @@
 - 四页真实中文深色窗口截图research/screenshots-v04，逐张核隐私；Test仅导入真实波形、Live空闲、Results历史，README明确。界面日志与文件标签已隐藏用户路径，原始记录保留。后续刷新最新矩阵标签/其他语言/提取后截图。
 - 中文Python/Java入门与代码讲解、架构Mermaid、Windows有线/蓝牙与音乐共存官方资料、日文研究稿已写；均不声称真实声卡/耳机/听审通过。
 - 本轮尚未发布v0.4原生包，旧v0.3包不是新范围。待默认档/回归、研究导出、普通commit/既有私有快照push后生成v0.4阶段包。每小时自动任务ACTIVE，12月2日13:11截止；不能保证电脑休眠/离线/额度不足时执行。
+
+## 13:59 JST续记（本轮仍持有租约）
+
+- 阶段A已普通commit并私有同步：本地ff6f50660eb97cd207d2a3f4c44af0bdcf344899，远端865b0352f798a53d83453db5e30b079607c7e7d1；新范围、首次质量数据、四页截图和学习资料可远程查看。原历史保留、无强推。
+- 48项Python已通过，research/verification/v04-unit48为真实补充日志。12配置完成，pipeline-extra-v04首轮相对路径在模型启动前失败，保留；修复后的pipeline-extra-v04-r1完成6配置。thread-quality-v04的21组1/2线程输出最大差0，默认CPU档未盲改。
+- context-audit-v04的72条件完成。发现人工静音历史对部分短喇叭影响很大。priming-audit-v04的36行/9源reset控制逐样本回冷启动，但全零预填充与完整前置静音有8/9容差失败；priming-lookahead-v04补上最后历史窗口32帧实际前看后9/9通过（max2.146e-6）。两套失败/成功和源码都保留，原checkpoint/网络不变。
+- 高斯/雨声背景输出能量也可能上升约8–11dB，不叫语义误报率，雨声目标缺席未经听审。数字零输出仍零不能证明现场无误报。详见原始CSV/controls和即将生成STATE_PERFORMANCE报告。
+- 新增默认OFF的Test/Experiment文件人工静音历史选项；不用于Live，不是实际前史；计算成本与实际帧数单列且计入文件RTF。后台启动历史和最后32帧前看使用未改的官方predict。当前scripts/verify.py正在做52项+真实UI文件选择/Java冻结回归，日志work/v04-history-verify.log；结束前不要改源码。
+- 后续等此回归：生成state/performance图表，检查文件历史默认不变；构建v0.4原生包（portable.ps1已参数化版本默认0.4.0）；阶段B commit/push、源/数据/原生包及SHA核验。
+- 然后可启动scripts/long_extraction_v04.py新1/5/15/30分钟+2分钟CPU受控负载，共3180秒音频、4500秒总上限；--plan-only已实跑。用绝对脚本路径启动隐藏后台，先有本轮租约。只文件/静音，冻结JAR/6源/模型/输入SHA、2GiB自身RSS/1GiB可用内存守卫，停止只限自己子树。长测运行期间下一小时应因项目进程跳过修改；完成后再研究新的SNR/跨类别/多目标人工历史选择性，不能并发影响计时。
+- 试听包/人工标签继续本机private-policy，未播放、未听审。截图原始编码JPEG已纠正扩展名.jpg，像素不变；13:24阶段截图尚未包含稍后新增历史选项，README已标注，后续更新新界面截图。
+
+## 14:00 JST阶段B完成验证
+
+52项冻结完整回归research/verification/20261128-135728 passed/source_unchanged/class61；原始model.py/39.pt未变。文件人工历史默认OFF、Live不使用；21线程对照最大差0，18配置完成，默认档保留。scripts/report_state_performance_v04.py已生成真实表/图与STATE_PERFORMANCE报告。下一步完成阶段B构件与同步，再启动extraction-long-v04（若已存在必须先读status/进程，不得重复）。长测期间不要并发AI/改冻结源。
+
+## 17:42 JST本人“继续”后恢复
+
+旧租约已过期，实际无相关进程、无长测目录、无新增执行日志；重新取得manual-v04-delivery-20261128-1743租约。没有把14:04到17:42当成已完成的无人值守实验，也不编造小时触发。52项已验证运行源码逐文件SHA仍一致，不重跑有效实验。
+
+v0.4原生构件实际官方模型测试及窗口启动/正常关闭已通过，内置java.exe存在；追加2项打包隐私测试真实通过。新增独立数据包方法/来源清单与15份明确公开provenance JSON；9份冷启动源、6份状态控制源和57份当前运行源按原始字节保存于research/source-snapshots/v04-*（.gitattributes禁止归一化）。阶段包正在做最终ZIP/CRC/隐私/源码与字节码核验，后续只在核验通过后启动新长测。

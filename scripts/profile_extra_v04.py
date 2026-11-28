@@ -34,4 +34,4 @@ def run(prior,out,seconds):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--previous',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--seconds',type=int,default=30);a=p.parse_args()
     if not 10<=a.seconds<=120:raise ValueError('Duration must be 10..120 seconds')
-    run(a.previous,a.output,a.seconds)
+    run(a.previous.resolve(),a.output.resolve(),a.seconds)

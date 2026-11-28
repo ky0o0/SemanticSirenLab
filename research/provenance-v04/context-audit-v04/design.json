@@ -1,0 +1,47 @@
+{
+  "sources": [
+    [
+      "japan_kyoto",
+      "siren"
+    ],
+    [
+      "japan_kyoto2",
+      "siren"
+    ],
+    [
+      "car_horn1",
+      "car_horn"
+    ],
+    [
+      "esc_car_horn_f2_2",
+      "car_horn"
+    ],
+    [
+      "horn_short_534926",
+      "car_horn"
+    ],
+    [
+      "procedural_car_horn",
+      "car_horn"
+    ]
+  ],
+  "prefix_seconds": [
+    0,
+    0.25,
+    1,
+    2
+  ],
+  "input_gain": [
+    0.25,
+    1,
+    2
+  ],
+  "post_silence_seconds": 1,
+  "event_interval": "fixed entire source reference, evaluated separately from padding",
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/context_audit.py": "f08bbbb6a6e641cb9a8695254c79083cbadd6790592b09ae88da316d01b5683f",
+    "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b"
+  },
+  "physical_audio_opened": false
+}

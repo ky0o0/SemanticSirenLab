@@ -20,6 +20,8 @@ def validate(config):
     if config.get('schema_version')!=1 or config.get('mode','file')!='file':raise ValueError('Expected schema_version 1, file mode')
     if config.get('profile','balanced') not in PROFILES:raise ValueError('Unknown runtime profile')
     if config.get('strategy','joint') not in ('joint','independent'):raise ValueError('Unknown extraction strategy')
+    history=config.get('startup_history_seconds',0)
+    if isinstance(history,bool) or history not in (0,2):raise ValueError('Experimental file startup history must be 0 or 2 seconds')
     targets=config.get('targets',['siren'])
     if not isinstance(targets,list) or any(t not in ('siren','car_horn') for t in targets) or len(set(targets))!=len(targets):raise ValueError('Only official siren/car_horn extraction targets are available')
     if not targets:raise ValueError('Select Siren or Car Horn')
@@ -71,7 +73,7 @@ def run(config,out):
     def save_status():
         temp=out/'suite-status.partial';temp.write_text(json.dumps(status,indent=2),encoding='utf-8');temp.replace(out/'suite-status.json')
     save_status();started=time.monotonic()
-    source_hashes={name:sha(ROOT/'backend'/name) for name in ('model.py','experiment.py','experiment_config.py','preprocessing.py')}
+    source_hashes={name:sha(ROOT/'backend'/name) for name in ('model.py','experiment.py','experiment_config.py','startup_history.py','preprocessing.py')}
     official=json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf-8-sig'))
     try:
         if targets:model=ExtractionBank(targets,config.get('strategy','joint'),threads,frames);model.step(np.zeros((frames+64,2),np.float32))
@@ -86,7 +88,7 @@ def run(config,out):
                          input_samples_sha256=hashlib.sha256(audio.tobytes()).hexdigest(),random_seed=config.get('seed',20261128),public_export_allowed=publish,
                          reference_scope='whole original recording component, not clean isolated target',clean_reference_available=False,acoustic_e2e_ms=None)
             output=None
-            if model:output,stats=process_audio(model,audio,folder,details=details)
+            if model:output,stats=process_audio(model,audio,folder,details=details,startup_history_seconds=config.get('startup_history_seconds',0))
             if output is not None and background is not None:
                 valid=rms(output)>1e-10 and rms(original)>1e-10;before=sisdr(audio,original);after=sisdr(output,original) if valid else None
                 stats.update(component_reference_si_sdr_input_db=before,component_reference_si_sdr_output_db=after,component_reference_si_sdr_improvement_db=after-before if after is not None else None,

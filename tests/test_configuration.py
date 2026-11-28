@@ -7,6 +7,9 @@ class ConfigurationTest(unittest.TestCase):
     def base(self):return dict(schema_version=1,input_file='public.wav',targets=['siren'])
     def test_valid_profiles_and_retired_module(self):
         for profile in PROFILES:validate(self.base()|dict(profile=profile))
+        validate(self.base()|dict(startup_history_seconds=2))
+        for history in (True,1,-2,float('nan')):
+            with self.assertRaises(ValueError):validate(self.base()|dict(startup_history_seconds=history))
         with self.assertRaises(ValueError):validate(self.base()|dict(targets=[],bell=True))
         with self.assertRaises(ValueError):validate(self.base()|dict(bell=True))
         self.assertEqual(PROFILES['balanced'],(2,832))

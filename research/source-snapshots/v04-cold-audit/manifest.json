@@ -1,0 +1,15 @@
+{
+  "source_sha256": {
+    "java/src/lab/AudioEngine.java": "e1ae9f4ece48081dd7fcb1d733128aac3ff0108f2042b1868f161ba080bb06b8",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3",
+    "java/src/lab/PipelineBenchmark.java": "766c03ca43296027928dee9d2f99076e6886b53554af1e00593b821ec1ece014",
+    "backend/experiment.py": "33b14b22d764afd1df80bbe7531b89ecd5f0ee05a1f68968750cf56ea300d7da",
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/quality_audit.py": "007ccef5ac56049ca73b23eaf20a5ebf9b33a1ae40a1dc5dedacd6bd17e5eb79",
+    "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b",
+    "backend/validate.py": "660714208a528322a6a6d3a411cd4e3cdc4deed9622b02935a97468393dce1bd",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e"
+  },
+  "scope": "Exact original measured source bytes; no model weights, audio or credentials",
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21"
+}

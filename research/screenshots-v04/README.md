@@ -2,9 +2,11 @@
 
 2026-11-28，使用本机构建的Swing App及Windows窗口捕获。四张均逐张检查，只截App边界，不含桌面/账号/凭据/绝对用户路径；未合成数据或修改截图像素。上传到现有私有仓库由本人明确授权。
 
-- [Live](live-idle-zh-dark.png)：实际空闲页面，无可用麦克风，明确“尚无实际数据”，没有伪造实时波形。
-- [Test](test-imported-zh-dark.png)：导入许可ESC-50警笛后的真实原始波形，尚未点击此次提取，未播放。
-- [Experiment](experiment-configuration-zh-dark.png)：实际可编辑配置，选择既有日本救护车音源，未启动截图中的任务。
-- [Results](results-history-zh-dark.png)：实际读取1008份历史结果，包含明确保留的v0.3铃研究；这些不是新v0.4实验。
+- [Live](live-idle-zh-dark.jpg)：实际空闲页面，无可用麦克风，明确“尚无实际数据”，没有伪造实时波形。
+- [Test](test-imported-zh-dark.jpg)：导入许可ESC-50警笛后的真实原始波形，尚未点击此次提取，未播放。
+- [Experiment](experiment-configuration-zh-dark.jpg)：实际可编辑配置，选择既有日本救护车音源，未启动截图中的任务。
+- [Results](results-history-zh-dark.jpg)：实际读取1008份历史结果，包含明确保留的v0.3铃研究；这些不是新v0.4实验。
 
 当前截图为中文深色。三语/深浅/尺寸通过自动布局检查；其他语言实机截图、实时文件模拟和提取后视图列入后续队列。真实麦克风/声卡输出未验证。日志显示已把用户目录替换为`<PROJECT>`，原始本地实验记录不变。
+
+捕获原始编码为JPEG，已按实际格式使用.jpg扩展名；未改变像素。这是13:24阶段界面，后续新增的默认关闭人工历史选项尚未出现在这组截图。

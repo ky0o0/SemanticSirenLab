@@ -9,6 +9,7 @@ from scipy.signal import welch,resample_poly
 from math import gcd
 from model import ROOT,RATE,Extractor,ExtractionBank,target_names
 from validate import read_audio
+from startup_history import apply_history
 
 def distribution(values,budget):
     v=np.asarray(values,dtype=float)
@@ -21,7 +22,7 @@ def canonical(x,mode='original'):
     if mode=='left':return np.repeat(x[:,:1],2,axis=1)
     return x
 
-def process_audio(model,audio,directory,save_audio=True,details=None):
+def process_audio(model,audio,directory,save_audio=True,details=None,startup_history_seconds=0):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     if audio.shape[1]!=2 or not len(audio):raise ValueError('Expected nonempty stereo canonical input')
     block=model.block_frames;count=(len(audio)+block-1)//block
@@ -30,6 +31,7 @@ def process_audio(model,audio,directory,save_audio=True,details=None):
     stems={name:np.empty_like(audio) for name in getattr(model,'targets',())} if getattr(model,'strategy','joint')=='independent' else {}
     proc.cpu_percent();last_cpu=time.perf_counter();cpu_value=0;rss_first=proc.memory_info().rss;rss_peak=rss_first
     origin=time.perf_counter();cpu_origin=time.process_time()
+    startup=apply_history(model,audio,startup_history_seconds)
     with (directory/'blocks.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.writer(f);writer.writerow(['block','input_start_frame','model_ms','budget_ms','cpu_one_core_pct','rss_bytes'])
         for i in range(count):
@@ -48,6 +50,8 @@ def process_audio(model,audio,directory,save_audio=True,details=None):
                input_peak=float(np.max(np.abs(audio))),output_peak=float(np.max(np.abs(output))),output_samples_sha256=hashlib.sha256(output.tobytes()).hexdigest(),
                targets=list(getattr(model,'targets',())),extraction_strategy=getattr(model,'strategy','single'),has_extraction_output=True,
                independent_stem_files={name:name+'.wav' for name in stems} if save_audio else {},acoustic_e2e_ms=None,**distribution(times,block/RATE*1000))
+    stats.update(startup)
+    stats['compute_rtf_includes_artificial_history']=bool(startup['startup_history_frames'])
     if details:stats.update(details)
     (directory/'summary.json').write_text(json.dumps(stats,indent=2,ensure_ascii=False),encoding='utf-8')
     return output,stats
@@ -67,6 +71,7 @@ def analysis(audio,output=None):
 def main():
     p=argparse.ArgumentParser();p.add_argument('input',type=Path);p.add_argument('--threads',type=int,default=2);p.add_argument('--block',type=int,default=832);p.add_argument('--mode',choices=['original','mono','left'],default='original');p.add_argument('--output',type=Path)
     p.add_argument('--targets',default='siren');p.add_argument('--strategy',choices=['joint','independent'],default='joint')
+    p.add_argument('--startup-history-seconds',type=float,choices=[0,2],default=0,help='Opt-in file experiment; artificial silence history may increase background leakage')
     p.add_argument('--start',type=float,default=0);p.add_argument('--end',type=float);p.add_argument('--source-rate',type=int,choices=[16000,22050,44100,48000,96000])
     args=p.parse_args();out=args.output
     # Path拼接使用显式字符串，兼容中文路径。
@@ -85,7 +90,7 @@ def main():
     if args.targets:
         print('Loaded real audio; loading official extraction model',flush=True)
         model=ExtractionBank(args.targets,args.strategy,threads=args.threads,block_frames=args.block);model.step(np.zeros((args.block+64,2),np.float32))
-        output,stats=process_audio(model,audio,out,details=metadata)
+        output,stats=process_audio(model,audio,out,details=metadata,startup_history_seconds=args.startup_history_seconds)
     else:raise ValueError('Select Siren or Car Horn')
     (out/'summary.json').write_text(json.dumps(stats,indent=2,ensure_ascii=False),encoding='utf-8')
     data=analysis(audio,output)

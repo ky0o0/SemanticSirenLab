@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "all_passed": true,
+  "cases": 9,
+  "max_java_adapter_error": 0.0,
+  "max_java_official_error": 3.5995617508888245e-07,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3",
+    "java/src/lab/AudioEngine.java": "e1ae9f4ece48081dd7fcb1d733128aac3ff0108f2042b1868f161ba080bb06b8",
+    "java/src/lab/FileParity.java": "3c4e39b9a47e496a2d462b59c6a061d5bfcfffa1108ab031c5068c2f432fd63e",
+    "build/SemanticSirenLab.jar": "279b74adda9f1ac6f608a82c8435f8852be6a9b42e241de1a1eca5e180d275cb"
+  },
+  "source_unchanged": true,
+  "physical_audio_opened": false
+}

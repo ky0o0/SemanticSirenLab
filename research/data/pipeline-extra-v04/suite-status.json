@@ -1,0 +1,16 @@
+{
+  "complete": false,
+  "completed": [],
+  "failures": [],
+  "source_sha256": {
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+    "java/src/lab/PipelineBenchmark.java": "766c03ca43296027928dee9d2f99076e6886b53554af1e00593b821ec1ece014",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3"
+  },
+  "jar_sha256": "52b54e1d75a0578c9d4a848ab2a4fe8691a5f1e70f4bdb21a310cab458795e8b",
+  "input_sha256": "df809238c48f8b41c9932ab9a33d484f299cfd173abe2bf53f2b7557e5c93617",
+  "seconds_per_case": 30,
+  "physical_audio_opened": false
+}

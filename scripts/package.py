@@ -25,6 +25,14 @@ def main():
         files=[f for sub in ('research/data','research/tables','research/figures','research/verification','research/tail-analysis')
                for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.png','.svg')]
         files += [ROOT/name for name in ('RESULTS.md','BENCHMARK.md','DATASET.md','RESEARCH.md','AUDIT.md') if (ROOT/name).exists()]
+        # Keep the standalone data archive scientifically interpretable: methods,
+        # model/source provenance and known-license manifests accompany raw numbers.
+        files += [ROOT/name for name in (
+            'docs/QUALITY_METHOD_V04.md','docs/QUALITY_RESULTS_V04.md','docs/STATE_PERFORMANCE_V04.md',
+            'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
+            'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json') if (ROOT/name).exists()]
+        files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())

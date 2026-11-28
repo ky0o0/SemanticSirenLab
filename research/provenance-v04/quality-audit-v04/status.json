@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "completed_sources": [
+    "japan_kyoto",
+    "esc_siren",
+    "japan_kyoto2",
+    "car_horn1",
+    "car_horn2",
+    "esc_car_horn_f2_1",
+    "esc_car_horn_f2_2",
+    "esc_car_horn_f5_1",
+    "esc_car_horn_f5_2",
+    "horn_short_534926",
+    "siren_yelp_156868",
+    "procedural_siren",
+    "procedural_car_horn"
+  ],
+  "rows": 156,
+  "started_utc": "2026-11-28T04:19:21.620149+00:00",
+  "source_sha256": {
+    "backend/quality_audit.py": "007ccef5ac56049ca73b23eaf20a5ebf9b33a1ae40a1dc5dedacd6bd17e5eb79",
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b",
+    "backend/validate.py": "660714208a528322a6a6d3a411cd4e3cdc4deed9622b02935a97468393dce1bd"
+  },
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "all_official_adapter_parity_passed": false,
+  "finished_utc": "2026-11-28T04:25:24.393873+00:00",
+  "elapsed_seconds": 362.90600000001723,
+  "source_unchanged": true,
+  "physical_audio_opened": false,
+  "human_listening_performed": false
+}

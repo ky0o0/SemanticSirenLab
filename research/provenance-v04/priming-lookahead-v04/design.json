@@ -1,0 +1,10 @@
+{
+  "prefix_frames": 88192,
+  "change": "Last prefix window includes the actual first 32 future event samples; no weight/network changes",
+  "primary_original_zero_primer_failures_preserved": true,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/priming_audit.py": "3862e4f9ca3ce3eb6a0c01c06c57bb14dc3ee3a86eb5cc8c17cb4ffafed29b00",
+    "backend/priming_lookahead_v04.py": "f3ba80c1db0cbf9221efc8225a682b6d8876921c1d687e38456e446c74e547aa"
+  }
+}

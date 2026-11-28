@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "file",
+  "input_file": "samples/esc50-rain.wav",
+  "targets": [
+    "siren",
+    "car_horn"
+  ],
+  "strategy": "independent",
+  "profile": "balanced",
+  "start_seconds": 0,
+  "end_seconds": 1.25,
+  "seed": 67
+}
