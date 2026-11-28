@@ -5,6 +5,9 @@ import numpy as np,soundfile as sf
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     source=ROOT/'samples/esc50-siren.wav'
+    manifest=json.loads((ROOT/'samples/dataset/manifest.json').read_text(encoding='utf-8'))
+    known=next(c for c in manifest['clips'] if c['id']=='esc_siren')
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=known['sha256']:raise ValueError('Registered source changed; refusing to assign its license')
     x,rate=sf.read(source,dtype='float32',always_2d=True)
     if rate!=44100:raise ValueError('Expected known 44.1kHz licensed fixture')
     if x.shape[1]==1:x=np.repeat(x,2,axis=1)

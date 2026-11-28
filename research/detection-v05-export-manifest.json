@@ -1,0 +1,61 @@
+{
+  "scope": "New detection numeric results only; 5 known source recordings, no user imports/audio/model",
+  "files": [
+    {
+      "file": "research/data/detection-stability-300s-1795859278945/summary.json",
+      "sha256": "d0734cf999a6f4d60185ab59653c44ae2f812593cbab67bdf0e61004cf3d3ef5"
+    },
+    {
+      "file": "research/data/detection-stability-300s-1795859278945/windows.csv",
+      "sha256": "d1bf1b6a2116609dd3afedd0c4f242eef40fef194fc4ebbda2b6469bfcd61887"
+    },
+    {
+      "file": "research/data/detection-stability-60s-1795859161062/summary.json",
+      "sha256": "0aca8ff9d42cb449231b18f96e427a02987f8b3ae5b4a1c31370cf66c4e6aac9"
+    },
+    {
+      "file": "research/data/detection-stability-60s-1795859161062/windows.csv",
+      "sha256": "6018ff9b5f797b249388d90377c507af5eac9e55591ab3af10a7a9f029fb3a63"
+    },
+    {
+      "file": "research/data/detection-v05-snr/cases.csv",
+      "sha256": "625fca0c44581c910663959d5b46eacd6c3327ee0d67b5f43bad121d47e08ad3"
+    },
+    {
+      "file": "research/data/detection-v05-snr/sources.json",
+      "sha256": "9d25336ef932ab88f3ae9fdbac9247eb0cdf3c38f727384aa93297ab01ceb41b"
+    },
+    {
+      "file": "research/data/detection-v05-snr/summary.json",
+      "sha256": "a4d10b6b88f7a32ce18cc407aa096ad4f413613f2dc9ef5c323547382b1e96aa"
+    },
+    {
+      "file": "research/data/detection-v05-snr/windows.csv",
+      "sha256": "2c817c9dd7be75c41e6ca0e0fa9e1dd8d079c450d3b1eb62a045b086225ae92f"
+    },
+    {
+      "file": "research/detection-v05-self-test.json",
+      "sha256": "b4b1731b016d8380a4a1df5c2866c59cabf93b08c754b3014b831863205acf6b"
+    },
+    {
+      "file": "research/detection-v05-session-test.json",
+      "sha256": "514d9ffc6af8a942de66508574ed8185b765313262866cab970fd1711fc3fec3"
+    },
+    {
+      "file": "research/figures/detection-v05-model-latency.png",
+      "sha256": "653e8a0149a58ac53a582a0feb79311dc769ed4aa2bc2a6f522747bf5f502ae6"
+    },
+    {
+      "file": "research/figures/detection-v05-session-restore.png",
+      "sha256": "e3f1e81bf6e7206756845851f408a02c098dcdbb4f0df17ed9fb6cae519cf6db"
+    },
+    {
+      "file": "research/figures/detection-v05-snr.png",
+      "sha256": "9b1326110247d1078743abf2fb462233dfe7667a8679c96039d46097cac72fc4"
+    },
+    {
+      "file": "research/verification/detection-v05-stage1/results.json",
+      "sha256": "7da86f42e81294bed22bfb5f8ec9e7d7ab7c43a4aa84159bfddd5bcebba94cb9"
+    }
+  ]
+}
