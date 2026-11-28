@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "kind": "paced repeated-recording artificial stream; not independent recordings",
+  "input_sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+  "duration_seconds": 300,
+  "input_frames": 13230000,
+  "model_load_warmup_seconds": 16.7082095,
+  "context_seconds": 0.9750113378684807,
+  "hop_seconds": 0.48,
+  "offered": 623,
+  "completed": 623,
+  "skipped": 0,
+  "observed_result_rows": 623,
+  "model_ms": {
+    "p99": 11.430041986750437,
+    "mean": 8.739402568970103,
+    "max": 14.319100009743124,
+    "p95": 9.581459983019158,
+    "p50": 8.616600011009723
+  },
+  "software_window_ms": {
+    "p99": 13.690097999999997,
+    "mean": 10.77038073836276,
+    "max": 17.9393,
+    "p95": 11.69254,
+    "p50": 10.6321
+  },
+  "model_over_budget": 0,
+  "model_rtf": 0.018148826001561248,
+  "software_window_rtf": 0.022366490666666666,
+  "cpu_mean_one_core_pct": 2.1545746388443017,
+  "cpu_peak_one_core_pct": 6.7,
+  "rss_first": 4.33750016E8,
+  "rss_last": 4.33901568E8,
+  "rss_peak": 4.33901568E8,
+  "maximum_input_schedule_lag_ms": 0.0,
+  "physical_output_opened": false,
+  "microphone_opened": false,
+  "acoustic_latency": "not measured"
+}

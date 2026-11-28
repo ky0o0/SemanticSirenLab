@@ -1,0 +1,22 @@
+{
+  "kind": "artificial timing fixture; NOT independent real recording",
+  "file": "samples/detection-v05/artificial-siren-then-silence.wav",
+  "source": "samples/esc50-siren.wav",
+  "source_sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+  "license": "ESC-50 CC BY-NC 3.0; source CC0",
+  "source_url": "https://github.com/karolpiczak/ESC-50",
+  "source_group": "freesound:150409",
+  "source_segments_seconds": [
+    [
+      3,
+      8
+    ],
+    [
+      8,
+      13
+    ]
+  ],
+  "duration_seconds": 24,
+  "semantic_event_boundaries_verified": false,
+  "physical_audio_played": false
+}

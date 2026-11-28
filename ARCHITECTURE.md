@@ -1,3 +1,7 @@
+# v0.5检测数据流优先
+
+文件/本人麦克风 → DetectionEngine → WarningBackend二进制管道 → 官方YAMNet CPU → 警笛/喇叭分数 → WarningState → 独立提示及WarningAudio音乐包络 / SessionVolume选中Windows会话。默认禁止输出；提示期间麦克风屏蔽并重建上下文。详见docs/DETECTION_CODE_GUIDE_ZH.md。以下旧提取架构保留，当前不继续优化。
+
 > v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[docs/ARCHITECTURE_V04.md](docs/ARCHITECTURE_V04.md)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
 
 # 软件架构与数据流

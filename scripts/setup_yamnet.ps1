@@ -3,6 +3,15 @@ $root=Split-Path $PSScriptRoot -Parent
 $base=Join-Path $root '.runtime\python310\tools\python.exe'
 $python=Join-Path $root '.venv-yamnet\Scripts\python.exe'
 if(!(Test-Path -LiteralPath $base)){throw 'Run Setup.cmd first'}
+if(Test-Path -LiteralPath $python){
+    $expectedBase=Split-Path $base -Parent
+    $actualBase=(& $python -c 'import sys; print(sys.base_prefix)' | Out-String).Trim()
+    if($LASTEXITCODE -ne 0 -or $actualBase -ne $expectedBase){
+        $auxRoot=[IO.Path]::GetFullPath((Join-Path $root '.venv-yamnet'))
+        if(!$auxRoot.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase) -or (((Get-Item -LiteralPath $auxRoot).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)){throw 'Unexpected auxiliary environment location'}
+        Move-Item -LiteralPath $auxRoot -Destination ($auxRoot+'-old-'+(Get-Date -Format 'yyyyMMddHHmmss'))
+    }
+}
 if(!(Test-Path -LiteralPath $python)){
     & $base -X utf8 -m venv (Join-Path $root '.venv-yamnet')
     if($LASTEXITCODE -ne 0){throw 'Auxiliary venv creation failed'}
@@ -44,4 +53,4 @@ if($LASTEXITCODE -ne 0){throw 'Auxiliary stale-metadata quarantine failed'}
 if($LASTEXITCODE -ne 0){throw 'Pinned optional versions do not match after installation'}
 & $python -X utf8 -m pip check
 if($LASTEXITCODE -ne 0){throw 'Optional dependency consistency failed'}
-Write-Host 'YAMNet optional CPU module ready. It classifies sounds; it does not separate bicycle bells.'
+Write-Host 'Official YAMNet CPU detector ready (Siren / Car Horn). This is classification, not sound extraction.'

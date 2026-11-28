@@ -1,0 +1,27 @@
+{
+  "protocol": "AS01",
+  "microphone_opened": false,
+  "playback_opened": false,
+  "system_master_volume_api_used": false,
+  "spotify_browser_playback_verified": false,
+  "sessions_enumerated": 1,
+  "restore_samples_relative_to_baseline": [
+    0.6015061,
+    0.692312956,
+    0.800154,
+    0.922276437,
+    1.0,
+    1.0
+  ],
+  "idle_watchdog_seconds": 15.0,
+  "passed": true,
+  "checks": [
+    "inactive 50% probe restores original",
+    "baseline-relative 50% duck",
+    "repeated duck never multiplies twice",
+    "actual smooth monotonic restore",
+    "lost heartbeat restores volume while stdin remains open",
+    "graceful helper exit",
+    "idle watchdog exits without input"
+  ]
+}

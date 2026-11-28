@@ -1,3 +1,7 @@
+# v0.5检测数据声明
+
+未下载新录音。使用原许可manifest的日本京都救护车、ESC警笛/汽车喇叭、雨/人群共5个来源。36种人工混合和5个源条件不是41个独立录音。GUI测试文件是ESC录音重复两次加静音，明确标人工时间序列；samples/detection-v05/manifest.json保存来源许可与SHA256。没有人工事件标签，不伪造率指标。方法见docs/DETECTION_EVALUATION_V05.md。音频不上传Git/源码包。
+
 > v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[samples/quality-v04/manifest.json](samples/quality-v04/manifest.json)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
 
 # 研究数据集、来源与许可

@@ -1,3 +1,7 @@
+# 当前研究方向 v0.5
+
+本人最新要求优先YAMNet警笛/汽车喇叭检测与独立提示/音乐降音，暂停Semantic Hearing进一步提取优化，保留全部先行研究。新的问题是可靠事件标签、短喇叭与连续确认、噪声敏感性、延迟/误报权衡和会话恢复；不训练、不改官方模型。详见docs/DETECTION_EVALUATION_V05.md。以下旧提取研究不是本轮检测的创新声明。
+
 > v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[docs/QUALITY_METHOD_V04.md](docs/QUALITY_METHOD_V04.md)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
 
 # Semantic Hearing先行研究与本项目研究方向

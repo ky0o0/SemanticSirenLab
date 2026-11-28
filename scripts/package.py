@@ -11,7 +11,7 @@ def public_root_file(path):
     return path.suffix in {'.md','.cmd'}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'SemanticSirenLab-migration.zip');p.add_argument('--data',action='store_true');args=p.parse_args()
-    roots=['backend','java','scripts','tests','config','docs','research','samples','vendor/licenses','vendor/speechbrain']
+    roots=['backend','java','native','scripts','tests','config','docs','research','samples','vendor/licenses','vendor/speechbrain']
     files=[f for f in ROOT.iterdir() if f.is_file() and public_root_file(f)]
     files += [ROOT/'.gitignore',ROOT/'.gitattributes',ROOT/'vendor/manifest.json']
     files += list((ROOT/'vendor').glob('*manifest.json'))
@@ -29,10 +29,12 @@ def main():
         # model/source provenance and known-license manifests accompany raw numbers.
         files += [ROOT/name for name in (
             'docs/QUALITY_METHOD_V04.md','docs/QUALITY_RESULTS_V04.md','docs/STATE_PERFORMANCE_V04.md',
+            'docs/DETECTION_MODE_V05.md','docs/DETECTION_RESULTS_V05.md','docs/DETECTION_EVALUATION_V05.md','docs/DETECTION_SUMMARY_JA.md',
             'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
-            'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json') if (ROOT/name).exists()]
+            'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json','vendor/yamnet-manifest.json') if (ROOT/name).exists()]
         files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())

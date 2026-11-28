@@ -1,0 +1,52 @@
+{
+  "complete": false,
+  "started_epoch": 1795856083.531983,
+  "cases": [
+    "siren-1min",
+    "horn-5min",
+    "two-joint-15min",
+    "two-independent-30min",
+    "controlled-cpu-2min"
+  ],
+  "completed": [
+    {
+      "case": "siren-1min",
+      "completed_blocks": 3181,
+      "rtf": 0.4735182412324983,
+      "deadline_misses": 1,
+      "dropped_blocks": 0,
+      "queue_overflows": 0
+    },
+    {
+      "case": "horn-5min",
+      "completed_blocks": 15902,
+      "rtf": 0.49293051870289667,
+      "deadline_misses": 16,
+      "dropped_blocks": 0,
+      "queue_overflows": 0
+    }
+  ],
+  "failures": [],
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3",
+    "java/src/lab/PipelineBenchmark.java": "766c03ca43296027928dee9d2f99076e6886b53554af1e00593b821ec1ece014",
+    "java/src/lab/AudioEngine.java": "e1ae9f4ece48081dd7fcb1d733128aac3ff0108f2042b1868f161ba080bb06b8"
+  },
+  "jar_sha256": "8f4831e2f6b3f9efb78aa320f24691015fdeb8ba23e4d1d2fa7f9cd04500028f",
+  "input_sha256": "df809238c48f8b41c9932ab9a33d484f299cfd173abe2bf53f2b7557e5c93617",
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "physical_audio_opened": false,
+  "human_listening_performed": false,
+  "wall_bound_seconds": 4500,
+  "note": "Recorded-file loops, artificial mixed fixture; control load is CPU duty-cycle, not real music/audio compatibility",
+  "current": "two-joint-15min",
+  "current_started_epoch": 1795856455.0562,
+  "cancelled_by_user_priority_change": true,
+  "cancellation_utc": "2026-11-28T09:17:29.236356+00:00",
+  "cancellation_reason": "User changed priority to YAMNet Siren/Car Horn detection; completed and partial extraction data retained",
+  "partial_case": "two-joint-15min",
+  "remaining_cases_not_started": true
+}

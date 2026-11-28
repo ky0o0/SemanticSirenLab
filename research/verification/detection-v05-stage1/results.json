@@ -1,0 +1,20 @@
+{
+  "timestamp_jst": "2026-11-28T19:03:17+09:00",
+  "passed": true,
+  "python_tests": 58,
+  "python_test_seconds": 14.982,
+  "detector_checks": 22,
+  "official_windows_in_latest_detector_self_test": 10,
+  "ui_regression": "3 languages x 2 themes, guarded physical controls, actual auxiliary file import, close PASS",
+  "actual_gui_interaction": "Separately performed and privacy-reviewed screenshots in research/screenshots-v05",
+  "native_exe_devices": true,
+  "bundled_java_actual_model": true,
+  "bundled_java_assets_scope": "Used current project assets via explicit lab.root; no environment/model copied into native image",
+  "pinned_dependencies": 49,
+  "verified_model_assets": 8,
+  "powershell_scripts": 24,
+  "java_class_major": 61,
+  "physical_microphone_opened": false,
+  "physical_playback_opened": false,
+  "runtime_fingerprint_sha256": "a27b2ab75354913a2d28e3da6b9a6e6f8f541af2c4d440a473f3b37ef3cb68ac"
+}

@@ -1,0 +1,25 @@
+{
+  "cases": 41,
+  "independent_source_recordings": 5,
+  "artificial_mixture_conditions": 36,
+  "windows": 453,
+  "model_load_warmup_seconds": 15.285858100047335,
+  "model_ms": {
+    "mean": 8.111390066112106,
+    "p50": 8.044399961363524,
+    "p95": 8.86987999547273,
+    "p99": 9.43134000292048,
+    "max": 9.864999970886856
+  },
+  "model_deadline_exceeded_480ms": 0,
+  "rss_start": 441823232,
+  "rss_end": 449757184,
+  "threshold": 0.35,
+  "score_semantics": "raw sigmoid; not calibrated probabilities",
+  "accuracy_metrics": null,
+  "reason": "Source catalogue descriptions are not independently audited event labels. Counts above threshold are NOT detection rates or false-positive rates.",
+  "snr_scope": "whole target-source recording versus separate background recording, including any source-inherent background",
+  "latency_scope": "model/preprocessing only; unpaced CPU survey, not acoustic response or realtime pipeline",
+  "microphone_opened": false,
+  "physical_output_opened": false
+}

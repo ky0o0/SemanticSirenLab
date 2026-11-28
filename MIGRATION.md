@@ -1,3 +1,9 @@
+# v0.5检测模式迁移
+
+新机解压最新源码ZIP至可写ASCII路径，运行DetectionSetup.cmd、CheckDetection.cmd、TestDetection.cmd、StartDetection.cmd。仅获取项目内固定Python3.10、49项锁定YAMNet依赖、官方资产和需要的JDK；编译--release17。不需要PyTorch/39.pt即可使用新检测，旧功能另运行Setup.cmd。不要复制任何.venv/.venv-yamnet/.runtime，也不要上传私人导入缓存。
+
+原生App阶段包内FirstSetup.cmd改为检测环境准备，FirstExtractionSetup.cmd保留旧功能准备；旧ModelTest/Check仍针对提取，检测用DetectionTest。ThinkPad与新机从零下载尚未实机验证。更新优先解压新版本到新目录，不覆盖旧环境和研究数据；原生EXE不承诺热更新，源代码Update.cmd仅安全快进。以下旧提取迁移细节仍保留。
+
 # v0.4 ThinkPad X14迁移说明
 
 优先有线3.5mm耳机和电脑麦克风；无人值守迁移验证使用许可文件、静音，不打开设备。

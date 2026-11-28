@@ -823,5 +823,240 @@
     "性能按钮只测标准流式流程；请关闭人工历史，或查看本次文件实验计时。",
     "性能ボタンは標準ストリームのみ。人工履歴をOFFにするかファイル実験の時間を確認。",
     "Benchmark measures the standard stream. Disable artificial history or inspect this file experiment timing."
+  ],
+  "d.title": [
+    "AI 警告音检测 · YAMNet",
+    "AI警告音検出 · YAMNet",
+    "AI warning detection · YAMNet"
+  ],
+  "d.safety": [
+    "室内研究原型；默认静音；不能保障道路安全",
+    "室内研究用・初期設定は無音・道路の安全を保証しません",
+    "Indoor research prototype · silent by default · no road safety guarantee"
+  ],
+  "d.input": [
+    "检测输入（不自动播放）",
+    "検出入力（自動再生なし）",
+    "Detection input (never auto-played)"
+  ],
+  "d.no.file": [
+    "尚未导入文件",
+    "ファイル未選択",
+    "No input file imported"
+  ],
+  "d.no.music": [
+    "尚未选择音乐",
+    "音楽未選択",
+    "Choose music first"
+  ],
+  "d.idle": [
+    "准备就绪 · 声音输出关闭",
+    "待機中・音声出力OFF",
+    "Ready · output OFF"
+  ],
+  "d.start.file": [
+    "开始文件检测",
+    "ファイル検出開始",
+    "Start file detection"
+  ],
+  "d.start.mic": [
+    "开始麦克风检测",
+    "マイク検出開始",
+    "Start microphone detection"
+  ],
+  "d.siren.threshold": [
+    "警笛阈值",
+    "サイレン閾値",
+    "Siren threshold"
+  ],
+  "d.horn.threshold": [
+    "喇叭阈值",
+    "ホーン閾値",
+    "Car Horn threshold"
+  ],
+  "d.confirm": [
+    "连续确认窗口",
+    "連続確認窓数",
+    "Consecutive windows"
+  ],
+  "d.hold": [
+    "结束保持(s)",
+    "終了待機(s)",
+    "Release hold (s)"
+  ],
+  "d.cooldown": [
+    "提示冷却(s)",
+    "通知間隔(s)",
+    "Cue cooldown (s)"
+  ],
+  "d.ratio": [
+    "剩余音乐比例",
+    "音楽の残り音量",
+    "Remaining music ratio"
+  ],
+  "d.restore": [
+    "恢复时间(s)",
+    "復元時間(s)",
+    "Restore time (s)"
+  ],
+  "d.apply": [
+    "应用检测参数",
+    "検出設定を適用",
+    "Apply detection settings"
+  ],
+  "d.arm": [
+    "允许实际声音输出（每次手动开启）",
+    "実際の音声出力を許可（毎回手動）",
+    "Enable physical output (manual each time)"
+  ],
+  "d.external": [
+    "控制选中的外部应用会话（需允许输出）",
+    "選択した外部アプリ音量を制御（出力許可が必要）",
+    "Duck selected external app sessions (requires output enabled)"
+  ],
+  "d.choose.cue": [
+    "选择提示音 WAV ≤2s",
+    "通知音WAVを選択 ≤2s",
+    "Choose cue WAV ≤2s"
+  ],
+  "d.default.cue": [
+    "使用默认提示音",
+    "標準通知音に戻す",
+    "Use default cue"
+  ],
+  "d.test.cue": [
+    "测试提示事件",
+    "通知イベントをテスト",
+    "Test cue event"
+  ],
+  "d.cue.volume": [
+    "提示音音量（最大25%）",
+    "通知音量（最大25%）",
+    "Cue volume (max 25%)"
+  ],
+  "d.choose.music": [
+    "导入音乐",
+    "音楽を読み込む",
+    "Import music"
+  ],
+  "d.test.music": [
+    "生成合成测试音乐",
+    "合成テスト音楽を作成",
+    "Generate synthetic test music"
+  ],
+  "d.music.play": [
+    "开始音乐时钟/播放",
+    "音楽処理・再生開始",
+    "Start music clock / playback"
+  ],
+  "d.music.stop": [
+    "停止音乐",
+    "音楽を停止",
+    "Stop music"
+  ],
+  "d.builtin.player": [
+    "内置音乐播放器（未允许输出时静音处理）",
+    "内蔵音楽プレーヤー（出力未許可時は無音処理）",
+    "Built-in music player (silent processing until enabled)"
+  ],
+  "d.music.volume": [
+    "内置音乐音量（最大25%）",
+    "内蔵音楽音量（最大25%）",
+    "Built-in music volume (max 25%)"
+  ],
+  "d.sessions": [
+    "刷新应用音频会话",
+    "アプリ音声セッション更新",
+    "Refresh app audio sessions"
+  ],
+  "d.probe": [
+    "检查选中会话",
+    "選択セッションを検証",
+    "Probe selected session"
+  ],
+  "d.session.pending": [
+    "连接 Windows 会话接口…",
+    "Windowsセッション接続中…",
+    "Connecting Windows session API…"
+  ],
+  "d.session.fallback": [
+    "会话接口不可用；请使用内置播放器",
+    "セッション利用不可・内蔵プレーヤーを使用",
+    "Session API unavailable; use built-in player"
+  ],
+  "d.session.scope": [
+    "仅修改选中的应用会话；不改系统音量",
+    "選択アプリのみ・システム音量は変更しません",
+    "Selected app sessions only · system volume untouched"
+  ],
+  "d.select.session": [
+    "请先选择一个真实音频会话",
+    "実在するセッションを選択してください",
+    "Select an existing audio session"
+  ],
+  "d.note": [
+    "YAMNet 分数不是概率。提示期间麦克风检测暂停，结束后清空上下文并等待约975ms；存在检测盲区。外部应用须实际创建音频会话后刷新；Spotify/浏览器实播尚未验证。",
+    "スコアは確率ではありません。通知中はマイク検出を休止し、終了後約975msの文脈を再取得するため盲区があります。外部アプリの音声セッション作成後に更新。Spotify/ブラウザーの実再生は未検証。",
+    "Scores are not probabilities. Microphone detection pauses during the cue, then collects fresh ~975ms context: a detection blind interval exists. Refresh after an external app creates an audio session. Spotify/browser playback is not yet verified."
+  ],
+  "d.mic.confirm": [
+    "将打开所选实体麦克风，仅检测，不保存录音。请在室内低音量手动测试。继续？",
+    "選択マイクを開きます。録音保存なし。室内・小音量で手動テストしてください。続けますか？",
+    "Open the selected physical microphone for detection only, without saving recordings? Test indoors at low volume."
+  ],
+  "d.settings.applied": [
+    "检测参数已应用（不是经过校准的分类概率）",
+    "検出設定を適用（校正済み確率ではありません）",
+    "Settings applied (scores are not calibrated probabilities)"
+  ],
+  "d.arm.note": [
+    "默认关闭；无人值守不得开启。不会改变耳机ANC。",
+    "初期OFF・無人運転ではONにしない。ANCは変更しません。",
+    "Default OFF. Keep OFF unattended. Headphone ANC is unaffected."
+  ],
+  "d.ratio.note": [
+    "0.50表示相对于原始基线的50%；不会重复乘算",
+    "0.50は元の基準音量の50%・重複乗算なし",
+    "0.50 means 50% of original baseline; never multiplied repeatedly"
+  ],
+  "d.synthetic.music": [
+    "合成测试音乐（非真实录音）",
+    "合成テスト音楽（実録音ではありません）",
+    "Synthetic test music (not a real recording)"
+  ],
+  "d.stop.first": [
+    "请先停止当前检测",
+    "現在の検出を停止してください",
+    "Stop current detection first"
+  ],
+  "d.file.ready": [
+    "文件已准备；可开始检测",
+    "入力準備完了・検出開始可能",
+    "File ready · detection can start"
+  ],
+  "d.cue.request": [
+    "提示音请求（独立于音乐）",
+    "独立通知音を要求",
+    "Independent cue requested"
+  ],
+  "d.cue.silent": [
+    "提示事件已记录；静音，未打开输出设备",
+    "通知イベント記録・無音・出力デバイス未使用",
+    "Cue event recorded · silent · no output device opened"
+  ],
+  "d.stop": [
+    "停止检测",
+    "検出停止",
+    "Stop detection"
+  ],
+  "d.stopped": [
+    "检测已停止；平滑恢复音乐",
+    "検出停止・音楽を滑らかに復元",
+    "Detection stopped · restoring music smoothly"
+  ],
+  "d.panic": [
+    "停止本程序音频并恢复音乐",
+    "本アプリの音声停止・音楽音量を復元",
+    "Stop this app's audio and restore music"
   ]
 }

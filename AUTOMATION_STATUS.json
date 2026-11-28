@@ -9,5 +9,6 @@
   "next_run_note": "Managed by application scheduler; check actual automation, not inferred run history",
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
-  "scope": "Siren and Car Horn only; preserve historical YAMNet research"
+  "scope": "Official YAMNet Siren/Car Horn detection, independent cue and per-app music duck; extraction optimization paused",
+  "priority_version": 5
 }

@@ -28,6 +28,8 @@ public final class Main extends JFrame {
         if(args.length>0&&args[0].equals("--benchmark")){Benchmark.run(root,Double.parseDouble(args[1]),Integer.parseInt(args[2]),Integer.parseInt(args[3]),Path.of(args[4]),args.length>5?Path.of(args[5]):null);return;}
         if(args.length>0&&args[0].equals("--devices")){System.out.println("Java "+System.getProperty("java.version"));System.out.println("Inputs: "+AudioEngine.devices(true));System.out.println("Outputs: "+AudioEngine.devices(false));return;}
         if(args.length>0&&args[0].equals("--diagnostics")){Diagnostics.run(root);return;}
+        if(args.length>0&&args[0].equals("--detection-test")){DetectionSelfTest.run(root,args.length>1?Path.of(args[1]):null);return;}
+        if(args.length==3&&args[0].equals("--detection-stability")){DetectionStability.run(root,Path.of(args[1]),Integer.parseInt(args[2]));return;}
         if(args.length>0&&args[0].equals("--self-test")){SelfTest.run(root);return;}
         if(args.length==5&&args[0].equals("--file-parity")){FileParity.run(root,Path.of(args[1]),Path.of(args[2]),Integer.parseInt(args[3]),args[4]);return;}
         if(args.length>0&&args[0].equals("--lifecycle-test")){LifecycleTest.run(root);return;}
@@ -38,6 +40,7 @@ public final class Main extends JFrame {
         }
         if(args.length>0&&args[0].equals("--file-test")){SelfTest.fileTest(root,Path.of(args[1]));return;}
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());Font font=new Font("Microsoft YaHei UI",Font.PLAIN,12);for(Object key:UIManager.getDefaults().keySet().toArray())if(key.toString().endsWith(".font"))UIManager.put(key,font);
+        if(args.length==0||args[0].equals("--detect")){Ui.initialize(root);SwingUtilities.invokeLater(()->{try{new DetectionWindow(root).setVisible(true);}catch(Exception e){e.printStackTrace();JOptionPane.showMessageDialog(null,Ui.publicText(e.toString()));}});return;}
         if(args.length>0&&args[0].equals("--layout-test")){LayoutTest.run(root);return;}
         SwingUtilities.invokeLater(()->{Main app=new Main(root);app.setVisible(true);if(args.length>1&&args[0].equals("--open-test")){((JTabbedPane)((JPanel)app.getContentPane()).getComponent(1)).setSelectedIndex(1);app.test.importAudio(Path.of(args[1]));}});
     }

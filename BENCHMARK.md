@@ -1,3 +1,7 @@
+# v0.5检测性能方法
+
+新入口BenchmarkDetection.cmd / scripts/benchmark_detection.ps1，测官方YAMNet CPU、480ms步长、约975ms上下文。原始数据experiments/detection-stability-*，公开数值副本research/data；最新表见docs/DETECTION_RESULTS_V05.md。模型前向、软件窗口（排队+预处理+模型+IPC）、整段RTF、冷启动、声学端到端分别说明。不得把YAMNet与下面Semantic Hearing不同模型数据当作优化前后对照。当前流测试maximum_input_schedule_lag_ms仅记录睡眠前处理超期，不覆盖Windows唤醒抖动，不能据此断言真实调度抖动为零。
+
 > v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
 
 # 性能测试方法与真实数据

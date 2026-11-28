@@ -1,0 +1,21 @@
+param([string]$File='')
+$ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Console]::OutputEncoding
+. "$PSScriptRoot\java-common.ps1"
+& "$PSScriptRoot\build.ps1"
+if($LASTEXITCODE -ne 0){throw 'Build failed'}
+$arguments=@('-Dfile.encoding=UTF-8',"-Dlab.root=$ProjectRoot",'-jar',(Join-Path $ProjectRoot 'build\SemanticSirenLab.jar'),'--detection-test')
+if($File){$arguments+=$File}else{
+    $sample=Join-Path $ProjectRoot 'samples\esc50-siren.wav'
+    if(Test-Path -LiteralPath $sample){$arguments+=$sample}
+}
+& (Join-Path $LabJdk 'bin\java.exe') @arguments
+if($LASTEXITCODE -ne 0){throw 'Silent warning detector tests failed'}
+$smoke=Join-Path $ProjectRoot '.runtime\detection-test-classes'
+New-Item -ItemType Directory -Force $smoke|Out-Null
+& (Join-Path $LabJdk 'bin\javac.exe') --release 17 -encoding UTF-8 -cp (Join-Path $ProjectRoot 'build\classes') -d $smoke (Join-Path $ProjectRoot 'tests\java\DetectionWindowSmoke.java')
+if($LASTEXITCODE -ne 0){throw 'Detection UI smoke compilation failed'}
+$classpath=$smoke+';'+(Join-Path $ProjectRoot 'build\SemanticSirenLab.jar')+';'+(Join-Path $ProjectRoot 'build\lib\flatlaf-3.8.jar')
+& (Join-Path $LabJdk 'bin\java.exe') '-Dsun.java2d.d3d=false' -cp $classpath lab.DetectionWindowSmoke $ProjectRoot
+if($LASTEXITCODE -ne 0){throw 'Silent detector UI regression failed'}

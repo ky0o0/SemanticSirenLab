@@ -1,4 +1,4 @@
-param([string]$OutputDirectory,[string]$AppVersion='0.4.0')
+param([string]$OutputDirectory,[string]$AppVersion='0.5.0')
 . "$PSScriptRoot\java-common.ps1"
 if(!$OutputDirectory){$OutputDirectory=Join-Path (Split-Path $ProjectRoot -Parent) 'SemanticSirenLab-portable'}
 $destination=[IO.Path]::GetFullPath($OutputDirectory)
@@ -19,10 +19,11 @@ if(!(Test-Path -LiteralPath $jpackage)){throw 'Temurin25 with jpackage is requir
 & $jpackage --type app-image --input $input --dest $destination --name SemanticSirenLab --main-jar SemanticSirenLab.jar --main-class lab.Main --app-version $AppVersion --vendor SemanticSirenLab --add-modules java.desktop,java.management,jdk.management,java.logging --jlink-options '--strip-debug --no-header-files --no-man-pages' --java-options '-Dlab.root=$APPDIR' --java-options '-Dsun.java2d.d3d=false' --java-options '-Xmx512m'
 if($LASTEXITCODE -ne 0){throw 'Portable app-image creation failed'}
 $app=Join-Path $destination 'SemanticSirenLab'
-[IO.File]::WriteAllText((Join-Path $app 'FirstSetup.cmd'),"@echo off`r`ncall `"%~dp0app\PortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
-foreach($entry in @(@('ModelTest.cmd','--self-test'),@('Check.cmd','--diagnostics'))){
+[IO.File]::WriteAllText((Join-Path $app 'FirstSetup.cmd'),"@echo off`r`ncall `"%~dp0app\DetectionPortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $app 'FirstExtractionSetup.cmd'),"@echo off`r`ncall `"%~dp0app\PortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
+foreach($entry in @(@('ModelTest.cmd','--self-test'),@('Check.cmd','--diagnostics'),@('DetectionTest.cmd','--detection-test'),@('StartExtraction.cmd','--extract'))){
     $body='@echo off'+"`r`n"+'"%~dp0runtime\bin\java.exe" "-Dlab.root=%~dp0app" -jar "%~dp0app\SemanticSirenLab.jar" '+$entry[1]+"`r`n"+'if errorlevel 1 pause'+"`r`n"
     [IO.File]::WriteAllText((Join-Path $app $entry[0]),$body,[Text.Encoding]::ASCII)
 }
 Write-Host ('Portable native launcher: '+(Join-Path $app 'SemanticSirenLab.exe'))
-Write-Host 'FirstSetup.cmd downloads pinned CPU Python/model assets on the destination computer. No venv or model is bundled.'
+Write-Host 'FirstSetup.cmd installs the detector. FirstExtractionSetup.cmd restores the preserved extraction environment. No venv or model is bundled.'

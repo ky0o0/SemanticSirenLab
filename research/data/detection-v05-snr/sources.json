@@ -1,0 +1,52 @@
+[
+  {
+    "id": "japan_kyoto",
+    "file": "samples/japanese-ambulance-preview.mp3",
+    "source_group": "freesound:168621",
+    "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "3bb59f8b83a07a1296f36de158296761588d5c707bb46e8d816e9cc5010bad94",
+    "manually_audited_target_presence": null
+  },
+  {
+    "id": "esc_siren",
+    "file": "samples/esc50-siren.wav",
+    "source_group": "freesound:150409",
+    "source_url": "https://github.com/karolpiczak/ESC-50",
+    "license": "ESC-50 CC BY-NC 3.0; source CC0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+    "sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+    "manually_audited_target_presence": null
+  },
+  {
+    "id": "car_horn1",
+    "file": "samples/dataset/1-17124-A-43.wav",
+    "source_group": "freesound:17124",
+    "source_url": "https://github.com/karolpiczak/ESC-50",
+    "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+    "sha256": "9d5e01e07a386ee36c2e73f40817d132a54d91c936eccc01414280abca5a4209",
+    "manually_audited_target_presence": null
+  },
+  {
+    "id": "rain",
+    "file": "samples/esc50-rain.wav",
+    "source_group": "freesound:17367",
+    "source_url": "https://github.com/karolpiczak/ESC-50",
+    "license": "ESC-10 CC BY 3.0; source CC0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+    "manually_audited_target_presence": null
+  },
+  {
+    "id": "crowd",
+    "file": "samples/dataset/crowd.mp3",
+    "source_group": "freesound:845919",
+    "source_url": "https://freesound.org/people/nincamindza07/sounds/845919/",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "75cebe8e950ee613b640037c5f8dc33dea386a9ff175c51c9226f64f3fcd866c",
+    "manually_audited_target_presence": null
+  }
+]
