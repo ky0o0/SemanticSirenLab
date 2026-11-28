@@ -26,4 +26,6 @@ final class WarningState {
     synchronized void end(long now){active=false;hits=0;lowSince=-1;fade(1,config.restoreSeconds()*1000,now);}
     synchronized void reset(){active=false;hits=0;lowSince=-1;lastCue=-1;from=to=1;transition=0;}
     synchronized boolean active(){return active;}
+    /** Missing contexts cannot count as consecutive evidence or verified low-sound duration. */
+    synchronized void discontinuity(){hits=0;lowSince=-1;}
 }

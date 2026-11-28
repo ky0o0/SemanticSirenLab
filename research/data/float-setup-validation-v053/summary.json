@@ -1,0 +1,62 @@
+{
+  "complete": true,
+  "scope": "7 purely mathematical setup vectors; numerical conversion sanity only, no recordings/accuracy",
+  "windows": 7,
+  "tolerance": 0.0001,
+  "numerical_tolerance_passed": {
+    "original_vs_exported": false
+  },
+  "warning_threshold_035_window_changes": {
+    "original_vs_exported": 0
+  },
+  "all_521_max_abs_error": {
+    "original_vs_exported": 0.00015920400619506836
+  },
+  "original_h5_unchanged": true,
+  "vectors": [
+    {
+      "name": "digital_zero",
+      "input_sha256": "e2b9a8ad3cc6916c4f61f7a63c776d5f33d577e9bb364739e0f9345576d5ee08",
+      "max_abs_error_all521": 1.9753088054130785e-12,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "sine_440_low",
+      "input_sha256": "abab1245ac6b5ed57594bb9527ceb1cced6586b6c58771bd99e71048c5d0f1bd",
+      "max_abs_error_all521": 1.1920928955078125e-07,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "sine_440",
+      "input_sha256": "5386c71d650bb11ed9ffa6c22fd127bdc166c429f5ea8ebf9f30d2145116bbc1",
+      "max_abs_error_all521": 2.2411346435546875e-05,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "sine_1200",
+      "input_sha256": "13abf09db03da5f8eb3d65d235bc6404da53a85c0b85669327c415ef05dc40a2",
+      "max_abs_error_all521": 0.00015562772750854492,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "two_tones",
+      "input_sha256": "b6201de1641e9670054bfb48dc301922be3701a88be0cc15ca2642b153c63605",
+      "max_abs_error_all521": 0.00015920400619506836,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "seeded_noise",
+      "input_sha256": "ed2863ff9ad3a19de14c509bfe2d71d30fa6aee4b00034ee82445cff38c222f7",
+      "max_abs_error_all521": 1.341104507446289e-06,
+      "threshold_035_changed": false
+    },
+    {
+      "name": "step",
+      "input_sha256": "24ceeb3efb5fe0e56be8572abbe9de2c6e94b44f81868cb4d9e75467471ab40d",
+      "max_abs_error_all521": 2.5540590286254883e-05,
+      "threshold_035_changed": false
+    }
+  ],
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

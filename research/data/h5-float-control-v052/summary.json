@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "windows": 732,
+  "source_recordings": 45,
+  "source_groups": 44,
+  "tolerance": 0.0001,
+  "all_521_max_abs_error": {
+    "original_vs_compatible": 6.890296936035156e-05,
+    "compatible_vs_exported": 3.069639205932617e-05,
+    "original_vs_exported": 6.014108657836914e-05
+  },
+  "numerical_tolerance_passed": {
+    "original_vs_compatible": true,
+    "compatible_vs_exported": true,
+    "original_vs_exported": true
+  },
+  "warning_threshold_035_window_changes": {
+    "original_vs_compatible": 0,
+    "compatible_vs_exported": 0,
+    "original_vs_exported": 0
+  },
+  "wrapper_ms": {
+    "original": {
+      "count": 732,
+      "mean": 8.330611884530349,
+      "p50": 8.280550013296306,
+      "p95": 9.212629983085208,
+      "p99": 10.117513012373808,
+      "max": 11.877599987201393
+    },
+    "compatible": {
+      "count": 732,
+      "mean": 8.364081420363792,
+      "p50": 8.293750026496127,
+      "p95": 9.225739998510107,
+      "p99": 10.141939971945245,
+      "max": 11.41879998613149
+    },
+    "exported": {
+      "count": 732,
+      "mean": 5.017050957819956,
+      "p50": 5.002400022931397,
+      "p95": 5.593754985602573,
+      "p99": 5.849654013291001,
+      "max": 7.625600032042712
+    }
+  },
+  "original_h5_unchanged": true,
+  "default_backend_changed": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "accuracy": "not measured"
+}

@@ -3,9 +3,12 @@ import argparse,collections,hashlib,importlib.metadata,importlib.util,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--provenance',type=Path);a=p.parse_args()
     if a.out.exists():raise FileExistsError('Preserve previous inspection')
-    asset=json.loads((ROOT/'config/mobile-yamnet.json').read_text(encoding='utf-8'));path=ROOT/asset['destination'];blob=path.read_bytes()
+    if a.provenance:
+        provenance=json.loads(a.provenance.read_text(encoding='utf-8'));asset={'destination':provenance['exported_model_relative_path'],'sha256':provenance['exported_model_sha256']}
+    else:asset=json.loads((ROOT/'config/mobile-yamnet.json').read_text(encoding='utf-8'))
+    path=ROOT/asset['destination'];blob=path.read_bytes()
     if hashlib.sha256(blob).hexdigest()!=asset['sha256']:raise RuntimeError('Pinned model hash mismatch')
     schema=None
     for package in ('tensorflow-cpu','tensorflow-intel','tensorflow'):

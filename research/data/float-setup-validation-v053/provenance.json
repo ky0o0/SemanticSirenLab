@@ -1,0 +1,8 @@
+{
+  "script_sha256": "388544427d18d82cda6a23e47c0eb4fee194adc1c7462a4060e3d64ea8623846",
+  "exported_model_relative_path": ".runtime/research-models/setup-h5-float-1795891667241/yamnet-float.tflite",
+  "exported_model_sha256": "80cb10448114a7dad5f5d20b365b97cbc67ff9fd22fbdc67f409b5bb165a9705",
+  "original_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "tensorflow": "2.15.1",
+  "quantization_requested": false
+}

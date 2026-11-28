@@ -1,0 +1,10 @@
+{
+  "scope": "Isolated Windows LiteRT2.4.1 CPU Interpreter, exact locally exported same-HDF5 model; not default App or hardware test",
+  "reference": "Existing TF2.15 Lite exported_siren/horn columns; reuses all original input SHA. Full521 range/shape checked, only two warning scores compared numerically here. Earlier same-HDF5 study compared all521.",
+  "tolerance": 0.0001,
+  "warmup": "5 explicit zero predictions after loader, which performs1 internal zero sanity prediction",
+  "entry_ready_timing": "Python entrypoint before imports through source hash checks and model initialization; excludes OS/Python process launch, not cold boot",
+  "memory_scope": "Single complete study process, includes decoding/resampling and one source buffer; not Java or full App RSS",
+  "cpu_scope": "Unpaced batch active CPU/wall, single-core percent; cannot compare directly to paced long-test CPU",
+  "model_or_default_changed": false
+}

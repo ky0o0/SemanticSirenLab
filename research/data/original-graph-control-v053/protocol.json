@@ -1,0 +1,10 @@
+{
+  "tolerance": 0.0001,
+  "recording_windows": 732,
+  "additional_inputs": "same7 mathematical vectors as failed compatibility setup, not recordings",
+  "purpose": "Original official Keras graph with default Params(False) exported to modern built-in Lite operators, compared to previous compatibility-frontend export",
+  "weights_changed": false,
+  "default_changed": false,
+  "wrapper_order": "rotate all3 per input; 5 explicit warmups after model initialization",
+  "decision_rule": "Siren390/Horn302 float32 scores converted to float64 before >=0.35, matching Java double comparison"
+}

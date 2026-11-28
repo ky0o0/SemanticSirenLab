@@ -1,0 +1,18 @@
+{
+  "script_sha256": "43ab629a5e93fc96ed8337a7cd7f18e89993d35bdc4e465397c831777a19d050",
+  "original_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "official_manifest_sha256": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+  "prior_windows_csv_sha256": "d46edb47bbb0cf01555a8bfa1705cad5c22d111f3a571e8efb60cdf3534e1dc3",
+  "exported_model_sha256": "80cb10448114a7dad5f5d20b365b97cbc67ff9fd22fbdc67f409b5bb165a9705",
+  "exported_model_relative_path": ".runtime/research-models/same-h5-float-v052-1795878584951/yamnet-float.tflite",
+  "exported_model_bytes": 16061720,
+  "export_seconds": 14.348670699982904,
+  "tensorflow": "2.15.1",
+  "keras_and_lite_threads": 1,
+  "quantization_requested": false,
+  "input_shape": [
+    15600
+  ],
+  "source_count": 45,
+  "source_groups": 44
+}

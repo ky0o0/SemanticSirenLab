@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "windows": 732,
+  "source_recordings": 45,
+  "source_groups": 44,
+  "target_score_tolerance": 0.0001,
+  "max_target_abs_error_vs_tf215_float_lite": 1.7881393432617188e-06,
+  "target_score_tolerance_passed": true,
+  "threshold_035_window_changes": 0,
+  "model_wrapper_ms": {
+    "count": 732,
+    "mean": 4.538710655954977,
+    "p50": 4.383399995276704,
+    "p95": 5.302820014185272,
+    "p99": 5.456280026701279,
+    "max": 5.902000004425645
+  },
+  "python_entrypoint_to_ready_seconds": 4.8443650000263005,
+  "rss_ready_bytes": 115490816,
+  "rss_final_bytes": 126517248,
+  "rss_peak_observed_bytes": 126468096,
+  "process_threads_ready": 4,
+  "batch_wall_seconds": 4.8334152000024915,
+  "batch_cpu_seconds": 4.75,
+  "batch_cpu_mean_one_core_percent": 98.27419750733502,
+  "tensorflow_imported": false,
+  "default_backend_changed": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "accuracy": "not measured; no reviewed labels"
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Digital silence tests delivery, not real negative-recording accuracy",
+  "physical_audio_opened": false,
+  "retained_actual_results": [
+    42998,
+    64166,
+    85334
+  ],
+  "backend": "YAMNet � same-HDF5 float LiteRT CPU (research)",
+  "gap_resets_confirmation_and_release_evidence": true
+}

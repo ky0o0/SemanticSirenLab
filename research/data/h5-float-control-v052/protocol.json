@@ -1,0 +1,16 @@
+{
+  "purpose": "Separate official artifact differences from frontend and runtime conversion effects using exactly the current official HDF5",
+  "tolerance_predeclared": 0.0001,
+  "models": [
+    "current original Keras",
+    "same HDF5 official tflite_compatible Keras",
+    "same HDF5 local unquantized Lite export"
+  ],
+  "official_export_reference": "https://github.com/tensorflow/models/blob/c14bf9ad91962cf189f9f58db2132c06247fcd53/research/audioset/yamnet/export.py#L125",
+  "deviation_from_official_helper": "Use existing tf.saved_model / Lite converter APIs directly to avoid installing tensorflowjs and tensorflow_hub; fixed15600 signature, same three outputs; no optimization/quantization",
+  "input_scope": "Reuse every prior registered recording/window; shared waveform SHA must match prior exactly",
+  "timing": "alternating three-model wrapper invocation order, five zero-context warmups, one CPU thread; not acoustic response",
+  "accuracy": "not measured; no independent reviewed labels",
+  "default_backend_changed": false,
+  "original_weights_written": false
+}

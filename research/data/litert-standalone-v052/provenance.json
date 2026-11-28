@@ -1,0 +1,16 @@
+{
+  "script_sha256": "696a86825c321e2633da718292b5021d5e6f1de74545a8a5194f92f67f415cc3",
+  "loader_sha256": "a7c147a17aecc677aba08d72f2dc548276d939efe40e5f4244966d77f7a0023f",
+  "control_windows_csv_sha256": "a69323cb21cd960734a099ebb856285863cc747cf8f4913eb8c2f6cf880dc95c",
+  "model_sha256": "80cb10448114a7dad5f5d20b365b97cbc67ff9fd22fbdc67f409b5bb165a9705",
+  "source_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "versions": {
+    "ai-edge-litert": "2.4.1",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "soundfile": "0.12.1",
+    "psutil": "5.9.8"
+  },
+  "tensorflow_imported": false,
+  "cpu_threads": 1
+}

@@ -1,0 +1,178 @@
+{
+  "complete": true,
+  "recording_windows": 732,
+  "synthetic_vectors": 7,
+  "total_inputs": 739,
+  "source_recordings": 45,
+  "source_groups": 44,
+  "tolerance": 0.0001,
+  "maximum_all521_errors": {
+    "compat_lite": 0.00015920400619506836,
+    "original_graph_lite": 6.699562072753906e-05
+  },
+  "numerical_tolerance_passed": {
+    "compat_lite": false,
+    "original_graph_lite": true
+  },
+  "threshold_035_window_changes": {
+    "compat_lite": 0,
+    "original_graph_lite": 0
+  },
+  "wrapper_ms": {
+    "keras": {
+      "count": 739,
+      "mean": 8.11089918652867,
+      "p50": 8.075900026597083,
+      "p95": 8.826120028970763,
+      "p99": 9.15446799597703,
+      "max": 9.783699992112815
+    },
+    "compat_lite": {
+      "count": 739,
+      "mean": 4.904834777056914,
+      "p50": 4.897399980109185,
+      "p95": 5.500680033583194,
+      "p99": 5.6502699945122,
+      "max": 5.870299995876849
+    },
+    "original_graph_lite": {
+      "count": 739,
+      "mean": 3.952281867706561,
+      "p50": 3.8559999666176736,
+      "p95": 4.512329958379269,
+      "p99": 4.648612006567419,
+      "max": 4.975999996531755
+    }
+  },
+  "synthetic_diagnostics": [
+    {
+      "name": "synthetic:digital_zero",
+      "input_pcm_sha256": "e2b9a8ad3cc6916c4f61f7a63c776d5f33d577e9bb364739e0f9345576d5ee08",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 1.9753088054130785e-12,
+          "maximum_error_class": "Speech",
+          "siren_error": 0.0,
+          "horn_error": 0.0
+        },
+        "original_graph_lite": {
+          "maximum_error": 1.9753088054130785e-12,
+          "maximum_error_class": "Speech",
+          "siren_error": 0.0,
+          "horn_error": 0.0
+        }
+      }
+    },
+    {
+      "name": "synthetic:sine_440_low",
+      "input_pcm_sha256": "abab1245ac6b5ed57594bb9527ceb1cced6586b6c58771bd99e71048c5d0f1bd",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 1.1920928955078125e-07,
+          "maximum_error_class": "Silence",
+          "siren_error": 3.069544618483633e-11,
+          "horn_error": 4.263256414560601e-12
+        },
+        "original_graph_lite": {
+          "maximum_error": 1.7881393432617188e-07,
+          "maximum_error_class": "Silence",
+          "siren_error": 2.5011104298755527e-12,
+          "horn_error": 1.9895196601282805e-12
+        }
+      }
+    },
+    {
+      "name": "synthetic:sine_440",
+      "input_pcm_sha256": "5386c71d650bb11ed9ffa6c22fd127bdc166c429f5ea8ebf9f30d2145116bbc1",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 2.2411346435546875e-05,
+          "maximum_error_class": "Alarm",
+          "siren_error": 1.5064142644405365e-07,
+          "horn_error": 1.3006484778088634e-11
+        },
+        "original_graph_lite": {
+          "maximum_error": 5.364418029785156e-06,
+          "maximum_error_class": "Alarm",
+          "siren_error": 5.343463271856308e-08,
+          "horn_error": 6.885159109515371e-12
+        }
+      }
+    },
+    {
+      "name": "synthetic:sine_1200",
+      "input_pcm_sha256": "13abf09db03da5f8eb3d65d235bc6404da53a85c0b85669327c415ef05dc40a2",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 0.00015562772750854492,
+          "maximum_error_class": "Sidetone",
+          "siren_error": 1.1344673112034798e-07,
+          "horn_error": 2.183951437473297e-07
+        },
+        "original_graph_lite": {
+          "maximum_error": 2.1696090698242188e-05,
+          "maximum_error_class": "Beep, bleep",
+          "siren_error": 1.3242242857813835e-08,
+          "horn_error": 2.9546208679676056e-07
+        }
+      }
+    },
+    {
+      "name": "synthetic:two_tones",
+      "input_pcm_sha256": "b6201de1641e9670054bfb48dc301922be3701a88be0cc15ca2642b153c63605",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 0.00015920400619506836,
+          "maximum_error_class": "Sine wave",
+          "siren_error": 1.1966221791226417e-08,
+          "horn_error": 4.414801857421935e-13
+        },
+        "original_graph_lite": {
+          "maximum_error": 6.699562072753906e-05,
+          "maximum_error_class": "Sine wave",
+          "siren_error": 5.222318577580154e-09,
+          "horn_error": 2.1449508835758024e-13
+        }
+      }
+    },
+    {
+      "name": "synthetic:seeded_noise",
+      "input_pcm_sha256": "ed2863ff9ad3a19de14c509bfe2d71d30fa6aee4b00034ee82445cff38c222f7",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 1.341104507446289e-06,
+          "maximum_error_class": "Static",
+          "siren_error": 0.0,
+          "horn_error": 3.7834979593753815e-10
+        },
+        "original_graph_lite": {
+          "maximum_error": 1.817941665649414e-06,
+          "maximum_error_class": "Static",
+          "siren_error": 0.0,
+          "horn_error": 0.0
+        }
+      }
+    },
+    {
+      "name": "synthetic:step",
+      "input_pcm_sha256": "24ceeb3efb5fe0e56be8572abbe9de2c6e94b44f81868cb4d9e75467471ab40d",
+      "diagnostics": {
+        "compat_lite": {
+          "maximum_error": 2.5540590286254883e-05,
+          "maximum_error_class": "Silence",
+          "siren_error": 6.309710443019867e-08,
+          "horn_error": 1.2514647096395493e-08
+        },
+        "original_graph_lite": {
+          "maximum_error": 2.3156404495239258e-05,
+          "maximum_error_class": "Silence",
+          "siren_error": 2.6461202651262283e-07,
+          "horn_error": 5.5355485528707504e-08
+        }
+      }
+    }
+  ],
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "accuracy": "not measured"
+}

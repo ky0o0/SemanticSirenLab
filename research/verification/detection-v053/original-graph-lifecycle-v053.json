@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "scope": "Actual Java factory, 3 fresh Python processes per selected runtime, digital silence, startup cancellation and all observed descendants/client threads released; not cold boot or real negative-recording accuracy",
+  "thread_environment": "Worker defaults; no global environment changed, filesystem cache not cleared",
+  "cases": [
+    {
+      "backend": "litert-float",
+      "actual_model_ms": 3.767999995034188,
+      "owned_child_processes_observed": 3,
+      "constructor_ready_ms": 2084.0326,
+      "physical_audio_opened": false,
+      "backend_reported_rss_bytes": 1.1184128E8,
+      "repeat": 1
+    },
+    {
+      "backend": "litert-float",
+      "actual_model_ms": 3.9185999776236713,
+      "owned_child_processes_observed": 3,
+      "constructor_ready_ms": 863.8183,
+      "physical_audio_opened": false,
+      "backend_reported_rss_bytes": 1.11747072E8,
+      "repeat": 2
+    },
+    {
+      "backend": "litert-float",
+      "actual_model_ms": 3.7991999997757375,
+      "owned_child_processes_observed": 3,
+      "constructor_ready_ms": 869.6167,
+      "physical_audio_opened": false,
+      "backend_reported_rss_bytes": 1.119232E8,
+      "repeat": 3
+    },
+    {
+      "backend": "litert-float",
+      "startup_cancel_passed": true,
+      "owned_children_observed_before_cancel": 3,
+      "startup_cancel_and_release_ms": 82.1131
+    }
+  ],
+  "active_float_model": {
+    "model_file": ".runtime/models/yamnet-h5-float-bb233646433d6e4dabb218dbb862908981fa9a6ff21564b30af6453c7f4863eb.tflite",
+    "model_sha256": "bb233646433d6e4dabb218dbb862908981fa9a6ff21564b30af6453c7f4863eb",
+    "source_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+    "frontend_implementation": "original_official_graph",
+    "quantization_requested": false,
+    "numerical_control_passed": true,
+    "control_windows": 739.0,
+    "control_scope": "732 recording windows /45 recordings /44 source-ID groups plus7 mathematical vectors",
+    "control_tolerance": 1.0E-4,
+    "control_original_vs_exported_max_abs_error": 6.699562072753906E-5,
+    "cross_runtime_validation_passed": true,
+    "cross_runtime_max_all521_error": 6.663799285888672E-5,
+    "cross_runtime_validation_sha256": "c6fb602b701b39675c9f49cb7609dd58bf67b273a445825dfc493d6b853a5149",
+    "model_kind": "Locally compiled original official HDF5 graph; no training/quantization; not the downloaded mobile asset",
+    "runtime": "ai-edge-litert2.4.1 CPU one thread",
+    "default_backend_changed": false
+  },
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

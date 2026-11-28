@@ -1,0 +1,12 @@
+{
+  "completed_file": true,
+  "backend": "YAMNet · same-HDF5 float LiteRT CPU (research)",
+  "java_runtime": "17.0.21.1+2",
+  "input_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+  "observed_result_rows": 44,
+  "context_gaps": 1,
+  "backend_skipped": 5,
+  "default_config_cue_events": 0,
+  "cue_scope": "Actual scores/time through warning state; no music player/GUI/device in this test; not semantic accuracy",
+  "physical_audio_opened": false
+}

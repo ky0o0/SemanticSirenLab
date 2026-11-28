@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "file": "research/data/original-graph-control-v053/protocol.json",
+      "sha256": "19e1f3d2e922d32fec456d5c2b0149ef4f7fffb57d3f723a441393267e70fb95"
+    },
+    {
+      "file": "research/data/original-graph-control-v053/provenance.json",
+      "sha256": "3df7aa4b8afab5f7d4ecfd1660a12fb71296003fe625b118b8336dc6c618b8f4"
+    },
+    {
+      "file": "research/data/original-graph-control-v053/sources.json",
+      "sha256": "fbecb2b9e049c7bb1aa1e5866b2e00ce40b8fc2df67130d1d9b51827551f1941"
+    },
+    {
+      "file": "research/data/original-graph-control-v053/summary.json",
+      "sha256": "a23c5337525b0d0143ac14bba429b4cc2fb2087dc30557b884b4cc4240b19727"
+    },
+    {
+      "file": "research/data/original-graph-control-v053/windows.csv",
+      "sha256": "c2ea4b4edacca3b80830f6c98cea24183c1d26aefa22bc47b5a9fde06f7597a3"
+    },
+    {
+      "file": "research/data/litert-standalone-v052/protocol.json",
+      "sha256": "476362f1d1e7410d3687fa59f9c55d13948af7ef2e62c542de765fd179d4485c"
+    },
+    {
+      "file": "research/data/litert-standalone-v052/provenance.json",
+      "sha256": "9b8aecfe1f98e92a2710a23415b1e954f89f6b45ef2ec95c8e8c48cb0471152c"
+    },
+    {
+      "file": "research/data/litert-standalone-v052/sources.json",
+      "sha256": "fbecb2b9e049c7bb1aa1e5866b2e00ce40b8fc2df67130d1d9b51827551f1941"
+    },
+    {
+      "file": "research/data/litert-standalone-v052/summary.json",
+      "sha256": "82e252532b46b111fd44fb6237fc7d84f601f8b4c6ea0a83be8502b4a0756dc6"
+    },
+    {
+      "file": "research/data/litert-standalone-v052/windows.csv",
+      "sha256": "95e42f26f2987e37ae77aefb195ec9940e442f1713701b4b2492a136966fe437"
+    },
+    {
+      "file": "research/data/float-setup-validation-v053/provenance.json",
+      "sha256": "0815f84ef950d16819c894370a892dd9d7f16c21535c10509c9b7016526e0721"
+    },
+    {
+      "file": "research/data/float-setup-validation-v053/summary.json",
+      "sha256": "37b7d2383f41a460cb68deb04e2b08d249de5f061fee672baf57b1c9d3a1c312"
+    },
+    {
+      "file": "research/data/float-original-graph-setup-v053/provenance.json",
+      "sha256": "d21a3cd3036bb47dd966d8270855b55aa7bbc04d126a9139e9acbb732bdc1b45"
+    },
+    {
+      "file": "research/data/float-original-graph-setup-v053/summary.json",
+      "sha256": "da89c2b8039288009ffbf29cc2ec94c05387ec07fa920285d048f064e7acb1be"
+    },
+    {
+      "file": "research/data/original-graph-cross-runtime7-v053/reference.json",
+      "sha256": "60e2626f23f43b166d027af8cda488d6ae8c3509bd64444ac253967a604a4d55"
+    },
+    {
+      "file": "research/data/original-graph-cross-runtime7-v053/summary.json",
+      "sha256": "c6fb602b701b39675c9f49cb7609dd58bf67b273a445825dfc493d6b853a5149"
+    }
+  ],
+  "recording_windows": 732,
+  "mathematical_inputs": 7,
+  "weights_or_audio_exported": false
+}
