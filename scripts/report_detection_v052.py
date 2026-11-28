@@ -25,7 +25,7 @@ def main():
             if not archive.exists() or sha(archive)!=provenance['build/SemanticSirenLab.jar']:raise RuntimeError('Measured JAR not preserved')
             for name,digest in provenance.items():
                 if name=='build/SemanticSirenLab.jar':continue
-                source=ROOT/name;snapshot=ROOT/'research/source-snapshots/v052-pipeline'/name
+                source=ROOT/name;snapshot=ROOT/'research/source-snapshots'/('v052-pipeline-'+provenance['build/SemanticSirenLab.jar'][:12])/name
                 if snapshot.exists() and sha(snapshot)==digest:continue
                 if sha(source)!=digest:raise RuntimeError('Measured source not preserved: '+name)
                 copy_immutable(source,snapshot)

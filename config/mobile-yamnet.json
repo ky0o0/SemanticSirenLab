@@ -1,6 +1,7 @@
 {
   "purpose": "Candidate mobile runtime research only; does not replace desktop baseline",
-  "model": "MediaPipe AudioClassifier YAMNet float32",
+  "model": "MediaPipe AudioClassifier YAMNet float32 I/O; pinned artifact contains INT8 stored weights",
+  "measured_storage": "FlatBuffer inspection: 61 INT8 tensors, 3718016 unique INT8 constant bytes, 89 tensors with quantization scales; input15600/output1x521 float32",
   "model_card": "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet",
   "revision": "fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675",
   "license": "Apache-2.0, declared in linked model card; preserve notices, no model committed",

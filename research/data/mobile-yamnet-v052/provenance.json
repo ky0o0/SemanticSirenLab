@@ -1,0 +1,22 @@
+{
+  "candidate_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "candidate_revision": "fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675",
+  "original_manifest_sha256": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+  "dataset_manifest_sha256": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+  "script_sha256": "cd07cb95a5f588ef17031606295b91bf106b86d4070773325daf277ef3a04c7a",
+  "tensorflow": "2.15.1",
+  "tf_intra_threads": 1,
+  "tf_inter_threads": 1,
+  "lite_threads": 1,
+  "lite_default_delegates": "TensorFlow Lite default enabled; consult stderr (XNNPACK may be used)",
+  "input_shape": [
+    15600
+  ],
+  "output_shape": [
+    1,
+    521
+  ],
+  "label_count": 521,
+  "source_count": 45,
+  "source_groups": 44
+}

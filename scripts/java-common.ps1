@@ -12,10 +12,6 @@ function Find-LabJdk {
     foreach ($folder in $roots) {
         if (Test-Path $folder) { $candidates += Get-ChildItem -LiteralPath $folder -Directory | Select-Object -ExpandProperty FullName }
     }
-    $wpi = Join-Path $env:PUBLIC 'wpilib'
-    if (Test-Path $wpi) {
-        $candidates += Get-ChildItem -LiteralPath $wpi -Directory | ForEach-Object { Join-Path $_.FullName 'jdk' }
-    }
     foreach ($candidate in $candidates | Select-Object -Unique) {
         $javac=Join-Path $candidate 'bin\javac.exe'
         if (Test-Path $javac) {

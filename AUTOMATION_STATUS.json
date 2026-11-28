@@ -9,6 +9,8 @@
   "next_run_note": "Managed by application scheduler; check actual automation, not inferred run history",
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
-  "scope": "Official YAMNet Siren/Car Horn detection, independent cue and per-app music duck; extraction optimization paused",
-  "priority_version": 5
+  "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
+  "priority_version": 6,
+  "prompt_updated_utc": "2026-11-28T15:04:13.262864+00:00",
+  "actual_api_update_confirmed": true
 }

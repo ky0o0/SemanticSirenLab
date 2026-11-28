@@ -1,0 +1,68 @@
+{
+  "candidate_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "original_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "operator_counts": {
+    "STRIDED_SLICE": 1,
+    "RESHAPE": 6,
+    "GATHER": 1,
+    "MUL": 1,
+    "PAD": 1,
+    "RFFT2D": 1,
+    "COMPLEX_ABS": 1,
+    "FULLY_CONNECTED": 2,
+    "LOG": 1,
+    "QUANTIZE": 1,
+    "SPLIT": 1,
+    "CONV_2D": 14,
+    "DEPTHWISE_CONV_2D": 13,
+    "MEAN": 1,
+    "LOGISTIC": 1,
+    "DEQUANTIZE": 1
+  },
+  "first_12_operators": [
+    "STRIDED_SLICE",
+    "RESHAPE",
+    "GATHER",
+    "RESHAPE",
+    "MUL",
+    "PAD",
+    "RESHAPE",
+    "RFFT2D",
+    "RESHAPE",
+    "COMPLEX_ABS",
+    "FULLY_CONNECTED",
+    "LOG"
+  ],
+  "last_12_operators": [
+    "DEPTHWISE_CONV_2D",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "CONV_2D",
+    "MEAN",
+    "FULLY_CONNECTED",
+    "LOGISTIC",
+    "DEQUANTIZE"
+  ],
+  "final_classifier_kernel_comparisons": [
+    {
+      "tensor_name": "tower0/network/layer29/fc/MatMul",
+      "shape": [
+        521,
+        1024
+      ],
+      "quantization_axis": 0,
+      "scale_count": 1,
+      "mean_abs_difference": 0.30202266590245536,
+      "max_abs_difference": 3.32763051148504,
+      "relative_l2_error": 1.2105078982815942,
+      "cosine_similarity": 0.6001454484648853
+    }
+  ],
+  "inference_run": false,
+  "weights_modified_or_exported": false,
+  "interpretation": "Only the final 521x1024 kernel is dequantized in local RAM for comparison. This cannot establish equality of every weight, frontend or entire function; structural facts alone do not assign the cause of score differences."
+}

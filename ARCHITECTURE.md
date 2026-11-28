@@ -1,3 +1,5 @@
+> v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。最新证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。
+
 # v0.5检测数据流优先
 
 文件/本人麦克风 → DetectionEngine → WarningBackend二进制管道 → 官方YAMNet CPU → 警笛/喇叭分数 → WarningState → 独立提示及WarningAudio音乐包络 / SessionVolume选中Windows会话。默认禁止输出；提示期间麦克风屏蔽并重建上下文。详见docs/DETECTION_CODE_GUIDE_ZH.md。以下旧提取架构保留，当前不继续优化。

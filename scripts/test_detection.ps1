@@ -14,6 +14,12 @@ if($File){$arguments+=$File}else{
 if($LASTEXITCODE -ne 0){throw 'Silent warning detector tests failed'}
 $smoke=Join-Path $ProjectRoot '.runtime\detection-test-classes'
 New-Item -ItemType Directory -Force $smoke|Out-Null
+& (Join-Path $LabJdk 'bin\javac.exe') --release 17 -encoding UTF-8 -cp (Join-Path $ProjectRoot 'build\classes') -d $smoke (Join-Path $ProjectRoot 'tests\java\WarningPreferencesTest.java') (Join-Path $ProjectRoot 'tests\java\WarningStateSettingsTest.java')
+if($LASTEXITCODE -ne 0){throw 'Warning preferences test compilation failed'}
+& (Join-Path $LabJdk 'bin\java.exe') -cp ($smoke+';'+(Join-Path $ProjectRoot 'build\SemanticSirenLab.jar')) lab.WarningPreferencesTest
+if($LASTEXITCODE -ne 0){throw 'Warning preferences regression failed'}
+& (Join-Path $LabJdk 'bin\java.exe') -cp ($smoke+';'+(Join-Path $ProjectRoot 'build\SemanticSirenLab.jar')) lab.WarningStateSettingsTest
+if($LASTEXITCODE -ne 0){throw 'Warning settings state regression failed'}
 & (Join-Path $LabJdk 'bin\javac.exe') --release 17 -encoding UTF-8 -cp (Join-Path $ProjectRoot 'build\classes') -d $smoke (Join-Path $ProjectRoot 'tests\java\DetectionWindowSmoke.java') (Join-Path $ProjectRoot 'tests\java\DetectionWindowBufferTest.java') (Join-Path $ProjectRoot 'tests\java\DetectionEofTest.java') (Join-Path $ProjectRoot 'tests\java\DetectionShortFileTest.java')
 if($LASTEXITCODE -ne 0){throw 'Detection UI smoke compilation failed'}
 $classpath=$smoke+';'+(Join-Path $ProjectRoot 'build\SemanticSirenLab.jar')+';'+(Join-Path $ProjectRoot 'build\lib\flatlaf-3.8.jar')

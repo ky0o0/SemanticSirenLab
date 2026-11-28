@@ -1,3 +1,9 @@
+# v0.5.2 迁移补充
+
+检测仍使用默认YAMNet Keras；新移动候选仅研究、差异大，不能自动替换。偏好重启只恢复数值，始终不恢复实体输出/麦克风/会话/私人路径。`TestJava17.cmd`可下载并校验项目内Temurin17 JRE，实际运行检测/控件/通信；不会复制虚拟环境、修改PATH/JAVA_HOME或探测FRC。原生包仍由既有JDK25的jpackage生成并自带JRE，Java17独立验证是额外兼容证据，不代表ThinkPad已经实测。SDK许可和实际硬件待本人。
+
+## 先前迁移说明保留
+
 > v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
 
 # v0.5检测模式迁移

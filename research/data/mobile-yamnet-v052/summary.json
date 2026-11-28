@@ -1,0 +1,257 @@
+{
+  "complete": true,
+  "numerical_tolerance_passed": false,
+  "tolerance": 0.0001,
+  "max_abs_error": 0.9682139158248901,
+  "windows": 732,
+  "source_recordings": 45,
+  "independent_source_groups": 44,
+  "threshold_035_window_decision_changes": 127,
+  "keras_wrapper_ms": {
+    "count": 732,
+    "mean": 8.288914618057534,
+    "p50": 8.22280001011677,
+    "p95": 9.073999975225888,
+    "p99": 9.476121010375207,
+    "max": 9.804799978155643
+  },
+  "lite_wrapper_ms": {
+    "count": 732,
+    "mean": 2.219323086510336,
+    "p50": 2.206649980507791,
+    "p95": 2.636074990732595,
+    "p99": 2.9093150119297198,
+    "max": 3.1976000173017383
+  },
+  "per_source": [
+    {
+      "id": "japan_kyoto",
+      "windows": 32,
+      "max_abs_error": 0.9682139158248901
+    },
+    {
+      "id": "esc_siren",
+      "windows": 10,
+      "max_abs_error": 0.7151144742965698
+    },
+    {
+      "id": "rain",
+      "windows": 10,
+      "max_abs_error": 0.6059015989303589
+    },
+    {
+      "id": "japan_chiba",
+      "windows": 45,
+      "max_abs_error": 0.6552019119262695
+    },
+    {
+      "id": "japan_kyoto2",
+      "windows": 20,
+      "max_abs_error": 0.7669675350189209
+    },
+    {
+      "id": "crowd",
+      "windows": 26,
+      "max_abs_error": 0.8095064759254456
+    },
+    {
+      "id": "city",
+      "windows": 61,
+      "max_abs_error": 0.8444597125053406
+    },
+    {
+      "id": "car_horn1",
+      "windows": 10,
+      "max_abs_error": 0.19921875
+    },
+    {
+      "id": "car_horn2",
+      "windows": 10,
+      "max_abs_error": 0.8644168972969055
+    },
+    {
+      "id": "engine1",
+      "windows": 10,
+      "max_abs_error": 0.23848950862884521
+    },
+    {
+      "id": "engine2",
+      "windows": 10,
+      "max_abs_error": 0.3593020439147949
+    },
+    {
+      "id": "wind1",
+      "windows": 10,
+      "max_abs_error": 0.5072547197341919
+    },
+    {
+      "id": "wind2",
+      "windows": 10,
+      "max_abs_error": 0.8004282116889954
+    },
+    {
+      "id": "music_guitar",
+      "windows": 26,
+      "max_abs_error": 0.9536842703819275
+    },
+    {
+      "id": "esc_car_horn_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.3702262043952942
+    },
+    {
+      "id": "esc_car_horn_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.8496690988540649
+    },
+    {
+      "id": "esc_car_horn_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.4468250274658203
+    },
+    {
+      "id": "esc_car_horn_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.42104029655456543
+    },
+    {
+      "id": "esc_siren_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.6347193717956543
+    },
+    {
+      "id": "esc_siren_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.4350529909133911
+    },
+    {
+      "id": "esc_siren_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.7746959924697876
+    },
+    {
+      "id": "esc_siren_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.5372111797332764
+    },
+    {
+      "id": "esc_church_bells_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.5578450560569763
+    },
+    {
+      "id": "esc_church_bells_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.596432626247406
+    },
+    {
+      "id": "esc_church_bells_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.7749524116516113
+    },
+    {
+      "id": "esc_church_bells_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.7666769027709961
+    },
+    {
+      "id": "esc_clock_alarm_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.8515623211860657
+    },
+    {
+      "id": "esc_clock_alarm_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.7031167149543762
+    },
+    {
+      "id": "esc_clock_alarm_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.8174020648002625
+    },
+    {
+      "id": "esc_clock_alarm_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.6650071740150452
+    },
+    {
+      "id": "esc_engine_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.5438232421875
+    },
+    {
+      "id": "esc_engine_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.31841957569122314
+    },
+    {
+      "id": "esc_engine_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.3577139377593994
+    },
+    {
+      "id": "esc_engine_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.8125596046447754
+    },
+    {
+      "id": "esc_wind_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.6433395147323608
+    },
+    {
+      "id": "esc_wind_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.25890421867370605
+    },
+    {
+      "id": "esc_wind_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.4221310317516327
+    },
+    {
+      "id": "esc_wind_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.6774982810020447
+    },
+    {
+      "id": "esc_rain_f2_1",
+      "windows": 10,
+      "max_abs_error": 0.8597215414047241
+    },
+    {
+      "id": "esc_rain_f2_2",
+      "windows": 10,
+      "max_abs_error": 0.39432239532470703
+    },
+    {
+      "id": "esc_rain_f5_1",
+      "windows": 10,
+      "max_abs_error": 0.5876635909080505
+    },
+    {
+      "id": "esc_rain_f5_2",
+      "windows": 10,
+      "max_abs_error": 0.6838020086288452
+    },
+    {
+      "id": "siren_uk_westmidlands",
+      "windows": 34,
+      "max_abs_error": 0.6036274433135986
+    },
+    {
+      "id": "siren_uk_british",
+      "windows": 29,
+      "max_abs_error": 0.5939091444015503
+    },
+    {
+      "id": "siren_us_manhattan",
+      "windows": 99,
+      "max_abs_error": 0.6049330234527588
+    }
+  ],
+  "accuracy_or_recall": "not measured",
+  "microphone_opened": false,
+  "physical_output_opened": false,
+  "desktop_baseline_changed": false
+}

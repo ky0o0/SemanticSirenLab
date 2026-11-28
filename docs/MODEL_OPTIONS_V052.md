@@ -12,6 +12,12 @@
 
 这项实验只判断数值/运行后端差异。它不是准确率检验，不会证明误报率低、短喇叭可靠或可作为道路安全保障。计时包含各自本地输入输出包装及复制，不是实际声学响应；同一进程里加载两个模型，不能据此宣称移动运行时节省多少独立进程内存。声音不播放，桌面默认后端不切换。长稳结束前不并行执行候选AI实验，避免污染负载。
 
+## 核查纠正：float32 I/O 不等于全浮点权重
+
+首次推理前进一步直接解析固定文件的FlatBuffer（没有导入TensorFlow、执行图或改模型），发现61个INT8张量，独立INT8常量缓冲共3,718,016字节，89个张量带量化scale；输入15600和输出1×521仍为float32。因此前文“float32模型”应准确理解为官方样例的float32输入输出接口，**不能当作全float32权重或与HDF5权重逐值等价**。这是已发布候选资产的存储形式，本项目没有量化既有模型。实际结构记录为research/model-options-v052/mobile-flatbuffer.json，检查脚本inspect_mobile_yamnet.py可复现。
+
+预先固定的1e-4仍用于检验严格数值接近，不因发现量化而放宽到能通过为止。若失败，应报告差异及0.35窗口决策变化，并另行研究质量/资源权衡；数值不等价既不能被掩饰，也不自动等于所有识别任务不可用。候选不进入默认后端。
+
 ## 其他候选：PANNs
 
 PANNs作者提供527类音频标记模型及部分逐帧检测模型。代码MIT与模型许可应分别核对：作者Zenodo记录3987831的API返回模型许可CC BY 4.0；MobileNetV2文件20,834,417字节，公开MD5为838421a9262cce976aa247946d6e2983，Cnn6文件23,698,321字节、MD5为e25e26b84585b14c7754c91e48efc9be。这些公开MD5只用于下载一致性，后续仍应计算SHA256。[作者仓库](https://github.com/qiuqiangkong/audioset_tagging_cnn)、[MIT文本](https://github.com/qiuqiangkong/audioset_tagging_cnn/blob/master/LICENSE.MIT)、[作者模型记录](https://zenodo.org/records/3987831)、[记录API](https://zenodo.org/api/records/3987831)。

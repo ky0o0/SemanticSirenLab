@@ -1,0 +1,40 @@
+{
+  "input_ticks": 90000,
+  "late_over_20ms_events": [
+    {
+      "tick": 45207,
+      "planned_seconds": 904.14,
+      "late_ms": 22.5427,
+      "previous_tick_is_flush_boundary": false,
+      "previous_tick_is_status_boundary": false,
+      "previous_handler_ms": 1.1103,
+      "previous_copy_ms": 0.0021,
+      "previous_offer_ms": 0.0061
+    },
+    {
+      "tick": 72337,
+      "planned_seconds": 1446.74,
+      "late_ms": 32.5469,
+      "previous_tick_is_flush_boundary": false,
+      "previous_tick_is_status_boundary": false,
+      "previous_handler_ms": 0.0135,
+      "previous_copy_ms": 0.0021,
+      "previous_offer_ms": 0.0071
+    }
+  ],
+  "parts_ms": {
+    "producer_copy_ms": {
+      "mean": 0.002559752222222222,
+      "max": 2.0984
+    },
+    "backend_offer_ms": {
+      "mean": 0.010299212222222222,
+      "max": 9.9335
+    },
+    "input_handler_ms": {
+      "mean": 0.016971248888888887,
+      "max": 16.0455
+    }
+  },
+  "limitations": "No per-tick CSV flush/status-write cost or per-GC pause timestamps. Cannot attribute outliers solely to GC, OS wake-up or disk from these columns."
+}

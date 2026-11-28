@@ -36,3 +36,6 @@
 
 - 2026-11-28T22:53:36+09:00 v0.5.1功能阶段提交a0711a22c360及既有私有备份3ae85a40386c已核验；仅保存真实已完成结果。新原生包复用被测JAR，保留用户正在查看的静音窗口。打包/CRC/隐私/源码对应检查继续。
 {"time":"2026-11-28T23:22:30.7772054+09:00","kind":"heartbeat_with_user_scope_update","note":"23:15 scheduled trigger, latest user autonomous authority through Dec2 13:11; own verified idle testMode window normally closed; independent lease acquired; automation API ACTIVE; v052 3s preflight 5/5 passed, frozen JAR 2b21c7b0f3f08111882fbcb865da5274fb3e1fb4bb77554d5895d518f0042607 started silent 1800s measured run; no hardware audio."}
+{"time":"2026-11-28T23:43:20.4556694+09:00","phase":"silent_30min_in_progress","note":"Preserved exact eight measured source files before preparing parameter-history fixes. Concurrent work was docs/web metadata, lightweight unit syntax/review checks, project-local JRE download/extraction, Git private backup; no second AI model or JAR rebuild."}
+
+{"time_utc": "2026-11-28T15:04:13.262864+00:00", "kind": "same_heartbeat_continued_work", "completed": "30min 3748/3748, 2/90000 input deadlines missed; Java17 13/10/16/22 checks and actual CUA saved-settings reopen; 732-window official mobile artifact mismatch preserved; blank review labels refused metrics", "next": "same-HDF5 float export control, then Java17 long stability; hourly task retained", "physical_audio": false}

@@ -1,0 +1,10 @@
+{
+  "passed_scope": "processing integrity only; deadline condition reported independently",
+  "input_clock_deadlines_all_met": false,
+  "measured_jar_sha256": "2b21c7b0f3f08111882fbcb865da5274fb3e1fb4bb77554d5895d518f0042607",
+  "gui_preferences_included": false,
+  "gc": "Aggregate JMX count/time across input only. No per-pause or paging attribution.",
+  "handler_timing": "producer_copy_ms covers source copying; backend_offer_ms is Java offer only; input_handler_ms includes offer/state/heap sampling but excludes CSV flush/status file writing. All scheduling and carryover work can affect lateness.",
+  "desktop_load": "Not controlled idle desktop; concurrent documentation, web/source metadata queries and project-local 43.9MB JRE download/extraction occurred. No concurrent AI inference/compilation. No causal attribution of individual spikes to these activities.",
+  "version_comparison": "Old inline-probe 15min and new async 30min have different duration, heap cap and uncontrolled system load. Do not claim model speedup from their mean difference."
+}

@@ -7,7 +7,7 @@ final class WarningState {
     record Decision(boolean active,boolean cue,boolean changed,double musicFactor,String state){}
     private Config config;private boolean active;private int hits;private long lowSince=-1,lastCue=-1;private double from=1,to=1;private long transition;private double duration=1;
     WarningState(Config config){this.config=config;}
-    synchronized void configure(Config value,long now){config=value;if(active)fade(value.duckRatio(),150,now);}
+    synchronized void configure(Config value,long now){config=value;hits=0;lowSince=-1;if(active)fade(value.duckRatio(),150,now);}
     synchronized Decision observe(double siren,double horn,long now){
         if(!Double.isFinite(siren)||!Double.isFinite(horn)||siren<0||siren>1||horn<0||horn>1)throw new IllegalArgumentException("Invalid actual scores");
         boolean high=siren>=config.sirenThreshold()||horn>=config.hornThreshold();boolean low=siren<config.sirenThreshold()*.65&&horn<config.hornThreshold()*.65;

@@ -1,0 +1,37 @@
+{
+  "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "model_bytes": 4126810,
+  "subgraphs": 1,
+  "tensor_counts_by_dtype": {
+    "FLOAT32": 16,
+    "INT32": 42,
+    "COMPLEX64": 2,
+    "INT8": 61
+  },
+  "unique_constant_buffer_bytes_by_tensor_dtype": {
+    "INT32": 47892,
+    "FLOAT32": 67648,
+    "INT8": 3718016
+  },
+  "tensors_with_quantization_scales": 89,
+  "inputs": [
+    {
+      "dtype": "FLOAT32",
+      "shape": [
+        15600
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "dtype": "FLOAT32",
+      "shape": [
+        1,
+        521
+      ]
+    }
+  ],
+  "tensorflow_imported": false,
+  "inference_run": false,
+  "interpretation": "Float32 I/O does not imply every stored weight is float32. Integer constants also include shape/index data; quantization scales and stored dtypes must be interpreted together. No graph or model weights were changed."
+}

@@ -31,6 +31,7 @@ def main():
             'docs/QUALITY_METHOD_V04.md','docs/QUALITY_RESULTS_V04.md','docs/STATE_PERFORMANCE_V04.md',
             'docs/DETECTION_MODE_V05.md','docs/DETECTION_RESULTS_V05.md','docs/DETECTION_EVALUATION_V05.md','docs/DETECTION_SUMMARY_JA.md',
             'docs/DETECTION_WINDOWS_V051.md','docs/DETECTION_PIPELINE_V051.md','docs/DETECTION_EOF_TELEMETRY_V051.md',
+            'docs/DETECTION_RESULTS_V052.md','docs/MODEL_OPTIONS_V052.md','docs/REVIEW_PROTOCOL_V052.md','docs/WARNING_PREFERENCES_V052.md','docs/DETECTOR_ARCHITECTURE_V052.md','docs/RESEARCH_NOTE_V052_JA.md','config/mobile-yamnet.json',
             'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
             'research/detection-v05-self-test.json','research/detection-v05-session-test.json','research/detection-v05-export-manifest.json',
             'research/detection-v051-export-manifest.json',
@@ -39,6 +40,8 @@ def main():
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v052-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
+        files += [f for f in (ROOT/'research/model-options-v052').glob('*') if f.is_file() and f.suffix in ('.json','.csv')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())

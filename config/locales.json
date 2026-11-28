@@ -1054,6 +1054,21 @@
     "検出停止・音楽を滑らかに復元",
     "Detection stopped · restoring music smoothly"
   ],
+  "d.settings.integral": [
+    "确认窗数必须为整数；本次参数尚未应用",
+    "確認窓数は整数で指定・今回の設定は未適用",
+    "Confirmation windows must be an integer; settings not applied"
+  ],
+  "d.settings.recovered": [
+    "警告参数文件无效，已使用默认值；声音输出仍关闭",
+    "警告設定が無効なため既定値を使用・音声出力はオフ",
+    "Invalid warning preferences; defaults loaded, output stays off"
+  ],
+  "d.settings.failed": [
+    "参数已应用，但无法保存；请检查项目目录写入权限",
+    "設定は適用済み・保存失敗。プロジェクトの書込権限を確認",
+    "Settings applied but not saved; check project write access"
+  ],
   "d.panic": [
     "停止本程序音频并恢复音乐",
     "本アプリの音声停止・音楽音量を復元",
