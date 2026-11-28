@@ -22,7 +22,7 @@ final class DetectionPipelineStability {
         Map<String,Object> provenance=new LinkedHashMap<>();
         Path actualJar=Path.of(DetectionPipelineStability.class.getProtectionDomain().getCodeSource().getLocation().toURI());if(!Files.isRegularFile(actualJar))throw new IOException("Run the benchmark from a JAR");
         provenance.put("build/SemanticSirenLab.jar",sha(Files.readAllBytes(actualJar)));Files.copy(actualJar,out.resolve("measured.jar"));
-        for(String name:List.of("backend/detection_worker.py","backend/yamnet_backend.py","backend/litert_detection_worker.py","backend/litert_yamnet.py","backend/preprocessing.py","java/src/lab/DetectorBackend.java","java/src/lab/WarningWindowBuffer.java","java/src/lab/WarningBackend.java","java/src/lab/WarningState.java","java/src/lab/WarningAudio.java","java/src/lab/DetectionEngine.java","java/src/lab/DetectionWindow.java","java/src/lab/SystemCpuSampler.java","java/src/lab/GcTelemetry.java","java/src/lab/DetectionPipelineStability.java")){provenance.put(name,sha(Files.readAllBytes(root.resolve(name))));Path snapshot=out.resolve("source-snapshot").resolve(name);Files.createDirectories(snapshot.getParent());Files.copy(root.resolve(name),snapshot);}
+        for(String name:List.of("backend/detection_worker.py","backend/yamnet_backend.py","backend/litert_detection_worker.py","backend/litert_yamnet.py","backend/preprocessing.py","java/src/lab/DetectorBackend.java","java/src/lab/WarningWindowBuffer.java","java/src/lab/WarningBackend.java","java/src/lab/WarningState.java","java/src/lab/WarningAudio.java","java/src/lab/DetectionEngine.java","java/src/lab/DetectionWindow.java","java/src/lab/SystemCpuSampler.java","java/src/lab/PacedClock.java","java/src/lab/GcTelemetry.java","java/src/lab/DetectionPipelineStability.java")){provenance.put(name,sha(Files.readAllBytes(root.resolve(name))));Path snapshot=out.resolve("source-snapshot").resolve(name);Files.createDirectories(snapshot.getParent());Files.copy(root.resolve(name),snapshot);}
         Files.writeString(out.resolve("provenance.json"),Json.pretty(provenance));
         Map<String,Object> runtimeModel=new LinkedHashMap<>();runtimeModel.put("backend",DetectorBackend.label());runtimeModel.put("worker",DetectorBackend.worker());if(DetectorBackend.floatLite())runtimeModel.put("local_float_model",Json.parse(Files.readString(root.resolve(".runtime/models/yamnet-h5-float.json"))));Files.writeString(out.resolve("model-runtime.json"),Json.pretty(runtimeModel));
         WarningState state=new WarningState(new WarningState.Config(.35,.35,2,1.5,8,.5,2));
@@ -32,7 +32,7 @@ final class DetectionPipelineStability {
         long gcCountBefore=0,gcTimeBefore=0,gcCountAfter=0,gcTimeAfter=0;
         List<GcTelemetry.Event> gcEvents=List.of();long inputOriginUptime=0,inputEndUptime=0;int gcDropped=0,gcMalformed=0;
         long startInitialization=System.nanoTime();
-        try(WarningAudio music=new WarningAudio();WarningBackend backend=new WarningBackend(root,()->false);SystemCpuSampler sampler=new SystemCpuSampler();GcTelemetry gcTelemetry=new GcTelemetry();
+        try(WarningAudio music=new WarningAudio();WarningBackend backend=new WarningBackend(root,()->false,true);SystemCpuSampler sampler=new SystemCpuSampler();GcTelemetry gcTelemetry=new GcTelemetry();
             BufferedWriter tickCsv=Files.newBufferedWriter(out.resolve("input-clock.csv"));BufferedWriter scores=Files.newBufferedWriter(out.resolve("windows.csv"))){
             startup=(System.nanoTime()-startInitialization)/1e9;music.armed(false);music.music(DetectionWindow.createTestMusic(root),()->state.factor(now()));
             tickCsv.write("input_end_frame,planned_elapsed_ms,actual_elapsed_ms,late_ms,pcm_music_factor,java_heap_bytes,producer_copy_ms,backend_offer_ms,input_handler_ms,previous_post_handler_maintenance_ms\n");
@@ -44,11 +44,11 @@ final class DetectionPipelineStability {
                 for(int i=0;i<count;i++){int p=(int)((total+i)%sourceFrames);block[i*2]=original[p*2];block[i*2+1]=original[p*2+1];}
                 double producerMs=(System.nanoTime()-producerStart)/1e6;
                 long due=origin+(long)((total+count)*1e9/RATE),current;
-                while((current=System.nanoTime())<due){long wait=due-current;Thread.sleep(wait/1_000_000,(int)(wait%1_000_000));}
+                PacedClock.await(due);
                 long arrival=System.nanoTime();double late=Math.max(0,arrival-due)/1e6;lateness.add(late);
                 long offerStart=System.nanoTime();backend.offer(block,0,count,total);double offerMs=(System.nanoTime()-offerStart)/1e6;total+=count;ticks++;
-                WarningBackend.Score score=backend.latest();
-                if(score!=null&&score.inputEndFrame()!=last){last=score.inputEndFrame();rows.add(score);WarningState.Decision d=state.observe(score.siren(),score.horn(),now());if(d.changed()&&d.active())alerts++;if(d.cue())music.cue(WarningAudio.builtinCue(),()->{},()->{});write(scores,score,d);}
+                WarningBackend.Score score;
+                while((score=backend.pollResult())!=null){last=score.inputEndFrame();rows.add(score);WarningState.Decision d=state.observe(score.siren(),score.horn(),now());if(d.changed()&&d.active())alerts++;if(d.cue())music.cue(WarningAudio.builtinCue(),()->{},()->{});write(scores,score,d);}
                 if(backend.error()!=null)throw new IOException(backend.error());
                 double factor=music.appliedFactor();if(!Double.isFinite(factor)||factor<.5-1e-6||factor>1+1e-6)throw new AssertionError("Music factor outside baseline envelope");minMusic=Math.min(minMusic,factor);maxMusic=Math.max(maxMusic,factor);heapLast=heap();heapPeak=Math.max(heapPeak,heapLast);
                 double handlerMs=(System.nanoTime()-arrival)/1e6;
@@ -58,10 +58,10 @@ final class DetectionPipelineStability {
                 previousMaintenanceMs=(System.nanoTime()-maintenanceStart)/1e6;
             }
             inputEndUptime=ManagementFactory.getRuntimeMXBean().getUptime();gcCountAfter=gcCount();gcTimeAfter=gcTime();sampler.close();try(BufferedWriter telemetry=Files.newBufferedWriter(out.resolve("system-cpu.csv"))){telemetry.write("start_elapsed_ms,probe_ms,system_cpu_all_cores_pct\n");for(var sample:sampler.snapshot()){cpuProbeCost.add(sample.milliseconds());if(Double.isFinite(sample.percent()))systemCpu.add(sample.percent());telemetry.write(((sample.startNanos()-origin)/1e6)+","+sample.milliseconds()+","+sample.percent()+"\n");}}
-            long until=System.nanoTime()+3_000_000_000L;while(backend.completed()+backend.skipped()<backend.offered()&&System.nanoTime()<until)Thread.sleep(10);
-            WarningBackend.Score score=backend.latest();if(score!=null&&score.inputEndFrame()!=last){rows.add(score);WarningState.Decision d=state.observe(score.siren(),score.horn(),now());if(d.changed()&&d.active())alerts++;if(d.cue())music.cue(WarningAudio.builtinCue(),()->{},()->{});write(scores,score,d);}
+            long until=System.nanoTime()+3_000_000_000L;while(backend.completed()+backend.skipped()<backend.offered()&&System.nanoTime()<until)PacedClock.await(System.nanoTime()+10_000_000L);
+            WarningBackend.Score score;while((score=backend.pollResult())!=null){rows.add(score);WarningState.Decision d=state.observe(score.siren(),score.horn(),now());if(d.changed()&&d.active())alerts++;if(d.cue())music.cue(WarningAudio.builtinCue(),()->{},()->{});write(scores,score,d);}
             offered=backend.offered();completed=backend.completed();skipped=backend.skipped();state.end(now());
-            long recoveryUntil=System.nanoTime()+2_600_000_000L;while(System.nanoTime()<recoveryUntil&&Math.abs(music.appliedFactor()-1)>1e-6)Thread.sleep(20);
+            long recoveryUntil=System.nanoTime()+2_600_000_000L;while(System.nanoTime()<recoveryUntil&&Math.abs(music.appliedFactor()-1)>1e-6)PacedClock.await(System.nanoTime()+20_000_000L);
             restored=Math.abs(music.appliedFactor()-1)<1e-6;wall=(System.nanoTime()-origin)/1e9;javaCpu=(cpu()-cpuStart)/1e9/wall*100;cues=music.cueRequests();played=music.cuePlayed();musicFrames=music.musicFrames();
             gcEvents=gcTelemetry.snapshot();gcDropped=gcTelemetry.dropped();gcMalformed=gcTelemetry.malformed();
             if(backend.error()!=null)throw new IOException(backend.error());

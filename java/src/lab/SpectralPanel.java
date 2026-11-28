@@ -12,7 +12,7 @@ final class SpectralPanel extends JPanel {
         for(int i=0;i<samples;i++){double hann=.5-.5*Math.cos(2*Math.PI*i/Math.max(1,samples-1));re[i]=(stereo[2*i]+stereo[2*i+1])*.5*hann;norm+=hann*hann;}
         for(int i=1,j=0;i<n;i++){int bit=n>>1;for(;(j&bit)!=0;bit>>=1)j^=bit;j^=bit;if(i<j){double t=re[i];re[i]=re[j];re[j]=t;}}
         for(int length=2;length<=n;length<<=1){double angle=-2*Math.PI/length;for(int at=0;at<n;at+=length)for(int j=0;j<length/2;j++){double c=Math.cos(angle*j),s=Math.sin(angle*j);int a=at+j,b=a+length/2;double vr=re[b]*c-im[b]*s,vi=re[b]*s+im[b]*c;re[b]=re[a]-vr;im[b]=im[a]-vi;re[a]+=vr;im[a]+=vi;}}
-        double[] db=new double[n/2+1];for(int i=0;i<db.length;i++)db[i]=10*Math.log10(Math.max(1e-16,(re[i]*re[i]+im[i]*im[i])*2/(44100*Math.max(norm,1e-12))));return db;
+        double[] db=new double[n/2+1];for(int i=0;i<db.length;i++)db[i]=10*Math.log10(Math.max(1e-16,(re[i]*re[i]+im[i]*im[i])*(i==0||i==n/2?1:2)/(44100*Math.max(norm,1e-12))));return db;
     }
     void clear(){column=count=0;spectrum=null;Arrays.fill(time,0);repaint();}
     void add(float[] stereo){if(stereo==null||stereo.length<4)return;spectrum=periodogram(stereo);for(int y=0;y<128;y++){double frequency=(127-y)/127.0*8000;int bin=Math.min(spectrum.length-1,(int)Math.round(frequency/22050*(spectrum.length-1)));float level=(float)Math.max(0,Math.min(1,(spectrum[bin]+110)/90));history.setRGB(column,y,Color.HSBtoRGB(.67f-level*.67f,.85f,.15f+level*.85f));}time[column]=System.nanoTime();column=(column+1)%240;count=Math.min(240,count+1);repaint();}

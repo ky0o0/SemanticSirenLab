@@ -1,0 +1,7 @@
+{
+  "java_runtime": "17.0.21.1+2",
+  "timing_scope": "Software file delivery, not acoustic response",
+  "backend": "YAMNet · same-HDF5 float LiteRT CPU (research)",
+  "retained_results_capacity": 64,
+  "input_queue_capacity": 1
+}

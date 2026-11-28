@@ -35,5 +35,5 @@ final class ProcessTask implements AutoCloseable {
     }
     private static void kill(Process child){child.descendants().forEach(p->p.destroyForcibly());child.destroyForcibly();}
     void cancel(){cancelled=true;Process child=process;if(child!=null)kill(child);}
-    @Override public void close(){closed=true;cancel();executor.shutdownNow();watchdog.shutdownNow();}
+    @Override public void close(){closed=true;cancel();executor.shutdownNow();watchdog.shutdownNow();if(!Thread.currentThread().getName().equals("app-task"))try{executor.awaitTermination(2,TimeUnit.SECONDS);}catch(InterruptedException e){Thread.currentThread().interrupt();}}
 }

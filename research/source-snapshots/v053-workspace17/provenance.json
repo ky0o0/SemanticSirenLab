@@ -1,0 +1,11 @@
+{
+  "tests/java/DetectionWorkspaceTest.java": "f9c5d1aa2f14147ecaf69d16b3f45f20531006d1675b635940dc0f0873cb34e1",
+  "java/src/lab/DetectionCache.java": "8a420b975332f30dde6226b9325b50e6fdcf8d5fc9622ea3b0e63938e80e3907",
+  "java/src/lab/WarningReplay.java": "113a0cd593f4b586f461a6cdc33ca302ddddbc699370428c38a71c89f23207c6",
+  "java/src/lab/RecordedAudioView.java": "ffde46d2ff16c94f70082abb5a8fc1edad0cbdfe229e1658127fa20476dcb43f",
+  "java/src/lab/SpectralPanel.java": "0a4edcdedfe0294ff90288ea9199d7bf40c2778bd508cd71a2acde0c8e4c8a4f",
+  "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+  "java/src/lab/AudioEngine.java": "e1ae9f4ece48081dd7fcb1d733128aac3ff0108f2042b1868f161ba080bb06b8",
+  "java/src/lab/PlotPanel.java": "a493c5002b8bca32c0290c261e3a8bc612e020ca5fb67e88c4d175863cf244f9",
+  "java/src/lab/Json.java": "ec701feb2e099e5f757ffb1c91c1533c2dc0844ec304d7526d721bf8824408f4"
+}

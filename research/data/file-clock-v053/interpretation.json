@@ -1,0 +1,99 @@
+{
+  "sleep_file": {
+    "source_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+    "results_delivered": 44,
+    "backend_completed": 44,
+    "all_completed_results_delivered": true,
+    "input_ticks": 1200,
+    "input_ticks_late_over_20ms": 263,
+    "maximum_input_late_ms": 3395.4537,
+    "maximum_read_decode_ms": 0.3343,
+    "maximum_result_dispatch_and_score_log_ms": 8.577,
+    "skipped": 5,
+    "default_config_cues": 0,
+    "jfr_enabled": false
+  },
+  "sleep_file_jfr": {
+    "source_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+    "results_delivered": 36,
+    "backend_completed": 36,
+    "all_completed_results_delivered": true,
+    "input_ticks": 1200,
+    "input_ticks_late_over_20ms": 576,
+    "maximum_input_late_ms": 4165.8196,
+    "maximum_read_decode_ms": 0.3767,
+    "maximum_result_dispatch_and_score_log_ms": 16.8343,
+    "skipped": 13,
+    "default_config_cues": 1,
+    "jfr_enabled": true
+  },
+  "park_file": {
+    "source_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+    "results_delivered": 49,
+    "backend_completed": 49,
+    "all_completed_results_delivered": true,
+    "input_ticks": 1200,
+    "input_ticks_late_over_20ms": 1,
+    "maximum_input_late_ms": 28.2573,
+    "maximum_read_decode_ms": 0.758,
+    "maximum_result_dispatch_and_score_log_ms": 9.239,
+    "skipped": 0,
+    "default_config_cues": 1,
+    "jfr_enabled": false
+  },
+  "park_gui": {
+    "source_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+    "results_delivered": 49,
+    "backend_completed": 49,
+    "all_completed_results_delivered": true,
+    "input_ticks": 1200,
+    "input_ticks_late_over_20ms": 0,
+    "maximum_input_late_ms": 16.0047,
+    "maximum_read_decode_ms": 0.376,
+    "maximum_result_dispatch_and_score_log_ms": 3.2325,
+    "observed_cue_requests": 1,
+    "observed_played": 0,
+    "observed_music_factor": [
+      1,
+      0.5,
+      1
+    ],
+    "observation_scope": "Actual GUI screenshots; not acoustic playback or semantic accuracy",
+    "jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870"
+  },
+  "jfr_diagnostic": {
+    "long_input_sleeps": [
+      {
+        "start_time": "2026-11-29T04:15:15.018974200+09:00",
+        "actual_ms": 3030.1957,
+        "requested_ms": 9.0
+      },
+      {
+        "start_time": "2026-11-29T04:15:19.308960400+09:00",
+        "actual_ms": 4184.2718,
+        "requested_ms": 19.0
+      },
+      {
+        "start_time": "2026-11-29T04:15:24.379383+09:00",
+        "actual_ms": 1298.5241,
+        "requested_ms": 9.0
+      },
+      {
+        "start_time": "2026-11-29T04:15:25.928570500+09:00",
+        "actual_ms": 771.0119,
+        "requested_ms": 19.0
+      },
+      {
+        "start_time": "2026-11-29T04:15:28.120308400+09:00",
+        "actual_ms": 2282.2446,
+        "requested_ms": 8.0
+      }
+    ],
+    "maximum_recorded_event_ms": {
+      "jdk.SafepointBegin": 0.0802,
+      "jdk.ExecuteVMOperation": 2.4616,
+      "jdk.GarbageCollection": 2.1246
+    },
+    "scope": "Only sanitized event timing. JFR sampling changes workload; absence of a long recorded GC does not identify Windows kernel root cause. Raw JFR stays local."
+  }
+}

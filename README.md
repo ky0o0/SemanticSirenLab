@@ -1,4 +1,6 @@
-> v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。最新证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。
+> v0.5.3研究进行中：新增可选原图全浮点CPU入口 `SetupFloatLite.cmd → StartFloatLite.cmd`，默认Keras不变。739输入数值控制、Java17完整文件时钟修复与真实静音警告/50%PCM/恢复GUI已验证；兼容前端失败保留，未训练或改权重。60min长测和新四页UI最终集成仍在进行，实际状态以DEVELOPMENT_STATUS.md为准。见[原图研究](docs/ORIGINAL_FLOAT_V053.md)及[文件时钟诊断](docs/DETECTION_CLOCK_V053.md)。
+
+> v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。
 
 > v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
 

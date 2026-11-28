@@ -1,0 +1,10 @@
+{
+  "results_delivered": 44,
+  "backend_completed": 44,
+  "all_completed_results_delivered": true,
+  "input_ticks": 1200,
+  "input_ticks_late_over_20ms": 263,
+  "maximum_input_late_ms": 3395.4537,
+  "maximum_read_decode_ms": 0.3343,
+  "maximum_result_dispatch_and_score_log_ms": 8.577
+}

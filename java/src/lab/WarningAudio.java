@@ -27,7 +27,7 @@ final class WarningAudio implements AutoCloseable {
         stopMusic();long token=musicGeneration.get();musicPlaying=true;
         Thread t=new Thread(()->{try{byte[] original=readPcm(file,600);int offset=0;double prior=1;byte[] block=new byte[1024*4];long next=System.nanoTime();
             while(musicPlaying&&musicGeneration.get()==token){int n=Math.min(block.length,original.length-offset);double value=factor.getAsDouble();for(int i=0;i<n/4;i++)for(int c=0;c<2;c++){int at=offset+i*4+c*2;short raw=(short)((original[at]&255)|(original[at+1]<<8));short y=scale(raw,musicVolume,prior+(value-prior)*(i+1)/(n/4.));block[i*4+c*2]=(byte)y;block[i*4+c*2+1]=(byte)(y>>8);}appliedFactor=value;prior=value;musicFrames+=n/4;
-                SourceDataLine line=null;synchronized(this){if(armed&&musicGeneration.get()==token){if(musicLine==null)musicLine=openLine();line=musicLine;}}if(line!=null&&armed&&musicGeneration.get()==token){line.write(block,0,n);next=System.nanoTime();}else{next+=(long)(n/4.*1e9/44100);long wait=next-System.nanoTime();if(wait>0)Thread.sleep(wait/1_000_000,(int)(wait%1_000_000));}
+                SourceDataLine line=null;synchronized(this){if(armed&&musicGeneration.get()==token){if(musicLine==null)musicLine=openLine();line=musicLine;}}if(line!=null&&armed&&musicGeneration.get()==token){line.write(block,0,n);next=System.nanoTime();}else{next+=(long)(n/4.*1e9/44100);PacedClock.await(next,()->musicPlaying&&musicGeneration.get()==token);}
                 offset+=n;if(offset>=original.length)offset=0;
             }
         }catch(Exception e){status="Music stopped: "+e.getMessage();}finally{synchronized(this){if(musicGeneration.get()==token){musicPlaying=false;closeLine(musicLine);musicLine=null;}}}},"warning-music");t.setDaemon(true);t.start();
@@ -37,7 +37,7 @@ final class WarningAudio implements AutoCloseable {
         stopCue();long token=cueGeneration.get();beforeActual.run();cueCompletion=afterActual;Thread t=new Thread(()->{SourceDataLine line=null;try{
             synchronized(this){if(!armed||cueGeneration.get()!=token)return;line=openLine();cueLine=line;}cuePlayed.incrementAndGet();byte[] scaled=pcm.clone();for(int i=0;i<scaled.length;i+=2){short x=(short)((pcm[i]&255)|(pcm[i+1]<<8));short y=scale(x,cueVolume,1);scaled[i]=(byte)y;scaled[i+1]=(byte)(y>>8);}
             int at=0;while(at<scaled.length&&armed&&cueGeneration.get()==token){int n=line.write(scaled,at,Math.min(2048,scaled.length-at));if(n<=0)break;at+=n;}
-            long until=System.nanoTime()+500_000_000L;while(line.isOpen()&&line.available()<line.getBufferSize()&&System.nanoTime()<until&&armed&&cueGeneration.get()==token)Thread.sleep(5);
+            long until=System.nanoTime()+500_000_000L;while(line.isOpen()&&line.available()<line.getBufferSize()&&System.nanoTime()<until&&armed&&cueGeneration.get()==token)PacedClock.await(System.nanoTime()+5_000_000L);
         }catch(Exception e){status="Cue output failed: "+e.getMessage();}finally{closeLine(line);synchronized(this){if(cueGeneration.get()==token){cueLine=null;completeCue();}}}},"warning-cue");t.setDaemon(true);t.start();
     }
     private static void closeLine(SourceDataLine line){if(line!=null)try{line.stop();line.flush();line.close();}catch(Exception ignored){}}

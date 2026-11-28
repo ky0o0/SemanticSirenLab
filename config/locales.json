@@ -1073,5 +1073,24 @@
     "停止本程序音频并恢复音乐",
     "本アプリの音声停止・音楽音量を復元",
     "Stop this app's audio and restore music"
-  ]
+  ],
+  "csv.export": ["导出 CSV…", "CSVを書き出す…", "Export CSV…"],
+  "d.context.gap": ["检测上下文缺失，已重置连续证据", "検出区間の欠落・連続判定をリセット", "Missing context; consecutive evidence reset"],
+  "d.test.note": ["仅分析所选文件，不自动播放；警告参数和音乐在 Live 页设置。此模型不生成提取音频。", "選択ファイルの分析のみ・自動再生なし。警告と音楽の設定はLive。音源分離出力はありません。", "Selected-file analysis only; no automatic playback. Configure warnings/music in Live. No extracted audio is generated."],
+  "d.file.wave": ["真实输入波形包络", "実入力の波形包絡", "Actual input waveform envelope"],
+  "d.file.left": ["输入左声道", "入力左チャンネル", "Input left channel"],
+  "d.file.analysis": ["%.3f 秒 · %d 个真实频谱快照；短于2048帧的窗口补零", "%.3f 秒・実測スペクトル%d枚・2048フレーム未満はゼロ埋め", "%.3fs · %d actual spectral snapshots; windows shorter than2048 frames are zero-padded"],
+  "d.file.snapshot": ["频谱与稀疏瀑布图：滑条选择快照", "スペクトルと疎なウォーターフォール・スライダーで選択", "Spectrum and sparse waterfall: select a snapshot with the slider"],
+  "d.file.sparse": ["0 → %.3fs · 均匀抽样的46ms快照；间隔未分析，非连续声谱图", "0 → %.3fs・等間隔46msスナップショット・間の音は未分析", "0 → %.3fs · uniformly sampled46ms snapshots; gaps unobserved, not a continuous spectrogram"],
+  "d.records.refresh": ["刷新检测记录", "検出記録を更新", "Refresh detector records"],
+  "d.records.note": ["仅显示真实检测记录（最近200条）；缺失指标不补造，时钟迟到与模型耗时分开。", "実際の検出記録のみ（最新200件）・欠損指標は補完せず、時計遅延と推論時間を区別。", "Actual detector records only (latest200); missing metrics stay missing. Input-clock lateness differs from model time."],
+  "d.records.count": ["读取 %d 条真实记录", "実測記録%d件を読み込み", "Loaded %d measured records"],
+  "d.records.rows": ["已读取 %d 个实际模型分数窗口", "実モデルのスコア%d窓を読み込み", "Loaded %d actual model-score windows"],
+  "d.records.plot": ["真实 YAMNet sigmoid 分数（不是概率）", "実YAMNet sigmoidスコア（確率ではありません）", "Actual YAMNet sigmoid scores (not probabilities)"],
+  "d.records.preserve": ["不能覆盖选中的原始测量文件", "選択中の元測定ファイルは上書きできません", "Cannot overwrite the selected original measurement"],
+  "d.records.overwrite": ["CSV 或配套 JSON 已存在，是否覆盖这两个导出文件？", "CSVまたは付属JSONが存在します。両方を上書きしますか？", "CSV or companion JSON exists. Overwrite these two export files?"],
+  "d.records.saved": ["已导出 CSV 及测量范围 JSON", "CSVと測定範囲のJSONを書き出しました", "Exported CSV and measurement-scope JSON"],
+  "d.replay.run": ["重放所选分数", "選択スコアを再評価", "Replay selected scores"],
+  "d.replay.note": ["参数实验重放已有分数；不重新推理、不播放、不修改 Live。没有人工标签，不能计算准确率。", "保存スコアで設定を再評価。再推論・再生・Live変更なし。人手ラベルがなく精度は計算しません。", "Replay recorded scores with new settings; no inference, playback or Live changes. No reviewed labels, so no accuracy metrics."],
+  "d.replay.done": ["重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应", "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません", "Replay complete on input-context time; not measured music PCM or acoustic response"]
 }

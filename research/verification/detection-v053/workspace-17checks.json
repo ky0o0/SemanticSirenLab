@@ -1,0 +1,27 @@
+{
+  "java_runtime": "17.0.21.1+2",
+  "ai_model_loaded": false,
+  "scope": "Actual saved score replay plus synthetic mathematical/ownership regressions; not detection accuracy or listening",
+  "count": 17,
+  "physical_audio_opened": false,
+  "checks": [
+    "other live cache is protected by file lock",
+    "original source is outside ownership",
+    "own import removed on close",
+    "original source preserved after close",
+    "marked unlocked crash cache reclaimed",
+    "unknown contents preserved",
+    "closed cache rejects new imports",
+    "actual GUI CSV contains49 measured windows",
+    "default actual-score replay preserves one cue and no gap",
+    "replay leaves source unchanged",
+    "missing context cannot confirm a warning",
+    "nonfinite score rejected",
+    "duplicate context rejected",
+    "one-sided PSD conserves DC window energy",
+    "streaming envelope covers exact generated file",
+    "actual FFT peak matches known440Hz",
+    "snapshot final frame is actual EOF"
+  ],
+  "passed": true
+}

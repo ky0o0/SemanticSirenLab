@@ -1,0 +1,6 @@
+{
+  "source_sha256": "25d1f6e09ed3a8594f9c2feeb0721c37c1499c4fe794a2f42028877224094d2f",
+  "java17_runtime": "17.0.21.1+2",
+  "java25_runtime": "25.0.5.1+2-LTS",
+  "design": "Sequential runtimes; 10s segments sleep/park/park/sleep; filesystem cache and uncontrolled Windows load not controlled; no model/audio"
+}

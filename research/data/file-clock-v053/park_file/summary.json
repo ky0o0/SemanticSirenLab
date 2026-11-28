@@ -1,0 +1,13 @@
+{
+  "kind": "actual YAMNet recorded-file detection",
+  "input_frames": 1058400,
+  "artificial_tail_padding_frames": 662,
+  "context_end_frames": 1059062,
+  "padding_scope": "Artificial file-only zero context; not recorded audio. CSV input_end_frame is context end; real_input_end_frame excludes padding.",
+  "windows_offered": 49,
+  "windows_completed": 49,
+  "windows_skipped": 0,
+  "physical_microphone_opened": false,
+  "input_audio_played": false,
+  "has_extraction_output": false
+}
