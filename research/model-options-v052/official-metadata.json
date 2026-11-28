@@ -1,0 +1,67 @@
+{
+  "checked_utc": "2026-11-28T14:23:35.911148+00:00",
+  "models": {
+    "panns": {
+      "api": "https://zenodo.org/api/records/3987831",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "doi": "10.5281/zenodo.3987831",
+      "files": [
+        {
+          "name": "Cnn6_mAP=0.343.pth",
+          "bytes": 23698321,
+          "checksum": "md5:e25e26b84585b14c7754c91e48efc9be",
+          "url": "https://zenodo.org/api/records/3987831/files/Cnn6_mAP=0.343.pth/content"
+        },
+        {
+          "name": "MobileNetV2_mAP=0.383.pth",
+          "bytes": 20834417,
+          "checksum": "md5:838421a9262cce976aa247946d6e2983",
+          "url": "https://zenodo.org/api/records/3987831/files/MobileNetV2_mAP=0.383.pth/content"
+        }
+      ]
+    },
+    "yamnet_mobile": {
+      "api": "https://huggingface.co/api/models/litert-community/MediaPipe-AudioClassifier-YAMNet",
+      "revision": "fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675",
+      "card": {
+        "license": "apache-2.0",
+        "library_name": "litert",
+        "pipeline_tag": "audio-classification",
+        "tags": [
+          "mediapipe",
+          "litert",
+          "tflite",
+          "audio-classification",
+          "on-device",
+          "android",
+          "ios",
+          "web",
+          "python",
+          "flutter",
+          "audio",
+          "audioset",
+          "yamnet",
+          "sound-event-detection",
+          "fp32",
+          "int8"
+        ]
+      },
+      "siblings": [
+        {
+          "rfilename": ".gitattributes"
+        },
+        {
+          "rfilename": "README.md"
+        },
+        {
+          "rfilename": "yamnet.tflite"
+        },
+        {
+          "rfilename": "yamnet_label_list.txt"
+        }
+      ]
+    }
+  }
+}

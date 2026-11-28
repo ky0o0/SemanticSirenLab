@@ -35,3 +35,4 @@
 - 2026-11-28T22:52:19+09:00 本人继续后恢复过期租约，无冲突；15min/36oracle/512位置窗/异步CPU查询对照与30s/旧EOF失败新版通过/短文件补零已完成。新GUI实际验证已结束，用户开始操作后保留静音窗口。保存v0.5.1源码/原始数据/文档，准备私有提交与阶段包；未假称间隔内小时任务已运行。
 
 - 2026-11-28T22:53:36+09:00 v0.5.1功能阶段提交a0711a22c360及既有私有备份3ae85a40386c已核验；仅保存真实已完成结果。新原生包复用被测JAR，保留用户正在查看的静音窗口。打包/CRC/隐私/源码对应检查继续。
+{"time":"2026-11-28T23:22:30.7772054+09:00","kind":"heartbeat_with_user_scope_update","note":"23:15 scheduled trigger, latest user autonomous authority through Dec2 13:11; own verified idle testMode window normally closed; independent lease acquired; automation API ACTIVE; v052 3s preflight 5/5 passed, frozen JAR 2b21c7b0f3f08111882fbcb865da5274fb3e1fb4bb77554d5895d518f0042607 started silent 1800s measured run; no hardware audio."}
