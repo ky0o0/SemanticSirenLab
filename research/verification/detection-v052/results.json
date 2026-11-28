@@ -1,0 +1,24 @@
+{
+  "software_checks_passed": true,
+  "java_runtime": "Temurin 17.0.21.1+2",
+  "jar_sha256": "106264b44bcefa02e487f672567b2e118e6d11ce16a472c379591acb79593b28",
+  "runtime_fingerprint_sha256": "94b75a6412161ca6d0b079ac5be858edf26deb187b6a0e350c39875104e0167e",
+  "class_count": 72,
+  "class_major": 61,
+  "component_checks": [
+    13,
+    10,
+    16,
+    22
+  ],
+  "pure_review_test_methods": 6,
+  "unreviewed_labels_cli_expected_refusal_passed": true,
+  "actual_cua_preferences_apply_close_reopen": true,
+  "physical_audio_verified": false,
+  "human_listening_performed": false,
+  "pipeline_30min_processing_integrity": true,
+  "pipeline_30min_input_deadlines_all_met": false,
+  "mobile_candidate_numerical_parity": false,
+  "accuracy_metrics": "not measured; reviews remain empty",
+  "scope_note": "Do not combine model candidate research failure with default-app software verification or expand headless core duration to GUI/hardware duration"
+}
