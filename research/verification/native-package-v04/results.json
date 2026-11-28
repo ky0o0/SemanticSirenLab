@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "python_unit_tests": 3,
+  "scope": "New native ZIP privacy regressions after GUI smoke settings were caught; supplemental to 52-test full regression",
+  "log_sha256": "afb2696ec3d69f94ba2f9d72b5e667e775b7e1b990efbe6f5a1bc6e4c8c4b7da",
+  "physical_audio_opened": false
+}
