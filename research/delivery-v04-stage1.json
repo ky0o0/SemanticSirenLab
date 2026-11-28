@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "file": "SemanticSirenLab-migration-v0.4-stage1.zip",
+      "bytes": 39928747,
+      "entries": 4022,
+      "sha256": "ee21413b520af1adfff39654034fdea5bddd14b426d67e88a7bf2af71946c818"
+    },
+    {
+      "file": "SemanticSirenLab-data-v0.4-stage1.zip",
+      "bytes": 38875855,
+      "entries": 3738,
+      "sha256": "9563388c034b9db4b3696c4a61abb477915a2f9c9896a87b83fc39fd4350fe43"
+    },
+    {
+      "file": "SemanticSirenLab-portable-v0.4-stage1.zip",
+      "bytes": 70401997,
+      "entries": 4185,
+      "sha256": "c2c5bb3dc63602e35183429455109235f1d51f2b09298509eaec97006c1b2e86"
+    }
+  ],
+  "source_and_bytecode_parity": true,
+  "checked_java_classes": 46,
+  "expected_runtime_size_exceptions": [
+    {
+      "file": "SemanticSirenLab-portable/runtime/lib/modules",
+      "bytes": 55442887,
+      "sha256": "5e755ab2ef8bf0d591cee986a01e7a3f1edc881fba36d8f309b2e4f1c0adf688",
+      "reason": "Expected jlink Temurin runtime from pinned vendor/jdk25-manifest.json; not an AI model. All privacy/secret restrictions still applied."
+    }
+  ],
+  "issues": [],
+  "github": {
+    "repository": "https://github.com/ky0o0/SemanticSirenLab",
+    "private": true,
+    "sync": "verified",
+    "remote_branch": "main",
+    "remote_commit": "59ae007fe30abaa068479c78096d328c46fac393",
+    "local_source_commit": "9183ef9e20303e62591fe9234903b7502aa5fccf",
+    "updated_utc": "2026-11-28T08:51:12.8201581Z",
+    "original_local_history_preserved": true,
+    "force_push_used": false
+  },
+  "automation_status": "ACTIVE",
+  "native_launcher": "SemanticSirenLab-portable-v0.4-stage1/SemanticSirenLab/SemanticSirenLab.exe",
+  "native_launcher_sha256": "43eab5bda8d72d711c05a53b00ff0a724fd41e83b625443ae32b2932b612db82",
+  "portable_jar_sha256": "8f4831e2f6b3f9efb78aa320f24691015fdeb8ba23e4d1d2fa7f9cd04500028f",
+  "runtime_fingerprint_sha256": "c50a4133d4934ad924db40ca69413d20e35a546c8baea52e036b9298af0f7772",
+  "scope": "Actual ZIP bytes and CRC; source and bytecode parity; credentials/private-path/media/model/environment restrictions. Only pinned public Java modules has a documented size exception. Not a physical audio or ThinkPad acceptance.",
+  "archive_source_commit": "9183ef9e20303e62591fe9234903b7502aa5fccf",
+  "note": "Verified frozen stage1 archives; later documentation-only progress commits do not change these files. Live long-suite results are not yet complete or included."
+}

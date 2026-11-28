@@ -43,3 +43,4 @@
 
 v0.4原生构件实际官方模型测试及窗口启动/正常关闭已通过，内置java.exe存在；追加2项打包隐私测试真实通过。新增独立数据包方法/来源清单与15份明确公开provenance JSON；9份冷启动源、6份状态控制源和57份当前运行源按原始字节保存于research/source-snapshots/v04-*（.gitattributes禁止归一化）。阶段包正在做最终ZIP/CRC/隐私/源码与字节码核验，后续只在核验通过后启动新长测。
 17:50补充：初次原生ZIP因GUI烟测生成的app/.runtime/ui-settings.json被审计拒绝，未上传；本地文件已保留到work。新增scripts/package_native.py排除私有目录/现场实验和缓存、拒绝可见凭据/模型，3项补充回归通过。运行源码/已测字节码不变。重新生成三包后仅以DELIVERY_CHECK实际passed为准。
+2026-11-28 17:54:43 JST已启动experiments/extraction-long-v04，有界53分钟音频（75分钟墙钟上限）。17:56确认1min siren已完成3181块、RTF0.4735、1次单块超预算、0丢块/队列超限/崩溃，正在horn-5min。项目进程实际存在，后续小时任务须避让，不能修改冻结源/另开AI实验。三阶段包已全部通过CRC/隐私/源码及46类字节码一致性，原生烟测私有设置已排除；归档源提交9183ef9，完整清单见research/delivery-v04-stage1.json及同级DELIVERY_CHECK/SHA。此次只是阶段交付，后续质量确认/UI截图/长测分析仍继续。
