@@ -1,0 +1,217 @@
+{
+  "scope": "v0.5.1 known-source numeric experiments, source snapshots and reviewed GUI screenshots; no audio/model/credentials",
+  "files": [
+    {
+      "file": "research/data/detection-pipeline-v051-30s-1795862983627/input-clock.csv",
+      "sha256": "d68d553e001ee135addcabbff6fbc68dbd459e1d2cdd7865a47b3fe046efcdec"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-30s-1795862983627/provenance.json",
+      "sha256": "456ca6254bb77cd3b00d0dbc4e10c74354d705d1f6d3c20e7ca7ffb15a2deb6a"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-30s-1795862983627/summary.json",
+      "sha256": "fe6b5080a5456b2695be295985d1f526806389e37c11ed27e74a7dc4f03f88db"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-30s-1795862983627/system-cpu.csv",
+      "sha256": "ed5ca28fee64b2e4e291b45355575784ce605cc1ee197319710606e350b35eef"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-30s-1795862983627/windows.csv",
+      "sha256": "cf8f7bd58610e569194477fb968ef27ac7dbee90d68d988efe709ca30d17a114"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-3s-1795861176273/input-clock.csv",
+      "sha256": "9acef97213f80a259f03d3c6e402989a0586035467bb6865fdcc510cedf84792"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-3s-1795861176273/provenance.json",
+      "sha256": "8ee704bd5aa98d81ce74c749e9b0b6810c8a1eff4b80be8b708ca4f164364bd0"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-3s-1795861176273/summary.json",
+      "sha256": "884627c539a8ed513c4832cf3541d90ebe78d46728e0573342585c3d884380fb"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-3s-1795861176273/windows.csv",
+      "sha256": "9584938ef14c7ea3c37b5f8ec2cac51f8d62dc7fe0d8a8b2aef302528a03f204"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-900s-1795861270911/input-clock.csv",
+      "sha256": "e711f32f7d4cdf5870e17e22f2d31e9fa0587d49be18aee0dda948d67f74d606"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-900s-1795861270911/interpretation.json",
+      "sha256": "0ed1218229824f1c8aaf619e2523a86088255959289b5b96b28cfacceb40e96a"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-900s-1795861270911/provenance.json",
+      "sha256": "1e2ff579f78109f1e1339df78102e92e20815320ff7aefbc260c3c5be7b69602"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-900s-1795861270911/summary.json",
+      "sha256": "b49e6b1e97f0717a340d4b4a3bf2e25f0072865c91c1b409279e51d904a9b23e"
+    },
+    {
+      "file": "research/data/detection-pipeline-v051-900s-1795861270911/windows.csv",
+      "sha256": "f0e5ceca3a6f1995d1c56802ce107664345c8ebed94dbeaeed51a4aa81f83147"
+    },
+    {
+      "file": "research/data/window-phase-v051/clock-async.json",
+      "sha256": "0ccf1856b4d2eee054bfd263d3af84b131d892ee5bab5350adcf1a26026450e7"
+    },
+    {
+      "file": "research/data/window-phase-v051/clock-inline.json",
+      "sha256": "8767e2aafa16599fdea264a7a94692d8e83e6766a3f67a7a3c68ccb7863809f4"
+    },
+    {
+      "file": "research/data/window-phase-v051/component-self-test.json",
+      "sha256": "8bbe4c1ba5c21ae5c9597f7bff278123c41bd29ef9ada6d20153ca46d86857b2"
+    },
+    {
+      "file": "research/data/window-phase-v051/current-horn.csv",
+      "sha256": "489797f1382aec4115d89e78b8c051a9a4ee395f88f99e35c215b3fd228ad17d"
+    },
+    {
+      "file": "research/data/window-phase-v051/current-siren.csv",
+      "sha256": "18e95690bae8bccf2879156746b4ae016b1fd431e15e034effdf5ea8bad45584"
+    },
+    {
+      "file": "research/data/window-phase-v051/official-oracle.csv",
+      "sha256": "919a2211794e9e92571e867d3e51356a63e659d80dd747a9afa60ff4425b1b19"
+    },
+    {
+      "file": "research/data/window-phase-v051/phase-cases.csv",
+      "sha256": "f2178c16ba5278769d0e64e041ef02a2aa1ee5ae2ee418c6c9d6660379b4e7f7"
+    },
+    {
+      "file": "research/data/window-phase-v051/phase-windows.csv",
+      "sha256": "4ac4a2c3de0994e97e65f1e566701c0ca17a929b9d4fe62a0165dfa6c6ec41ad"
+    },
+    {
+      "file": "research/data/window-phase-v051/sources.json",
+      "sha256": "4f97005777773e9220a13067db5815f257bbe3e8d1f102ddbf52eaabda253d7d"
+    },
+    {
+      "file": "research/data/window-phase-v051/stage1-horn.csv",
+      "sha256": "011134e5ecd17c1ad339422524d8c77e39f6a226fb545523c4ba0bc501b4c167"
+    },
+    {
+      "file": "research/data/window-phase-v051/stage1-siren.csv",
+      "sha256": "1579c35bc5bd88f74038f70081d0dec42833b992bb5123a181ddd35c1f09835b"
+    },
+    {
+      "file": "research/data/window-phase-v051/summary.json",
+      "sha256": "4beab0af50660dccb8448ab7b107cee3f8a79dfaccd7a2da5da670fbfacc7273"
+    },
+    {
+      "file": "research/figures/detection-v051-music.png",
+      "sha256": "9b73e1587c3ea2dbc21611de6cc8b773e9d270162ca49aa268f1e2d7fd0ae08c"
+    },
+    {
+      "file": "research/figures/detection-v051-phase.png",
+      "sha256": "c6ea598413b12e362ab4aca3badca00c3acd02cb203bd8313ae52ee72f158dff"
+    },
+    {
+      "file": "research/figures/detection-v051-wakeup.png",
+      "sha256": "b6a3756db51705c6b041c8e1611b5d8014fa874aae590459f59f128fefd8b6b8"
+    },
+    {
+      "file": "research/screenshots-v051/actual-eof-restored.jpg",
+      "sha256": "270e9f96806e428582efb93f61e564409323b067be614525668bcd083f0c9e12"
+    },
+    {
+      "file": "research/screenshots-v051/actual-warning-history-restored.jpg",
+      "sha256": "5f19db69003a1b8e3297814b1076fd77c2faf0fe7ffb18a7c1a3c57d413ecde8"
+    },
+    {
+      "file": "research/screenshots-v051/README.md",
+      "sha256": "7e15b6bc329fa86580b07b18df47aa23104fcffee04550c0e482a63a8e1ab4ca"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/java/src/lab/DetectionEngine.java",
+      "sha256": "1b9a05ddfa631a1efa31718ac5bd9ccab4e2dcec7b95350e512e44179375f207"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/java/src/lab/DetectionPipelineStability.java",
+      "sha256": "09dd2e2417a5e84fcbc5932703d191580046c54fb08375f2bd0fdbc1eb9c6574"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/java/src/lab/DetectionSelfTest.java",
+      "sha256": "7f7fff7dd9f5b12c7e84824dbaa08b90776de0b4225ed1a93c8fb5e493c14e74"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/java/src/lab/DetectionWindow.java",
+      "sha256": "082c0bb0b1f1f959810fc609deefbab60cd98597790d97f664c380e2c5b71f9d"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/java/src/lab/SystemCpuSampler.java",
+      "sha256": "da0770a934b33b49c764b8bd9b267acae89565610443b06c414c9773e77624ba"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/manifest.json",
+      "sha256": "803bd85ef803242002734be1b0578fb0ae0d60b40222741147edb7d114760a8c"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/tests/java/DetectionClockTelemetryTest.java",
+      "sha256": "727ea1b2ff5b7f8efc098ef6edb846c68de395320bb098e77342bee054fb35a3"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/tests/java/DetectionEofTest.java",
+      "sha256": "faac85c7e21c31325db85b9154cf40e06191dfeb23c332eed4f2e869d0ac13ff"
+    },
+    {
+      "file": "research/source-snapshots/v051-async-telemetry/tests/java/DetectionShortFileTest.java",
+      "sha256": "e228e3323ed5948500c3be72aee3a0b9d94def79fc12917be60d9fbf89ed4332"
+    },
+    {
+      "file": "research/source-snapshots/v051-pipeline-smoke/java/src/lab/DetectionPipelineStability.java",
+      "sha256": "08a925eb16fd87a644a55333b8f20d636e59d37270b5f11c3e9e689e6a951491"
+    },
+    {
+      "file": "research/source-snapshots/v051-pipeline-smoke/manifest.json",
+      "sha256": "789ede220c30f68313999f9504bc253333a13d99aa5c3ceaae95d2a3d223d2b4"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/backend/detection_worker.py",
+      "sha256": "2c3290b3e12642ba91c5466587c7782d33d7583a20e15d2b6b6d938b05bebc3c"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/java/src/lab/DetectionPipelineStability.java",
+      "sha256": "ff98d86c03f720717d0fe9628543b5696e323bad538f358aca465c2f1fb0b9ae"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/java/src/lab/WarningAudio.java",
+      "sha256": "78eb85400472ff1f2944ac22ef7ed3c6e153eb631fb97f6a7e5a996a649f2cc5"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/java/src/lab/WarningBackend.java",
+      "sha256": "fd7f76847c20d47698ccd8e9971ab9d43acc85af5c90e25937111f8f3c1bd6f4"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/java/src/lab/WarningState.java",
+      "sha256": "abbd6f87a4a467f0c99bc1471bd83b102effa52b7c051c357050d8fc17c8e539"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/java/src/lab/WarningWindowBuffer.java",
+      "sha256": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/manifest.json",
+      "sha256": "c8e8e9083589f4f560a8200e557f5d7060e58ac853131aaea035168584944362"
+    },
+    {
+      "file": "research/source-snapshots/v051-window-core/scripts/audit_detection_windows.py",
+      "sha256": "9b77a05c609e13585e398b78d891db3f27417b624e1393a61caabf1a896c2e1b"
+    },
+    {
+      "file": "research/verification/detection-v051/detection-self-test-1795862336462.json",
+      "sha256": "c33094bb02167b63e5bca336a8951f9f321cffc8c612980ab7786d1554171438"
+    },
+    {
+      "file": "research/verification/detection-v051/results.json",
+      "sha256": "4409ed31207820ba101185c55dc8444781cdc91ec15e332a02ea8463c7fd1ba7"
+    }
+  ]
+}

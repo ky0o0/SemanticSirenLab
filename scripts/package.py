@@ -30,12 +30,15 @@ def main():
         files += [ROOT/name for name in (
             'docs/QUALITY_METHOD_V04.md','docs/QUALITY_RESULTS_V04.md','docs/STATE_PERFORMANCE_V04.md',
             'docs/DETECTION_MODE_V05.md','docs/DETECTION_RESULTS_V05.md','docs/DETECTION_EVALUATION_V05.md','docs/DETECTION_SUMMARY_JA.md',
+            'docs/DETECTION_WINDOWS_V051.md','docs/DETECTION_PIPELINE_V051.md','docs/DETECTION_EOF_TELEMETRY_V051.md',
             'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
             'research/detection-v05-self-test.json','research/detection-v05-session-test.json','research/detection-v05-export-manifest.json',
+            'research/detection-v051-export-manifest.json',
             'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json','vendor/yamnet-manifest.json') if (ROOT/name).exists()]
         files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())
