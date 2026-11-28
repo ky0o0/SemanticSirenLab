@@ -1,0 +1,11 @@
+{
+  "passed_for_ascii_install_directory": true,
+  "ascii_space_relocation_passed": true,
+  "native_startup_normal_close_passed": true,
+  "unicode_install_directory_passed": false,
+  "unicode_install_error": "java.dll not found before JVM startup; reproduced with native images using JDK17 and JDK25; no system locale changes",
+  "unicode_audio_file_java_stream_and_gui_python_extraction_passed": true,
+  "physical_audio_opened": false,
+  "installation_requirement": "Use a writable ASCII installation directory; spaces are supported",
+  "runtime_source_parity_check": "DELIVERY_CHECK-v0.3.json"
+}

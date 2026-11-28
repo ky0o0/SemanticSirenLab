@@ -1,5 +1,7 @@
 # 交付审计与证据边界
 
+> v0.3安装路径：本机原生Java启动器在中文目录会报java.dll缺失（17/25均复现）。请使用可写ASCII目录；空格路径及中文音频的GUI导入/真实AI已通过。未修改系统区域设置。
+
 ## v0.3发布候选：READY WITH DISCLOSED GAPS
 
 范围是Windows室内、默认静音的文件研究App及迁移源码，不是道路安全产品或已验证的实体耳机系统。38项Python、Java真实模型/目标/异常/取消/超时/资源、实际UI文件任务、三语言/双主题/模拟100/150/200%缩放检查通过；最终38项冻结证据为research/verification/20261128-123711，class61且source_unchanged_during_run=true。不同目录、全新两个venv、Java17真实模块与布局另有research/migration-final.json。

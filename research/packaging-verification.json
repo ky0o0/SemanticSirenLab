@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "python_unit_tests": 40,
+  "full_runtime_suite": "research/verification/20261128-124458",
+  "runtime_sources_identical_to_full_suite": true,
+  "packaging_guard_tests": 2,
+  "unknown_root_json_excluded": true,
+  "backup_status_excluded": true
+}

@@ -1,5 +1,7 @@
 # SemanticSirenLab
 
+> v0.3安装路径：本机原生Java启动器在中文目录会报java.dll缺失（17/25均复现）。请使用可写ASCII目录；空格路径及中文音频的GUI导入/真实AI已通过。未修改系统区域设置。
+
 Windows11室内研究软件：Java17兼容桌面、Python/PyTorch CPU、Semantic Hearing官方39.pt；另提供独立YAMNet铃声识别。保留原模型、权重和网络，不训练AI，不需要RTX/CUDA。**汽车喇叭在部分实录中被严重削弱；铃声仅识别，未实现分离；本原型不保障道路安全。**
 
 开发、实验与交付状态见[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)和[TASK_QUEUE.md](TASK_QUEUE.md)。旧有效基线及原始数据保留。最新完成报告以FINAL_REPORT注明的版本和时间为准；长测执行中不提前填结果。
@@ -58,4 +60,4 @@ Windows11室内研究软件：Java17兼容桌面、Python/PyTorch CPU、Semantic
 
 [架构](ARCHITECTURE.md) · [数据与许可](DATASET.md) · [先行研究与页码](RESEARCH.md) · [ThinkPad迁移](MIGRATION.md) · [中文Java学习](docs/JAVA_LEARNING_ZH.md) · [日文发表参考](docs/PRESENTATION_JA.md) · [变更](CHANGELOG.md) · [待验证](TODO.md)。发表图在research/figures，汇总与脱敏逐例数据在research/tables、research/data；本机原始音频和数值在samples、experiments。
 
-唯一授权备份为[GitHub私有仓库](https://github.com/ky0o0/SemanticSirenLab)。本地开发历史与远端脱敏快照历史分别保留，普通推送，无强推/公开/历史删除；见[GITHUB_BACKUP.md](GITHUB_BACKUP.md)。小时自动恢复读取状态文件并先取得开发租约，额度、离线或电脑休眠可能中断调度；不绕过限制。任务卡片显示实际启用状态。
+唯一授权备份为[GitHub私有仓库](https://github.com/ky0o0/SemanticSirenLab)。本地开发历史与远端脱敏快照历史分别保留，普通推送，无强推/公开/历史删除；见[GITHUB_BACKUP.md](GITHUB_BACKUP.md)。小时自动恢复曾实际运行并按租约恢复，当前可执行工作完成后已通过应用API删除停止；没有下一次触发。恢复记录保留，设备/标签后续由本人发起。

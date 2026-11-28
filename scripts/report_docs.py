@@ -14,6 +14,7 @@ def suites():
             else:pending.append(f"{name} / {r['minutes']}分钟：{r['status']}")
     return rows,pending
 def main():
+    out=ROOT/"research/historical-report-v02";out.mkdir(parents=True,exist_ok=True)
     long,pending=suites();tuning=read(ROOT/'experiments/tuning-v2/comparison.json')
     waits=[(p.parent.name,read(p))for p in sorted((ROOT/'experiments/wait-policy-v3').glob('*/summary.json'))]
     lines=['# 性能测试方法与真实数据','',
@@ -48,7 +49,7 @@ def main():
         '逐块复核见research/tail-analysis：旧60分钟2258个超预算块中2023个仅模型step边界就已超预算；超预算块平均约98.7%的IPC时间位于模型step，IPC减模型的全程均值约0.204ms。模型step也包含被系统抢占的等待，不能把这些时间全称为算子CPU计算。模型时间与同期全机CPU的描述性Pearson r约0.682，0.5秒CPU样本重复且时序自相关，不作显著性/因果结论。旧五轮CSV的块序号、输入帧序号和有限输出校验值连续检查通过；这不是物理声卡连续性或听感验证。`scripts/analyze_tail.py`可重算每分钟P99、负载/RSS曲线和最慢块。','',
         '复现：`Benchmark.cmd`默认1分钟；`Benchmark.cmd -Long -Include60`顺序1/5/15/30/60分钟；`backend/tune.py`生成模型配置矩阵。原始本地experiments保留；Git用research/data脱敏副本及research/tables、SVG/PNG，数字不改。','',
         '![配置比较](research/figures/cpu-configurations.png)','', '![长时测量](research/figures/stability-summary.png)']
-    (ROOT/'BENCHMARK.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (out/'BENCHMARK.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     snr=list(csv.DictReader((ROOT/'experiments/study-v2/snr.csv').open(encoding='utf-8-sig')))
     result=['# 真实实验结果','',
         '更新时间：2026-11-28（日本时间）。所有下列数值来自保存的运行文件，不是演示数据或论文成绩。原始音频留本地，非敏感CSV/JSON经路径脱敏后备份到research/data。完整性能分布/资源表见BENCHMARK.md。','',
@@ -79,6 +80,9 @@ def main():
     result+=['','## 未验证与结论边界','',
         'ThinkPad X14、内置麦克风、3.5mm XM6/ANC、真实设备断连、与音乐共享播放、实际声压与声学端到端延迟仍待本人硬件验收。数字输出限制不等于耳机声压保证；模型不是道路安全保障。','',
         '本项目可作为室内研究原型使用，但没有证明可靠检出日本救护车，更没有证据优于Semantic Hearing。原论文、来源、许可、研究问题和后续计划分别见RESEARCH.md、DATASET.md、TODO.md、MIGRATION.md。']
-    (ROOT/'RESULTS.md').write_text('\n'.join(result)+'\n',encoding='utf-8')
+    (out/'RESULTS.md').write_text('\n'.join(result)+'\n',encoding='utf-8')
     print('Updated BENCHMARK.md and RESULTS.md from actual saved measurements')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    if '--legacy' in sys.argv:main()
+    else:print('Legacy v0.2 generator: no current documents changed. Use expanded_docs.py and current FINAL_REPORT.md. Explicit --legacy writes only research/historical-report-v02.')

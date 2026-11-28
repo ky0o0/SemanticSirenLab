@@ -2,10 +2,17 @@
 import argparse,hashlib,json,os,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+
+def public_root_file(path):
+    # Never sweep ignored local credential/settings JSON into a portable archive.
+    if path.is_symlink():return False
+    if path.suffix=='.json':return path.name in {'AUTOMATION_STATUS.json','RELEASE_SOURCE.json'}
+    if path.suffix=='.txt':return path.name.startswith('requirements-') or path.name in {'LICENSE.txt','NOTICE.txt'}
+    return path.suffix in {'.md','.cmd'}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'SemanticSirenLab-migration.zip');p.add_argument('--data',action='store_true');args=p.parse_args()
     roots=['backend','java','scripts','tests','config','docs','research','samples','vendor/licenses','vendor/speechbrain']
-    files=[f for f in ROOT.iterdir() if f.is_file() and f.suffix in ('.md','.cmd','.txt','.json')]
+    files=[f for f in ROOT.iterdir() if f.is_file() and public_root_file(f)]
     files += [ROOT/'.gitignore',ROOT/'.gitattributes',ROOT/'vendor/manifest.json']
     files += list((ROOT/'vendor').glob('*manifest.json'))
     for folder in roots:

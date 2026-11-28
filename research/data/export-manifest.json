@@ -92,6 +92,31 @@
       "export_sha256": "d644e5eca5c131167952b1010bf6ca891ecf8efc601041595e30f2938b944f62"
     },
     {
+      "file": "configured/2026-11-28T03-48-09.130041900Z/configuration.json",
+      "original_sha256": "5f170f132b85d521a40da90b47dc8a64d7e0eea6976e2918feb3c27d48d7e767",
+      "export_sha256": "5f170f132b85d521a40da90b47dc8a64d7e0eea6976e2918feb3c27d48d7e767"
+    },
+    {
+      "file": "configured/2026-11-28T03-48-09.130041900Z/results.csv",
+      "original_sha256": "9405e66be6f6f9c54033e6d041976de3ece688a7238e86288dc1466bbdc38b41",
+      "export_sha256": "eada3cd80aa72425e5bd5056495e1f487091e38b2c67590340231f2e14dc9c1b"
+    },
+    {
+      "file": "configured/2026-11-28T03-48-09.130041900Z/suite-status.json",
+      "original_sha256": "b483df99082a0e72cddfcb2a3ed95757d2b7c05d92c23d856c6342e8412aa655",
+      "export_sha256": "b483df99082a0e72cddfcb2a3ed95757d2b7c05d92c23d856c6342e8412aa655"
+    },
+    {
+      "file": "configured/2026-11-28T03-48-09.130041900Z/repeat-01/predictions.csv",
+      "original_sha256": "711cd85f69d72b5f25f37b92c0ca8c7cb8f02f093238ff4dbb40ffebe868394e",
+      "export_sha256": "711cd85f69d72b5f25f37b92c0ca8c7cb8f02f093238ff4dbb40ffebe868394e"
+    },
+    {
+      "file": "configured/2026-11-28T03-48-09.130041900Z/repeat-01/summary.json",
+      "original_sha256": "a45f8d5156c50b99b16187169737bce1cca8a760755e54e93034f52794c41a77",
+      "export_sha256": "84e8c41edcda1e7b24c97d9806f9796ae9c89d1cd81c0d853d1cfc73d00576b7"
+    },
+    {
       "file": "configured/file-smoke-v1/configuration.json",
       "original_sha256": "66cfe62d0e1e3bdfb50a64da8f2f721a6fc1927f7477c5fba5332776a340df0f",
       "export_sha256": "66cfe62d0e1e3bdfb50a64da8f2f721a6fc1927f7477c5fba5332776a340df0f"
@@ -3085,6 +3110,31 @@
       "file": "tests/2026-11-28T03-39-32.886587900Z/summary.json",
       "original_sha256": "9fbd3398b68d0f6864b9aed386b1703ef93d430206ff3739a7affb8953d30cae",
       "export_sha256": "0f85ec57b3f2e8276209517fe3795d64e6463301924d039c00db98428c1e69d0"
+    },
+    {
+      "file": "tests/2026-11-28T03-47-28.779646500Z/bell-predictions.csv",
+      "original_sha256": "06c61cb04523f75c04a266b5f646bc31a502acee62eff0bb5e7e47ede68714e5",
+      "export_sha256": "06c61cb04523f75c04a266b5f646bc31a502acee62eff0bb5e7e47ede68714e5"
+    },
+    {
+      "file": "tests/2026-11-28T03-47-28.779646500Z/blocks.csv",
+      "original_sha256": "26aadf391dcdf5d592df07efa6342724333aeb8e14f835b92a4764ae5b2d1a4e",
+      "export_sha256": "a8e957d5edf0534ec97aa2a511186d03ca678c93487bbd69de4e892f18c30568"
+    },
+    {
+      "file": "tests/2026-11-28T03-47-28.779646500Z/summary.json",
+      "original_sha256": "ade1001894559806983ffcd7ef9bc8a7d9c4bee281a298e069d42fa4974a0d00",
+      "export_sha256": "0587735b8f8efa8ee5abb0e7e86d344ed12d7d329fcc2f7e1dbaf82cb28dcf49"
+    },
+    {
+      "file": "tests/2026-11-28T03-47-50.495074700Z/bell-predictions.csv",
+      "original_sha256": "e41d23f44d101dcfc8b9c7e467b1f7a73557aaeec04dfc934da1c43b883fd75b",
+      "export_sha256": "e41d23f44d101dcfc8b9c7e467b1f7a73557aaeec04dfc934da1c43b883fd75b"
+    },
+    {
+      "file": "tests/2026-11-28T03-47-50.495074700Z/summary.json",
+      "original_sha256": "49c224093e3cf1a06f29d6e6176b308550dcfd15708259d5e8ce51efb42113e1",
+      "export_sha256": "008262e2f87194ee4c6f435db40b4acda8d863709963e246a6dc5d594e362b7d"
     },
     {
       "file": "traffic-matrix-smoke-v1/classifier-windows.csv",
