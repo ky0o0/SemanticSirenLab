@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "python_unit_tests": 48,
+  "raw_log_sha256": "4528ddf52547b9409b71139216ec80903e5d79aa7cfe686e9053a15cacb02312",
+  "scope": "Supplement after resume-scope fix; not another full Java/UI run",
+  "runtime_model_unchanged_from_frozen_regression": true
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "bounded offline multi-target research; no physical audio",
+  "started_utc": "2026-11-28T04:30:56.061409+00:00",
+  "planned": 8,
+  "completed": 8,
+  "git_commit": "027c8ff2f56405967ee357714b0c51f99d930c03",
+  "source_hashes": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "33b14b22d764afd1df80bbe7531b89ecd5f0ee05a1f68968750cf56ea300d7da",
+    "study.py": "213f5d47affa6fdb7674cdf2d3bbac6493994b827c5538526044d4e93f8b2249",
+    "research_batch.py": "1c463c42836a6f5abe479e511810e050273b1923c3ab07f334e229af190b7948",
+    "preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f"
+  },
+  "checkpoint_sha256": "f0328655691378a65516ec08add170bcf474ba41bb2d475af7a7c63bf2478a21",
+  "host": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "physical_audio_opened": false,
+  "unique_actual_input_conditions": 8,
+  "last_case": "C0434-267d11e3f2",
+  "elapsed_seconds": 9.621203800023068,
+  "complete": true,
+  "source_unchanged_during_run": true,
+  "changed_sources": [],
+  "finished_utc": "2026-11-28T04:31:05.630605+00:00"
+}

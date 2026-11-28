@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "cases": 39,
+  "all_matched_endpoint_passed": true,
+  "max_matched_error": 2.3692846298217773e-06,
+  "max_interior_error": 0.00012572553532663733,
+  "primary_raw_failures_preserved": true,
+  "physical_audio_opened": false,
+  "official_weights_modified": false
+}

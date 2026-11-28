@@ -1,0 +1,48 @@
+{
+  "retrieved_utc": "2026-11-28T04:17:41.464433+00:00",
+  "clips": [
+    {
+      "id": "horn_short_534926",
+      "target": "car_horn",
+      "author": "spurioustransients",
+      "source_group": "freesound:534926",
+      "source_url": "https://freesound.org/people/spurioustransients/sounds/534926/",
+      "download_url": "https://cdn.freesound.org/previews/534/534926_2898771-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "file": "samples/quality-v04/horn_short_534926.mp3",
+      "sha256": "09caa2b8f6ac1b27eb8887f9b7b76ba0cef3058df3f1e3335a40bf9a3487ced1",
+      "sample_rate": 44100,
+      "channels": 2,
+      "seconds": 0.28174603174603174,
+      "reference_scope": "candidate isolated recording/effect; no independent clean-source audit",
+      "clean_isolated_reference": false,
+      "human_audited": false,
+      "note": "author explicitly describes own car recording; isolated sound effect; 0.281 s event"
+    },
+    {
+      "id": "siren_yelp_156868",
+      "target": "siren",
+      "author": "MultiMax2121",
+      "source_group": "freesound:156868",
+      "source_url": "https://freesound.org/people/MultiMax2121/sounds/156868/",
+      "download_url": "https://cdn.freesound.org/previews/156/156868_2538033-hq.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "file": "samples/quality-v04/siren_yelp_156868.mp3",
+      "sha256": "f8f04ab550fbeb83cb5051ac94dd7dc63d0e07b27793aefd4e5fe3dc17768d77",
+      "sample_rate": 44100,
+      "channels": 2,
+      "seconds": 8.621473922902494,
+      "reference_scope": "candidate isolated recording/effect; no independent clean-source audit",
+      "clean_isolated_reference": false,
+      "human_audited": false,
+      "note": "edited siren effect; provenance of physical recording not established"
+    }
+  ],
+  "notes": [
+    "Public compressed preview, not original WAV master.",
+    "No listening or target-presence verification performed.",
+    "The 49-source historical dataset is unchanged."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "java_version": "25.0.5.1",
+  "experiment": "experiments\\configured\\2026-11-28T04-34-38.361556100Z",
+  "test_extraction": "experiments\\tests\\2026-11-28T04-34-34.699313600Z",
+  "sound_played": false,
+  "physical_audio_opened": false
+}

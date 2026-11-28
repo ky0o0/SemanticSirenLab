@@ -1,0 +1,5 @@
+﻿reference_contamination_db,si_sdr_input_db,si_sdr_output_db,si_sdri_db,reference
+-40,20.922801829714256,1.4060808176116857,-19.516721012102572,deliberately contaminated procedural control; same mixture and output in every row
+-20,,1.4792644314803973,,deliberately contaminated procedural control; same mixture and output in every row
+-10,13.568374211076693,1.0192398842470447,-12.549134326829648,deliberately contaminated procedural control; same mixture and output in every row
+0,1.733525199408419,-2.7555352237144644,-4.489060423122884,deliberately contaminated procedural control; same mixture and output in every row

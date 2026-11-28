@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "rows": 72,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/context_audit.py": "f08bbbb6a6e641cb9a8695254c79083cbadd6790592b09ae88da316d01b5683f",
+    "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b"
+  },
+  "source_unchanged": true,
+  "elapsed_seconds": 133.875,
+  "physical_audio_opened": false,
+  "human_listening_performed": false
+}

@@ -71,7 +71,7 @@ final class ResultsPanel extends JPanel {
     private static Object bellScore(Map<String,Object> s){Object v=s.get("classifier_max_scores");return v instanceof Map<?,?> m?m.get("bicycle_bell"):null;}
     private static Object pick(Map<String,Object> data,String... keys){for(String key:keys)if(data.get(key)!=null)return data.get(key);return null;}
     private static Object mib(Object value){return value instanceof Number n?n.doubleValue()/1048576:null;}
-    private void showSelection(){int at=table.getSelectedRow();if(at<0)return;Path file=files.get(table.convertRowIndexToModel(at));try{details.setText(file+"\n\n"+Files.readString(file));details.setCaretPosition(0);}catch(Exception e){details.setText(e.toString());}}
+    private void showSelection(){int at=table.getSelectedRow();if(at<0)return;Path file=files.get(table.convertRowIndexToModel(at));try{details.setText(Ui.publicText(file+"\n\n"+Files.readString(file)));details.setCaretPosition(0);}catch(Exception e){details.setText(e.toString());}}
     private void open(){int row=table.getSelectedRow();if(row<0){status.setText("请先选择一条记录");return;}try{Desktop.getDesktop().open(files.get(table.convertRowIndexToModel(row)).getParent().toFile());}catch(Exception e){status.setText(e.toString());}}
     private void export(){
         JFileChooser choose=new JFileChooser();choose.setSelectedFile(new java.io.File("results.csv"));if(choose.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path to=choose.getSelectedFile().toPath();

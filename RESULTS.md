@@ -1,3 +1,5 @@
+> v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[docs/QUALITY_RESULTS_V04.md](docs/QUALITY_RESULTS_V04.md)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
+
 # 真实实验结果
 
 <!-- EXPANDED_RESULTS_BEGIN -->

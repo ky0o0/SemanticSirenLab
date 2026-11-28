@@ -1,3 +1,5 @@
+> v0.4 当前范围：仅Siren/Car Horn，铃/YAMNet正常流程已退役。 四天任务进行中，最新范围/状态见[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。下方旧v0.3成绩/说明保留为历史，不代表本轮已重测。
+
 # 性能测试方法与真实数据
 
 范围补充：PipelineBenchmark铃单选时不加载39.pt；Live为允许目标热切换会预加载核心，因此不能把铃单选管线的RSS当成整个Live窗口总内存。Java界面堆、加载峰值、音频驱动与实际声学链路分别验证。长测使用人工混合实录循环，输入循环本身可能有边界，不以连续CSV序号声称无听觉断点。

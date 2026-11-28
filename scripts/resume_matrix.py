@@ -4,11 +4,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def remaining(config,folder):
     pending=[];completed=[]
+    known={case['case_id'] for case in config['cases']}
+    selected=set(config.get('executed_case_ids',known))
+    if not selected.issubset(known):raise ValueError('Executed-case manifest contains unknown IDs')
     for case in config['cases']:
+        if case['case_id'] not in selected:continue
         summary=folder/'cases'/case['case_id']/'summary.json';saved=folder/'cases'/case['case_id']/'configuration.json'
         try:
-            row=json.loads(summary.read_text());actual=json.loads(saved.read_text())
-            valid=row.get('case_id')==case['case_id'] and actual==case and isinstance(row.get('classifier_max_scores'),dict) and 'software_source_hashes'in row
+            row=json.loads(summary.read_text(encoding='utf-8-sig'));actual=json.loads(saved.read_text(encoding='utf-8-sig'))
+            module_complete=(row.get('scope_version')==4 and row.get('has_extraction_output') is True and all(c['type'] in ('siren','car_horn') for c in case['components'])) or isinstance(row.get('classifier_max_scores'),dict)
+            valid=row.get('case_id')==case['case_id'] and actual==case and module_complete and 'software_source_hashes'in row
         except (OSError,ValueError):valid=False
         (completed if valid else pending).append(case)
     return pending,completed

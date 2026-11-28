@@ -1,0 +1,138 @@
+PowerShell parser/parameter ordering/SHA256: PASS (19 scripts)
+Exact dependency versions PASS: 18 core/research
+
+Built with --release 17: <PROJECT_ROOT>\build\SemanticSirenLab.jar
+Real backend: 7.850 ms; PCM / reset / finite output PASS
+
+Backend failure propagation PASS
+
+Lifecycle / DSP / JSON / IPC formats / startup cancel / unavailable-device error PASS (no physical devices opened)
+
+Siren/Horn joint/independent hot switches / muted EOF / FFT / strict JSON PASS
+
+????39.pt?CPU?�
+
+???1???44100.0Hz?????????????????
+
+File pipeline PASS; blocks=531; AI OFF blocks=15; IPC deadline misses=1
+
+????39.pt?CPU?�
+
+???1???44100.0Hz?????????????????
+
+File pipeline PASS; blocks=531; AI OFF blocks=15; IPC deadline misses=5
+
+Responsive layout: 4 pages x 3 languages x 2 themes x 3 sizes PASS
+
+UI startup / normal close / process exit: PASS
+Responsive layout: 4 pages x 3 languages x 2 themes x 3 sizes PASS
+
+Responsive layout: 4 pages x 3 languages x 2 themes x 3 sizes PASS
+
+Actual UI file import / horn stem / dual-target Experiment JSON execution / no classifier PASS
+
+
+STDERR:
+test_missing_pinned_version_does_not_hide_installed_metadata (test_aux_metadata.AuxiliaryMetadataTest) ... ok
+
+test_quarantines_only_duplicate_metadata_and_records_old_version (test_aux_metadata.AuxiliaryMetadataTest) ... ok
+
+test_full_scale_square_resampling_uses_recorded_gain (test_classifier_preprocessing.ClassifierPreprocessingTest) ... ok
+
+test_short_input_padding_and_nonfinite_failure (test_classifier_preprocessing.ClassifierPreprocessingTest) ... ok
+
+test_valid_low_level_input_keeps_gain (test_classifier_preprocessing.ClassifierPreprocessingTest) ... ok
+
+test_empty_or_nonstring_paths_rejected (test_configuration.ConfigurationTest) ... ok
+
+test_resource_and_nonfinite_bounds (test_configuration.ConfigurationTest) ... ok
+
+test_unsupported_target_is_not_silently_mapped (test_configuration.ConfigurationTest) ... ok
+
+test_valid_profiles_and_retired_module (test_configuration.ConfigurationTest) ... ok
+
+test_ownership_expiry_and_release (test_development_guard.DevelopmentGuardTest) ... ok
+
+test_running_job_blocks_expired_lease_recovery (test_development_guard.DevelopmentGuardTest) ... ok
+
+test_two_processes_cannot_both_acquire (test_development_guard.DevelopmentGuardTest) ... ok
+
+test_source_leakage_rejected (test_evaluation.VerifiedEvaluationTest) ... ok
+
+test_test_labels_never_select_threshold (test_evaluation.VerifiedEvaluationTest) ... ok
+
+test_undefined_denominators_remain_null (test_evaluation.VerifiedEvaluationTest) ... ok
+
+test_unverified_annotations_cannot_create_accuracy (test_evaluation.VerifiedEvaluationTest) ... ok
+
+test_batching_and_copy_optimization_preserve_output_and_weights (test_extended.ExtendedTest) ... ok
+
+test_dataset_manifest_has_real_sources_and_hashes (test_extended.ExtendedTest) ... ok
+
+test_human_annotations_exclude_unknown (test_extended.ExtendedTest) ... ok
+
+test_rates_and_mono_stereo (test_extended.ExtendedTest) ... ok
+
+test_sdr_reference_metrics_known_sources (test_extended.ExtendedTest) ... ok
+
+test_short_tails_and_reset (test_extended.ExtendedTest) ... ok
+
+test_wait_policy_preserves_model_output (test_extended.ExtendedTest) ... ok
+
+test_worker_rejects_nan_input (test_extended.ExtendedTest) ... ok
+
+test_latency_algorithm_known_delay_is_not_physical_measurement (test_inference.InferenceTest) ... ok
+
+test_latency_silence_rejected (test_inference.InferenceTest) ... ok
+
+test_malformed_or_nonfinite_input_rejected (test_inference.InferenceTest) ... ok
+
+test_official_label_order (test_inference.InferenceTest) ... ok
+
+test_stateful_stream_matches_official_whole_forward (test_inference.InferenceTest) ... ok
+
+test_local_json_and_backup_status_are_not_source_assets (test_packaging_privacy.RootPackagingPrivacyTest) ... ok
+
+test_only_public_root_metadata_and_dependencies_are_allowed (test_packaging_privacy.RootPackagingPrivacyTest) ... ok
+
+test_known_manifest_source_requires_matching_input_hash (test_privacy.PublicationPrivacyTest) ... ok
+
+test_unknown_audio_in_samples_is_not_published (test_privacy.PublicationPrivacyTest) ... ok
+
+test_independent_closed_form_and_legacy_agreement (test_quality_metrics.MetricsTest) ... ok
+
+test_lag_is_diagnostic_not_score_correction (test_quality_metrics.MetricsTest) ... ok
+
+test_scale_invariance_does_not_measure_loudness (test_quality_metrics.MetricsTest) ... ok
+
+test_undefined_and_invalid (test_quality_metrics.MetricsTest) ... ok
+
+test_changed_case_configuration_is_not_skipped (test_resume.ResumeIntegrityTest) ... ok
+
+test_partial_extraction_without_classifier_is_not_success (test_resume.ResumeIntegrityTest) ... ok
+
+test_extraction_only_resume_and_incomplete_case (test_scope_v04.ScopeTest) ... ok
+
+test_normal_matrix_has_two_targets_only (test_scope_v04.ScopeTest) ... ok
+
+test_old_bell_case_rejected_before_model_load (test_scope_v04.ScopeTest) ... ok
+
+test_joint_multi_hot_matches_original_forward (test_targets.TargetExtractionTest) ... ok
+
+test_official_traffic_classes_and_rejection (test_targets.TargetExtractionTest) ... ok
+
+test_shared_weight_fork_supports_different_application_blocks (test_targets.TargetExtractionTest) ... ok
+
+test_shared_weights_have_independent_states (test_targets.TargetExtractionTest) ... ok
+
+test_target_switch_resets_history (test_targets.TargetExtractionTest) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 47 tests in 7.118s
+
+
+
+OK

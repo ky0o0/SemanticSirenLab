@@ -66,7 +66,7 @@ def analysis(audio,output=None):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('input',type=Path);p.add_argument('--threads',type=int,default=2);p.add_argument('--block',type=int,default=832);p.add_argument('--mode',choices=['original','mono','left'],default='original');p.add_argument('--output',type=Path)
-    p.add_argument('--targets',default='siren');p.add_argument('--strategy',choices=['joint','independent'],default='joint');p.add_argument('--bell',action='store_true')
+    p.add_argument('--targets',default='siren');p.add_argument('--strategy',choices=['joint','independent'],default='joint')
     p.add_argument('--start',type=float,default=0);p.add_argument('--end',type=float);p.add_argument('--source-rate',type=int,choices=[16000,22050,44100,48000,96000])
     args=p.parse_args();out=args.output
     # Path拼接使用显式字符串，兼容中文路径。
@@ -86,17 +86,7 @@ def main():
         print('Loaded real audio; loading official extraction model',flush=True)
         model=ExtractionBank(args.targets,args.strategy,threads=args.threads,block_frames=args.block);model.step(np.zeros((args.block+64,2),np.float32))
         output,stats=process_audio(model,audio,out,details=metadata)
-    elif args.bell:
-        sf.write(out/'input.wav',audio,RATE,subtype='FLOAT')
-        stats=dict(kind='classification-only; no separated audio',has_extraction_output=False,targets=[],seconds=len(audio)/RATE,mean_ms=None,p50_ms=None,p95_ms=None,p99_ms=None,max_ms=None,rtf=None,deadline_misses=None,acoustic_e2e_ms=None,**metadata)
-    else:raise ValueError('Select at least one extraction target or the bell classifier')
-    if args.bell:
-        python=ROOT/'.venv-yamnet/Scripts/python.exe'
-        if not python.exists():raise RuntimeError('Bicycle bell classification requires AuxSetup.cmd; extraction model does not support bell separation')
-        run=subprocess.run([str(python),'-X','utf8',str(ROOT/'backend/yamnet_backend.py'),'--input',str(out/'input.wav'),'--output',str(out/'classification')],capture_output=True,text=True,encoding='utf-8',timeout=180)
-        if run.returncode:raise RuntimeError('Independent classifier failed: '+run.stderr[-1500:])
-        stats['classification']=json.loads((out/'classification/summary.json').read_text(encoding='utf-8'));stats['classifier_mean_ms']=stats['classification']['mean_ms']
-        shutil.copyfile(out/'classification/predictions.csv',out/'bell-predictions.csv')
+    else:raise ValueError('Select Siren or Car Horn')
     (out/'summary.json').write_text(json.dumps(stats,indent=2,ensure_ascii=False),encoding='utf-8')
     data=analysis(audio,output)
     if output is not None and args.strategy=='independent':

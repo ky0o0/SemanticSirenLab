@@ -5,9 +5,10 @@ from experiment_config import validate,PROFILES
 
 class ConfigurationTest(unittest.TestCase):
     def base(self):return dict(schema_version=1,input_file='public.wav',targets=['siren'])
-    def test_valid_profiles_and_bell_only(self):
+    def test_valid_profiles_and_retired_module(self):
         for profile in PROFILES:validate(self.base()|dict(profile=profile))
-        validate(self.base()|dict(targets=[],bell=True))
+        with self.assertRaises(ValueError):validate(self.base()|dict(targets=[],bell=True))
+        with self.assertRaises(ValueError):validate(self.base()|dict(bell=True))
         self.assertEqual(PROFILES['balanced'],(2,832))
     def test_unsupported_target_is_not_silently_mapped(self):
         for targets in (['bicycle_bell'],['siren','siren'],['unknown'],[]):

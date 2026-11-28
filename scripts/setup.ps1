@@ -1,5 +1,5 @@
 # 所有运行时只写本项目；无管理员权限、不改 PATH/JAVA_HOME/执行策略。
-param([switch]$WithYamnet,[switch]$SkipJavaBuild)
+param([switch]$SkipJavaBuild)
 . "$PSScriptRoot\hash.ps1"
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -67,5 +67,4 @@ Push-Location (Join-Path $root 'backend')
 try { Run-Python $python @('-c','from model import Extractor; import numpy as np; m=Extractor(); print(m.step(np.zeros((480,2),np.float32)).shape)') }
 finally { Pop-Location }
 if(!$SkipJavaBuild){& "$PSScriptRoot\setup_jdk.ps1"; & "$PSScriptRoot\build.ps1"}
-if($WithYamnet){& "$PSScriptRoot\setup_yamnet.ps1"}
 Write-Host 'Setup complete. Run Start.cmd. Audio output remains off by default.'

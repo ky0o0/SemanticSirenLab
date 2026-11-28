@@ -32,27 +32,15 @@ final class AudioEngine implements AutoCloseable {
     private volatile boolean ai=true,audible;private volatile double gain=.1;
     private volatile TargetDataLine capture;private volatile SourceDataLine playback;
     private volatile Backend backend;private volatile AudioInputStream fileStream;private Thread thread;
-    private volatile String targets="siren",bellError;private volatile boolean bellSelected,independent;
-    private volatile BellBackend bellBackend;private final AtomicBoolean bellStarting=new AtomicBoolean();
+    private volatile String targets="siren";private volatile boolean independent;
     private int block=832;private final AudioDsp dsp=new AudioDsp();
     AudioEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
-    void setAi(boolean value){ai=value;BellBackend bell=bellBackend;if(bell!=null)bell.enabled(value);if(!value)mute();}
-    void setTargetSounds(String names,boolean bell,boolean separate){
+    void setAi(boolean value){ai=value;if(!value)mute();}
+    void setTargetSounds(String names,boolean separate){
         if(!names.isEmpty())Backend.mask(names);
-        boolean changed=!targets.equals(names)||bellSelected!=bell||independent!=separate;targets=names;bellSelected=bell;independent=separate;
+        boolean changed=!targets.equals(names)||independent!=separate;targets=names;independent=separate;
         if(changed)mute();
-        if(!bell){BellBackend old=bellBackend;bellBackend=null;if(old!=null)old.close();bellError=null;}
-        else if(running.get()&&bellBackend==null)requestBell();
     }
-    BellBackend.Score bellScore(){BellBackend b=bellBackend;return b==null?null:b.latest();}
-    String bellStatus(){BellBackend b=bellBackend;if(!bellSelected)return "OFF";if(bellError!=null)return bellError;if(bellStarting.get())return "loading";if(b==null)return "not loaded";if(b.error()!=null)return b.error();if(!ai)return "paused";return b.latest()==null?"collecting 975 ms context":"classification only";}
-    private void loadBell(){
-        synchronized(resources){if(bellBackend!=null||!running.get()||!bellSelected||!bellStarting.compareAndSet(false,true))return;}
-        try{BellBackend created=new BellBackend(root,()->!running.get()||!bellSelected);synchronized(resources){if(!running.get()||!bellSelected){created.close();return;}created.enabled(ai);bellBackend=created;bellError=null;}}
-        catch(Exception failure){if(running.get()&&bellSelected)bellError="Classifier unavailable: "+failure.getMessage();}
-        finally{bellStarting.set(false);}
-    }
-    private void requestBell(){Thread loader=new Thread(this::loadBell,"optional-classifier-load");loader.setDaemon(true);loader.start();}
     void setGain(double value){if(!Double.isFinite(value))throw new IllegalArgumentException("Invalid gain");gain=Math.max(0,Math.min(.25,value));}
     synchronized void mute(){audible=false;SourceDataLine line=playback;playback=null;if(line!=null){line.stop();line.flush();line.close();}}
     void setAudible(boolean value){if(!value)mute();else if(running.get()&&ai&&!targets.isEmpty())audible=true;}
@@ -69,7 +57,6 @@ final class AudioEngine implements AutoCloseable {
         try{
             listener.status("加载官方39.pt（CPU）…");Backend created=new Backend(root,threads,block,()->!running.get(),targets.isEmpty()?"siren":targets,independent);
             synchronized(resources){if(!running.get()){created.close();return;}backend=created;}
-            if(bellSelected){loadBell();if(targets.isEmpty()&&bellBackend==null)throw new IOException(bellStatus());}
             int channels;float nativeRate=RATE;InputStream source;
             if(file!=null){
                 AudioInputStream original=AudioSystem.getAudioInputStream(file.toFile());channels=original.getFormat().getChannels();
@@ -97,10 +84,10 @@ final class AudioEngine implements AutoCloseable {
             float[] window=new float[(block+64)*2],silence=new float[block*2],played=new float[block*2];byte[] raw=new byte[(block+32)*channels*2],pcm=new byte[block*4];
             Path logs=root.resolve("experiments/sessions");Files.createDirectories(logs);String id=LocalDateTime.now().toString().replace(':','-');
             Properties meta=new Properties();meta.setProperty("source",file==null?"microphone: not recorded":file.toAbsolutePath().toString());meta.setProperty("input_channels",Integer.toString(channels));meta.setProperty("capture_rate",Float.toString(nativeRate));meta.setProperty("model_rate","44100");meta.setProperty("block_frames",Integer.toString(block));meta.setProperty("threads",Integer.toString(threads));meta.setProperty("input_device",inputDevice==null?"none":inputDevice.toString());meta.setProperty("output_device",outputDevice==null?"none":outputDevice.toString());meta.setProperty("acoustic_e2e_verified","false");
-            meta.setProperty("initial_targets",targets);meta.setProperty("independent_strategy",Boolean.toString(independent));meta.setProperty("bell_classification_selected",Boolean.toString(bellSelected));meta.setProperty("core_preloaded_for_target_switching","true");
+            meta.setProperty("initial_targets",targets);meta.setProperty("independent_strategy",Boolean.toString(independent));meta.setProperty("core_preloaded_for_target_switching","true");
             try(OutputStream out=Files.newOutputStream(logs.resolve(id+".properties"))){meta.store(out,"Local performance metadata; no microphone audio");}
             var os=java.lang.management.ManagementFactory.getPlatformMXBean(com.sun.management.OperatingSystemMXBean.class);
-            try(SessionLog csv=new SessionLog(logs.resolve(id+".csv"),"block,ai,model_ms,ipc_roundtrip_ms,after_read_to_enqueue_ms,input_queue_ms,output_queue_ms,backend_cpu_one_core_pct,backend_rss_bytes,input_rms,played_rms,deadline_misses,output_empty_events,limiter_samples,acoustic_e2e_ms,output_enabled,gain,java_cpu_time_ns,java_heap_used_bytes,elapsed_ms,input_start_frame,valid_output_frames,target_mask,independent_strategy,bell_selected,classifier_model_ms,classifier_input_end_frame,classifier_skipped_windows,classifier_resample_common_scale")){
+            try(SessionLog csv=new SessionLog(logs.resolve(id+".csv"),"block,ai,model_ms,ipc_roundtrip_ms,after_read_to_enqueue_ms,input_queue_ms,output_queue_ms,backend_cpu_one_core_pct,backend_rss_bytes,input_rms,played_rms,deadline_misses,output_empty_events,limiter_samples,acoustic_e2e_ms,output_enabled,gain,java_cpu_time_ns,java_heap_used_bytes,elapsed_ms,input_start_frame,valid_output_frames,target_mask,independent_strategy")){
                 long index=0,loaded=0,origin=System.nanoTime(),lastUi=0;int misses=0,underruns=0;boolean first=true,previousAi=ai,previousStrategy=independent;String previousTargets=targets;
                 while(running.get()){
                     int frames=first?block+32:block,length=frames*channels*2,used=0;Arrays.fill(raw,(byte)0);
@@ -114,8 +101,7 @@ final class AudioEngine implements AutoCloseable {
                     if(inQueue>50)throw new IOException("采集队列超过50ms，已停止以免积压");
                     boolean currentAi=ai;String currentTargets=targets;boolean separate=independent;
                     if(currentAi!=previousAi){created.reset();dsp.reset();previousAi=currentAi;}
-                    int valid=(int)Math.min(block,loaded-index*block);BellBackend classifier=bellBackend;
-                    if(classifier!=null){classifier.enabled(currentAi&&bellSelected);if(currentAi&&bellSelected)classifier.offer(window,64,valid,index*block);}
+                    int valid=(int)Math.min(block,loaded-index*block);
                     created.setIndependent(separate);if(!currentTargets.isEmpty())created.setTargets(currentTargets);
                     if(!currentTargets.equals(previousTargets)||separate!=previousStrategy){created.reset();dsp.reset();previousTargets=currentTargets;previousStrategy=separate;}
                     long before=System.nanoTime();Backend.Result result=currentAi&&!currentTargets.isEmpty()?created.process(window):new Backend.Result(silence,0,Double.NaN,Double.NaN);
@@ -139,7 +125,7 @@ final class AudioEngine implements AutoCloseable {
                     SourceDataLine line=playback;double outQueue=line==null?0:(line.getBufferSize()-line.available())/(4.0*RATE)*1000;
                     double after=(System.nanoTime()-readDone)/1e6,inputRms=rms(window,64,block*2),outputRms=audible?rms(played):0;
                     Metrics m=new Metrics(index,result.modelMs(),ipc,after,inQueue,outQueue,result.cpuPercent(),result.rssBytes(),inputRms,outputRms,misses,underruns,clipped,currentAi);
-                    long now=System.nanoTime();BellBackend.Score score=bellScore();csv.append(index,currentAi,result.modelMs(),ipc,after,inQueue,outQueue,result.cpuPercent(),result.rssBytes(),inputRms,outputRms,misses,underruns,clipped,null,audible,gain,os.getProcessCpuTime(),Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory(),(now-origin)/1e6,index*block,valid,currentTargets.isEmpty()?0:Backend.mask(currentTargets),separate,bellSelected,score==null?null:score.modelMs(),score==null?null:score.inputEndFrame(),score==null?null:score.skippedWindows(),score==null?null:score.resampleScale());
+                    long now=System.nanoTime();csv.append(index,currentAi,result.modelMs(),ipc,after,inQueue,outQueue,result.cpuPercent(),result.rssBytes(),inputRms,outputRms,misses,underruns,clipped,null,audible,gain,os.getProcessCpuTime(),Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory(),(now-origin)/1e6,index*block,valid,currentTargets.isEmpty()?0:Backend.mask(currentTargets),separate);
                     if(listener.everyBlock()||now-lastUi>=100_000_000L){listener.snapshot(Arrays.copyOfRange(window,64,64+block*2),result.audio().clone(),!listener.wantsStems()||result.siren()==null?null:result.siren().clone(),!listener.wantsStems()||result.horn()==null?null:result.horn().clone(),m);lastUi=now;}
                     index++;
                     if(file!=null){long due=origin+(long)(index*block*1e9/RATE);long wait=due-System.nanoTime();if(wait>0)Thread.sleep(wait/1_000_000,(int)(wait%1_000_000));}
@@ -163,7 +149,7 @@ final class AudioEngine implements AutoCloseable {
     static double rms(float[] values){return rms(values,0,values.length);}
     static double rms(float[] values,int start,int count){double sum=0;for(int i=start;i<start+count;i++)sum+=values[i]*values[i];return Math.sqrt(sum/count);}
     private void closeResources(){
-        mute();synchronized(resources){BellBackend classifier=bellBackend;bellBackend=null;if(classifier!=null)classifier.close();TargetDataLine in=capture;capture=null;if(in!=null){in.stop();in.flush();in.close();}AudioInputStream stream=fileStream;fileStream=null;if(stream!=null)try{stream.close();}catch(IOException ignored){}Backend b=backend;backend=null;if(b!=null)b.close();}
+        mute();synchronized(resources){TargetDataLine in=capture;capture=null;if(in!=null){in.stop();in.flush();in.close();}AudioInputStream stream=fileStream;fileStream=null;if(stream!=null)try{stream.close();}catch(IOException ignored){}Backend b=backend;backend=null;if(b!=null)b.close();}
     }
     @Override public void close(){running.set(false);closeResources();}
 }

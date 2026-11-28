@@ -9,6 +9,14 @@ final class Ui {
     static String settingsWarning="";static String language="zh";static boolean dark=true;static Map<String,Object> settings=new LinkedHashMap<>();
     private static Map<String,Object> catalog=Map.of();private static final Map<String,String> aliases=new HashMap<>();
     static boolean ready(){return root!=null;}
+    /** Keep user-profile paths out of on-screen logs; original files remain unchanged. */
+    static String publicText(String text){
+        if(text==null)return "";
+        if(root!=null)text=text.replace(root.toString(),"<PROJECT>").replace(root.toString().replace('\\','/'),"<PROJECT>");
+        String home=System.getProperty("user.home","");
+        if(!home.isEmpty())text=text.replace(home,"<USER_HOME>").replace(home.replace('\\','/'),"<USER_HOME>");
+        return text;
+    }
     static final Set<String> missing=new TreeSet<>();private static Path root;
     @SuppressWarnings("unchecked") static void initialize(Path folder)throws Exception{
         root=folder;catalog=(Map<String,Object>)Json.parse(Files.readString(root.resolve("config/locales.json")));aliases.clear();

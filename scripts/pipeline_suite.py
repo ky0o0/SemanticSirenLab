@@ -1,14 +1,14 @@
-"""Bounded multi-module profile comparison, frozen JAR and worker-source hashes."""
+"""Bounded Siren/Car Horn profile comparison, frozen JAR and worker-source hashes."""
 import argparse,hashlib,json,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['backend/preprocessing.py','backend/model.py','backend/worker.py','backend/yamnet_backend.py','backend/yamnet_live_worker.py','java/src/lab/PipelineBenchmark.java','java/src/lab/BellBackend.java','java/src/lab/Backend.java']
+FILES=['backend/preprocessing.py','backend/model.py','backend/worker.py','java/src/lab/PipelineBenchmark.java','java/src/lab/Backend.java']
 def hashes():return {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
 def run(out,seconds):
     if out.exists():raise FileExistsError('Preserving existing suite')
     out.mkdir(parents=True);frozen=hashes();jar=out/'frozen-benchmark.jar';jar.write_bytes((ROOT/'build/SemanticSirenLab.jar').read_bytes())
     java=next((ROOT/'.runtime/jdk25').glob('*/bin/java.exe'))
-    cases=[('siren','siren',False,False),('horn','car_horn',False,False),('two_joint','siren,car_horn',False,False),('two_independent','siren,car_horn',True,False),('bell','',False,True),('three_joint','siren,car_horn',False,True),('three_independent','siren,car_horn',True,True)]
+    cases=[('siren','siren',False,False),('horn','car_horn',False,False),('two_joint','siren,car_horn',False,False),('two_independent','siren,car_horn',True,False)]
     status=dict(complete=False,source_sha256=frozen,jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),completed=[],failures=[],physical_audio_opened=False,seconds_per_case=seconds)
     statusfile=out/'suite-status.json'
     def save():statusfile.write_text(json.dumps(status,indent=2),encoding='utf-8')

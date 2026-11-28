@@ -1,4 +1,2 @@
 @echo off
-cd /d "%~dp0"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start.ps1" --module-test
-if errorlevel 1 pause
+echo YAMNet and bicycle bell retired in v0.4. Historical results are preserved.

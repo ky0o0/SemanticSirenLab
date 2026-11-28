@@ -1,0 +1,10 @@
+﻿source,target,block_frames,frames,java_vs_adapter_max_abs_error,java_vs_official_matched_endpoint_max_abs_error,pcm_decode_max_abs_error,pcm_dtype,passed,elapsed_seconds,physical_audio_opened
+japan_kyoto,siren,416,132300,0.0,3.5995617508888245e-07,3.847479820251465e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,8.277362999971956,False
+japan_kyoto,siren,832,132300,0.0,3.2549723982810974e-07,3.847479820251465e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,10.318980299984105,False
+japan_kyoto,siren,1664,132300,0.0,1.8719583749771118e-07,3.847479820251465e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,6.058015900023747,False
+car_horn1,car_horn,416,132300,0.0,5.21540641784668e-08,3.0517578125e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,8.62701699999161,False
+car_horn1,car_horn,832,132300,0.0,4.470348358154297e-08,3.0517578125e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,6.875480499991681,False
+car_horn1,car_horn,1664,132300,0.0,4.470348358154297e-08,3.0517578125e-05,signed PCM16 converted by Java AudioSystem; decoded values retained,True,9.07505309995031,False
+horn_short_534926,car_horn,416,12425,0.0,6.05359673500061e-08,2.00006365776062,signed PCM16 converted by Java AudioSystem; decoded values retained,True,3.9221319999778643,False
+horn_short_534926,car_horn,832,12425,0.0,5.21540641784668e-08,2.00006365776062,signed PCM16 converted by Java AudioSystem; decoded values retained,True,3.6930273000034504,False
+horn_short_534926,car_horn,1664,12425,0.0,6.705522537231445e-08,2.00006365776062,signed PCM16 converted by Java AudioSystem; decoded values retained,True,3.696602099982556,False

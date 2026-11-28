@@ -1,6 +1,12 @@
 . "$PSScriptRoot\java-common.ps1"
 & "$PSScriptRoot\fetch_ui.ps1"
 $classes = Join-Path $ProjectRoot 'build\classes'
+if(Test-Path -LiteralPath $classes){
+    $resolvedClasses=(Resolve-Path -LiteralPath $classes).Path
+    $expectedClasses=[IO.Path]::GetFullPath((Join-Path $ProjectRoot 'build\classes'))
+    if($resolvedClasses -ne $expectedClasses -or ((Get-Item -LiteralPath $classes).Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Refusing to clean an unexpected generated classes directory'}
+    Remove-Item -LiteralPath $resolvedClasses -Recurse -Force
+}
 New-Item -ItemType Directory -Force $classes | Out-Null
 $sources = Get-ChildItem (Join-Path $ProjectRoot 'java\src\lab') -Filter '*.java' | Select-Object -ExpandProperty FullName
 & (Join-Path $LabJdk 'bin\javac.exe') --release 17 -encoding UTF-8 -d $classes $sources

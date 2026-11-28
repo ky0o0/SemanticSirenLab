@@ -1,0 +1,23 @@
+{
+  "id": "semanticsirenlab",
+  "name": "SemanticSirenLab 自动继续开发",
+  "kind": "heartbeat",
+  "status": "DELETED",
+  "project_relative_directory": ".",
+  "interval_hours": 1,
+  "created_epoch_ms": 1795818133482,
+  "next_time_note": "No next run: application API confirmed deletion after current feasible work and candidate packages were verified.",
+  "recovery_files": [
+    "TASK_SPEC.md",
+    "DEVELOPMENT_STATUS.md",
+    "TASK_QUEUE.md",
+    "AUTOMATION_LOG.md"
+  ],
+  "guard": "scripts/development_guard.py",
+  "execution_requires_available_local_app_and_quota": true,
+  "deleted_utc": "2026-11-28T03:59:24.258525+00:00",
+  "next_run": null,
+  "last_observed_heartbeat_utc": "2026-11-28T03:21:56.758Z",
+  "current_feasible_work_complete": true,
+  "external_hardware_and_labels_still_pending": true
+}

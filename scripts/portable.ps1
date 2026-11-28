@@ -1,4 +1,4 @@
-param([string]$OutputDirectory)
+param([string]$OutputDirectory,[string]$AppVersion='0.4.0')
 . "$PSScriptRoot\java-common.ps1"
 if(!$OutputDirectory){$OutputDirectory=Join-Path (Split-Path $ProjectRoot -Parent) 'SemanticSirenLab-portable'}
 $destination=[IO.Path]::GetFullPath($OutputDirectory)
@@ -16,7 +16,7 @@ New-Item -ItemType Directory -Force (Join-Path $input 'lib')|Out-Null
 Copy-Item -LiteralPath (Join-Path $ProjectRoot 'build\lib\flatlaf-3.8.jar') -Destination (Join-Path $input 'lib')
 $jpackage=Join-Path $LabJdk 'bin\jpackage.exe'
 if(!(Test-Path -LiteralPath $jpackage)){throw 'Temurin25 with jpackage is required. Run setup_jdk.ps1'}
-& $jpackage --type app-image --input $input --dest $destination --name SemanticSirenLab --main-jar SemanticSirenLab.jar --main-class lab.Main --app-version 0.3.0 --vendor SemanticSirenLab --add-modules java.desktop,java.management,jdk.management,java.logging --jlink-options '--strip-debug --no-header-files --no-man-pages' --java-options '-Dlab.root=$APPDIR' --java-options '-Dsun.java2d.d3d=false' --java-options '-Xmx512m'
+& $jpackage --type app-image --input $input --dest $destination --name SemanticSirenLab --main-jar SemanticSirenLab.jar --main-class lab.Main --app-version $AppVersion --vendor SemanticSirenLab --add-modules java.desktop,java.management,jdk.management,java.logging --jlink-options '--strip-debug --no-header-files --no-man-pages' --java-options '-Dlab.root=$APPDIR' --java-options '-Dsun.java2d.d3d=false' --java-options '-Xmx512m'
 if($LASTEXITCODE -ne 0){throw 'Portable app-image creation failed'}
 $app=Join-Path $destination 'SemanticSirenLab'
 [IO.File]::WriteAllText((Join-Path $app 'FirstSetup.cmd'),"@echo off`r`ncall `"%~dp0app\PortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)

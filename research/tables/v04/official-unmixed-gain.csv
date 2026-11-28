@@ -1,0 +1,14 @@
+﻿source,target,reference_scope,output_rms_gain_db
+japan_kyoto,siren,field recording component; not clean isolated target,-5.512725665142798
+esc_siren,siren,field recording component; not clean isolated target,-6.323292381866511
+japan_kyoto2,siren,field recording component; not clean isolated target,-0.8058229413475109
+car_horn1,car_horn,field recording component; not clean isolated target,-37.387559473368476
+car_horn2,car_horn,field recording component; not clean isolated target,-14.776424746658805
+esc_car_horn_f2_1,car_horn,field recording component; not clean isolated target,-15.18781817707623
+esc_car_horn_f2_2,car_horn,field recording component; not clean isolated target,-0.09107004659958921
+esc_car_horn_f5_1,car_horn,field recording component; not clean isolated target,-16.875681159041505
+esc_car_horn_f5_2,car_horn,field recording component; not clean isolated target,-7.284385266508988
+horn_short_534926,car_horn,candidate isolated recording/effect; no independent clean-source audit,-36.002595632178654
+siren_yelp_156868,siren,candidate isolated recording/effect; no independent clean-source audit,-7.245985118700236
+procedural_siren,siren,exact generated waveform control; not a real vehicle recording,-2.9295154244607406
+procedural_car_horn,car_horn,exact generated waveform control; not a real vehicle recording,-42.80849093724121

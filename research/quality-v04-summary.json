@@ -1,0 +1,133 @@
+{
+  "complete": true,
+  "conditions": 156,
+  "source_references": 13,
+  "nonprocedural_references": 11,
+  "distinct_nonprocedural_source_groups": 11,
+  "procedural_controls": 2,
+  "raw_parity_cases": 39,
+  "raw_parity_failures": 18,
+  "matched_boundary": {
+    "complete": true,
+    "cases": 39,
+    "all_matched_endpoint_passed": true,
+    "max_matched_error": 2.3692846298217773e-06,
+    "max_interior_error": 0.00012572553532663733,
+    "primary_raw_failures_preserved": true,
+    "physical_audio_opened": false,
+    "official_weights_modified": false
+  },
+  "java_pcm_ipc": {
+    "complete": true,
+    "all_passed": true,
+    "cases": 9,
+    "max_java_adapter_error": 0.0,
+    "max_java_official_error": 3.5995617508888245e-07,
+    "source_sha256": {
+      "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+      "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+      "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3",
+      "java/src/lab/AudioEngine.java": "e1ae9f4ece48081dd7fcb1d733128aac3ff0108f2042b1868f161ba080bb06b8",
+      "java/src/lab/FileParity.java": "3c4e39b9a47e496a2d462b59c6a061d5bfcfffa1108ab031c5068c2f432fd63e",
+      "build/SemanticSirenLab.jar": "279b74adda9f1ac6f608a82c8435f8852be6a9b42e241de1a1eca5e180d275cb"
+    },
+    "source_unchanged": true,
+    "physical_audio_opened": false
+  },
+  "output_gain_unmixed": [
+    {
+      "source": "japan_kyoto",
+      "target": "siren",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -5.512725665142798
+    },
+    {
+      "source": "esc_siren",
+      "target": "siren",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -6.323292381866511
+    },
+    {
+      "source": "japan_kyoto2",
+      "target": "siren",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -0.8058229413475109
+    },
+    {
+      "source": "car_horn1",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -37.387559473368476
+    },
+    {
+      "source": "car_horn2",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -14.776424746658805
+    },
+    {
+      "source": "esc_car_horn_f2_1",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -15.18781817707623
+    },
+    {
+      "source": "esc_car_horn_f2_2",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -0.09107004659958921
+    },
+    {
+      "source": "esc_car_horn_f5_1",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -16.875681159041505
+    },
+    {
+      "source": "esc_car_horn_f5_2",
+      "target": "car_horn",
+      "reference_scope": "field recording component; not clean isolated target",
+      "output_rms_gain_db": -7.284385266508988
+    },
+    {
+      "source": "horn_short_534926",
+      "target": "car_horn",
+      "reference_scope": "candidate isolated recording/effect; no independent clean-source audit",
+      "output_rms_gain_db": -36.002595632178654
+    },
+    {
+      "source": "siren_yelp_156868",
+      "target": "siren",
+      "reference_scope": "candidate isolated recording/effect; no independent clean-source audit",
+      "output_rms_gain_db": -7.245985118700236
+    },
+    {
+      "source": "procedural_siren",
+      "target": "siren",
+      "reference_scope": "exact generated waveform control; not a real vehicle recording",
+      "output_rms_gain_db": -2.9295154244607406
+    },
+    {
+      "source": "procedural_car_horn",
+      "target": "car_horn",
+      "reference_scope": "exact generated waveform control; not a real vehicle recording",
+      "output_rms_gain_db": -42.80849093724121
+    }
+  ],
+  "human_listening_performed": false,
+  "physical_audio_opened": false,
+  "trained_or_changed_model": false,
+  "context": {
+    "complete": true,
+    "rows": 72,
+    "source_sha256": {
+      "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+      "backend/context_audit.py": "f08bbbb6a6e641cb9a8695254c79083cbadd6790592b09ae88da316d01b5683f",
+      "backend/quality_metrics.py": "434aff678bbce3ce66830d57abdda2795ce6c4e0a494d00883ee0a962b59c36b"
+    },
+    "source_unchanged": true,
+    "elapsed_seconds": 133.875,
+    "physical_audio_opened": false,
+    "human_listening_performed": false
+  }
+}

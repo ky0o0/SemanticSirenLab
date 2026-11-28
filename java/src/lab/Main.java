@@ -29,6 +29,7 @@ public final class Main extends JFrame {
         if(args.length>0&&args[0].equals("--devices")){System.out.println("Java "+System.getProperty("java.version"));System.out.println("Inputs: "+AudioEngine.devices(true));System.out.println("Outputs: "+AudioEngine.devices(false));return;}
         if(args.length>0&&args[0].equals("--diagnostics")){Diagnostics.run(root);return;}
         if(args.length>0&&args[0].equals("--self-test")){SelfTest.run(root);return;}
+        if(args.length==5&&args[0].equals("--file-parity")){FileParity.run(root,Path.of(args[1]),Path.of(args[2]),Integer.parseInt(args[3]),args[4]);return;}
         if(args.length>0&&args[0].equals("--lifecycle-test")){LifecycleTest.run(root);return;}
         if(args.length>0&&args[0].equals("--module-test")){ModuleTest.run(root);return;}
         if(args.length>0&&args[0].equals("--ui-file-flow-test")){UiFlowTest.run(root);return;}

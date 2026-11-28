@@ -1,0 +1,8 @@
+{
+  "physical_audio_opened": false,
+  "playback_postprocessing_applied": false,
+  "block_frames": 1664,
+  "targets": "car_horn",
+  "frames": 132300,
+  "kind": "Java PCM/IPC official model parity probe"
+}

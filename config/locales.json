@@ -95,9 +95,9 @@
     "Independent states / shared weights"
   ],
   "target.note": [
-    "39.pt 不支持铃声分离；分类分数不是概率，首个完整窗口约需975ms。",
-    "39.ptはベルを分離できません。分類スコアは確率ではなく、最初の窓に約975ms必要です。",
-    "39.pt cannot separate bells. Classifier scores are not probabilities; first full context needs about 975 ms."
+    "仅使用官方39.pt提取警笛和汽车喇叭。联合输出一个波形；独立策略分别提取后相加。",
+    "公式39.ptでサイレンと車のクラクションのみ抽出。共同は合成波形、独立は個別抽出後に加算。",
+    "Official 39.pt: Siren and Car Horn only. Joint produces one waveform; independent extracts stems and sums them."
   ],
   "profile": [
     "运行配置",
@@ -425,9 +425,9 @@
     "Save reproducible configuration…"
   ],
   "experiment.matrix": [
-    "完整726条件矩阵",
-    "全726条件の比較実験",
-    "Full 726-condition research matrix"
+    "警笛/喇叭矩阵（482历史条件）",
+    "サイレン/クラクション（過去482条件）",
+    "Siren/Horn matrix (482 historical conditions)"
   ],
   "experiment.note": [
     "缺少干净参考或人工标签时，不生成分离/分类准确率。实验不会打开声卡。",
@@ -475,9 +475,9 @@
     "Close"
   ],
   "tutorial.text": [
-    "1. 先Setup和Check，默认保持输出关闭。\n2. Test导入许可音频，选择警笛/喇叭提取或铃识别。\n3. 联合模式只有联合波形；独立模式才有各类分量。铃声仅识别，没有分离音频。\n4. Experiment保存配置并运行静音批量实验。Results读取真实记录。\n5. 麦克风、耳机ANC、声压和声学延迟必须待本人室内验证。立即停止按钮始终可用。",
-    "1. SetupとCheckを実行し、出力OFFを保ちます。\n2. Testで音声と対象音を選びます。ベルは識別のみです。\n3. 一括抽出は混合結果、独立方式は各音の波形を出します。\n4. Experimentで設定を保存し、消音の実験を実行します。Resultsで結果を確認します。\n5. マイク、ANC、音量、音響遅延は本人が室内で検証します。即時停止は常に使用できます。",
-    "1. Run Setup and Check; leave output off.\n2. Import licensed audio in Test and choose extraction or bell recognition.\n3. Joint mode provides one combined waveform; independent mode provides real stems. Bells have no separated audio.\n4. Save and run muted configurations in Experiment; inspect measured Results.\n5. Validate microphone, ANC, sound level and acoustic latency indoors under your control. Immediate mute is always available."
+    "1. Setup和Check后保持输出关闭。\n2. Test导入许可音频，选择警笛/喇叭。\n3. 联合输出一个波形，独立策略输出真实分量。\n4. Experiment运行静音JSON实验，Results查看实测数据。\n5. 真实麦克风/耳机/声学延迟须本人室内验证。",
+    "1. SetupとCheck後、出力OFF。\n2. Testで音声とサイレン/クラクションを選択。\n3. 共同/独立の違いを確認。\n4. Experimentの無音実験をResultsで確認。\n5. 実機と音響遅延は本人が室内で検証。",
+    "1. Run Setup and Check; keep output off.\n2. Import licensed audio in Test and choose Siren/Car Horn.\n3. Joint yields one waveform; independent yields real stems.\n4. Run muted JSON experiments and inspect measured Results.\n5. Validate real hardware and acoustic latency indoors yourself."
   ],
   "file.import": [
     "导入音频…",
@@ -555,9 +555,9 @@
     "Stop the other Live / Test / Experiment task first"
   ],
   "target.required": [
-    "请选择提取目标或实验性铃识别",
-    "抽出対象または実験的ベル識別を選択",
-    "Choose an extraction target or experimental bell recognition"
+    "请选择警笛或汽车喇叭",
+    "サイレンまたは車のクラクションを選択",
+    "Select Siren or Car Horn"
   ],
   "interval.invalid": [
     "所选区间无效或超过源文件长度",
@@ -630,9 +630,9 @@
     "JSON loaded; controls replace it only when Generate is clicked"
   ],
   "matrix.preserved": [
-    "已载入完整矩阵；已有726次结果保留，不会自动重跑",
-    "全設定を表示。既存726件は保持し、自動再実行しません",
-    "Full matrix loaded; existing 726 results preserved; no automatic rerun"
+    "旧726矩阵保留。当前只含警笛/喇叭，不启动YAMNet；不要自动重复有效条件。",
+    "旧726条件は保存。現在はサイレン/クラクションのみ。完了済み条件を自動再実行しない。",
+    "Original 726-case matrix preserved. Extraction-only subset; no YAMNet. Do not automatically repeat valid cases."
   ],
   "task.cancel": [
     "取消任务",

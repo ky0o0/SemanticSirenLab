@@ -1,0 +1,12 @@
+{
+  "frames": 832.0,
+  "threads": 2.0,
+  "seconds": 30.0,
+  "targets": "car_horn",
+  "independent": false,
+  "bell": false,
+  "profile": "balanced",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/pipeline-profiles-v04/balanced_horn",
+  "public_export_allowed": true
+}
