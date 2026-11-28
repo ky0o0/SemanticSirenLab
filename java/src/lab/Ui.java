@@ -26,6 +26,7 @@ final class Ui {
     }
     static String t(String key){Object value=catalog.get(key);if(value instanceof java.util.List<?> list&&list.size()==3)return list.get(language.equals("ja")?1:language.equals("en")?2:0).toString();missing.add(key);return key;}
     static String literal(String value){if(value==null)return null;String key=aliases.get(value);return key==null?value:t(key);}
+    static JTextArea note(String key){JTextArea text=new JTextArea(t(key),2,50);text.setLineWrap(true);text.setWrapStyleWord(true);text.setEditable(false);text.setOpaque(false);return text;}
     static Color background(){return dark?new Color(22,28,38):new Color(244,247,251);}
     static Color foreground(){return dark?new Color(229,235,244):new Color(31,45,65);}
     static Color chartBackground(){return dark?new Color(17,26,39):Color.WHITE;}

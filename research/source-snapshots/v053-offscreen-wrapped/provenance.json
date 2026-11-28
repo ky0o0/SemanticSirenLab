@@ -1,0 +1,13 @@
+{
+  "java/src/lab/DetectionWindow.java": "256f7f98a50fc10c1480fa14deaddc70863a2cffbaf792573a185f5829eb056e",
+  "java/src/lab/DetectionRecordsPanel.java": "d52986a55a0b8f2db11ca0a79225a2575831b4c65fb9683412e25c0f14fa879f",
+  "java/src/lab/DetectionRecord.java": "40d14de3ed99f1fe616fe9a924c926afd1ba93bf4fec4982bd02cc9e112729ea",
+  "java/src/lab/RecordedAudioView.java": "ffde46d2ff16c94f70082abb5a8fc1edad0cbdfe229e1658127fa20476dcb43f",
+  "java/src/lab/WarningReplay.java": "113a0cd593f4b586f461a6cdc33ca302ddddbc699370428c38a71c89f23207c6",
+  "java/src/lab/DetectionCache.java": "8a420b975332f30dde6226b9325b50e6fdcf8d5fc9622ea3b0e63938e80e3907",
+  "java/src/lab/ProcessTask.java": "c36fb5bf8278652469860eb73d39485e350d8b17e027695ff7291ea3a2de64e9",
+  "java/src/lab/Ui.java": "af447e43b79b82ab6c7b89ccfc82d9251411685fcf957e1cd2f41d7d2f0ff119",
+  "java/src/lab/SpectralPanel.java": "0a4edcdedfe0294ff90288ea9199d7bf40c2778bd508cd71a2acde0c8e4c8a4f",
+  "config/locales.json": "d0a15173a39bb1f3eaad9a8233a95593c738fbd340c212b6662e6ccd40e72b7b",
+  "tests/java/DetectionWorkspaceGuiTest.java": "dd2f644d95d042f33672287a547617e34748a0f45afc4a2bea0af934e92a73e0"
+}

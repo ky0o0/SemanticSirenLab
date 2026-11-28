@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_id": "esc_v053_1_254507_A_43",
+  "source_sha256": "ebe976ccd285cb44e6585d889f2a8759c5de47e9940f638ecaa300def46e544a",
+  "prepared_wav_sha256": "7295f44e9da6c2a390da03a4876d3d2450be51ce521f67d6f26c06982e36d00f",
+  "production_file_and_memory_wav_bytes_equal": true,
+  "prepared_pcm_equal": true,
+  "prepared_shape": [
+    220500,
+    2
+  ],
+  "source_mono_duplicated_not_binaural": true,
+  "import_common_scale": 0.98,
+  "first_classifier_wave_sha256": "c3187cf7df14758f401c1dd0dddbf76d890a0fd384acad3afd059d5fd304e2c1",
+  "resample_scale_json_serializable": true,
+  "ai_model_loaded": false,
+  "physical_audio_opened": false,
+  "scope": "One source verifies production codec/scaling path against study preparation, not detection accuracy"
+}

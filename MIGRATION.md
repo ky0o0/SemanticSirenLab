@@ -41,3 +41,10 @@ Windows VC++运行库本机存在；若新机缺失，需本人按官方系统�
 先运行Test.cmd基本回归；Benchmark.cmd及新的profile/long脚本各用新输出目录。不要重跑旧有效726矩阵或长测来凑成绩。ResumeMatrix按executed_case_ids只补原请求未完成项。模型、权重、网络不变；文件人工历史默认OFF，其额外计算和背景漏出风险单列，不用于Live。
 
 四天恢复任务绑定当前电脑与会话，不是随ZIP迁移的系统后台服务；目标机若需继续调度应由本人在对应会话重新配置。任何未实测设备功能仍标待验证。
+# v0.5.3 可选 CPU 研究入口
+
+默认检测仍按DetectionSetup.cmd/StartDetection.cmd安装运行。需要原图全浮点研究时，再运行SetupFloatLite.cmd/StartFloatLite.cmd：创建独立.venv-litert，14项精确wheel哈希锁；从原官方HDF5转换，先做固定数值检查和独立运行时控制，再启用本地编译文件。不会复制当前虚拟环境，不要求RTX/CUDA，不上传模型。兼容前端的旧本地产物和失败数据保留但新入口不接受它。
+
+Java17实际运行和当前Windows的文件流程已经验证，ThinkPad从零安装、硬件/耳机/声学表现仍待测。可选项目JRE17由scripts/setup_jre17.ps1下载校验；性能脚本支持-Java17、-Backend litert-float及-UseBuiltJar -ExpectedJarSha256，避免测量时重建覆盖构件。
+
+研究音频可在检测环境安装后运行FetchResearchAudio.cmd，下载固定版本已筛选语料；活动开发或实验会阻止其独立租约，不强制停进程。原录音不在源码包内。新来源对照用scripts/new_source_float_study_v053.py先准备独立输出目录，再--run；原始源码/模型/清单SHA若改变则拒绝旧协议，需要新建研究输出，不能覆盖旧成绩。

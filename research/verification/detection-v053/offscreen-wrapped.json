@@ -1,0 +1,20 @@
+{
+  "scope": "New component/worker/control paths; actual visible four-page CUA still required",
+  "ai_model_loaded": false,
+  "passed": true,
+  "actual_CUA_flow": false,
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "zh/false:4 tabs, translations, mic/output disabled",
+    "actual file import and FFT worker completed offscreen; no AI or playback",
+    "actual saved scores replayed at0.45 without changing Live0.35",
+    "offscreen close removed owned copy, original retained",
+    "zh/true:4 tabs, translations, mic/output disabled",
+    "ja/false:4 tabs, translations, mic/output disabled",
+    "ja/true:4 tabs, translations, mic/output disabled",
+    "en/false:4 tabs, translations, mic/output disabled",
+    "en/true:4 tabs, translations, mic/output disabled"
+  ],
+  "physical_audio_opened": false,
+  "offscreen_component_test": true
+}

@@ -11,7 +11,7 @@
   "project_relative_directory": ".",
   "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
   "priority_version": 7,
-  "prompt_updated_utc": "2026-11-28T19:12:00Z",
+  "prompt_updated_utc": "2026-11-28T19:42:13.322000+00:00",
   "actual_api_update_confirmed": true,
   "current_priority": "D62 GUI fixed; frozen original-graph Java17 60min running; new four-page UI pending actual integration"
 }

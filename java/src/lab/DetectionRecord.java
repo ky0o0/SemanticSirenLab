@@ -14,13 +14,13 @@ record DetectionRecord(String id,Path folder,Path scores,Map<String,Object> summ
                     String name=child.getFileName().toString();boolean direct=base.equals(files);
                     if(!direct&&!name.startsWith("detection-pipeline-v05"))continue;
                     if(direct&&!name.matches("\\d{4}-\\d{2}-\\d{2}T[0-9.Z-]+"))continue;
-                    if(Files.isRegularFile(child.resolve("summary.json")))folders.put((direct?"file/":"pipeline/")+name,child);
+                    if(Files.isRegularFile(child.resolve("summary.json"))||direct&&Files.isRegularFile(child.resolve("failure.json")))folders.put((direct?"file/":"pipeline/")+name,child);
                 }
             }
         }
         List<DetectionRecord> result=new ArrayList<>();List<String> ids=new ArrayList<>(folders.keySet());ids.sort(Comparator.<String>comparingLong(id->{try{return Files.getLastModifiedTime(folders.get(id)).toMillis();}catch(Exception unavailable){return 0;}}).reversed().thenComparing(Comparator.naturalOrder()));
         for(String id:ids){
-            if(result.size()>=200)break;Path folder=folders.get(id),summary=folder.resolve("summary.json");
+            if(result.size()>=200)break;Path folder=folders.get(id),summary=folder.resolve(Files.isRegularFile(folder.resolve("summary.json"))?"summary.json":"failure.json");
             if(Files.size(summary)>256000||Files.isSymbolicLink(summary))continue;
             Path scores=folder.resolve(Files.isRegularFile(folder.resolve("scores.csv"))?"scores.csv":"windows.csv");
             if(!Files.isRegularFile(scores)||Files.isSymbolicLink(scores))continue;

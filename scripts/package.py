@@ -23,7 +23,7 @@ def main():
                 if path.suffix.lower() not in ('.pyc','.html','.wav','.mp3','.flac','.ogg','.m4a','.pt','.pth','.onnx','.h5','.tflite','.ckpt','.pb','.dpapi','.log') and name!='test-log.txt' and not name.startswith('.'):files.append(path)
     if args.data:
         files=[f for sub in ('research/data','research/tables','research/figures','research/verification','research/tail-analysis')
-               for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.png','.svg')]
+               for f in (ROOT/sub).rglob('*') if f.is_file() and f.suffix in ('.csv','.json','.jsonl','.png','.svg')]
         files += [ROOT/name for name in ('RESULTS.md','BENCHMARK.md','DATASET.md','RESEARCH.md','AUDIT.md') if (ROOT/name).exists()]
         # Keep the standalone data archive scientifically interpretable: methods,
         # model/source provenance and known-license manifests accompany raw numbers.
@@ -32,6 +32,7 @@ def main():
             'docs/DETECTION_MODE_V05.md','docs/DETECTION_RESULTS_V05.md','docs/DETECTION_EVALUATION_V05.md','docs/DETECTION_SUMMARY_JA.md',
             'docs/DETECTION_WINDOWS_V051.md','docs/DETECTION_PIPELINE_V051.md','docs/DETECTION_EOF_TELEMETRY_V051.md',
             'docs/DETECTION_RESULTS_V052.md','docs/MODEL_OPTIONS_V052.md','docs/REVIEW_PROTOCOL_V052.md','docs/WARNING_PREFERENCES_V052.md','docs/DETECTOR_ARCHITECTURE_V052.md','docs/RESEARCH_NOTE_V052_JA.md','config/mobile-yamnet.json',
+            'docs/ORIGINAL_FLOAT_V053.md','docs/DETECTION_CLOCK_V053.md','docs/LEARNING_V053_ZH.md','docs/RESEARCH_NOTE_V053_JA.md','docs/DATASET_V053.md','docs/WORKSPACE_V053.md','docs/DETECTION_RESULTS_V053.md','samples/esc-targets-v053/manifest.json','config/esc-targets-v053.json','vendor/litert-runtime-manifest.json',
             'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
             'research/detection-v05-self-test.json','research/detection-v05-session-test.json','research/detection-v05-export-manifest.json',
             'research/detection-v051-export-manifest.json',
@@ -41,6 +42,7 @@ def main():
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v052-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v053-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for f in (ROOT/'research/model-options-v052').glob('*') if f.is_file() and f.suffix in ('.json','.csv')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):

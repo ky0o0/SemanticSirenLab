@@ -1,5 +1,9 @@
 # 当前下一项（v0.5.3实际文件路径优先）
 
+当前具体执行顺序：等待同一3600s作业完成（约Nov29 05:24 JST，实际status为准；不重复开长测）→ scripts/report_detection_v053.py发布自身快照/原数据，完整class证明已通过 → 在旧冻结协议experiments/new-source-float-v053用.venv-yamnet的new_source_float_study_v053.py --run运行75片段/65新来源组/750窗，与隔离LiteRT全521控制（不改容差，逐源checkpoint可恢复）→ 新源码最终build、Java17新块末时钟/四页可见GUI/CSV导出及关闭验证 → 更新真实结果、迁移包和私有备份。暂不运行更多AI，旧完成实验不重跑。
+
+准备完成的脚本：report_detection_v053.py、verify_benchmark_source_v053.py、new_source_float_study_v053.py、litert_fullscore_worker_v053.py。FetchResearchAudio.cmd的独立租约阻止并发已实测跳过，不重复下载。后续值得研究R63：短喇叭与120/240/480ms hop的相关窗口确认权衡，保持模型上下文/权重，先冻结方案、复用相同波形分数，不把重复混合算独立来源；待核心交付之后再决定执行。
+
 最新实际状态优先：D62已完成本机修复及真实GUI；D58c的60min正在experiments/detection-pipeline-v053-3600s-1795893840032静音运行，JAR1306dcb，禁止覆盖该JAR或并发模型。D59b新四页/缓存/记录重放/FFT独立编译及17项Java17无模型单测通过，长测后再构建并实际四页GUI与取消/退出回归。期间可准备许可明确的新来源扩充（不重复旧源，不在长测期间推理），更新报告/学习资料/普通私有备份。下表D62“立即诊断”是本轮保留轨迹，已由此补充覆盖。
 
 |ID|状态|下一项与门槛|
