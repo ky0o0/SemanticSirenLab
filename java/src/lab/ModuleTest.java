@@ -10,6 +10,9 @@ final class ModuleTest {
         float[] context=new float[BellBackend.WINDOW*2];for(int i=0;i<context.length/2;i++)context[i*2]=context[i*2+1]=(float)(.02*Math.sin(2*Math.PI*440*i/44100));
         try(BellBackend bell=new BellBackend(root,()->false)){
             bell.offer(context,0,BellBackend.WINDOW,0);waitFor(()->bell.latest()!=null,5000,"No real classifier response");SelfTest.check(bell.latest().inputEndFrame()==BellBackend.WINDOW,"Classifier timeline");SelfTest.check(bell.offered()==1&&bell.completed()==1,"Classifier counters");
+            SelfTest.check(bell.latest().resampleScale()==1,"Valid amplitude was altered");
+            bell.enabled(false);bell.enabled(true);float[] fullScale=new float[BellBackend.WINDOW*2];for(int i=0;i<fullScale.length/2;i++)fullScale[2*i]=fullScale[2*i+1]=(float)Math.signum(Math.sin(i*.021));
+            bell.offer(fullScale,0,BellBackend.WINDOW,0);waitFor(()->bell.latest()!=null,5000,"Full-scale resampling guard failed");SelfTest.check(bell.latest().resampleScale()<1&&bell.latest().resampleScale()>0,"Resampling gain not recorded");
             bell.enabled(false);SelfTest.check(bell.latest()==null,"Paused score not cleared");bell.enabled(true);bell.offer(context,0,416,0);Thread.sleep(40);SelfTest.check(bell.latest()==null,"Classifier reused pre-pause context");
             ProcessHandle handle=ProcessHandle.of(bell.pid()).orElseThrow();var children=handle.descendants().toList();for(var child:children)child.destroyForcibly();handle.destroyForcibly();bell.offer(context,0,BellBackend.WINDOW,416);waitFor(()->bell.error()!=null,6000,"Killed classifier not reported");
             for(var child:children)waitFor(()->!child.isAlive(),3000,"Classifier child leaked");

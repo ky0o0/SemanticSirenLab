@@ -17,5 +17,5 @@ final class TargetControls extends JPanel {
     int threads(){return profile.getSelectedIndex()==2?1:2;}
     void changed(Runnable action){for(var button:new JCheckBox[]{siren,horn,bell})button.addActionListener(e->action.run());strategy.addActionListener(e->action.run());}
     void controlsEnabled(boolean enabled){for(Component c:new Component[]{siren,horn,bell,strategy,profile})c.setEnabled(enabled);}
-    void updateState(){state.setText((siren.isSelected()?Ui.t("target.siren")+"; ":"")+(horn.isSelected()?Ui.t("target.horn")+"; ":"")+(bell.isSelected()?Ui.t("classification.only"):"")+((siren.isSelected()&&horn.isSelected()&&independent()&&frames()<1664)?"\n"+Ui.t("independent.warning"):""));}
+    void updateState(){state.setText((siren.isSelected()?Ui.t("target.siren")+"; ":"")+(horn.isSelected()?Ui.t("target.horn")+"; ":"")+(bell.isSelected()?Ui.t("classification.only"):"")+(horn.isSelected()?"\n"+Ui.t("horn.quality.warning"):"")+((siren.isSelected()&&horn.isSelected()&&independent()&&frames()<1664)?"\n"+Ui.t("independent.warning"):""));}
 }

@@ -1,0 +1,12 @@
+{
+  "seconds": 60.0,
+  "targets": "car_horn",
+  "independent": false,
+  "bell": false,
+  "frames": 832.0,
+  "threads": 2.0,
+  "profile": "balanced",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/module-stability-v1/horn-1min",
+  "public_export_allowed": true
+}

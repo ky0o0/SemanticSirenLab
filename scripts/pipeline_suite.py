@@ -2,7 +2,7 @@
 import argparse,hashlib,json,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['backend/model.py','backend/worker.py','backend/yamnet_backend.py','backend/yamnet_live_worker.py','java/src/lab/PipelineBenchmark.java','java/src/lab/BellBackend.java','java/src/lab/Backend.java']
+FILES=['backend/preprocessing.py','backend/model.py','backend/worker.py','backend/yamnet_backend.py','backend/yamnet_live_worker.py','java/src/lab/PipelineBenchmark.java','java/src/lab/BellBackend.java','java/src/lab/Backend.java']
 def hashes():return {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
 def run(out,seconds):
     if out.exists():raise FileExistsError('Preserving existing suite')

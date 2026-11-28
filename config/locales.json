@@ -798,5 +798,10 @@
     "本机双目标独立提取在416/832帧下曾积压；建议先测试1664帧／1线程。",
     "このPCでは416/832フレームの独立抽出で遅延が蓄積しました。1664／1スレッドを先に評価してください。",
     "Independent two-target extraction accumulated backlog here at 416/832 frames. Test 1664 frames / one thread first."
+  ],
+  "horn.quality.warning": [
+    "部分实录中的喇叭会被严重削弱；不保证可靠保留。",
+    "一部の実録音ではクラクションが大きく弱まります。確実な保持は保証できません。",
+    "Some real horn recordings are strongly attenuated; reliable preservation is not established."
   ]
 }

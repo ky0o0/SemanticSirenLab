@@ -1,0 +1,9 @@
+{
+  "sound_played": false,
+  "physical_audio_opened": false,
+  "java_version": "25.0.5.1",
+  "test_extraction": "experiments\\tests\\2026-11-28T03-39-11.387253100Z",
+  "passed": true,
+  "test_bell_only": "experiments\\tests\\2026-11-28T03-39-32.886587900Z",
+  "experiment": "experiments\\configured\\2026-11-28T03-39-52.982599800Z"
+}

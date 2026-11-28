@@ -182,7 +182,7 @@ def main():
     sources=Sources();validate_cases(cases,sources)
     out.mkdir(parents=True);(out/'configuration.json').write_text(json.dumps(config|dict(executed_case_ids=[c['case_id'] for c in cases],partition_policy='Fixed sha256(source_group) parity across all targets/backgrounds; cross-partition mixtures are exploratory only'),indent=2),encoding='utf-8')
     torch.set_num_interop_threads(1);base=Extractor(threads=2,block_frames=832);banks={};rows=[];all_classifier=[];started=time.perf_counter();identities={}
-    code_files=[ROOT/'backend'/name for name in ('model.py','experiment.py','study.py','classifier_client.py','yamnet_backend.py','research_batch.py')]
+    code_files=[ROOT/'backend'/name for name in ('model.py','experiment.py','study.py','classifier_client.py','yamnet_backend.py','research_batch.py','preprocessing.py')]
     hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in code_files}
     git=subprocess.run(['git','-C',str(ROOT),'rev-parse','HEAD'],capture_output=True,text=True,check=True).stdout.strip()
     status=dict(kind='bounded offline multi-target research; no physical audio',started_utc=datetime.now(timezone.utc).isoformat(),planned=len(cases),completed=0,git_commit=git,source_hashes=hashes,checkpoint_sha256=json.loads((ROOT/'vendor/manifest.json').read_text())['checkpoint_sha256'],host=platform.platform(),cpu=platform.processor(),physical_audio_opened=False)

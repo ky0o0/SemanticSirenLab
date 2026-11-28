@@ -1,0 +1,81 @@
+{
+  "complete": true,
+  "source_sha256": {
+    "backend/model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "backend/worker.py": "e784ce1a62ee5b768863bd20cd82a78b470800f53a333769e2f99ce37a7c519e",
+    "backend/yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02",
+    "backend/yamnet_live_worker.py": "cf99a1664bee5aa3dca07a4e57ce384eaca438fe2f9942a62cb717ef8da60d80",
+    "java/src/lab/PipelineBenchmark.java": "0a8b21372ac64ef0a88007dede7cf8d6d4419d329c252dc5bc0f0928ee7556c3",
+    "java/src/lab/BellBackend.java": "f37335afea54789696b309570efc609dd94f2f37b265775e758cc0aee1979095",
+    "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3"
+  },
+  "jar_sha256": "7af6d7c35bd536f56be8da24612194a617fc90bff04d62860d1c60731e242386",
+  "cases": [
+    {
+      "case": "horn-1min",
+      "seconds": 60,
+      "complete": true,
+      "background_load_workers": 0,
+      "load_worker_duty_cycle": null,
+      "completed_blocks": 3181,
+      "simulated_queue_overflow_events": 0,
+      "deadline_misses": 0,
+      "rtf": 0.4569849836166663,
+      "elapsed_wall_seconds": 64.26499999995576
+    },
+    {
+      "case": "bell-5min",
+      "seconds": 300,
+      "complete": true,
+      "background_load_workers": 0,
+      "load_worker_duty_cycle": null,
+      "completed_blocks": 15902,
+      "simulated_queue_overflow_events": 0,
+      "deadline_misses": 0,
+      "rtf": null,
+      "elapsed_wall_seconds": 317.0
+    },
+    {
+      "case": "three-joint-15min",
+      "seconds": 900,
+      "complete": true,
+      "background_load_workers": 0,
+      "load_worker_duty_cycle": null,
+      "completed_blocks": 47705,
+      "simulated_queue_overflow_events": 0,
+      "deadline_misses": 18,
+      "rtf": 0.47588770942385294,
+      "elapsed_wall_seconds": 925.094000000041
+    },
+    {
+      "case": "three-independent-30min",
+      "seconds": 1800,
+      "complete": true,
+      "background_load_workers": 0,
+      "load_worker_duty_cycle": null,
+      "completed_blocks": 47705,
+      "simulated_queue_overflow_events": 0,
+      "deadline_misses": 1,
+      "rtf": 0.607485566552853,
+      "elapsed_wall_seconds": 1822.780999999959
+    },
+    {
+      "case": "joint-background-load-1min",
+      "seconds": 60,
+      "complete": true,
+      "background_load_workers": 2,
+      "load_worker_duty_cycle": 0.5,
+      "load_started_after_first_audio_progress": true,
+      "completed_blocks": 3181,
+      "simulated_queue_overflow_events": 0,
+      "deadline_misses": 0,
+      "rtf": 0.4563166631426378,
+      "elapsed_wall_seconds": 82.09400000004098
+    }
+  ],
+  "physical_audio_opened": false,
+  "watchdog_backlog_ms": 2000,
+  "watchdog_rss_bytes": 2147483648,
+  "host_background_activity": "ordinary desktop development may vary; measured host CPU saved, no exclusive environment",
+  "source_unchanged_during_run": true
+}

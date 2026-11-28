@@ -1,0 +1,12 @@
+{
+  "seconds": 1800.0,
+  "targets": "siren,car_horn",
+  "independent": true,
+  "bell": true,
+  "frames": 1664.0,
+  "threads": 1.0,
+  "profile": "low_power",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/module-stability-v1/three-independent-30min",
+  "public_export_allowed": true
+}

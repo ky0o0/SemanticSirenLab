@@ -1,0 +1,12 @@
+{
+  "independent": true,
+  "threads": 1.0,
+  "bell": true,
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "seconds": 30.0,
+  "output": "experiments/pipeline-release-v2",
+  "public_export_allowed": true,
+  "profile": "low_power",
+  "targets": "siren,car_horn",
+  "frames": 1664.0
+}

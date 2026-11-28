@@ -1,5 +1,17 @@
 # Semantic Hearing先行研究与本项目研究方向
 
+## 三类声音扩展的能力与评价边界
+
+官方固定类别表支持car_horn(4)和siren(16)，没有自行车铃。`semaudio_binaural_base.py::get_label_vector`及目标轨相加实现支持multi-hot输入，但39.pt对应配置未显式指定max_num_targets，构造默认1；不能由接口支持推断多目标训练覆盖或可靠质量。官方固定源码/配置链接和YAMNet参数证据见[多目标技术说明](docs/MULTITARGET_RESEARCH.md)。
+
+本项目比较一次联合条件与共享只读权重/独立状态的两次提取，实际36对相同输入和实时开销均保存。观察到部分喇叭强衰减及高SNR录音轨指标下降，不能用“类别存在”掩盖失败。网络不识别日本救护车细分类；日本/英国/美国少量来源只作录音例，不外推国家总体。
+
+普通麦克风平均复制会删除原有耳间差异，电脑阵列也不在耳位。根据论文§3.2的双耳空间目标，可合理推测这种输入偏移可能影响质量与空间线索；当前文件兼容实验只测数值敏感性，不证明真实双耳与内置麦克风的感知差异。需匹配场景、设备与人工听评。
+
+YAMNet是独立声音分类器：16kHz单声道、521类，完整首窗约975ms、步进480ms；铃索引198。分类不等于分离，原始sigmoid不等于校准存在概率。它的分析窗口使短事件响应受到额外等待限制。框架、权重与主模型分开，不把门控原混音或提示音当铃声分离。AudioSep/FlowSep只作带官方出处的可行性研究，未在本项目验证可靠铃分离，不用它们替换39.pt。
+
+论文的有净参考SI-SNRi/空间差、真实22人MOS与本项目脏录音成分SI-SDR、总能量代理和无标签分数不可直接比较。标签方案与工具已建立，但没有核验标签就不生成检出/误报图或准确率。本项目贡献是应用实现、测量和局限验证，不是新网络、专用日本警笛模型或已证实的道路安全改进。以下保留原论文页码、章节及报告数值。
+
 先行研究：Bandhav Veluri, Malek Itani, Justin Chan, Takuya Yoshioka, Shyamnath Gollakota，*Semantic Hearing: Programming Acoustic Scenes with Binaural Hearables*，UIST 2023，Article89，15页。[DOI](https://doi.org/10.1145/3586183.3606779)；[作者论文PDF](https://arxiv.org/pdf/2311.00320)；[HTML](https://arxiv.org/html/2311.00320v1)；[官方代码](https://github.com/vb000/SemanticHearing)。以下页码为arXiv PDF从1开始的页码，并列出章节，方便核对。数字均为原论文报告，不是本项目成绩。
 
 ## 原系统原理和硬件

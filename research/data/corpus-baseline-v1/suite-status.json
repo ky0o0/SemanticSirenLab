@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "completed": 49,
+  "recordings": 49,
+  "physical_audio_opened": false,
+  "manual_event_labels_verified": false,
+  "reused_completed_sources": 8,
+  "source_sha256": {
+    "model.py": "96cba2a9f3370328c9375637441b0bbe5d27c60e3b68e558f629fd7090c59758",
+    "experiment.py": "973f784170d3ed429dc1b0ae8fe4602806ad542d326585b901823392969b650c",
+    "corpus_baseline.py": "613da95898550a908e70af8c9dca78155d03af36cec0635a51045aab64ce45fb",
+    "classifier_client.py": "850be2b760afe48c318f68f3f706864cf1ba73d4e443f66019606c9d3e69f9f1",
+    "yamnet_backend.py": "9faa8ed7ed1e7fee95ffaad9a6b76a8e93c4da0af67f2abfb9f57b80e9db5e02"
+  },
+  "elapsed_seconds": 150.85999999998603
+}

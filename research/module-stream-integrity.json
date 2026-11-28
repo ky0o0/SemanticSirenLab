@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "case": "horn-1min",
+      "rows": 3181,
+      "contiguous_indices": true,
+      "contiguous_input_frame_accounting": true,
+      "valid_loop_times": true,
+      "physical_audio_verified": false
+    },
+    {
+      "case": "bell-5min",
+      "rows": 15902,
+      "contiguous_indices": true,
+      "contiguous_input_frame_accounting": true,
+      "valid_loop_times": true,
+      "physical_audio_verified": false
+    },
+    {
+      "case": "three-joint-15min",
+      "rows": 47705,
+      "contiguous_indices": true,
+      "contiguous_input_frame_accounting": true,
+      "valid_loop_times": true,
+      "physical_audio_verified": false
+    },
+    {
+      "case": "three-independent-30min",
+      "rows": 47705,
+      "contiguous_indices": true,
+      "contiguous_input_frame_accounting": true,
+      "valid_loop_times": true,
+      "physical_audio_verified": false
+    },
+    {
+      "case": "joint-background-load-1min",
+      "rows": 3181,
+      "contiguous_indices": true,
+      "contiguous_input_frame_accounting": true,
+      "valid_loop_times": true,
+      "physical_audio_verified": false
+    }
+  ],
+  "scope": "Saved CSV and process protocol continuity only, not physical capture or perceptual continuity"
+}

@@ -72,7 +72,7 @@ def run(config,out):
     def save_status():
         temp=out/'suite-status.partial';temp.write_text(json.dumps(status,indent=2),encoding='utf-8');temp.replace(out/'suite-status.json')
     save_status();started=time.monotonic()
-    source_hashes={name:sha(ROOT/'backend'/name) for name in ('model.py','experiment.py','experiment_config.py','classifier_client.py')}
+    source_hashes={name:sha(ROOT/'backend'/name) for name in ('model.py','experiment.py','experiment_config.py','classifier_client.py','yamnet_backend.py','preprocessing.py')}
     official=json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf-8-sig'))
     try:
         if targets:model=ExtractionBank(targets,config.get('strategy','joint'),threads,frames);model.step(np.zeros((frames+64,2),np.float32))

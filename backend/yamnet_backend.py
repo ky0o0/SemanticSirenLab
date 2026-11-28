@@ -63,17 +63,19 @@ def classify_file(path,out):
     audio,rate=sf.read(path,dtype='float32',always_2d=True)
     if not np.isfinite(audio).all():raise ValueError('Nonfinite input')
     mono=audio.mean(axis=1);g=math.gcd(rate,RATE);mono=resample_poly(mono,RATE//g,rate//g).astype(np.float32)
+    from preprocessing import classifier_range
+    mono,common_scale=classifier_range(mono)
     model=Yamnet();rows=[];process=psutil.Process();cpu_start=time.process_time();start=time.perf_counter()
     count=max(1,int(math.ceil(max(0,len(mono)-WINDOW)/HOP))+1)
     for i in range(count):
         at=i*HOP;valid=min(WINDOW,len(mono)-at);window=np.zeros(WINDOW,np.float32);window[:valid]=mono[at:at+valid]
         t=time.perf_counter();scores=model.scores(window);ms=(time.perf_counter()-t)*1000
         rows.append(dict(window=i,input_start_seconds=at/RATE,input_end_seconds=min(at+WINDOW,len(mono))/RATE,decision_context_end_seconds=(at+WINDOW)/RATE,
-                         zero_padded_samples=WINDOW-valid,model_ms=ms,**{name+'_score':float(scores[index]) for name,index in INDICES.items()}))
+                         zero_padded_samples=WINDOW-valid,resample_common_scale=common_scale,model_ms=ms,**{name+'_score':float(scores[index]) for name,index in INDICES.items()}))
     elapsed=time.perf_counter()-start;times=np.array([r['model_ms'] for r in rows]);out.mkdir(parents=True,exist_ok=True)
     with (out/'predictions.csv').open('w',newline='',encoding='utf-8-sig') as file:w=csv.DictWriter(file,list(rows[0]));w.writeheader();w.writerows(rows)
     summary=dict(kind='official YAMNet classification only; no audio separation or notification sound',input_file=str(path.resolve()),input_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                 frames=len(mono),sample_rate=RATE,context_seconds=.975,feature_patch_seconds=.96,hop_seconds=.48,windows=len(rows),mean_ms=float(times.mean()),p50_ms=float(np.percentile(times,50)),p95_ms=float(np.percentile(times,95)),p99_ms=float(np.percentile(times,99)),max_ms=float(times.max()),
+                 classifier_resample_common_scale=common_scale,frames=len(mono),sample_rate=RATE,context_seconds=.975,feature_patch_seconds=.96,hop_seconds=.48,windows=len(rows),mean_ms=float(times.mean()),p50_ms=float(np.percentile(times,50)),p95_ms=float(np.percentile(times,95)),p99_ms=float(np.percentile(times,99)),max_ms=float(times.max()),
                  cpu_mean_one_core_pct=(time.process_time()-cpu_start)/elapsed*100,rss_end=process.memory_info().rss,
                  score_semantics='independent sigmoid scores; not calibrated probabilities; no verified threshold',class_indices=INDICES,
                  mean_scores={name:float(np.mean([r[name+'_score'] for r in rows])) for name in INDICES},max_scores={name:max(r[name+'_score'] for r in rows) for name in INDICES},

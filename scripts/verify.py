@@ -8,6 +8,8 @@ def source_snapshot():
             for sub in ('java/src/lab','backend','tests','scripts') for p in (ROOT/sub).glob('*') if p.suffix in ('.py','.java','.ps1')}
     for p in list((ROOT/'config').glob('*.json'))+list((ROOT/'vendor').glob('*manifest.json'))+[ROOT/'samples/dataset/manifest.json']:
         result[p.relative_to(ROOT).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+    for p in ROOT.iterdir():
+        if p.is_file() and p.suffix in ('.cmd','.txt'):result[p.name]=hashlib.sha256(p.read_bytes()).hexdigest()
     return result
 
 def main():

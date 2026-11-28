@@ -47,6 +47,11 @@ final class LifecycleTest {
             task.run(java.util.List.of(root.resolve(".venv/Scripts/python.exe").toString(),"-c","import time;time.sleep(30)"),root,s->{},(exit,text)->{code.set(exit);cancelledTask.countDown();});
             Thread.sleep(80);task.cancel();SelfTest.check(cancelledTask.await(5,TimeUnit.SECONDS),"Task cancel hung");SelfTest.check(code.get()==-2,"Cancelled task not reported as cancelled");
         }
+        CountDownLatch timeoutDone=new CountDownLatch(1);AtomicInteger timeoutCode=new AtomicInteger();
+        try(ProcessTask task=new ProcessTask()){
+            task.run(java.util.List.of(root.resolve(".venv/Scripts/python.exe").toString(),"-c","import time;time.sleep(10)"),root,s->{},(exit,text)->{timeoutCode.set(exit);timeoutDone.countDown();},200);
+            SelfTest.check(timeoutDone.await(5,TimeUnit.SECONDS)&&timeoutCode.get()==-3,"Bounded file task timeout failed");
+        }
         System.out.println("Lifecycle / DSP / JSON / IPC formats / startup cancel / unavailable-device error PASS (no physical devices opened)");
     }
     private static void testEngine(Path root,Path file,String name)throws Exception{

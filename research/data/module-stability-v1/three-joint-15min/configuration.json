@@ -1,0 +1,12 @@
+{
+  "seconds": 900.0,
+  "targets": "siren,car_horn",
+  "independent": false,
+  "bell": true,
+  "frames": 832.0,
+  "threads": 2.0,
+  "profile": "balanced",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "output": "experiments/module-stability-v1/three-joint-15min",
+  "public_export_allowed": true
+}

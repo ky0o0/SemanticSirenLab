@@ -9,7 +9,7 @@ import java.util.function.*;
 /** One optional classifier process; 975ms input context, ~480ms hop, no separated audio. */
 final class BellBackend implements AutoCloseable {
     static final int WINDOW=42998,HOP=21168;
-    record Score(long inputEndFrame,double modelMs,double resampleMs,double cpuPercent,double rssBytes,double siren,double horn,double bell,long receivedNanos,long skippedWindows,double softwareWindowMs){}
+    record Score(long inputEndFrame,double modelMs,double resampleMs,double resampleScale,double cpuPercent,double rssBytes,double siren,double horn,double bell,long receivedNanos,long skippedWindows,double softwareWindowMs){}
     private record Window(long generation,long endFrame,float[] mono,long queuedNanos){}
     private final Process process;private final DataInputStream input;private final DataOutputStream output;
     private final ScheduledExecutorService watchdog;private final ArrayBlockingQueue<Window> queue=new ArrayBlockingQueue<>(1);
@@ -24,7 +24,7 @@ final class BellBackend implements AutoCloseable {
         process=builder.start();input=new DataInputStream(new BufferedInputStream(process.getInputStream(),32768));output=new DataOutputStream(new BufferedOutputStream(process.getOutputStream(),262144));
         watchdog=Executors.newSingleThreadScheduledExecutor(r->{Thread t=new Thread(r,"bell-watchdog");t.setDaemon(true);return t;});deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(60);
         watchdog.scheduleAtFixedRate(()->{if(cancelled.getAsBoolean()||(deadline!=0&&System.nanoTime()>deadline))kill();},25,25,TimeUnit.MILLISECONDS);
-        try{if(input.readInt()!=0x594c3031||input.readInt()!=WINDOW||input.readInt()!=44100||input.readInt()!=198)throw new IOException("YL01 classifier format mismatch");deadline=0;}
+        try{if(input.readInt()!=0x594c3032||input.readInt()!=WINDOW||input.readInt()!=44100||input.readInt()!=198)throw new IOException("YL02 classifier format mismatch");deadline=0;}
         catch(Exception failure){close();throw failure;}
         thread=new Thread(this::run,"bell-classifier-client");thread.setDaemon(true);thread.start();
     }
@@ -43,10 +43,10 @@ final class BellBackend implements AutoCloseable {
             synchronized(this){if(window.generation()!=generation||!enabled)continue;}
             long id=sequence++;deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
             output.writeInt(1);output.writeLong(id);bytes.clear();bytes.asFloatBuffer().put(window.mono());output.write(bytes.array());output.flush();
-            if(input.readLong()!=id)throw new IOException("Classifier sequence mismatch");double ms=input.readDouble(),pre=input.readDouble(),cpu=input.readDouble(),rss=input.readDouble(),siren=input.readDouble(),horn=input.readDouble(),bell=input.readDouble();deadline=0;
-            for(double number:new double[]{ms,pre,cpu,rss,siren,horn,bell})if(!Double.isFinite(number))throw new IOException("Nonfinite classification result");
-            if(siren<0||siren>1||horn<0||horn>1||bell<0||bell>1)throw new IOException("Classifier score outside sigmoid range");
-            long now=System.nanoTime();synchronized(this){completed++;if(window.generation()==generation&&enabled)latest=new Score(window.endFrame(),ms,pre,cpu,rss,siren,horn,bell,now,skipped,(now-window.queuedNanos())/1e6);}
+            if(input.readLong()!=id)throw new IOException("Classifier sequence mismatch");double ms=input.readDouble(),pre=input.readDouble(),scale=input.readDouble(),cpu=input.readDouble(),rss=input.readDouble(),siren=input.readDouble(),horn=input.readDouble(),bell=input.readDouble();deadline=0;
+            for(double number:new double[]{ms,pre,scale,cpu,rss,siren,horn,bell})if(!Double.isFinite(number))throw new IOException("Nonfinite classification result");
+            if(scale<=0||scale>1||siren<0||siren>1||horn<0||horn>1||bell<0||bell>1)throw new IOException("Classifier score outside sigmoid range");
+            long now=System.nanoTime();synchronized(this){completed++;if(window.generation()==generation&&enabled)latest=new Score(window.endFrame(),ms,pre,scale,cpu,rss,siren,horn,bell,now,skipped,(now-window.queuedNanos())/1e6);}
         }}catch(Exception failure){if(!closed.get()){error=failure.toString();latest=null;kill();}}
     }
     Score latest(){return latest;}String error(){return error;}synchronized long skipped(){return skipped;}synchronized long offered(){return offered;}synchronized long completed(){return completed;}long pid(){return process.pid();}

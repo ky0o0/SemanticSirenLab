@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import psutil
 from scipy.signal import resample_poly
+from preprocessing import classifier_range
 ROOT=Path(__file__).resolve().parents[1]
 
 class ClassifierClient:
@@ -20,6 +21,12 @@ class ClassifierClient:
         timer=threading.Timer(60,self.kill);timer.daemon=True;timer.start()
         try:
             if self.read(16)!=b'YB01'+struct.pack('>iii',15600,16000,198):raise RuntimeError('Classifier handshake mismatch')
+        except BaseException:
+            self.kill()
+            try:self.process.wait(timeout=3)
+            except subprocess.TimeoutExpired:pass
+            for stream in (self.process.stdin,self.process.stdout,self.process.stderr):stream.close()
+            raise
         finally:timer.cancel()
     def read(self,length):
         parts=bytearray()
@@ -49,10 +56,14 @@ class ClassifierClient:
         mono=audio.mean(axis=1) if audio.ndim==2 else audio;g=math.gcd(rate,16000)
         mono=resample_poly(mono,16000//g,rate//g).astype(np.float32) if rate!=16000 else mono.astype(np.float32,copy=False)
         if not len(mono):raise ValueError('Empty classifier audio')
+        if not np.isfinite(mono).all():raise ValueError('Nonfinite classifier audio')
+        # Bandlimited resampling can overshoot valid PCM peaks. Preserve its shape with
+        # one clip-wide gain, never clip samples or silently treat a score as probability.
+        mono,scale=classifier_range(mono)
         rows=[];starts=list(range(0,max(1,len(mono)-15600+1),7680))
         for start in starts:
             valid=min(15600,len(mono)-start);window=np.zeros(15600,np.float32);window[:valid]=mono[start:start+valid]
-            rows.append(dict(input_start_seconds=start/16000,decision_context_end_seconds=(start+15600)/16000,zero_padded_samples=15600-valid,**self.score(window)))
+            rows.append(dict(input_start_seconds=start/16000,decision_context_end_seconds=(start+15600)/16000,zero_padded_samples=15600-valid,resample_common_scale=scale,**self.score(window)))
         return rows
     def close(self):
         try:self.process.stdin.write(struct.pack('>i',3));self.process.stdin.flush();self.process.wait(timeout=3)

@@ -1,0 +1,17 @@
+{
+  "recordings": 49,
+  "source_groups": 48,
+  "source_catalogue_unlabelled_warning_count": 28,
+  "manually_verified_negative_count": 0,
+  "reused_successful_sources": 8,
+  "classifier_precision": null,
+  "classifier_recall": null,
+  "classifier_false_positive_rate": null,
+  "note": "First up to 5 seconds per source. Author classes are not verified event absence. MP3/resampling overshoot uses recorded linear gain, no sample clipping. First eight successful sources reused, not re-inferred.",
+  "siren_other_source_max_raw_score": 0.0357210747897625,
+  "siren_other_source_mean_max_raw_score": 0.003508997134790847,
+  "car_horn_other_source_max_raw_score": 0.017195193096995354,
+  "car_horn_other_source_mean_max_raw_score": 0.003269490132214755,
+  "bicycle_bell_other_source_max_raw_score": 0.19221371412277222,
+  "bicycle_bell_other_source_mean_max_raw_score": 0.011324894052312452
+}

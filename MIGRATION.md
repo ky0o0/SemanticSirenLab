@@ -1,40 +1,49 @@
-# ThinkPad迁移
+# ThinkPad X14迁移与部署
 
-## 一键入口
+目标为Windows11 x64、32GB、内置麦克风、3.5mm连接XM6；这套硬件尚未到货。本机是Ryzen5 5600X台式机，不能把其性能作为ThinkPad成绩。全部无人值守迁移检查使用文件和静音输出。
 
-| 文件 | 行为 |
-|---|---|
-| Setup.cmd | 在项目内创建Python环境、安装固定CPU依赖与研究绘图库、取得并校验官方源码/39.pt、编译Java17目标 |
-| Check.cmd | 检查JDK/Python/模型哈希，枚举输入输出设备；不打开麦克风或播放 |
-| Start.cmd | 启动三页桌面App；输出默认关闭 |
-| Test.cmd | 官方模型、流式/多块、采样率、协议、异常/资源关闭等自动测试；不播放 |
-| Benchmark.cmd | 1分钟有状态Java/Python静音通信测试，结果保存到新目录 |
-| Research.cmd | 全套混合/负样本/采样率实验，按需下载许可素材，每次新目录；-Tune追加CPU矩阵 |
-| GitHubLogin.cmd | 可选：仅在需要备份的新电脑上本人授权；安装和启动不要求GitHub登录 |
+## 源码方式
 
-长测试：`Benchmark.cmd -Long`运行1、5、15、30分钟；再加`-Include60`追加60分钟。每次测试使用冻结JAR副本和新目录，保留退出码/失败文件，不覆盖以前的测试。
+1. 解压最新迁移源码ZIP到本人可写的普通目录，避免Program Files等需要权限的位置。不复制`.venv`、`.venv-yamnet`或旧凭据。
+2. 双击`Setup.cmd`。首次联网取得固定Python3.10.11、PyTorch1.13.1+cpu和兼容依赖、固定官方源码及39.pt并核验；项目内Temurin25用于`--release 17`编译。不会设置全局PATH/JAVA_HOME，也不需要GPU、Git或管理员安装器。
+3. 需要铃声识别再运行`AuxSetup.cmd`，创建独立TensorFlow2.15.1 CPU环境。依赖完整锁定，Windows长路径用原生扩展路径处理，不修改注册表。该模块只分类，不分离铃声。
+4. 运行`Check.cmd`、`ModelTest.cmd`、`Test.cmd`。设备检查只枚举，未得到麦克风不等于模型错误。没有本地许可音频时，相关媒体测试明确跳过；可先运行`scripts/dataset.ps1`恢复固定49条清单，下载均验SHA。
+5. 运行`Start.cmd`。默认声音输出关闭，首次教程解释模式和边界。
 
-## 迁移源码包
+Java源码/标准API兼容17，JDK25只是本项目构建工具。显式`LAB_JAVA_HOME`优先于项目JDK，随后才查系统候选；无需更改FRC。标准Setup下载专用JDK到项目.runtime；许可与固定摘要在vendor/jdk25-manifest.json，原发行版legal文件保留。仅在当前PowerShell设置该变量也不会修改全局环境。
 
-解压`SemanticSirenLab-migration.zip`，进入里面的SemanticSirenLab目录。**不复制桌面`.venv`或`.runtime`作为新机虚拟环境**；Setup会重新创建。包内包括源码、许可、样本来源与哈希、脱敏真实CSV/JSON和图表，**不含任何录音、模型或登录凭证**。Benchmark首次需要样本时通过固定公开地址下载并核验；完整数据集可运行`scripts/dataset.ps1`。本机完整原始实验与录音保留在experiments、samples。官方22MB checkpoint按固定URL下载并核验SHA256，不需要RTX或CUDA。
+Windows原生TensorFlow还需要微软Visual C++运行库，见[官方安装要求](https://www.tensorflow.org/install/pip#windows-native)。当前主机已存在msvcp140/vcruntime140_1（14.51.36247），因此新目录验证没有证明“缺少运行库的全新系统”也能直接运行。若新机报告DLL缺失，应由本人通过[微软官方入口](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)安装；本项目不自动提升权限或代操作系统级安装器。
 
-目标机需要Windows11和JDK17或更新JDK；编译始终--release17。优先复用已有JDK；标准目录查找失败时，仅在当前PowerShell设置`$env:LAB_JAVA_HOME='你的JDK路径'`。不改全局PATH/JAVA_HOME，不改FRC。若新机没有JDK，安装需要本人处理系统安装器/许可证，当前脚本不会代签许可或提升权限。官方源码可由固定哈希ZIP取得，不再强制要求新机安装Git。
+## 原生便携版
 
-先Setup，再Check、Test，最后Start。Test不要求下载录音：无本地数据集时明确跳过媒体哈希测试，其余模型/协议测试正常执行，不冒充数据集已校验。Results可以直接读取包内research/data的历史结果；本机有原始experiments时优先原始记录并去重。Setup失败会停止并给出命令/哈希错误，不替换其他AI模型。源码文本哈希在CRLF→LF后计算以兼容Git换行设置；权重、wheel和下载ZIP按原始字节校验。
+交付的SemanticSirenLab便携目录中有`SemanticSirenLab.exe`、`runtime`、`app`和`FirstSetup.cmd`。它由官方JDK25 jpackage app-image生成，包含独立Java运行时和FlatLaf，不注册系统服务、不修改文件关联。官方打包原理见[Oracle JDK25打包说明](https://docs.oracle.com/en/java/javase/25/jpackage/packaging-overview.html)。
 
-运行时下载目前针对Windows x64；ARM设备及其仿真兼容性未验证。GitHub凭证使用Windows当前用户DPAPI，只留在原电脑；新机若需要push应重新本人授权，详见GITHUB_BACKUP.md。仅运行App不需要Git或GitHub。
+首次运行`FirstSetup.cmd`，在app目录重建Python环境、下载固定官方模型；再双击exe。**这是含Java的便携启动器，首次仍需联网安装AI依赖，不是离线自包含AI包。** 为免跨设备路径错误和模型再分发不明确，包中不含Python虚拟环境、模型、录音或账号凭据。便携目录应整体复制，不能只拿exe；源码方式与便携方式任选一个主工作目录，避免分散结果。
 
-## 本轮验证范围
+源码构建便携版可运行`BuildPortable.cmd`；已有目标会拒绝覆盖，选择新输出目录。jpackage使用APPDIR计算根目录，JAR保留Java17 class61。源码包不包含JDK/Python二进制，模型来源/校验/许可边界见vendor清单。分发Java运行时需保留其legal文件及Temurin/OpenJDK来源说明，研究音频不随包分发。
 
-当前桌面上已进行原环境Setup/Test；另用迁移包在**不同目录新建Python虚拟环境**进行安装复核，结果保存在experiments/migration-verification及开发记录。它仍是同一Windows电脑、复用同一JDK，不冒充ThinkPad或全新操作系统验收。最终安装状态以该目录实际日志和TODO为准。
+## 更新与恢复
 
-## 到货后的硬件顺序
+从本人已登录的GitHub克隆私有仓库后，可用`Update.cmd`。更新前关闭App及实验、保存源码修改。脚本核对准确仓库、main分支、干净工作区与开发租约，只执行fetch及fast-forward，之后核验依赖；不会自动stash、reset、强推或合并分叉。普通源码ZIP没有Git元数据，应解压新版到旁边目录，再重建环境并迁移本人需要的本地结果；不直接覆盖正在使用的目录。
 
-1. 关闭输出，选择ThinkPad内置麦克风，确认采样率、声道、波形、电平和错误提示。不自动录音或修改系统麦克风隐私权限。
-2. 3.5mm连接XM6，耳机自己开启ANC。输出设备名称可能是系统扬声器/Realtek，而非Sony名称。
-3. 室内用最低系统音量和低App增益，显式开启输出；检查立即静音、Stop、AI切换、程序退出和设备拔插。出现不适或反馈立即停止。
-4. 验证与音乐程序共享播放；当前代码未调用独占音频API，但驱动行为尚需实测。
-5. 测同样CPU配置矩阵，再比较416/832/1664帧延迟与资源；不直接套用台式机数据。
-6. 只有具备可靠同步声学参考时才填写实际端到端延迟；当前现有设备不足时保持待验证，不要求购买硬件。
+开发电脑保留的本地main与脱敏备份快照历史不同，不能直接把它当普通克隆执行pull。Update会拒绝分叉；原有backup.ps1机制继续负责开发机私有推送。凭据不迁移，需要新机上传时由本人重新授权。运行与查看已有研究结果不需要账号。
 
-研究方法与录音分析边界见docs/EXPERIMENT_PROTOCOL.md。所有佩戴测试仅限室内受控研究，不在实际道路上验证安全性。
+中断矩阵可运行`ResumeMatrix.cmd experiments/原目录`。它核对逐例配置与完成字段，只把剩余case送到新的resume目录，原数据保留。代码版本变化必须按各例源码SHA分组，不能将多版本结果称为同一次冻结实验。全726条件已完成时，恢复工具会直接退出，不重启模型。非空输出目录默认拒绝覆盖。
+
+## 本机迁移证据
+
+本轮在work/migration-v3的不同绝对目录新建了核心与辅助环境，复用已核验官方下载资产及pip缓存，**没有复制任一venv**。由于首次锁清单漏了打包工具，发现并固定pip24.3.1/setuptools65.5.0/wheel0.48.0；新环境只校正这几个工具，未重复安装已正确的AI依赖。两个环境pip check通过。
+
+另修复pip --target留下重复旧dist-info导致版本误报：仅在正确固定版本元数据同时存在时，把旧元数据移到项目.runtime隔离，不删除包代码；安装器以后仅安装缺失/不符的锁定项。已验证幂等重跑不会重装现有正确依赖。精确新目录证据在research/migration-final.json；它不包含用户绝对路径。
+
+使用现有JDK17.0.16只读执行新目录的真实模型/PCM/重置、辅助YAMNet、故障/重启/上下文/多目标热切换和四页×三语言×双主题×三尺寸测试通过。另验证了原生便携exe的启动与正常关闭。它们仍是同一Windows主机；不能称为全新系统、目标ThinkPad或实体音频验收。精确最终版本、日志摘要及校验见当前研究证据和FINAL_REPORT。
+
+## 到货后的本人室内验证
+
+- 保持输出OFF，选择内置麦克风，确认真实采样率、声道、电平、波形和错误状态。不要自动保存环境录音。
+- 3.5mm连接XM6，ANC由耳机操作。Windows输出设备可能显示Realtek/系统扬声器，不一定叫Sony。
+- 系统音量从最低开始，明确点击输出，检查立即静音、Stop、AI OFF、换目标、拔插和退出。数字限幅未等同声压测量，不在道路上试验。
+- 验证与其他应用共享音乐。代码未使用独占模式，但驱动/系统行为需实测。
+- 在该机重测三档及多模块，先从单目标静音开始；双目标独立建议先试1664帧/1线程。内存容量不同不保证CPU延迟更低。
+- 有可靠同步声学参考时再测真实端到端。模型计算、IPC、块等待、分类窗与ADC/DAC/声学链路分别记；测不出就留空。
+- 检查Windows实际DPI、多屏、睡眠恢复与权限。自动化不会为此改系统设置或自动重启电脑。

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "same_windows_host_not_thinkpad": true,
+  "new_environments_created_not_copied": true,
+  "verified_asset_and_cache_reuse": true,
+  "core": {
+    "python": "3.10.11",
+    "prefix_within_fresh_directory": true,
+    "base_within_fresh_directory": true,
+    "packages": {
+      "numpy": "1.24.4",
+      "scipy": "1.10.1",
+      "psutil": "5.9.8",
+      "pip": "24.3.1",
+      "setuptools": "65.5.0"
+    }
+  },
+  "auxiliary": {
+    "python": "3.10.11",
+    "prefix_within_fresh_directory": true,
+    "base_within_fresh_directory": true,
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "psutil": "5.9.8",
+      "pip": "24.3.1",
+      "setuptools": "65.5.0"
+    }
+  },
+  "dependency_checks": {
+    ".venv": "Exact dependency versions PASS: 18 core/research",
+    ".venv-yamnet": "Exact dependency versions PASS: 49 auxiliary"
+  },
+  "java17_tests": {
+    "migration-final-self": {
+      "passed": true,
+      "last_line": "Backend failure propagation PASS"
+    },
+    "migration-final-module": {
+      "passed": true,
+      "last_line": "Optional real YAMNet / context reset / process failure / restart / startup cancel / multi-module hot switches / muted EOF / FFT / strict JSON PASS"
+    },
+    "migration-final-layout": {
+      "passed": true,
+      "last_line": "Responsive layout: 4 pages x 3 languages x 2 themes x 3 sizes PASS"
+    }
+  },
+  "runtime_note": "Source code was refreshed for the final range-protection tests; existing recreated environments and model assets were reused. Duplicate stale package metadata quarantined, package code not removed.",
+  "physical_audio_opened": false,
+  "acoustic_e2e_verified": false
+}

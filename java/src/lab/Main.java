@@ -31,6 +31,7 @@ public final class Main extends JFrame {
         if(args.length>0&&args[0].equals("--self-test")){SelfTest.run(root);return;}
         if(args.length>0&&args[0].equals("--lifecycle-test")){LifecycleTest.run(root);return;}
         if(args.length>0&&args[0].equals("--module-test")){ModuleTest.run(root);return;}
+        if(args.length>0&&args[0].equals("--ui-file-flow-test")){UiFlowTest.run(root);return;}
         if(args.length>0&&args[0].equals("--ui-lifecycle-test")){
             System.setProperty("lab.testMode","true");SwingUtilities.invokeLater(()->{Main app=new Main(root);app.setVisible(true);javax.swing.Timer timer=new javax.swing.Timer(1200,e->app.dispatchEvent(new WindowEvent(app,WindowEvent.WINDOW_CLOSING)));timer.setRepeats(false);timer.start();});return;
         }

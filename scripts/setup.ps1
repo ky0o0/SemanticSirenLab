@@ -1,6 +1,6 @@
-. "$PSScriptRoot\hash.ps1"
 # 所有运行时只写本项目；无管理员权限、不改 PATH/JAVA_HOME/执行策略。
-param([switch]$WithYamnet)
+param([switch]$WithYamnet,[switch]$SkipJavaBuild)
+. "$PSScriptRoot\hash.ps1"
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot -Parent
@@ -17,7 +17,7 @@ function Run-Python($Python, $Arguments) {
 $basePython = Join-Path $runtime 'python310\tools\python.exe'
 if (!(Test-Path $basePython)) {
     $zip = Join-Path $runtime 'python-3.10.11.zip'
-    Invoke-WebRequest -UseBasicParsing 'https://api.nuget.org/v3-flatcontainer/python/3.10.11/python.3.10.11.nupkg' -OutFile $zip
+    if(!(Test-Path -LiteralPath $zip)){Invoke-WebRequest -UseBasicParsing 'https://api.nuget.org/v3-flatcontainer/python/3.10.11/python.3.10.11.nupkg' -OutFile $zip}
     Check-Hash $zip '7c6f99b160a36a7e09492dfcff2b0a3a60bb5229ca44cdcc3ecb32871a6144d0'
     Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $runtime 'python310') -Force
 }
@@ -66,7 +66,6 @@ Run-Python $python @((Join-Path $PSScriptRoot 'bootstrap_sources.py'),$wheel)
 Push-Location (Join-Path $root 'backend')
 try { Run-Python $python @('-c','from model import Extractor; import numpy as np; m=Extractor(); print(m.step(np.zeros((480,2),np.float32)).shape)') }
 finally { Pop-Location }
-& "$PSScriptRoot\setup_jdk.ps1"
-& "$PSScriptRoot\build.ps1"
+if(!$SkipJavaBuild){& "$PSScriptRoot\setup_jdk.ps1"; & "$PSScriptRoot\build.ps1"}
 if($WithYamnet){& "$PSScriptRoot\setup_yamnet.ps1"}
 Write-Host 'Setup complete. Run Start.cmd. Audio output remains off by default.'
