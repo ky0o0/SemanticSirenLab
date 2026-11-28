@@ -1,0 +1,38 @@
+[
+  {
+    "id": "esc_siren",
+    "file": "samples/esc50-siren.wav",
+    "sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+    "source_group": "freesound:150409",
+    "source_url": "https://github.com/karolpiczak/ESC-50",
+    "license": "ESC-50 CC BY-NC 3.0; source CC0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  {
+    "id": "car_horn1",
+    "file": "samples/dataset/1-17124-A-43.wav",
+    "sha256": "9d5e01e07a386ee36c2e73f40817d132a54d91c936eccc01414280abca5a4209",
+    "source_group": "freesound:17124",
+    "source_url": "https://github.com/karolpiczak/ESC-50",
+    "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  {
+    "id": "japan_kyoto",
+    "file": "samples/japanese-ambulance-preview.mp3",
+    "sha256": "3bb59f8b83a07a1296f36de158296761588d5c707bb46e8d816e9cc5010bad94",
+    "source_group": "freesound:168621",
+    "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "horn_short_534926",
+    "file": "samples/quality-v04/horn_short_534926.mp3",
+    "sha256": "09caa2b8f6ac1b27eb8887f9b7b76ba0cef3058df3f1e3335a40bf9a3487ced1",
+    "source_group": "freesound:534926",
+    "source_url": "https://freesound.org/people/spurioustransients/sounds/534926/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

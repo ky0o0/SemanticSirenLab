@@ -1,3 +1,5 @@
+> v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
+
 # SemanticSirenLab v0.5 检测与提示阶段报告
 
 已有项目现可运行官方YAMNet警笛/汽车喇叭检测模式，支持本地文件和本人启动麦克风、可调阈值/提示/比例/恢复、独立提示、内置音乐PCM降至原基线50%并平滑恢复；Windows选中应用会话接口已实现，系统主音量不接入。默认静音，未保存私人mic录音，没有训练或修改模型。Semantic Hearing旧代码/39.pt/实验/阶段包完整保留，提取优化暂停。

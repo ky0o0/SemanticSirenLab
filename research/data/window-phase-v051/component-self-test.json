@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": 22,
+  "actual_windows": 10,
+  "model_ms_mean": 15.513110003666952,
+  "model_ms_max": 21.39910002006218,
+  "physical_output_opened": false,
+  "microphone_opened": false,
+  "accuracy_metrics": "not measured: no verified labels",
+  "kind": "v0.5.1 component regression after exact-window change",
+  "exact_test_jar_sha256": null,
+  "provenance_limitation": "Exact self-test JAR hash was not captured; do not claim full frozen provenance.",
+  "backend_source_sha256": "fd7f76847c20d47698ccd8e9971ab9d43acc85af5c90e25937111f8f3c1bd6f4"
+}

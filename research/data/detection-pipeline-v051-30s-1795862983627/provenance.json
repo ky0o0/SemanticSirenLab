@@ -1,0 +1,10 @@
+{
+  "build/SemanticSirenLab.jar": "6dcabdaeb699e230d40bb8da06974933fde7dce381143821979a5cc9bc0f8097",
+  "backend/detection_worker.py": "2c3290b3e12642ba91c5466587c7782d33d7583a20e15d2b6b6d938b05bebc3c",
+  "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
+  "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
+  "java/src/lab/WarningBackend.java": "fd7f76847c20d47698ccd8e9971ab9d43acc85af5c90e25937111f8f3c1bd6f4",
+  "java/src/lab/WarningState.java": "abbd6f87a4a467f0c99bc1471bd83b102effa52b7c051c357050d8fc17c8e539",
+  "java/src/lab/WarningAudio.java": "78eb85400472ff1f2944ac22ef7ed3c6e153eb631fb97f6a7e5a996a649f2cc5",
+  "java/src/lab/DetectionPipelineStability.java": "09dd2e2417a5e84fcbc5932703d191580046c54fb08375f2bd0fdbc1eb9c6574"
+}

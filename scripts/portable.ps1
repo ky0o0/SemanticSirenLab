@@ -1,9 +1,16 @@
-param([string]$OutputDirectory,[string]$AppVersion='0.5.0')
+param([string]$OutputDirectory,[string]$AppVersion='0.5.0',[switch]$UseBuiltJar,[string]$ExpectedJarSha256='')
 . "$PSScriptRoot\java-common.ps1"
 if(!$OutputDirectory){$OutputDirectory=Join-Path (Split-Path $ProjectRoot -Parent) 'SemanticSirenLab-portable'}
 $destination=[IO.Path]::GetFullPath($OutputDirectory)
 if(Test-Path -LiteralPath (Join-Path $destination 'SemanticSirenLab')){throw 'Existing portable application preserved. Choose a new destination.'}
-& "$PSScriptRoot\build.ps1"
+if($UseBuiltJar){
+    . "$PSScriptRoot\hash.ps1"
+    $built=Join-Path $ProjectRoot 'build\SemanticSirenLab.jar'
+    if($ExpectedJarSha256 -notmatch '^[a-fA-F0-9]{64}$' -or !(Test-Path -LiteralPath $built)){throw 'Reuse requires an existing JAR and its explicit SHA256'}
+    if((Get-LabFileHash -LiteralPath $built).Hash -ne $ExpectedJarSha256){throw 'Existing JAR differs from expected tested bytes'}
+    $newest=Get-ChildItem (Join-Path $ProjectRoot 'java\src\lab') -Filter '*.java'|Sort-Object LastWriteTime -Descending|Select-Object -First 1
+    if($newest.LastWriteTime -gt (Get-Item -LiteralPath $built).LastWriteTime){throw 'Java source is newer than the tested JAR; rebuild separately'}
+}else{& "$PSScriptRoot\build.ps1"}
 $stage=Join-Path $ProjectRoot ('build\portable-stage-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Force $stage | Out-Null
 $zip=Join-Path $stage 'source.zip'

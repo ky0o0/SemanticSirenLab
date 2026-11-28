@@ -1,3 +1,5 @@
+> v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
+
 # SemanticSirenLab v0.5 · AI警告音检测
 
 现有Windows项目已增加 **官方YAMNet警笛/汽车喇叭检测、独立提示、音乐50%降音及平滑恢复**。默认静音，Java17兼容，CPU运行。Semantic Hearing39.pt、旧四页App和全部研究结果保留，提取优化暂停；旧说明见docs/archive-v04。

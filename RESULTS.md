@@ -1,3 +1,5 @@
+> v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
+
 # v0.5检测结果入口
 
 最新检测证据见docs/DETECTION_RESULTS_V05.md、research/detection-v05-self-test.json、research/detection-v05-session-test.json及research/data/detection-v05-snr。没有可靠标签，不计算准确率/误报率。以下均为保留的历史提取或分类实验，不能冒充本轮新成绩。

@@ -30,6 +30,7 @@ public final class Main extends JFrame {
         if(args.length>0&&args[0].equals("--diagnostics")){Diagnostics.run(root);return;}
         if(args.length>0&&args[0].equals("--detection-test")){DetectionSelfTest.run(root,args.length>1?Path.of(args[1]):null);return;}
         if(args.length==3&&args[0].equals("--detection-stability")){DetectionStability.run(root,Path.of(args[1]),Integer.parseInt(args[2]));return;}
+        if(args.length==3&&args[0].equals("--detection-pipeline-stability")){DetectionPipelineStability.run(root,Path.of(args[1]),Integer.parseInt(args[2]));return;}
         if(args.length>0&&args[0].equals("--self-test")){SelfTest.run(root);return;}
         if(args.length==5&&args[0].equals("--file-parity")){FileParity.run(root,Path.of(args[1]),Path.of(args[2]),Integer.parseInt(args[3]),args[4]);return;}
         if(args.length>0&&args[0].equals("--lifecycle-test")){LifecycleTest.run(root);return;}

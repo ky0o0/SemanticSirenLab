@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": 22,
+  "actual_windows": 11,
+  "model_ms_mean": 16.614163627805695,
+  "model_ms_max": 19.182100018952042,
+  "physical_output_opened": false,
+  "microphone_opened": false,
+  "accuracy_metrics": "not measured: no verified labels",
+  "input_sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+  "input_unchanged": true,
+  "input_kind": "one silence window plus actual file windows; final context may contain explicitly labelled zero padding"
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "async",
+  "clock_ticks": 150,
+  "late_over_20ms": 0,
+  "maximum_input_late_ms": 2.0026,
+  "cpu_probe_ms": [
+    545.0891,
+    0.1716,
+    0.2959
+  ],
+  "no_model_or_audio_devices": true
+}

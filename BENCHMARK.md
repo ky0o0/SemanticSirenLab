@@ -1,3 +1,5 @@
+> v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
+
 # v0.5检测性能方法
 
 新入口BenchmarkDetection.cmd / scripts/benchmark_detection.ps1，测官方YAMNet CPU、480ms步长、约975ms上下文。原始数据experiments/detection-stability-*，公开数值副本research/data；最新表见docs/DETECTION_RESULTS_V05.md。模型前向、软件窗口（排队+预处理+模型+IPC）、整段RTF、冷启动、声学端到端分别说明。不得把YAMNet与下面Semantic Hearing不同模型数据当作优化前后对照。当前流测试maximum_input_schedule_lag_ms仅记录睡眠前处理超期，不覆盖Windows唤醒抖动，不能据此断言真实调度抖动为零。

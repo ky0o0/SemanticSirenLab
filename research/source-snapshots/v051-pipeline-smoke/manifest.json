@@ -1,0 +1,7 @@
+{
+  "scope": "3-second smoke before adding system CPU telemetry",
+  "method": "Reverse only the known system-CPU telemetry patch; exact bytes verified against run provenance SHA256",
+  "files": {
+    "java/src/lab/DetectionPipelineStability.java": "08a925eb16fd87a644a55333b8f20d636e59d37270b5f11c3e9e689e6a951491"
+  }
+}

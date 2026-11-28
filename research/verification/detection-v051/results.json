@@ -1,0 +1,52 @@
+{
+  "checked_jst": "2026-11-28T22:52:19+09:00",
+  "passed": true,
+  "component_model_tests": [
+    {
+      "file": "detection-self-test-1795862336462.json",
+      "passed": true,
+      "checks": 22,
+      "model_windows": 11
+    }
+  ],
+  "exact_window_test": "PASS: 1/882/960/mixed/large chunks, exact payloads, gaps/nonfinite/reset",
+  "official_oracle_pairs": 36,
+  "official_oracle_tolerance": 1e-06,
+  "official_oracle_max_error": 4.809486142676178e-13,
+  "phase_conditions": 36,
+  "phase_windows": 512,
+  "source_recordings": 4,
+  "ui_eof_backlog_current": "PASS with actual model after waiting actual input-thread completion",
+  "ui_eof_backlog_stage1": "Expected failure reproduced: active=true, PCM factor=.5 after EOF; same corrected harness",
+  "short_file": "PASS 0.28s programmatic silence: 12348 real file frames +30650 labelled artificial context frames, one actual model result",
+  "native_system_cpu_probe": {
+    "inline": {
+      "mode": "inline",
+      "clock_ticks": 150,
+      "late_over_20ms": 26,
+      "maximum_input_late_ms": 533.153,
+      "cpu_probe_ms": [
+        552.3822
+      ],
+      "no_model_or_audio_devices": true
+    },
+    "async_mode": {
+      "mode": "async",
+      "clock_ticks": 150,
+      "late_over_20ms": 0,
+      "maximum_input_late_ms": 2.0026,
+      "cpu_probe_ms": [
+        545.0891,
+        0.1716,
+        0.2959
+      ],
+      "no_model_or_audio_devices": true
+    }
+  },
+  "recorded_gui": "Actual current-version file import/start/warning history/restore1.0/EOF662 synthetic context frames/stop music verified. No actual sound; screenshots reviewed. Window left open when user began interacting.",
+  "physical_microphone_opened": false,
+  "physical_playback_opened": false,
+  "python_baseline": "58 previous unchanged-backend Python tests retained, not rerun as new results",
+  "java_release": 17,
+  "current_jar_sha256": "6dcabdaeb699e230d40bb8da06974933fde7dce381143821979a5cc9bc0f8097"
+}

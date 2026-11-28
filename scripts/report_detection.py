@@ -3,6 +3,13 @@ from pathlib import Path
 import csv,hashlib,json,shutil
 ROOT=Path(__file__).resolve().parents[1]
 def main():
+    snapshot=ROOT/'research/source-snapshots/v05-detection-stage1'
+    if (snapshot/'manifest.json').exists():
+        frozen=json.loads((snapshot/'manifest.json').read_text(encoding='utf-8'))
+        for name,digest in frozen['files'].items():
+            if hashlib.sha256((snapshot/name).read_bytes()).hexdigest()!=digest:raise RuntimeError('Published stage1 snapshot changed')
+        print('Published v0.5 stage1 report/snapshot retained; use the v0.5.1 report for newer results')
+        return
     batch=ROOT/'experiments/detection-v05-snr';summary=json.loads((batch/'summary.json').read_text());sources=json.loads((batch/'sources.json').read_text())
     for source in sources:
         if hashlib.sha256((ROOT/source['file']).read_bytes()).hexdigest()!=source['sha256']:raise ValueError('Public source changed')

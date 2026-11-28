@@ -1,3 +1,5 @@
+> v0.5.1更新：精确分窗、显式文件尾上下文、EOF恢复和异步系统遥测已完成。15min 1873/1873为处理完整性；同步遥测造成时钟迟到，修复后仅完成30s验证，30min仍待执行。详见docs/DETECTION_EOF_TELEMETRY_V051.md及docs/DETECTION_PIPELINE_V051.md。新阶段包v0.5.1-window保留旧版；最新交付源/备份提交与SHA见同级DELIVERY_CHECK-v0.5.1-window.json。当前静音验证窗口供本人查看，正常使用请关闭它再StartDetection.cmd。
+
 # v0.5检测模式迁移
 
 新机解压最新源码ZIP至可写ASCII路径，运行DetectionSetup.cmd、CheckDetection.cmd、TestDetection.cmd、StartDetection.cmd。仅获取项目内固定Python3.10、49项锁定YAMNet依赖、官方资产和需要的JDK；编译--release17。不需要PyTorch/39.pt即可使用新检测，旧功能另运行Setup.cmd。不要复制任何.venv/.venv-yamnet/.runtime，也不要上传私人导入缓存。

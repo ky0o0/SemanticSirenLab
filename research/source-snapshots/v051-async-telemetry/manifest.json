@@ -1,0 +1,14 @@
+{
+  "scope": "Async telemetry, labelled file tail and ordered GUI EOF handling; component regressions separate from old frozen 15min JAR",
+  "current_jar_sha256": "6dcabdaeb699e230d40bb8da06974933fde7dce381143821979a5cc9bc0f8097",
+  "files": {
+    "java/src/lab/SystemCpuSampler.java": "da0770a934b33b49c764b8bd9b267acae89565610443b06c414c9773e77624ba",
+    "java/src/lab/DetectionPipelineStability.java": "09dd2e2417a5e84fcbc5932703d191580046c54fb08375f2bd0fdbc1eb9c6574",
+    "java/src/lab/DetectionEngine.java": "1b9a05ddfa631a1efa31718ac5bd9ccab4e2dcec7b95350e512e44179375f207",
+    "java/src/lab/DetectionWindow.java": "082c0bb0b1f1f959810fc609deefbab60cd98597790d97f664c380e2c5b71f9d",
+    "java/src/lab/DetectionSelfTest.java": "7f7fff7dd9f5b12c7e84824dbaa08b90776de0b4225ed1a93c8fb5e493c14e74",
+    "tests/java/DetectionEofTest.java": "faac85c7e21c31325db85b9154cf40e06191dfeb23c332eed4f2e869d0ac13ff",
+    "tests/java/DetectionShortFileTest.java": "e228e3323ed5948500c3be72aee3a0b9d94def79fc12917be60d9fbf89ed4332",
+    "tests/java/DetectionClockTelemetryTest.java": "727ea1b2ff5b7f8efc098ef6edb846c68de395320bb098e77342bee054fb35a3"
+  }
+}

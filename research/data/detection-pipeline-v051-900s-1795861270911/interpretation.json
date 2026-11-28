@@ -1,0 +1,8 @@
+{
+  "processing_integrity_passed": true,
+  "input_clock_deadlines_all_met": false,
+  "input_ticks_late_over_20ms": 34,
+  "maximum_delivery_lateness_ms": 571.8729,
+  "scope": "15min with inline native CPU telemetry; not pure OS wake-up jitter, not acoustic response",
+  "subsequent_diagnosis": "First CPU metric read stalls producer; fresh-JVM inline/async comparison and 30s async real-model check retained separately"
+}

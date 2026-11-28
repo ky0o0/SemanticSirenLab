@@ -8,13 +8,13 @@ import java.util.function.*;
 
 /** One optional classifier process; 975ms input context, ~480ms hop, no separated audio. */
 final class WarningBackend implements AutoCloseable {
-    static final int WINDOW=42998,HOP=21168;
+    static final int WINDOW=WarningWindowBuffer.WINDOW,HOP=WarningWindowBuffer.HOP;
     record Score(long inputEndFrame,double modelMs,double resampleMs,double resampleScale,double cpuPercent,double rssBytes,double siren,double horn,long receivedNanos,long skippedWindows,double softwareWindowMs){}
     private record Window(long generation,long endFrame,float[] mono,long queuedNanos){}
     private final Process process;private final DataInputStream input;private final DataOutputStream output;
     private final ScheduledExecutorService watchdog;private final ArrayBlockingQueue<Window> queue=new ArrayBlockingQueue<>(1);
     private final AtomicBoolean closed=new AtomicBoolean();private volatile long deadline;private volatile Score latest;private volatile String error;
-    private final float[] ring=new float[WINDOW];private int write,filled;private long total,next=WINDOW,generation,skipped,sequence,offered,completed;private boolean enabled=true;
+    private final WarningWindowBuffer windows=new WarningWindowBuffer();private long generation,skipped,sequence,offered,completed;private boolean enabled=true;
     private final Thread thread;private final ByteBuffer bytes=ByteBuffer.allocate(WINDOW*4).order(ByteOrder.LITTLE_ENDIAN);
     WarningBackend(Path root,BooleanSupplier cancelled)throws Exception{
         Path python=root.resolve(".venv-yamnet/Scripts/python.exe");if(!Files.isRegularFile(python))throw new IOException("Run DetectionSetup.cmd for YAMNet warning detection");
@@ -28,19 +28,18 @@ final class WarningBackend implements AutoCloseable {
         catch(Exception failure){close();throw failure;}
         thread=new Thread(this::run,"warning-classifier-client");thread.setDaemon(true);thread.start();
     }
-    synchronized void enabled(boolean value){if(enabled!=value){enabled=value;generation++;write=filled=0;total=0;next=WINDOW;skipped+=queue.size();queue.clear();latest=null;}}
-    synchronized void offer(float[] stereo,int offset,int frames){offer(stereo,offset,frames,total);}
+    synchronized void enabled(boolean value){if(enabled!=value){enabled=value;generation++;windows.reset();skipped+=queue.size();queue.clear();latest=null;}}
+    synchronized void offer(float[] stereo,int offset,int frames){offer(stereo,offset,frames,windows.nextInput());}
     synchronized void offer(float[] stereo,int offset,int frames,long inputStartFrame){
         if(!enabled||closed.get()||error!=null)return;
-        for(int i=0;i<frames;i++){ring[write]=(stereo[offset+i*2]+stereo[offset+i*2+1])*.5f;write=(write+1)%WINDOW;filled=Math.min(WINDOW,filled+1);}total+=frames;
-        if(filled<WINDOW||total<next)return;while(next<=total)next+=HOP;
-        float[] mono=new float[WINDOW];int tail=WINDOW-write;System.arraycopy(ring,write,mono,0,tail);System.arraycopy(ring,0,mono,tail,write);
-        offered++;Window item=new Window(generation,inputStartFrame+frames,mono,System.nanoTime());if(!queue.offer(item)){if(queue.poll()!=null)skipped++;queue.offer(item);}
+        windows.offer(stereo,offset,frames,inputStartFrame,window->{
+            offered++;Window item=new Window(generation,window.endFrame(),window.mono(),System.nanoTime());if(!queue.offer(item)){if(queue.poll()!=null)skipped++;queue.offer(item);}
+        });
     }
     private void run(){
         try{while(!closed.get()){
             Window window=queue.poll(100,TimeUnit.MILLISECONDS);if(window==null)continue;
-            synchronized(this){if(window.generation()!=generation||!enabled)continue;}
+            synchronized(this){if(window.generation()!=generation||!enabled){skipped++;continue;}}
             long id=sequence++;deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
             output.writeInt(1);output.writeLong(id);bytes.clear();bytes.asFloatBuffer().put(window.mono());output.write(bytes.array());output.flush();
             if(input.readLong()!=id)throw new IOException("Classifier sequence mismatch");double ms=input.readDouble(),pre=input.readDouble(),scale=input.readDouble(),cpu=input.readDouble(),rss=input.readDouble(),siren=input.readDouble(),horn=input.readDouble();deadline=0;

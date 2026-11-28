@@ -1,0 +1,10 @@
+{
+  "mode": "inline",
+  "clock_ticks": 150,
+  "late_over_20ms": 26,
+  "maximum_input_late_ms": 533.153,
+  "cpu_probe_ms": [
+    552.3822
+  ],
+  "no_model_or_audio_devices": true
+}
