@@ -7,5 +7,9 @@
   "unicode_audio_file_java_stream_and_gui_python_extraction_passed": true,
   "physical_audio_opened": false,
   "installation_requirement": "Use a writable ASCII installation directory; spaces are supported",
-  "runtime_source_parity_check": "DELIVERY_CHECK-v0.3.json"
+  "runtime_source_parity_check": "DELIVERY_CHECK-v0.3.json",
+  "bundled_java_cli_present": true,
+  "bundled_java_official_model_test_passed": true,
+  "bundled_java_subprocess_benchmark_passed": true,
+  "native_top_level_check_and_model_test_launchers": true
 }

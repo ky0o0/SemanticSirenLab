@@ -1,0 +1,12 @@
+{
+  "public_export_allowed": true,
+  "profile": "native-cli-smoke",
+  "output": "experiments/native-cli-smoke-v03",
+  "source": ".runtime/test-fixtures/three-warning-mix.wav",
+  "bell": true,
+  "seconds": 5.0,
+  "targets": "siren,car_horn",
+  "frames": 1664.0,
+  "threads": 1.0,
+  "independent": true
+}

@@ -1117,6 +1117,21 @@
       "export_sha256": "259b7fb1cf64f7d8524b334f38b6f5b949a8d6d905ce391cd4651e3ccca8d4eb"
     },
     {
+      "file": "native-cli-smoke-v03/blocks.csv",
+      "original_sha256": "a3d28b8b2287cabca66d7f6c22237e565e4e876b48d2818835ed2a5bd0a23298",
+      "export_sha256": "4dc8e1ebf1c9e12513c96c986000cc3cb42a7803eda801d67e0ea16fd51b2fb2"
+    },
+    {
+      "file": "native-cli-smoke-v03/configuration.json",
+      "original_sha256": "1991ad5e7ef5c1dadb95aef495484e66f0a56a3ae5a9907ddc23f8f13d6566a9",
+      "export_sha256": "997ada3420837199b5be23574a69abd1236f52299df6924ef6790722f3f3aeff"
+    },
+    {
+      "file": "native-cli-smoke-v03/summary.json",
+      "original_sha256": "e2059180e13f8d79be884651192685d95a209f289e171f005a1b85df8ddfdeae",
+      "export_sha256": "a6c2519edfa64a347c051669e0e88f4bc236623f125d4c2477b54e0f1bc46518"
+    },
+    {
       "file": "no-siren-rain-t2/validation.json",
       "original_sha256": "e5944b020ffe9683bb1d92588d25319baa31da8a0882ff4452dfc26bcc57434d",
       "export_sha256": "c5c7e137912320a7ccf17762b4cbc8bbd906930ea73f5e6234a520dd4934b2ba"

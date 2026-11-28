@@ -22,6 +22,8 @@ Windows原生TensorFlow还需要微软Visual C++运行库，见[官方安装要�
 
 首次运行`FirstSetup.cmd`，在app目录重建Python环境、下载固定官方模型；再双击exe。**这是含Java的便携启动器，首次仍需联网安装AI依赖，不是离线自包含AI包。** 为免跨设备路径错误和模型再分发不明确，包中不含Python虚拟环境、模型、录音或账号凭据。便携目录应整体复制，不能只拿exe；源码方式与便携方式任选一个主工作目录，避免分散结果。
 
+便携目录顶层`Check.cmd`与`ModelTest.cmd`使用内置Java命令，不依赖系统JDK；Test页的静音性能子进程也使用它。打包已保留java.exe并用真实模型和子进程测速验证，避免默认精简运行时删除命令造成无效按钮。`app`内的源码构建/完整Test.cmd属于开发流程，需要通过普通Setup安装构建JDK；基础使用不需要该步骤。
+
 源码构建便携版可运行`BuildPortable.cmd`；已有目标会拒绝覆盖，选择新输出目录。jpackage使用APPDIR计算根目录，JAR保留Java17 class61。源码包不包含JDK/Python二进制，模型来源/校验/许可边界见vendor清单。分发Java运行时需保留其legal文件及Temurin/OpenJDK来源说明，研究音频不随包分发。
 
 ## 更新与恢复
