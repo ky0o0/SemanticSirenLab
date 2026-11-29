@@ -30,6 +30,16 @@ final class DetectionWindow extends JFrame {
     DetectionWindow(Path root)throws Exception{
         super("SemanticSirenLab · YAMNet Warning Detector"+(DetectorBackend.floatLite()?" · Float LiteRT":""));this.root=root;cache=new DetectionCache(root);if(!Ui.ready())Ui.initialize(root);fileView=new RecordedAudioView();history=new DetectionRecordsPanel(root,false);replayPanel=new DetectionRecordsPanel(root,true);sessions=new SessionVolume(root);setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         settingsFile=WarningPreferences.location(root);WarningPreferences.Loaded loaded=WarningPreferences.load(settingsFile);loadControls(loaded.values());
+        audio.onFailure(message->{
+            // Safety work cannot depend on a responsive Swing event queue.
+            detectionGeneration.incrementAndGet();externalEnabled=false;state.end(now());sessions.restore(.15);
+            DetectionEngine current=engine;if(current!=null)current.close();
+            SwingUtilities.invokeLater(()->{
+                if(closing)return;panic();external.setSelected(false);
+                latest=null;chart.clear();scores.setText(Ui.t("no.data"));resources.setText("");
+                status.setText(Ui.t("d.output.failed"));append(Ui.publicText(message));
+            });
+        });
         JPanel top=new JPanel(new BorderLayout());JLabel title=new JLabel(Ui.t("d.title"));title.setFont(title.getFont().deriveFont(Font.BOLD,22));JButton panic=new JButton(Ui.t("d.panic"));panic.putClientProperty("ui.danger",true);panic.addActionListener(e->panic());top.add(title,BorderLayout.WEST);top.add(panic,BorderLayout.EAST);
         JComboBox<String> language=new JComboBox<>(new String[]{"中文","日本語","English"});language.setSelectedIndex(Ui.language.equals("ja")?1:Ui.language.equals("en")?2:0);JCheckBox dark=new JCheckBox(Ui.t("theme.dark"),Ui.dark);
         JPanel north=new JPanel(new GridLayout(0,1));north.add(top);north.add(Main.row(language,dark,new JLabel(Ui.t("d.safety"))));add(north,BorderLayout.NORTH);
@@ -75,7 +85,7 @@ final class DetectionWindow extends JFrame {
     }
     private void duckExternal(){if(externalEnabled)sessions.duck(selectedSessions,config.duckRatio(),audio.armed());}
     private void playCue(boolean model){if(model)modelCues.incrementAndGet();DetectionEngine current=engine;audio.cue(cue,()->{if(current!=null)current.cueStarted();},()->{if(current!=null)current.cueEnded();});append((model?"AI":"Manual")+" · "+Ui.t(audio.armed()?"d.cue.request":"d.cue.silent"));}
-    private void stopDetection(){detectionGeneration.incrementAndGet();DetectionEngine e=engine;if(e!=null)e.close();audio.stopCue();state.end(now());sessions.restore(config.restoreSeconds());status.setText(Ui.t("d.stopped"));startFile.setEnabled(input!=null);startMic.setEnabled(!Boolean.getBoolean("lab.testMode"));stop.setEnabled(false);}
+    private void stopDetection(){detectionGeneration.incrementAndGet();DetectionEngine e=engine;if(e!=null)e.close();audio.stopCue();state.end(now());sessions.restore(config.restoreSeconds());status.setText(Ui.t("d.stopped")+(e==null||e.cleanupWarning().isEmpty()?"":" · "+e.cleanupWarning()));startFile.setEnabled(input!=null);startMic.setEnabled(!Boolean.getBoolean("lab.testMode"));stop.setEnabled(false);}
     private void panic(){stopDetection();arm.setSelected(false);audio.close();state.end(now());sessions.restore(.15);}
     private void render(){testInputLabel.setText(inputLabel.getText());testStart.setEnabled(startFile.isEnabled());testStop.setEnabled(stop.isEnabled());long time=now();WarningBackend.Score s=latest;if(s!=null){scores.setText(String.format(Locale.ROOT,"YAMNet raw score · Siren %.5f / Horn %.5f · %s",s.siren(),s.horn(),state.active()?"ALERT":"IDLE"));resources.setText(String.format(Locale.ROOT,"Model %.2f ms · resample %.2f ms · software window %.2f ms · CPU %.1f%% (1 core) · RSS %.1f MiB · skipped %d",s.modelMs(),s.resampleMs(),s.softwareWindowMs(),s.cpuPercent(),s.rssBytes()/1048576,s.skippedWindows()));}gain.setText(String.format(Locale.ROOT,"Music factor %.3f · PCM applied %.3f · music frames %d · AI cues %d · requests %d / played %d · %s",state.factor(time),audio.appliedFactor(),audio.musicFrames(),modelCues.get(),audio.cueRequests(),audio.cuePlayed(),audio.armed()?"OUTPUT ARMED":"SILENT / NO OUTPUT"));outputStatus.setText(Ui.publicText(audio.status()+" · "+sessions.status()));chart.repaint();}
     private void refreshSessions(){sessionStatus.setText(Ui.t("d.session.pending"));sessions.request(Map.of("cmd","list")).whenComplete((r,e)->SwingUtilities.invokeLater(()->{if(e!=null){sessionStatus.setText(Ui.t("d.session.fallback"));append(e.getMessage());return;}sessionModel.clear();if(r.get("sessions")instanceof java.util.List<?> list)for(Object item:list){Map<?,?> x=(Map<?,?>)item;sessionModel.addElement(new SessionRow(x.get("id").toString(),x.get("name").toString(),((Number)x.get("pid")).intValue(),((Number)x.get("volume")).doubleValue(),Boolean.TRUE.equals(x.get("muted")),((Number)x.get("state")).intValue()));}sessionStatus.setText(sessionModel.size()+" · "+Ui.t("d.session.scope"));}));}

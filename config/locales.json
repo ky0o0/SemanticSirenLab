@@ -1093,5 +1093,6 @@
   "d.records.saved": ["已导出 CSV 及测量范围 JSON", "CSVと測定範囲のJSONを書き出しました", "Exported CSV and measurement-scope JSON"],
   "d.replay.run": ["重放所选分数", "選択スコアを再評価", "Replay selected scores"],
   "d.replay.note": ["参数实验重放已有分数；不重新推理、不播放、不修改 Live。没有人工标签，不能计算准确率。", "保存スコアで設定を再評価。再推論・再生・Live変更なし。人手ラベルがなく精度は計算しません。", "Replay recorded scores with new settings; no inference, playback or Live changes. No reviewed labels, so no accuracy metrics."],
-  "d.replay.done": ["重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应", "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません", "Replay complete on input-context time; not measured music PCM or acoustic response"]
+  "d.replay.done": ["重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应", "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません", "Replay complete on input-context time; not measured music PCM or acoustic response"],
+  "d.output.failed": ["音频输出失败：检测和本程序声音已停止，已请求恢复音乐；检查设备后手动重启", "音声出力エラー：検出と本アプリの音を停止し、音楽の復帰を要求しました。機器確認後に手動で再開してください", "Audio output failed: detection and App sound stopped; music restore requested. Check devices and restart manually"]
 }

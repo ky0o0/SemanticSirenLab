@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "generated_utc": "2026-11-29T00:59:23.336098+00:00",
+  "jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "class_major": 61,
+  "class_count": 94,
+  "changed_class_names": [
+    "lab/DetectionEngine.class",
+    "lab/DetectionWindow$1.class",
+    "lab/DetectionWindow$2.class",
+    "lab/DetectionWindow$ScoreChart.class",
+    "lab/DetectionWindow.class",
+    "lab/WarningAudio$LineFactory.class",
+    "lab/WarningAudio.class"
+  ],
+  "all_model_DSP_backend_classes_unchanged": true,
+  "engine_change": "Resource cleanup exception isolation and terminal warning; model input/window scheduling unchanged",
+  "sources_sha256": {
+    "java/src/lab/WarningAudio.java": "25e802e252317ca6d8f71da35f18ed5b21e1edde0df685485a9fc10d72084140",
+    "java/src/lab/DetectionWindow.java": "caadae85ad546b664ab70642307c24da7ebcd12b6f29da64b0bf965fd0daad11",
+    "java/src/lab/DetectionEngine.java": "be9e48a2df99e6d4bc868612cb5eae5f8d1182d42c6c1a5dbedb076dd8471492",
+    "config/locales.json": "95179895e666228f0dc385bef82e0cea7a7fb11f703367ca09d145fd5189f61d",
+    "tests/java/WarningAudioFaultTest.java": "9587255d8b6b3078bcf511899a465b4f631d1534a96f4970a99e0f1528b812c5",
+    "tests/java/WarningOutputRecoveryGuiTest.java": "44c8c419688483e6da9bdb47daf34bedb726bfe989b9c2c3afac51015ccc6858",
+    "tests/java/DetectionCleanupFaultTest.java": "5774ad1eef6186c92c4c58a730102263f31aacb061c3a44d025ee7ec44937d83",
+    "tests/java/WarningOutputRecoveryVisibleTest.java": "e883badb474b8655aeeba272b56e0ea04315f5c6533166b003f212803d204e79",
+    "scripts/test_audio_faults.ps1": "af6f20c965548c01bb0e88e65a308e5ad4672ffe90f642b7bf5d45f98b057bbe",
+    "TestAudioFaults.cmd": "10da469ef7344604a0e7e9ad069b4bc4ccbf98d971ddb2de5b0cba03d8c3ec85"
+  },
+  "prior_v053_jar": "9bf21804193622239cba902b798c250524be174ce66044c5e37e95590bb7d389",
+  "physical_output_opened": false,
+  "model_weights_modified": false,
+  "actual_visible_CUA_software_fault": true,
+  "limitations": "Software proxy, offscreen blockedEDT callback and explicitly-labelled visible software test; hardware removal/OS driver hangs/actual audibility and external session restoration effect remain unverified"
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "observed_stdout": "PASS fresh real-model EOF: cue observed, music restored, physical playback=0",
+  "jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "java_runtime": "17.0.21.1+2",
+  "backend": "original graph Float LiteRT2.4.1 CPU1",
+  "physical_output_opened": false,
+  "source": "tests/java/DetectionEofTest.java",
+  "scope": "Fresh recorded5s source model warning, silent music PCM and EOF restore; not acoustic output proof"
+}

@@ -1,0 +1,1098 @@
+{
+  "app.title": [
+    "Semantic Siren Lab · 室内研究",
+    "Semantic Siren Lab · 室内研究",
+    "Semantic Siren Lab · Indoor Research"
+  ],
+  "app.safety": [
+    "仅限室内受控研究。原型不提供道路安全保障；耳机 ANC 独立运行。",
+    "室内の管理された実験専用です。道路での安全を保証しません。ANCはヘッドホン側の機能です。",
+    "Controlled indoor research only. No road-safety guarantee. Headphone ANC operates independently."
+  ],
+  "tab.live": [
+    "Live · 实时运行",
+    "Live · リアルタイム",
+    "Live"
+  ],
+  "tab.test": [
+    "Test · 音频实验",
+    "Test · 音声テスト",
+    "Test"
+  ],
+  "tab.results": [
+    "Results · 研究记录",
+    "Results · 実験結果",
+    "Results"
+  ],
+  "tab.experiment": [
+    "Experiment · 实验配置",
+    "Experiment · 実験設定",
+    "Experiment · Configurations"
+  ],
+  "settings": [
+    "设置",
+    "設定",
+    "Settings"
+  ],
+  "tutorial": [
+    "使用教程",
+    "使い方",
+    "Quick guide"
+  ],
+  "language": [
+    "语言",
+    "言語",
+    "Language"
+  ],
+  "theme": [
+    "主题",
+    "テーマ",
+    "Theme"
+  ],
+  "theme.dark": [
+    "深色",
+    "ダーク",
+    "Dark"
+  ],
+  "theme.light": [
+    "浅色",
+    "ライト",
+    "Light"
+  ],
+  "targets": [
+    "目标声音",
+    "対象の音",
+    "Target sounds"
+  ],
+  "target.siren": [
+    "警笛 · 提取",
+    "サイレン · 抽出",
+    "Siren · extraction"
+  ],
+  "target.horn": [
+    "汽车喇叭 · 提取",
+    "車のクラクション · 抽出",
+    "Car horn · extraction"
+  ],
+  "target.bell": [
+    "自行车铃 · 仅识别",
+    "自転車のベル · 識別のみ",
+    "Bicycle bell · recognition only"
+  ],
+  "strategy": [
+    "提取策略",
+    "抽出方式",
+    "Extraction strategy"
+  ],
+  "strategy.joint": [
+    "单次联合（实验性）",
+    "一括抽出（実験的）",
+    "Joint pass (experimental)"
+  ],
+  "strategy.independent": [
+    "独立条件状态 / 共享权重",
+    "重みを共有・状態は独立",
+    "Independent states / shared weights"
+  ],
+  "target.note": [
+    "仅使用官方39.pt提取警笛和汽车喇叭。联合输出一个波形；独立策略分别提取后相加。",
+    "公式39.ptでサイレンと車のクラクションのみ抽出。共同は合成波形、独立は個別抽出後に加算。",
+    "Official 39.pt: Siren and Car Horn only. Joint produces one waveform; independent extracts stems and sums them."
+  ],
+  "profile": [
+    "运行配置",
+    "動作モード",
+    "Run profile"
+  ],
+  "profile.lowlatency": [
+    "Low Latency · 低延迟",
+    "Low Latency · 低遅延",
+    "Low Latency"
+  ],
+  "profile.balanced": [
+    "Balanced · 平衡",
+    "Balanced · バランス",
+    "Balanced"
+  ],
+  "profile.lowpower": [
+    "Low Power · 低资源（功耗未测）",
+    "Low Power · 低負荷（電力未測定）",
+    "Low Power · lower resources (power unmeasured)"
+  ],
+  "restart": [
+    "重新启动（保持静音）",
+    "再起動（消音のまま）",
+    "Restart (remain muted)"
+  ],
+  "panic": [
+    "立即停止所有音频输出",
+    "すべての音声出力を即時停止",
+    "Mute all audio immediately"
+  ],
+  "microphone": [
+    "麦克风",
+    "マイク",
+    "Microphone"
+  ],
+  "output.device": [
+    "音频输出设备",
+    "出力デバイス",
+    "Audio output device"
+  ],
+  "refresh.devices": [
+    "刷新设备",
+    "デバイスを更新",
+    "Refresh devices"
+  ],
+  "file.simulation": [
+    "录音文件模拟…",
+    "録音ファイルで模擬…",
+    "Simulate recorded file…"
+  ],
+  "mic.mode": [
+    "麦克风模式",
+    "マイク入力",
+    "Microphone mode"
+  ],
+  "source.mic": [
+    "实时麦克风；不保存录音",
+    "マイク入力・録音は保存しません",
+    "Live microphone; audio is not saved"
+  ],
+  "output.enable": [
+    "开启低音量输出",
+    "小音量で出力",
+    "Enable low-volume output"
+  ],
+  "volume": [
+    "音量 %",
+    "音量 %",
+    "Volume %"
+  ],
+  "threads": [
+    "线程",
+    "スレッド",
+    "Threads"
+  ],
+  "block.frames": [
+    "每块帧数",
+    "ブロック長",
+    "Frames / block"
+  ],
+  "idle": [
+    "未启动 · 输出关闭",
+    "停止中・出力OFF",
+    "Idle · output off"
+  ],
+  "no.mic": [
+    "未发现可用麦克风 · 可用录音文件模拟",
+    "マイクがありません。録音ファイルで模擬できます。",
+    "No microphone found; recorded-file simulation is available"
+  ],
+  "device.refreshed": [
+    "设备列表已刷新 · 尚未打开任何设备",
+    "デバイス一覧を更新しました。まだ開いていません。",
+    "Device list refreshed; no audio device has been opened"
+  ],
+  "no.data": [
+    "尚无实际数据",
+    "実測データはまだありません",
+    "No measured data yet"
+  ],
+  "muted": [
+    "输出已立即关闭",
+    "出力を即時停止しました",
+    "Audio output muted immediately"
+  ],
+  "wait.test": [
+    "请先等待或取消Test任务",
+    "Testの終了を待つか中止してください",
+    "Wait for or cancel the Test task first"
+  ],
+  "ai.off.note": [
+    "AI OFF只暂停软件处理并静音，不控制XM6的ANC。",
+    "AI OFFはソフト処理と出力を止めるだけです。XM6のANCは変更しません。",
+    "AI OFF pauses software processing and mutes output; it does not control XM6 ANC."
+  ],
+  "wave.input": [
+    "原始输入波形",
+    "入力波形",
+    "Input waveform"
+  ],
+  "wave.output": [
+    "提取输出波形（增益前）",
+    "抽出波形（音量調整前）",
+    "Extracted waveform (before gain)"
+  ],
+  "wave.siren": [
+    "独立警笛波形",
+    "独立したサイレン波形",
+    "Independent siren waveform"
+  ],
+  "wave.horn": [
+    "独立喇叭波形",
+    "独立したクラクション波形",
+    "Independent horn waveform"
+  ],
+  "spectrum.live": [
+    "实时频谱 / 瀑布图（10Hz实际快照）",
+    "スペクトル / スペクトログラム（実測10Hz）",
+    "Live spectrum / spectrogram (10 Hz measured snapshots)"
+  ],
+  "input": [
+    "原始",
+    "入力",
+    "Input"
+  ],
+  "extracted": [
+    "AI输出",
+    "抽出結果",
+    "Extracted"
+  ],
+  "e2e.unverified": [
+    "实际声学端到端：待验证",
+    "実際の音響遅延：未検証",
+    "Acoustic end-to-end latency: unverified"
+  ],
+  "stats.live": [
+    "模型 %.2f ms | IPC %.2f ms | 读取后→入队 %.2f ms | 队列 %.1f / %.1f ms",
+    "モデル %.2f ms | IPC %.2f ms | 読取後→出力 %.2f ms | 待ち %.1f / %.1f ms",
+    "Model %.2f ms | IPC %.2f ms | after-read %.2f ms | queues %.1f / %.1f ms"
+  ],
+  "levels.live": [
+    "输入 %.1f dBFS | 播放 %.1f dBFS | 超预算 %d | 空输出队列 %d | 限幅样本 %d",
+    "入力 %.1f dBFS | 再生 %.1f dBFS | 期限超過 %d | 出力空 %d | 制限 %d",
+    "Input %.1f dBFS | played %.1f dBFS | overruns %d | empty output %d | limited samples %d"
+  ],
+  "resource.extract": [
+    "提取CPU %.1f%%（单核=100%%） RSS %.1f MiB；%s",
+    "抽出CPU %.1f%%（1コア=100%%） RSS %.1f MiB；%s",
+    "Extraction CPU %.1f%% (one core=100%%) RSS %.1f MiB; %s"
+  ],
+  "resource.paused": [
+    "提取未运行或暂停采样；主模型为热切换预载驻留。",
+    "抽出停止中。切替用に主モデルはメモリ上に保持されています。",
+    "Extraction idle or sampling paused; core model stays resident for target switching."
+  ],
+  "bell.stats": [
+    "铃分数 %.3f（不是概率）| 模型 %.2f ms + 重采样 %.2f ms | CPU %.1f%% RSS %.1f MiB | 跳过分类窗 %d",
+    "ベルのスコア %.3f（確率ではない）| モデル %.2f ms + 変換 %.2f ms | CPU %.1f%% RSS %.1f MiB | 未処理窓 %d",
+    "Bell score %.3f (not probability) | model %.2f ms + resample %.2f ms | CPU %.1f%% RSS %.1f MiB | skipped windows %d"
+  ],
+  "import.audio": [
+    "导入音频…",
+    "音声を読み込む…",
+    "Import audio…"
+  ],
+  "run.ai": [
+    "运行官方 AI",
+    "公式AIを実行",
+    "Run official AI"
+  ],
+  "listen.raw": [
+    "试听原音",
+    "入力を試聴",
+    "Preview input"
+  ],
+  "listen.extracted": [
+    "试听AI结果",
+    "抽出結果を試聴",
+    "Preview extracted"
+  ],
+  "stop.preview": [
+    "停止试听",
+    "試聴を停止",
+    "Stop preview"
+  ],
+  "cancel.task": [
+    "取消任务",
+    "処理を中止",
+    "Cancel task"
+  ],
+  "save.audio": [
+    "保存音频…",
+    "音声を保存…",
+    "Save audio…"
+  ],
+  "export.blocks": [
+    "导出逐块CSV…",
+    "ブロックCSVを保存…",
+    "Export block CSV…"
+  ],
+  "benchmark.60": [
+    "60秒性能测试",
+    "60秒性能テスト",
+    "60-second benchmark"
+  ],
+  "latency.analyze": [
+    "端到端录音分析…",
+    "音響遅延の録音を分析…",
+    "Analyze acoustic reference…"
+  ],
+  "refresh.outputs": [
+    "刷新输出设备",
+    "出力一覧を更新",
+    "Refresh outputs"
+  ],
+  "no.file": [
+    "尚未导入音频",
+    "音声は未読込です",
+    "No audio imported"
+  ],
+  "no.result": [
+    "尚无AI结果",
+    "AI結果はまだありません",
+    "No AI result yet"
+  ],
+  "preview.off": [
+    "输出关闭 · 不自动试听",
+    "出力OFF・自動再生しません",
+    "Output off · no automatic preview"
+  ],
+  "preview.volume": [
+    "试听音量%",
+    "再生音量%",
+    "Playback volume %"
+  ],
+  "wave.compare": [
+    "波形对比（左声道包络）",
+    "波形比較（左チャンネル包絡）",
+    "Waveform comparison (left-channel envelope)"
+  ],
+  "spectrum.compare": [
+    "频谱对比（实际样本，前30秒）",
+    "スペクトル比較（実データ、最初の30秒）",
+    "Spectrum comparison (measured, first 30 s)"
+  ],
+  "stats.file": [
+    "均值 %.2f ms | P50 %.2f | P95 %.2f | P99 %.2f | 最大 %.2f | RTF %.3f | 超预算 %s",
+    "平均 %.2f ms | P50 %.2f | P95 %.2f | P99 %.2f | 最大 %.2f | RTF %.3f | 期限超過 %s",
+    "Mean %.2f ms | P50 %.2f | P95 %.2f | P99 %.2f | max %.2f | RTF %.3f | overruns %s"
+  ],
+  "interval": [
+    "实验区间（秒）",
+    "実験区間（秒）",
+    "Selected interval (seconds)"
+  ],
+  "from": [
+    "开始",
+    "開始",
+    "Start"
+  ],
+  "to": [
+    "结束",
+    "終了",
+    "End"
+  ],
+  "save.plot": [
+    "保存图表PNG…",
+    "グラフPNGを保存…",
+    "Save plot PNG…"
+  ],
+  "results.refresh": [
+    "刷新真实记录",
+    "実測結果を更新",
+    "Refresh measured records"
+  ],
+  "filter": [
+    "筛选",
+    "絞り込み",
+    "Filter"
+  ],
+  "results.export": [
+    "导出当前表 CSV…",
+    "表示表をCSV保存…",
+    "Export current table CSV…"
+  ],
+  "results.open": [
+    "打开所选数据目录",
+    "選択したデータを開く",
+    "Open selected data folder"
+  ],
+  "experiment.run": [
+    "运行实验配置",
+    "実験設定を実行",
+    "Run experiment configuration"
+  ],
+  "experiment.load": [
+    "读取配置JSON…",
+    "設定JSONを読む…",
+    "Load configuration JSON…"
+  ],
+  "experiment.save": [
+    "保存可复现配置…",
+    "再現用設定を保存…",
+    "Save reproducible configuration…"
+  ],
+  "experiment.matrix": [
+    "警笛/喇叭矩阵（482历史条件）",
+    "サイレン/クラクション（過去482条件）",
+    "Siren/Horn matrix (482 historical conditions)"
+  ],
+  "experiment.note": [
+    "缺少干净参考或人工标签时，不生成分离/分类准确率。实验不会打开声卡。",
+    "参照音や確認済みラベルがない指標は計算しません。音声デバイスは開きません。",
+    "Metrics need appropriate references or verified labels. Experiments never open audio devices."
+  ],
+  "background": [
+    "背景噪声",
+    "背景音",
+    "Background"
+  ],
+  "repeats": [
+    "重复次数（性能复测，非独立样本）",
+    "反復回数（独立した音源ではない）",
+    "Repeats (performance replicates, not independent sources)"
+  ],
+  "source.clip": [
+    "许可来源录音",
+    "利用許諾のある音源",
+    "Licensed source recording"
+  ],
+  "input.mode": [
+    "输入声道方式",
+    "入力チャンネル",
+    "Input channel mode"
+  ],
+  "input.rate": [
+    "模拟源采样率",
+    "模擬入力の標本化周波数",
+    "Simulated source sample rate"
+  ],
+  "seed": [
+    "随机种子",
+    "乱数シード",
+    "Random seed"
+  ],
+  "apply": [
+    "应用",
+    "適用",
+    "Apply"
+  ],
+  "close": [
+    "关闭",
+    "閉じる",
+    "Close"
+  ],
+  "tutorial.text": [
+    "1. Setup和Check后保持输出关闭。\n2. Test导入许可音频，选择警笛/喇叭。\n3. 联合输出一个波形，独立策略输出真实分量。\n4. Experiment运行静音JSON实验，Results查看实测数据。\n5. 真实麦克风/耳机/声学延迟须本人室内验证。",
+    "1. SetupとCheck後、出力OFF。\n2. Testで音声とサイレン/クラクションを選択。\n3. 共同/独立の違いを確認。\n4. Experimentの無音実験をResultsで確認。\n5. 実機と音響遅延は本人が室内で検証。",
+    "1. Run Setup and Check; keep output off.\n2. Import licensed audio in Test and choose Siren/Car Horn.\n3. Joint yields one waveform; independent yields real stems.\n4. Run muted JSON experiments and inspect measured Results.\n5. Validate real hardware and acoustic latency indoors yourself."
+  ],
+  "file.import": [
+    "导入音频…",
+    "音声を読み込む…",
+    "Import audio…"
+  ],
+  "test.run": [
+    "运行 AI",
+    "AIを実行",
+    "Run AI"
+  ],
+  "play.raw": [
+    "试听原音",
+    "原音を再生",
+    "Play input"
+  ],
+  "play.result": [
+    "试听结果",
+    "抽出音を再生",
+    "Play result"
+  ],
+  "play.stop": [
+    "停止试听",
+    "再生を停止",
+    "Stop playback"
+  ],
+  "save.csv": [
+    "导出数据 CSV…",
+    "CSVを保存…",
+    "Export data CSV…"
+  ],
+  "test.benchmark": [
+    "60秒静音测速",
+    "60秒の消音計測",
+    "60 s muted benchmark"
+  ],
+  "test.latency": [
+    "声学录音分析…",
+    "音響遅延の分析…",
+    "Acoustic recording…"
+  ],
+  "combined": [
+    "联合输出",
+    "合成出力",
+    "Combined output"
+  ],
+  "stem": [
+    "试听／保存分量",
+    "再生／保存する音",
+    "Playback / export stem"
+  ],
+  "output.refresh": [
+    "刷新输出设备",
+    "出力一覧を更新",
+    "Refresh outputs"
+  ],
+  "plot.wave": [
+    "波形对比／拖动选择区间",
+    "波形比較／ドラッグで区間選択",
+    "Waveforms / drag to select interval"
+  ],
+  "plot.spectrum": [
+    "实际样本频谱比较",
+    "実サンプルのスペクトル比較",
+    "Measured sample spectra"
+  ],
+  "output.off": [
+    "声音输出关闭",
+    "音声出力OFF",
+    "Sound output off"
+  ],
+  "task.conflict": [
+    "请先停止其他 Live／Test／Experiment 任务",
+    "他のLive／Test／Experimentを先に停止してください",
+    "Stop the other Live / Test / Experiment task first"
+  ],
+  "target.required": [
+    "请选择警笛或汽车喇叭",
+    "サイレンまたは車のクラクションを選択",
+    "Select Siren or Car Horn"
+  ],
+  "interval.invalid": [
+    "所选区间无效或超过源文件长度",
+    "選択区間が無効、または音源より長いです",
+    "Invalid interval or interval exceeds source duration"
+  ],
+  "task.running": [
+    "后台处理中 · 输出关闭",
+    "処理中・音声出力OFF",
+    "Processing in background · output off"
+  ],
+  "task.complete": [
+    "完成 · 输出仍关闭",
+    "完了・音声出力はOFFのまま",
+    "Complete · sound output remains off"
+  ],
+  "task.failed": [
+    "任务失败，详情见日志：",
+    "処理失敗。ログを確認：",
+    "Task failed; see log: "
+  ],
+  "task.cancelled": [
+    "任务已取消 · 输出关闭",
+    "キャンセル済み・音声出力OFF",
+    "Task cancelled · output off"
+  ],
+  "classification.only": [
+    "仅识别；无分离音频，无已验证准确率",
+    "識別のみ。抽出音声や検証済み精度はありません",
+    "Recognition only; no separated audio or verified accuracy"
+  ],
+  "no.stem": [
+    "没有可用的分离音频；独立模式才产生各类分量",
+    "抽出音声なし。各音の波形は独立方式で生成します",
+    "No separated audio; individual stems require independent mode"
+  ],
+  "overwrite": [
+    "覆盖已有目标文件？",
+    "既存ファイルを上書きしますか？",
+    "Overwrite existing destination file?"
+  ],
+  "latency.recording": [
+    "同步双通道声学录音：左参考／右耳机声学输出",
+    "同期2チャンネル録音：左参照／右ヘッドホンの音響出力",
+    "Synchronized two-channel recording: left reference / right acoustic output"
+  ],
+  "latency.unverified": [
+    "候选延迟见日志；声学端到端仍需本人验证",
+    "候補遅延はログ参照。音響遅延は本人の検証が必要です",
+    "See candidate delay in log; acoustic latency still needs validation"
+  ],
+  "background.choose": [
+    "选择背景文件…",
+    "背景音を選択…",
+    "Choose background file…"
+  ],
+  "configuration.generate": [
+    "用左侧设置生成 JSON →",
+    "左の設定からJSONを作成 →",
+    "Generate JSON from controls →"
+  ],
+  "configuration.ready": [
+    "运行和保存以右侧 JSON 为准",
+    "実行・保存には右のJSONを使用",
+    "Run and save use the JSON shown on the right"
+  ],
+  "configuration.loaded": [
+    "JSON已载入；左侧表单不覆盖它，除非点击生成",
+    "JSON読込済み。「生成」まで左の入力は反映されません",
+    "JSON loaded; controls replace it only when Generate is clicked"
+  ],
+  "matrix.preserved": [
+    "旧726矩阵保留。当前只含警笛/喇叭，不启动YAMNet；不要自动重复有效条件。",
+    "旧726条件は保存。現在はサイレン/クラクションのみ。完了済み条件を自動再実行しない。",
+    "Original 726-case matrix preserved. Extraction-only subset; no YAMNet. Do not automatically repeat valid cases."
+  ],
+  "task.cancel": [
+    "取消任务",
+    "処理をキャンセル",
+    "Cancel task"
+  ],
+  "interval.start": [
+    "起点秒",
+    "開始秒",
+    "Start s"
+  ],
+  "interval.end": [
+    "终点秒",
+    "終了秒",
+    "End s"
+  ],
+  "gain": [
+    "输入幅度",
+    "入力振幅",
+    "Input gain"
+  ],
+  "results.loading": [
+    "后台读取保存的真实JSON记录…",
+    "保存された実測記録を読み込み中…",
+    "Loading saved measured JSON records…"
+  ],
+  "results.loaded": [
+    "已载入 %d 份结果；%d 份无效/写入中。空白=未测；图表为前12项；声学延迟未测。",
+    "%d件を表示、%d件は無効／書込中。空欄=未計測。グラフは先頭12件。音響遅延は未計測。",
+    "Loaded %d results; %d invalid / being written. Blank = unmeasured; chart shows first 12; acoustic latency unmeasured."
+  ],
+  "results.measured": [
+    "真实记录",
+    "実測結果",
+    "Measured records"
+  ],
+  "col.path": [
+    "实验路径",
+    "実験パス",
+    "Experiment path"
+  ],
+  "col.queue": [
+    "模拟队列判定",
+    "模擬キュー評価",
+    "Simulated queue assessment"
+  ],
+  "col.snr": [
+    "SNR dB",
+    "SNR dB",
+    "SNR dB"
+  ],
+  "col.input": [
+    "输入模式",
+    "入力方式",
+    "Input mode"
+  ],
+  "col.mean": [
+    "均值 ms",
+    "平均 ms",
+    "Mean ms"
+  ],
+  "col.p50": [
+    "P50 ms",
+    "P50 ms",
+    "P50 ms"
+  ],
+  "col.p95": [
+    "P95 ms",
+    "P95 ms",
+    "P95 ms"
+  ],
+  "col.p99": [
+    "P99 ms",
+    "P99 ms",
+    "P99 ms"
+  ],
+  "col.max": [
+    "最大 ms",
+    "最大 ms",
+    "Maximum ms"
+  ],
+  "col.cpu": [
+    "CPU % 单核",
+    "CPU % 1コア",
+    "CPU % one core"
+  ],
+  "col.rss": [
+    "RSS MiB",
+    "RSS MiB",
+    "RSS MiB"
+  ],
+  "col.over": [
+    "超预算",
+    "時間超過",
+    "Budget overruns"
+  ],
+  "col.sdri": [
+    "录音轨 SI-SDRi dB",
+    "録音成分 SI-SDRi dB",
+    "Recording component SI-SDRi dB"
+  ],
+  "col.targets": [
+    "目标声音",
+    "対象音",
+    "Target sounds"
+  ],
+  "col.strategy": [
+    "策略",
+    "方式",
+    "Strategy"
+  ],
+  "col.profile": [
+    "运行配置",
+    "実行プロファイル",
+    "Runtime profile"
+  ],
+  "col.bellms": [
+    "铃识别 ms",
+    "ベル識別 ms",
+    "Bell classification ms"
+  ],
+  "col.bellscore": [
+    "铃原始最高分",
+    "ベルの未校正最大スコア",
+    "Bell maximum raw score"
+  ],
+  "col.split": [
+    "源数据划分",
+    "音源データ分割",
+    "Source partition"
+  ],
+  "label.original": [
+    "原始",
+    "原音",
+    "Input"
+  ],
+  "label.output": [
+    "AI输出",
+    "AI出力",
+    "AI output"
+  ],
+  "queue.fail": [
+    "不满足（存在超限/错误）",
+    "不合格（超過／エラー）",
+    "Not met (overflow / errors)"
+  ],
+  "queue.pass": [
+    "满足；尾延迟仍需评估",
+    "充足。尾部遅延の評価は必要",
+    "Met; tail latency still needs evaluation"
+  ],
+  "queue.unknown": [
+    "未做队列容量判定",
+    "キュー容量は未評価",
+    "Queue capacity not evaluated"
+  ],
+  "engine.label": [
+    "官方39.pt  ·  本地CPU  ·  Java17",
+    "公式39.pt  ·  ローカルCPU  ·  Java17",
+    "Official 39.pt  ·  Local CPU  ·  Java17"
+  ],
+  "independent.warning": [
+    "本机双目标独立提取在416/832帧下曾积压；建议先测试1664帧／1线程。",
+    "このPCでは416/832フレームの独立抽出で遅延が蓄積しました。1664／1スレッドを先に評価してください。",
+    "Independent two-target extraction accumulated backlog here at 416/832 frames. Test 1664 frames / one thread first."
+  ],
+  "horn.quality.warning": [
+    "部分实录中的喇叭会被严重削弱；不保证可靠保留。",
+    "一部の実録音ではクラクションが大きく弱まります。確実な保持は保証できません。",
+    "Some real horn recordings are strongly attenuated; reliable preservation is not established."
+  ],
+  "startup.experimental": [
+    "实验性：2秒人工静音历史",
+    "実験：2秒の人工無音履歴",
+    "Experimental silence history (2 s)"
+  ],
+  "startup.note": [
+    "默认关闭，仅文件研究。改变初始状态，可能增加背景漏出；不是实际录到的历史。计算成本另报。",
+    "既定OFF・ファイル実験のみ。初期状態を変え、背景漏れが増える場合がある。実録の過去音ではない。計算時間は別記。",
+    "Off by default, file experiments only. Alters initial state and may increase background leakage. Not recorded prehistory. Compute cost reported separately."
+  ],
+  "startup.stats": [
+    "人工历史 %d 帧；预填充计算 %.2f ms（已计入文件RTF）",
+    "人工履歴 %d フレーム、計算 %.2f ms（ファイルRTFに含む）",
+    "Artificial history %d frames; priming compute %.2f ms (included in file RTF)"
+  ],
+  "startup.benchmark.unsupported": [
+    "性能按钮只测标准流式流程；请关闭人工历史，或查看本次文件实验计时。",
+    "性能ボタンは標準ストリームのみ。人工履歴をOFFにするかファイル実験の時間を確認。",
+    "Benchmark measures the standard stream. Disable artificial history or inspect this file experiment timing."
+  ],
+  "d.title": [
+    "AI 警告音检测 · YAMNet",
+    "AI警告音検出 · YAMNet",
+    "AI warning detection · YAMNet"
+  ],
+  "d.safety": [
+    "室内研究原型；默认静音；不能保障道路安全",
+    "室内研究用・初期設定は無音・道路の安全を保証しません",
+    "Indoor research prototype · silent by default · no road safety guarantee"
+  ],
+  "d.input": [
+    "检测输入（不自动播放）",
+    "検出入力（自動再生なし）",
+    "Detection input (never auto-played)"
+  ],
+  "d.no.file": [
+    "尚未导入文件",
+    "ファイル未選択",
+    "No input file imported"
+  ],
+  "d.no.music": [
+    "尚未选择音乐",
+    "音楽未選択",
+    "Choose music first"
+  ],
+  "d.idle": [
+    "准备就绪 · 声音输出关闭",
+    "待機中・音声出力OFF",
+    "Ready · output OFF"
+  ],
+  "d.start.file": [
+    "开始文件检测",
+    "ファイル検出開始",
+    "Start file detection"
+  ],
+  "d.start.mic": [
+    "开始麦克风检测",
+    "マイク検出開始",
+    "Start microphone detection"
+  ],
+  "d.siren.threshold": [
+    "警笛阈值",
+    "サイレン閾値",
+    "Siren threshold"
+  ],
+  "d.horn.threshold": [
+    "喇叭阈值",
+    "ホーン閾値",
+    "Car Horn threshold"
+  ],
+  "d.confirm": [
+    "连续确认窗口",
+    "連続確認窓数",
+    "Consecutive windows"
+  ],
+  "d.hold": [
+    "结束保持(s)",
+    "終了待機(s)",
+    "Release hold (s)"
+  ],
+  "d.cooldown": [
+    "提示冷却(s)",
+    "通知間隔(s)",
+    "Cue cooldown (s)"
+  ],
+  "d.ratio": [
+    "剩余音乐比例",
+    "音楽の残り音量",
+    "Remaining music ratio"
+  ],
+  "d.restore": [
+    "恢复时间(s)",
+    "復元時間(s)",
+    "Restore time (s)"
+  ],
+  "d.apply": [
+    "应用检测参数",
+    "検出設定を適用",
+    "Apply detection settings"
+  ],
+  "d.arm": [
+    "允许实际声音输出（每次手动开启）",
+    "実際の音声出力を許可（毎回手動）",
+    "Enable physical output (manual each time)"
+  ],
+  "d.external": [
+    "控制选中的外部应用会话（需允许输出）",
+    "選択した外部アプリ音量を制御（出力許可が必要）",
+    "Duck selected external app sessions (requires output enabled)"
+  ],
+  "d.choose.cue": [
+    "选择提示音 WAV ≤2s",
+    "通知音WAVを選択 ≤2s",
+    "Choose cue WAV ≤2s"
+  ],
+  "d.default.cue": [
+    "使用默认提示音",
+    "標準通知音に戻す",
+    "Use default cue"
+  ],
+  "d.test.cue": [
+    "测试提示事件",
+    "通知イベントをテスト",
+    "Test cue event"
+  ],
+  "d.cue.volume": [
+    "提示音音量（最大25%）",
+    "通知音量（最大25%）",
+    "Cue volume (max 25%)"
+  ],
+  "d.choose.music": [
+    "导入音乐",
+    "音楽を読み込む",
+    "Import music"
+  ],
+  "d.test.music": [
+    "生成合成测试音乐",
+    "合成テスト音楽を作成",
+    "Generate synthetic test music"
+  ],
+  "d.music.play": [
+    "开始音乐时钟/播放",
+    "音楽処理・再生開始",
+    "Start music clock / playback"
+  ],
+  "d.music.stop": [
+    "停止音乐",
+    "音楽を停止",
+    "Stop music"
+  ],
+  "d.builtin.player": [
+    "内置音乐播放器（未允许输出时静音处理）",
+    "内蔵音楽プレーヤー（出力未許可時は無音処理）",
+    "Built-in music player (silent processing until enabled)"
+  ],
+  "d.music.volume": [
+    "内置音乐音量（最大25%）",
+    "内蔵音楽音量（最大25%）",
+    "Built-in music volume (max 25%)"
+  ],
+  "d.sessions": [
+    "刷新应用音频会话",
+    "アプリ音声セッション更新",
+    "Refresh app audio sessions"
+  ],
+  "d.probe": [
+    "检查选中会话",
+    "選択セッションを検証",
+    "Probe selected session"
+  ],
+  "d.session.pending": [
+    "连接 Windows 会话接口…",
+    "Windowsセッション接続中…",
+    "Connecting Windows session API…"
+  ],
+  "d.session.fallback": [
+    "会话接口不可用；请使用内置播放器",
+    "セッション利用不可・内蔵プレーヤーを使用",
+    "Session API unavailable; use built-in player"
+  ],
+  "d.session.scope": [
+    "仅修改选中的应用会话；不改系统音量",
+    "選択アプリのみ・システム音量は変更しません",
+    "Selected app sessions only · system volume untouched"
+  ],
+  "d.select.session": [
+    "请先选择一个真实音频会话",
+    "実在するセッションを選択してください",
+    "Select an existing audio session"
+  ],
+  "d.note": [
+    "YAMNet 分数不是概率。提示期间麦克风检测暂停，结束后清空上下文并等待约975ms；存在检测盲区。外部应用须实际创建音频会话后刷新；Spotify/浏览器实播尚未验证。",
+    "スコアは確率ではありません。通知中はマイク検出を休止し、終了後約975msの文脈を再取得するため盲区があります。外部アプリの音声セッション作成後に更新。Spotify/ブラウザーの実再生は未検証。",
+    "Scores are not probabilities. Microphone detection pauses during the cue, then collects fresh ~975ms context: a detection blind interval exists. Refresh after an external app creates an audio session. Spotify/browser playback is not yet verified."
+  ],
+  "d.mic.confirm": [
+    "将打开所选实体麦克风，仅检测，不保存录音。请在室内低音量手动测试。继续？",
+    "選択マイクを開きます。録音保存なし。室内・小音量で手動テストしてください。続けますか？",
+    "Open the selected physical microphone for detection only, without saving recordings? Test indoors at low volume."
+  ],
+  "d.settings.applied": [
+    "检测参数已应用（不是经过校准的分类概率）",
+    "検出設定を適用（校正済み確率ではありません）",
+    "Settings applied (scores are not calibrated probabilities)"
+  ],
+  "d.arm.note": [
+    "默认关闭；无人值守不得开启。不会改变耳机ANC。",
+    "初期OFF・無人運転ではONにしない。ANCは変更しません。",
+    "Default OFF. Keep OFF unattended. Headphone ANC is unaffected."
+  ],
+  "d.ratio.note": [
+    "0.50表示相对于原始基线的50%；不会重复乘算",
+    "0.50は元の基準音量の50%・重複乗算なし",
+    "0.50 means 50% of original baseline; never multiplied repeatedly"
+  ],
+  "d.synthetic.music": [
+    "合成测试音乐（非真实录音）",
+    "合成テスト音楽（実録音ではありません）",
+    "Synthetic test music (not a real recording)"
+  ],
+  "d.stop.first": [
+    "请先停止当前检测",
+    "現在の検出を停止してください",
+    "Stop current detection first"
+  ],
+  "d.file.ready": [
+    "文件已准备；可开始检测",
+    "入力準備完了・検出開始可能",
+    "File ready · detection can start"
+  ],
+  "d.cue.request": [
+    "提示音请求（独立于音乐）",
+    "独立通知音を要求",
+    "Independent cue requested"
+  ],
+  "d.cue.silent": [
+    "提示事件已记录；静音，未打开输出设备",
+    "通知イベント記録・無音・出力デバイス未使用",
+    "Cue event recorded · silent · no output device opened"
+  ],
+  "d.stop": [
+    "停止检测",
+    "検出停止",
+    "Stop detection"
+  ],
+  "d.stopped": [
+    "检测已停止；平滑恢复音乐",
+    "検出停止・音楽を滑らかに復元",
+    "Detection stopped · restoring music smoothly"
+  ],
+  "d.settings.integral": [
+    "确认窗数必须为整数；本次参数尚未应用",
+    "確認窓数は整数で指定・今回の設定は未適用",
+    "Confirmation windows must be an integer; settings not applied"
+  ],
+  "d.settings.recovered": [
+    "警告参数文件无效，已使用默认值；声音输出仍关闭",
+    "警告設定が無効なため既定値を使用・音声出力はオフ",
+    "Invalid warning preferences; defaults loaded, output stays off"
+  ],
+  "d.settings.failed": [
+    "参数已应用，但无法保存；请检查项目目录写入权限",
+    "設定は適用済み・保存失敗。プロジェクトの書込権限を確認",
+    "Settings applied but not saved; check project write access"
+  ],
+  "d.panic": [
+    "停止本程序音频并恢复音乐",
+    "本アプリの音声停止・音楽音量を復元",
+    "Stop this app's audio and restore music"
+  ],
+  "csv.export": ["导出 CSV…", "CSVを書き出す…", "Export CSV…"],
+  "d.context.gap": ["检测上下文缺失，已重置连续证据", "検出区間の欠落・連続判定をリセット", "Missing context; consecutive evidence reset"],
+  "d.stale.result": ["界面分数已过期：忽略迟到提示并恢复音乐；原始分数仍在文件记录中", "UIスコアが期限切れ・遅れた警告を抑止し音量復元。元スコアは記録に保持", "UI score expired: late cue suppressed and music restored; measured scores remain in the file record"],
+  "d.test.note": ["仅分析所选文件，不自动播放；警告参数和音乐在 Live 页设置。此模型不生成提取音频。", "選択ファイルの分析のみ・自動再生なし。警告と音楽の設定はLive。音源分離出力はありません。", "Selected-file analysis only; no automatic playback. Configure warnings/music in Live. No extracted audio is generated."],
+  "d.file.wave": ["真实输入波形包络", "実入力の波形包絡", "Actual input waveform envelope"],
+  "d.file.left": ["输入左声道", "入力左チャンネル", "Input left channel"],
+  "d.file.analysis": ["%.3f 秒 · %d 个真实频谱快照；短于2048帧的窗口补零", "%.3f 秒・実測スペクトル%d枚・2048フレーム未満はゼロ埋め", "%.3fs · %d actual spectral snapshots; windows shorter than2048 frames are zero-padded"],
+  "d.file.snapshot": ["频谱与稀疏瀑布图：滑条选择快照", "スペクトルと疎なウォーターフォール・スライダーで選択", "Spectrum and sparse waterfall: select a snapshot with the slider"],
+  "d.file.sparse": ["0 → %.3fs · 均匀抽样的46ms快照；间隔未分析，非连续声谱图", "0 → %.3fs・等間隔46msスナップショット・間の音は未分析", "0 → %.3fs · uniformly sampled46ms snapshots; gaps unobserved, not a continuous spectrogram"],
+  "d.records.refresh": ["刷新检测记录", "検出記録を更新", "Refresh detector records"],
+  "d.records.note": ["仅显示真实检测记录（最近200条）；缺失指标不补造，时钟迟到与模型耗时分开。", "実際の検出記録のみ（最新200件）・欠損指標は補完せず、時計遅延と推論時間を区別。", "Actual detector records only (latest200); missing metrics stay missing. Input-clock lateness differs from model time."],
+  "d.records.count": ["读取 %d 条真实记录", "実測記録%d件を読み込み", "Loaded %d measured records"],
+  "d.records.rows": ["已读取 %d 个实际模型分数窗口", "実モデルのスコア%d窓を読み込み", "Loaded %d actual model-score windows"],
+  "d.records.plot": ["真实 YAMNet sigmoid 分数（不是概率）", "実YAMNet sigmoidスコア（確率ではありません）", "Actual YAMNet sigmoid scores (not probabilities)"],
+  "d.records.preserve": ["不能覆盖选中的原始测量文件", "選択中の元測定ファイルは上書きできません", "Cannot overwrite the selected original measurement"],
+  "d.records.overwrite": ["CSV 或配套 JSON 已存在，是否覆盖这两个导出文件？", "CSVまたは付属JSONが存在します。両方を上書きしますか？", "CSV or companion JSON exists. Overwrite these two export files?"],
+  "d.records.saved": ["已导出 CSV 及测量范围 JSON", "CSVと測定範囲のJSONを書き出しました", "Exported CSV and measurement-scope JSON"],
+  "d.replay.run": ["重放所选分数", "選択スコアを再評価", "Replay selected scores"],
+  "d.replay.note": ["参数实验重放已有分数；不重新推理、不播放、不修改 Live。没有人工标签，不能计算准确率。", "保存スコアで設定を再評価。再推論・再生・Live変更なし。人手ラベルがなく精度は計算しません。", "Replay recorded scores with new settings; no inference, playback or Live changes. No reviewed labels, so no accuracy metrics."],
+  "d.replay.done": ["重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应", "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません", "Replay complete on input-context time; not measured music PCM or acoustic response"],
+  "d.output.failed": ["音频输出失败：检测和本程序声音已停止，已请求恢复音乐；检查设备后手动重启", "音声出力エラー：検出と本アプリの音を停止し、音楽の復帰を要求しました。機器確認後に手動で再開してください", "Audio output failed: detection and App sound stopped; music restore requested. Check devices and restart manually"]
+}

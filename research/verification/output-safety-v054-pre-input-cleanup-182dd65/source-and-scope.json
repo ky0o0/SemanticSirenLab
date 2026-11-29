@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "generated_utc": "2026-11-29T00:55:19.777319+00:00",
+  "jar_sha256": "182dd65c0d3ca70f73a75f94178beb4bd25746fa12309a18892cd7d9c7131e36",
+  "class_major": 61,
+  "class_count": 94,
+  "changed_class_names": [
+    "lab/DetectionWindow$1.class",
+    "lab/DetectionWindow$2.class",
+    "lab/DetectionWindow$ScoreChart.class",
+    "lab/DetectionWindow.class",
+    "lab/WarningAudio$LineFactory.class",
+    "lab/WarningAudio.class"
+  ],
+  "all_model_engine_DSP_classes_unchanged": true,
+  "sources_sha256": {
+    "java/src/lab/WarningAudio.java": "25e802e252317ca6d8f71da35f18ed5b21e1edde0df685485a9fc10d72084140",
+    "java/src/lab/DetectionWindow.java": "7eb57f536476e6e49e201fe05a21fb5e4c9351157ab51022943ed392a984891e",
+    "config/locales.json": "95179895e666228f0dc385bef82e0cea7a7fb11f703367ca09d145fd5189f61d",
+    "tests/java/WarningAudioFaultTest.java": "9587255d8b6b3078bcf511899a465b4f631d1534a96f4970a99e0f1528b812c5",
+    "tests/java/WarningOutputRecoveryGuiTest.java": "44c8c419688483e6da9bdb47daf34bedb726bfe989b9c2c3afac51015ccc6858",
+    "scripts/test_audio_faults.ps1": "28877cf2f8577550d98679795e4ec9fa3c3dd2ff85c02836fb00bba6da263420",
+    "TestAudioFaults.cmd": "10da469ef7344604a0e7e9ad069b4bc4ccbf98d971ddb2de5b0cba03d8c3ec85"
+  },
+  "prior_v053_jar": "9bf21804193622239cba902b798c250524be174ce66044c5e37e95590bb7d389",
+  "physical_output_opened": false,
+  "model_weights_modified": false,
+  "actual_visible_CUA_fault": false,
+  "limitations": "Software proxy and actual offscreen Swing callback incl blockedEDT; hardware removal/OS driver hangs/actual audibility and external session restoration effect remain unverified"
+}

@@ -7,10 +7,15 @@
 - 最新App JAR为a67dd9e917839d273dadee45bb66171cbecfe4c52e20455b888312479c9ee4b5，已构建Java17兼容。实际Java17新鲜模型警告/EOF恢复、积压EDT的过期提示抑制、默认官方Keras自测均通过。新四页、实际文件FFT/稀疏瀑布、历史CSV、参数分数重放、私有副本所有权/活动锁/崩溃清理完成，17项无模型回归和3语言×2主题离屏控件回归通过。实际可见四页完整导入/模型/PCM0.5→1/EOF/0.45参数重放与CSV+JSON导出/历史/正常退出已完成，13张主窗口截图已审查。A67两次同fixture的GUI观察不当作独立研究样本；最终JAR9bf21804193622239cba902b798c250524be174ce66044c5e37e95590bb7d389仅7个显示class改动，其余字节完全一致。
 - 默认仍Keras；原图LiteRT是独立显式实验入口。兼容前端7数学输入失败、量化移动资产732窗分歧、全部旧39.pt提取代码/模型/数据/包均保留。
 
-最终验证/源清单已更新，正在生成新的迁移/数据/原生阶段包并执行CRC/隐私/源码对应及普通commit/现有私有backup.ps1核验。随后继续有价值的输出异常安全恢复、短喇叭更新间隔研究，不以阶段结束冒充四天任务完成。
+最终验证/源清单已更新，新v0.5.3-workspace迁移/数据/原生包已生成并通过CRC/隐私/源码对应检查；固定源码5e06a825、私有快照aef95eb已核验。外层DELIVERY_CHECK与中文DEVELOPMENT_REPORT保存各SHA。原生包设备枚举正常，未新机安装/打开音频。后续源码改动不覆盖这些冻结包。随后继续有价值的输出异常安全恢复、短喇叭更新间隔研究，不以阶段结束冒充四天任务完成。
 
 研究说明和真实数据：docs/DETECTION_RESULTS_V053.md、DETECTION_CLOCK_V053.md、ORIGINAL_FLOAT_V053.md、DATASET_V053.md、WORKSPACE_V053.md、LEARNING_V053_ZH.md、RESEARCH_NOTE_V053_JA.md。可见GUI结果完成后再更新WORKSPACE的待验证描述。
 
 尚待本人/条件：实体mic/耳机/回声/声压/Spotify浏览器真实播放、ThinkPad新机/CPU实测、人工事件审核/试听；Android无SDK许可/设备，不代接受许可。无人值守始终不打开实体麦克风或播放声音。小时任务同一ID仍ACTIVE、截止Dec2 13:11 JST；调度可能中断，以实际日志为准。
 
 旧状态全文保存在docs/archive-development/v053-before-delivery-20261129-0028，历史实验和提交没有回滚。
+
+
+## 后续D64已完成（v0.5.4软件安全）
+
+当前实际运行JAR b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc。输出错误解除armed并停止音频，故障恢复不等待EDT；短写及输入释放异常修复。19音频代理/6堵塞EDT与Swing/3输入清理故障检查通过；最终JAR实际Java17真实文件模型+静音PCM+EOF通过；可见SOFTWARE FAULT TEST点击故障/实际立即停止/正常退出已验证，截图已审查。没有实体mic/声音/真实拔插。模型/DSP/后端class不变，Engine仅资源清理改变；旧182中间结果另存。v054新包待生成，旧v053固定包保持5e06a825。下一项R63冻结短喇叭更新间隔协议并缓存分数研究，不能输出无标签检出率。

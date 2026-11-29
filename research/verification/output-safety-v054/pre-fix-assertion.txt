@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: cue open failure disarms all output and emits one failure
+	at lab.WarningAudioFaultTest.check(WarningAudioFaultTest.java:14)
+	at lab.WarningAudioFaultTest.main(WarningAudioFaultTest.java:51)

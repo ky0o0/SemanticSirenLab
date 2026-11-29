@@ -1,0 +1,17 @@
+{
+  "physical_output_opened": false,
+  "passed": true,
+  "actual_visible_CUA": false,
+  "scope": "Real Swing callback with synthetic active state and idle Engine fault injection; no hardware unplug/listening claim",
+  "checks": [
+    "explicit synthetic active warning established; not model result",
+    "blocked EDT does not delay detector shutdown, state end or external restore request",
+    "real EDT callback stopped engine and ended active warning",
+    "music/output and external duck checkbox all disabled",
+    "terminal controls and translated error status updated",
+    "internal state restore target1; external restore requested, physical session effect not measured"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "model_loaded": false,
+  "microphone_opened": false
+}

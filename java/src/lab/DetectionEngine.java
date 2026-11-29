@@ -9,11 +9,11 @@ import java.util.concurrent.atomic.*;
 final class DetectionEngine implements AutoCloseable {
     interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);}
     private final Path root;private final Listener listener;private final AtomicBoolean running=new AtomicBoolean();
-    private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;
+    private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
     void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){
         if(file==null&&(!explicitMicrophone||Boolean.getBoolean("lab.testMode")))throw new IllegalStateException("Microphone requires explicit user action outside test mode");
-        if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;
+        if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;cleanupWarning="";
         thread=new Thread(()->run(file,mic),"warning-input");thread.setDaemon(true);thread.start();
     }
     boolean running(){return running.get();}boolean microphone(){return microphone;}
@@ -63,7 +63,7 @@ final class DetectionEngine implements AutoCloseable {
                 if(created.skipped()>0)finish+="；警告：跳过"+created.skipped()+"个上下文，结果不完整";
             }finally{if(csv!=null)csv.close();if(clock!=null)clock.close();if(directory!=null){Map<String,Object> delivery=new LinkedHashMap<>();delivery.put("results_delivered",delivered);delivery.put("backend_completed",created.completed());delivery.put("all_completed_results_delivered",delivered==created.completed());delivery.put("input_ticks",ticks);delivery.put("input_ticks_late_over_20ms",lateTicks);delivery.put("maximum_input_late_ms",maxLate);delivery.put("maximum_read_decode_ms",maxRead);delivery.put("maximum_result_dispatch_and_score_log_ms",maxDispatch);Files.writeString(directory.resolve("delivery.json"),Json.pretty(delivery));}}
         }catch(Exception e){if(running.get()){finish="检测错误，恢复音乐："+Ui.publicText(e.toString());if(directory!=null)try{Files.writeString(directory.resolve("failure.json"),Json.pretty(Map.of("complete",false,"failure",Ui.publicText(e.toString()),"physical_microphone_opened",false)));}catch(IOException ignored){}}}
-        finally{running.set(false);closeResources();listener.finished(finish);}
+        finally{running.set(false);closeResources();listener.finished(finish+(cleanupWarning.isEmpty()?"":" · "+cleanupWarning));}
     }
     private long deliver(WarningBackend created,BufferedWriter csv,long total,long origin)throws IOException{long count=0;WarningBackend.Score score;while((score=created.pollResult())!=null){long dispatch=System.nanoTime();listener.score(score,total/44100.);if(csv!=null)write(csv,score,total,origin,dispatch);count++;}return count;}
     private static String fileSha(Path file)throws Exception{var digest=java.security.MessageDigest.getInstance("SHA-256");try(InputStream in=Files.newInputStream(file)){byte[] block=new byte[65536];int n;while((n=in.read(block))>=0){if(n>0)digest.update(block,0,n);}}return HexFormat.of().formatHex(digest.digest());}
@@ -72,6 +72,13 @@ final class DetectionEngine implements AutoCloseable {
         boolean natural=s.inputEndFrame()<=realFrames;double due=s.inputEndFrame()*1000./44100,received=(s.receivedNanos()-origin)/1e6;
         csv.write((natural?String.format(Locale.ROOT,"%.6f",due):"")+String.format(Locale.ROOT,",%.6f,%.6f,",received,(dispatch-origin)/1e6)+(natural?String.format(Locale.ROOT,"%.6f",received-due):"")+String.format(Locale.ROOT,",%.6f%n",(dispatch-s.receivedNanos())/1e6));csv.flush();
     }
-    private synchronized void closeResources(){TargetDataLine mic=capture;capture=null;if(mic!=null){mic.stop();mic.close();}AudioInputStream in=stream;stream=null;if(in!=null)try{in.close();}catch(IOException ignored){}WarningBackend b=backend;backend=null;if(b!=null)b.close();}
+    private synchronized void closeResources(){
+        java.util.List<String> failures=new ArrayList<>();TargetDataLine mic=capture;capture=null;
+        if(mic!=null){try{mic.stop();}catch(RuntimeException failure){failures.add("microphone stop: "+failure);}try{mic.close();}catch(RuntimeException failure){failures.add("microphone close: "+failure);}}
+        AudioInputStream in=stream;stream=null;if(in!=null)try{in.close();}catch(IOException|RuntimeException failure){failures.add("input close: "+failure);}
+        WarningBackend b=backend;backend=null;if(b!=null)try{b.close();}catch(RuntimeException failure){failures.add("backend close: "+failure);}
+        if(!failures.isEmpty())cleanupWarning=Ui.publicText("Resource cleanup warning: "+String.join("; ",failures));
+    }
+    String cleanupWarning(){return cleanupWarning;}
     @Override public void close(){running.set(false);closeResources();}
 }

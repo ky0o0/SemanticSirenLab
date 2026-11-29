@@ -32,7 +32,7 @@ def main():
             'docs/DETECTION_MODE_V05.md','docs/DETECTION_RESULTS_V05.md','docs/DETECTION_EVALUATION_V05.md','docs/DETECTION_SUMMARY_JA.md',
             'docs/DETECTION_WINDOWS_V051.md','docs/DETECTION_PIPELINE_V051.md','docs/DETECTION_EOF_TELEMETRY_V051.md',
             'docs/DETECTION_RESULTS_V052.md','docs/MODEL_OPTIONS_V052.md','docs/REVIEW_PROTOCOL_V052.md','docs/WARNING_PREFERENCES_V052.md','docs/DETECTOR_ARCHITECTURE_V052.md','docs/RESEARCH_NOTE_V052_JA.md','config/mobile-yamnet.json',
-            'docs/ORIGINAL_FLOAT_V053.md','docs/DETECTION_CLOCK_V053.md','docs/LEARNING_V053_ZH.md','docs/RESEARCH_NOTE_V053_JA.md','docs/DATASET_V053.md','docs/WORKSPACE_V053.md','docs/DETECTION_RESULTS_V053.md','samples/esc-targets-v053/manifest.json','config/esc-targets-v053.json','vendor/litert-runtime-manifest.json',
+            'docs/ORIGINAL_FLOAT_V053.md','docs/DETECTION_CLOCK_V053.md','docs/LEARNING_V053_ZH.md','docs/RESEARCH_NOTE_V053_JA.md','docs/DATASET_V053.md','docs/WORKSPACE_V053.md','docs/DETECTION_RESULTS_V053.md','docs/OUTPUT_SAFETY_V054.md','samples/esc-targets-v053/manifest.json','config/esc-targets-v053.json','vendor/litert-runtime-manifest.json',
             'research/quality-v04-summary.json','research/state-performance-v04-summary.json',
             'research/detection-v05-self-test.json','research/detection-v05-session-test.json','research/detection-v05-export-manifest.json',
             'research/detection-v051-export-manifest.json',
@@ -43,6 +43,7 @@ def main():
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v052-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v053-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
+        files += [f for folder in (ROOT/'research/source-snapshots').glob('v054-*') for f in folder.rglob('*') if f.is_file() and (f.suffix in ('.py','.java','.cs','.json','.ps1','.cmd') or f.name.endswith('.java.txt'))]
         files += [f for f in (ROOT/'research/model-options-v052').glob('*') if f.is_file() and f.suffix in ('.json','.csv')]
     with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):

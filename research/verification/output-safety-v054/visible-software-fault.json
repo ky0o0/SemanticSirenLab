@@ -1,0 +1,20 @@
+{
+  "actual_visible_CUA": true,
+  "test_harness": "tests/java/WarningOutputRecoveryVisibleTest.java",
+  "jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "java_runtime": "17.0.21.1+2",
+  "physical_devices_opened": false,
+  "model_loaded": false,
+  "source_state": "Explicit synthetic warning state, never labelled as AI inference",
+  "observed": [
+    "Clicked Inject software output error in clearly-labelled test harness",
+    "Real translated App error, output unchecked and silent gain1/played0",
+    "Clicked actual panic button; terminal stopped state observed",
+    "Normal close; own test window absent"
+  ],
+  "screenshots_sha256": {
+    "software-output-error-panic.jpg": "dd3f79c11330867f8379d8d44096dd50a908c16b8c8997dc524130a24ccf5d16",
+    "software-output-error-visible.jpg": "c6f66f6052e1d0b9122c7c15437be71db77abe8e04fa5568d47d2c3d4dbaf093"
+  },
+  "privacy_review": "Known App-only screenshots; no file dialogs/private audio"
+}
