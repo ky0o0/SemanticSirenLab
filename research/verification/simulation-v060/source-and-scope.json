@@ -1,0 +1,19 @@
+{
+  "stage": "UX68 simulation",
+  "java17_actual": true,
+  "latest_jar_sha256": "7524e58477ea2c6f344939c74df0b533b05f707cfbf6d3bfea1e257c0ab4b4d6",
+  "gui_full_complete_and_cancel_jar_sha256": "a03305bb0fff59bbc562352a2d8144bf1c94dedf05410e2c45fbdcb8605640f8",
+  "latest_display_successor": "Only select retained transport counters after fullSimulation flag clears; final visible counter check pending",
+  "actual_GUI_full_music_seconds": 148.84571428571428,
+  "real_Japanese_render_windows": 32,
+  "real_Japanese_render_cues": 1,
+  "three_GUI_exports_byte_identical": true,
+  "model_EOF_fresh_pass": true,
+  "model_EOF_backlogged_EDT_pass": true,
+  "class_major": 61,
+  "class_count": 100,
+  "physical_audio_opened": false,
+  "human_listening": false,
+  "old_B563_preserved_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "time_utc": "2026-11-29T02:58:09.836481+00:00"
+}

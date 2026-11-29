@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": [
+    "cue open failure disarms all output and emits one failure",
+    "failed open completed echo gate exactly once without played count",
+    "fault remains unarmed; no automatic retry",
+    "cue throw write fails closed",
+    "cue throw failure releases echo gate once",
+    "music throw write fails closed",
+    "cue zero write fails closed",
+    "cue zero failure releases echo gate once",
+    "music zero write fails closed",
+    "cue unaligned write fails closed",
+    "cue unaligned failure releases echo gate once",
+    "music unaligned write fails closed",
+    "music open failure stops music and disarms",
+    "partial cue writes preserve all requested PCM frames",
+    "partial music writes preserve first full block and gain",
+    "stale write entered software proxy",
+    "cancelled old failure cannot disarm a newer generation",
+    "testMode still prevents any output factory call",
+    "all own output workers terminated"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "scope": "In-memory SourceDataLine proxy fault injection; not physical unplug/listening proof",
+  "physical_audio_opened": false,
+  "model_loaded": false
+}

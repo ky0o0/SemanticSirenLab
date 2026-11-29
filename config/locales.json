@@ -1074,25 +1074,274 @@
     "本アプリの音声停止・音楽音量を復元",
     "Stop this app's audio and restore music"
   ],
-  "csv.export": ["导出 CSV…", "CSVを書き出す…", "Export CSV…"],
-  "d.context.gap": ["检测上下文缺失，已重置连续证据", "検出区間の欠落・連続判定をリセット", "Missing context; consecutive evidence reset"],
-  "d.stale.result": ["界面分数已过期：忽略迟到提示并恢复音乐；原始分数仍在文件记录中", "UIスコアが期限切れ・遅れた警告を抑止し音量復元。元スコアは記録に保持", "UI score expired: late cue suppressed and music restored; measured scores remain in the file record"],
-  "d.test.note": ["仅分析所选文件，不自动播放；警告参数和音乐在 Live 页设置。此模型不生成提取音频。", "選択ファイルの分析のみ・自動再生なし。警告と音楽の設定はLive。音源分離出力はありません。", "Selected-file analysis only; no automatic playback. Configure warnings/music in Live. No extracted audio is generated."],
-  "d.file.wave": ["真实输入波形包络", "実入力の波形包絡", "Actual input waveform envelope"],
-  "d.file.left": ["输入左声道", "入力左チャンネル", "Input left channel"],
-  "d.file.analysis": ["%.3f 秒 · %d 个真实频谱快照；短于2048帧的窗口补零", "%.3f 秒・実測スペクトル%d枚・2048フレーム未満はゼロ埋め", "%.3fs · %d actual spectral snapshots; windows shorter than2048 frames are zero-padded"],
-  "d.file.snapshot": ["频谱与稀疏瀑布图：滑条选择快照", "スペクトルと疎なウォーターフォール・スライダーで選択", "Spectrum and sparse waterfall: select a snapshot with the slider"],
-  "d.file.sparse": ["0 → %.3fs · 均匀抽样的46ms快照；间隔未分析，非连续声谱图", "0 → %.3fs・等間隔46msスナップショット・間の音は未分析", "0 → %.3fs · uniformly sampled46ms snapshots; gaps unobserved, not a continuous spectrogram"],
-  "d.records.refresh": ["刷新检测记录", "検出記録を更新", "Refresh detector records"],
-  "d.records.note": ["仅显示真实检测记录（最近200条）；缺失指标不补造，时钟迟到与模型耗时分开。", "実際の検出記録のみ（最新200件）・欠損指標は補完せず、時計遅延と推論時間を区別。", "Actual detector records only (latest200); missing metrics stay missing. Input-clock lateness differs from model time."],
-  "d.records.count": ["读取 %d 条真实记录", "実測記録%d件を読み込み", "Loaded %d measured records"],
-  "d.records.rows": ["已读取 %d 个实际模型分数窗口", "実モデルのスコア%d窓を読み込み", "Loaded %d actual model-score windows"],
-  "d.records.plot": ["真实 YAMNet sigmoid 分数（不是概率）", "実YAMNet sigmoidスコア（確率ではありません）", "Actual YAMNet sigmoid scores (not probabilities)"],
-  "d.records.preserve": ["不能覆盖选中的原始测量文件", "選択中の元測定ファイルは上書きできません", "Cannot overwrite the selected original measurement"],
-  "d.records.overwrite": ["CSV 或配套 JSON 已存在，是否覆盖这两个导出文件？", "CSVまたは付属JSONが存在します。両方を上書きしますか？", "CSV or companion JSON exists. Overwrite these two export files?"],
-  "d.records.saved": ["已导出 CSV 及测量范围 JSON", "CSVと測定範囲のJSONを書き出しました", "Exported CSV and measurement-scope JSON"],
-  "d.replay.run": ["重放所选分数", "選択スコアを再評価", "Replay selected scores"],
-  "d.replay.note": ["参数实验重放已有分数；不重新推理、不播放、不修改 Live。没有人工标签，不能计算准确率。", "保存スコアで設定を再評価。再推論・再生・Live変更なし。人手ラベルがなく精度は計算しません。", "Replay recorded scores with new settings; no inference, playback or Live changes. No reviewed labels, so no accuracy metrics."],
-  "d.replay.done": ["重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应", "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません", "Replay complete on input-context time; not measured music PCM or acoustic response"],
-  "d.output.failed": ["音频输出失败：检测和本程序声音已停止，已请求恢复音乐；检查设备后手动重启", "音声出力エラー：検出と本アプリの音を停止し、音楽の復帰を要求しました。機器確認後に手動で再開してください", "Audio output failed: detection and App sound stopped; music restore requested. Check devices and restart manually"]
+  "csv.export": [
+    "导出 CSV…",
+    "CSVを書き出す…",
+    "Export CSV…"
+  ],
+  "d.context.gap": [
+    "检测上下文缺失，已重置连续证据",
+    "検出区間の欠落・連続判定をリセット",
+    "Missing context; consecutive evidence reset"
+  ],
+  "d.stale.result": [
+    "界面分数已过期：忽略迟到提示并恢复音乐；原始分数仍在文件记录中",
+    "UIスコアが期限切れ・遅れた警告を抑止し音量復元。元スコアは記録に保持",
+    "UI score expired: late cue suppressed and music restored; measured scores remain in the file record"
+  ],
+  "d.test.note": [
+    "仅分析所选文件，不自动播放；警告参数和音乐在 Live 页设置。此模型不生成提取音频。",
+    "選択ファイルの分析のみ・自動再生なし。警告と音楽の設定はLive。音源分離出力はありません。",
+    "Selected-file analysis only; no automatic playback. Configure warnings/music in Live. No extracted audio is generated."
+  ],
+  "d.file.wave": [
+    "真实输入波形包络",
+    "実入力の波形包絡",
+    "Actual input waveform envelope"
+  ],
+  "d.file.left": [
+    "输入左声道",
+    "入力左チャンネル",
+    "Input left channel"
+  ],
+  "d.file.analysis": [
+    "%.3f 秒 · %d 个真实频谱快照；短于2048帧的窗口补零",
+    "%.3f 秒・実測スペクトル%d枚・2048フレーム未満はゼロ埋め",
+    "%.3fs · %d actual spectral snapshots; windows shorter than2048 frames are zero-padded"
+  ],
+  "d.file.snapshot": [
+    "频谱与稀疏瀑布图：滑条选择快照",
+    "スペクトルと疎なウォーターフォール・スライダーで選択",
+    "Spectrum and sparse waterfall: select a snapshot with the slider"
+  ],
+  "d.file.sparse": [
+    "0 → %.3fs · 均匀抽样的46ms快照；间隔未分析，非连续声谱图",
+    "0 → %.3fs・等間隔46msスナップショット・間の音は未分析",
+    "0 → %.3fs · uniformly sampled46ms snapshots; gaps unobserved, not a continuous spectrogram"
+  ],
+  "d.records.refresh": [
+    "刷新检测记录",
+    "検出記録を更新",
+    "Refresh detector records"
+  ],
+  "d.records.note": [
+    "仅显示真实检测记录（最近200条）；缺失指标不补造，时钟迟到与模型耗时分开。",
+    "実際の検出記録のみ（最新200件）・欠損指標は補完せず、時計遅延と推論時間を区別。",
+    "Actual detector records only (latest200); missing metrics stay missing. Input-clock lateness differs from model time."
+  ],
+  "d.records.count": [
+    "读取 %d 条真实记录",
+    "実測記録%d件を読み込み",
+    "Loaded %d measured records"
+  ],
+  "d.records.rows": [
+    "已读取 %d 个实际模型分数窗口",
+    "実モデルのスコア%d窓を読み込み",
+    "Loaded %d actual model-score windows"
+  ],
+  "d.records.plot": [
+    "真实 YAMNet sigmoid 分数（不是概率）",
+    "実YAMNet sigmoidスコア（確率ではありません）",
+    "Actual YAMNet sigmoid scores (not probabilities)"
+  ],
+  "d.records.preserve": [
+    "不能覆盖选中的原始测量文件",
+    "選択中の元測定ファイルは上書きできません",
+    "Cannot overwrite the selected original measurement"
+  ],
+  "d.records.overwrite": [
+    "CSV 或配套 JSON 已存在，是否覆盖这两个导出文件？",
+    "CSVまたは付属JSONが存在します。両方を上書きしますか？",
+    "CSV or companion JSON exists. Overwrite these two export files?"
+  ],
+  "d.records.saved": [
+    "已导出 CSV 及测量范围 JSON",
+    "CSVと測定範囲のJSONを書き出しました",
+    "Exported CSV and measurement-scope JSON"
+  ],
+  "d.replay.run": [
+    "重放所选分数",
+    "選択スコアを再評価",
+    "Replay selected scores"
+  ],
+  "d.replay.note": [
+    "参数实验重放已有分数；不重新推理、不播放、不修改 Live。没有人工标签，不能计算准确率。",
+    "保存スコアで設定を再評価。再推論・再生・Live変更なし。人手ラベルがなく精度は計算しません。",
+    "Replay recorded scores with new settings; no inference, playback or Live changes. No reviewed labels, so no accuracy metrics."
+  ],
+  "d.replay.done": [
+    "重放完成：按输入上下文时间计算；不是实际音乐 PCM 或声学响应",
+    "再評価完了・入力区間の時刻を使用。実音楽PCMや音響応答ではありません",
+    "Replay complete on input-context time; not measured music PCM or acoustic response"
+  ],
+  "d.output.failed": [
+    "音频输出失败：检测和本程序声音已停止，已请求恢复音乐；检查设备后手动重启",
+    "音声出力エラー：検出と本アプリの音を停止し、音楽の復帰を要求しました。機器確認後に手動で再開してください",
+    "Audio output failed: detection and App sound stopped; music restore requested. Check devices and restart manually"
+  ],
+  "sim.play": [
+    "试听 / 继续",
+    "試聴 / 再開",
+    "Play / resume"
+  ],
+  "sim.pause": [
+    "暂停",
+    "一時停止",
+    "Pause"
+  ],
+  "sim.export": [
+    "导出",
+    "エクスポート",
+    "Export"
+  ],
+  "sim.start": [
+    "开始完整模拟",
+    "完全シミュレーション開始",
+    "Start full simulation"
+  ],
+  "sim.generate": [
+    "生成结果音频",
+    "結果音声を生成",
+    "Generate result WAV"
+  ],
+  "sim.cancel": [
+    "取消生成",
+    "生成を中止",
+    "Cancel render"
+  ],
+  "sim.idle": [
+    "导入环境音后开始；默认静音",
+    "環境音を読み込み開始（初期状態は無音）",
+    "Import environment audio to begin; silent by default"
+  ],
+  "sim.music": [
+    "原始音乐",
+    "元の音楽",
+    "Original music"
+  ],
+  "sim.environment": [
+    "原始环境音",
+    "元の環境音",
+    "Original environment"
+  ],
+  "sim.result": [
+    "处理结果 WAV",
+    "処理結果 WAV",
+    "Processed result WAV"
+  ],
+  "sim.preview.level": [
+    "试听音量（最高25%；导出使用参考音量）",
+    "試聴音量（最大25%；書き出しは基準音量）",
+    "Audition volume (max 25%; export at reference level)"
+  ],
+  "sim.note": [
+    "默认不打开播放设备。完整模拟播放音乐并检测环境音；结果WAV含音乐降音、提示音和恢复，不混入环境音。试听或拖动进度会结束当前模拟。",
+    "初期状態では再生デバイスを開きません。音楽再生と環境音検出を同期。結果WAVは音楽・通知音・音量復帰を含み、環境音は混合しません。試聴・シークでシミュレーション終了。",
+    "No playback device opens by default. Simulation synchronizes music and environment detection. Result WAV contains ducked music, cues and restoration; environment stays separate. Audition or seek ends simulation."
+  ],
+  "sim.advanced": [
+    "高级参数与设备设置",
+    "詳細パラメータ・デバイス",
+    "Advanced parameters and devices"
+  ],
+  "sim.default.missing": [
+    "未找到默认音乐，请导入自定义音乐",
+    "既定の音楽なし：音楽を読み込んでください",
+    "Default music not found; import your music"
+  ],
+  "sim.loading": [
+    "正在准备真实AI检测…",
+    "実AI検出の準備中…",
+    "Preparing actual AI detection…"
+  ],
+  "sim.detected": [
+    "已收到真实AI检测窗口",
+    "実AI検出ウィンドウ受信数",
+    "Actual AI windows received"
+  ],
+  "sim.ready": [
+    "结果WAV已生成（未播放）",
+    "結果WAV生成完了（未再生）",
+    "Result WAV generated (not played)"
+  ],
+  "sim.running": [
+    "完整模拟运行中（检测与音乐同步）",
+    "音楽・検出の同期シミュレーション中",
+    "Full simulation running (music and detection synchronized)"
+  ],
+  "sim.need.files": [
+    "请先导入环境音和音乐",
+    "先に環境音と音楽を読み込んでください",
+    "Import environment audio and music first"
+  ],
+  "sim.need.volume": [
+    "请把音乐音量设为大于0，再生成参考音量结果",
+    "音楽音量を0より大きくして生成してください",
+    "Set music volume above zero before reference-level export"
+  ],
+  "sim.cancelling": [
+    "正在取消生成…",
+    "生成を中止中…",
+    "Cancelling render…"
+  ],
+  "sim.cancelled": [
+    "生成已取消；原始文件保留",
+    "生成中止・元ファイル保持",
+    "Render cancelled; original files preserved"
+  ],
+  "sim.source.protected": [
+    "不可覆盖任何原始音频或当前结果，请使用新文件名",
+    "元音声・現在の結果は上書きできません。別名を使用してください",
+    "Source and current-result files are protected; choose another name"
+  ],
+  "sim.overwrite": [
+    "覆盖已存在的导出文件？",
+    "既存の出力ファイルを上書きしますか？",
+    "Overwrite existing exported file?"
+  ],
+  "sim.exported": [
+    "已导出",
+    "出力完了",
+    "Exported"
+  ],
+  "sim.ducking": [
+    "检测确认 → 警告触发 → 音乐正在降低",
+    "検出確認 → 通知 → 音楽を低減中",
+    "Detection confirmed → warning → ducking music"
+  ],
+  "sim.alert": [
+    "警告有效 · 音乐已降低（提示音受冷却保护）",
+    "警告中・音楽低減済み（通知の連続再生を抑制）",
+    "Warning active · music ducked (cue cooldown protected)"
+  ],
+  "sim.restoring": [
+    "警告结束 · 音乐平滑恢复中",
+    "警告終了・音楽を滑らかに復帰中",
+    "Warning ended · restoring music smoothly"
+  ],
+  "sim.monitoring": [
+    "真实AI检测运行中 · 音乐正常音量",
+    "実AI検出中・音楽は通常音量",
+    "Actual AI monitoring · normal music level"
+  ],
+  "sim.complete": [
+    "完整模拟完成 · 音量已恢复",
+    "シミュレーション完了・音量復帰済み",
+    "Full simulation complete · volume restored"
+  ],
+  "sim.stopped": [
+    "模拟 / 试听已停止",
+    "シミュレーション・試聴を停止",
+    "Simulation / audition stopped"
+  ],
+  "sim.music.tail": [
+    "环境音检测结束 · 音乐已恢复并继续",
+    "環境音検出終了・音楽は復帰して続行",
+    "Environment detection finished · music restored and continuing"
+  ],
+  "sim.previous": [
+    "先前结果（不随当前导入改变）",
+    "以前の結果（現在の読み込みとは別）",
+    "Previous result (independent of current imports)"
+  ]
 }

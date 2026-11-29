@@ -1,3 +1,5 @@
+> UX68 软件已实现并通过真实GUI/32窗WAV/三轨导出及Java17回归；完整说明 docs/SIMULATION_V060.md。最终交付核验和D67真实研究资料访问继续中；旧B563与历史完整保留。
+
 # 实际开发状态 v0.5.4（2026-11-29，持续开发）
 
 当前运行JAR b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc，release17编译并实际Java17验证。正常App仍Siren390/Horn302、480ms×2、默认Keras；FloatLite显式可选。官方39.pt提取代码/模型和所有历史保留暂停。无人值守无实体mic或声音输出。

@@ -7,7 +7,7 @@ import java.util.*;
 import java.util.concurrent.atomic.*;
 /** Recorded-file or explicitly user-started microphone; YAMNet only, never extraction. */
 final class DetectionEngine implements AutoCloseable {
-    interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);}
+    interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void prepared()throws Exception{}}
     private final Path root;private final Listener listener;private final AtomicBoolean running=new AtomicBoolean();
     private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
@@ -36,7 +36,7 @@ final class DetectionEngine implements AutoCloseable {
             if(!microphone){directory=root.resolve("experiments/detection").resolve(Instant.now().toString().replace(':','-'));Files.createDirectories(directory);Files.writeString(directory.resolve("research-policy.json"),Json.stringify(Map.of("public_export_allowed",false,"reason","User file classification stays local by default")));csv=Files.newBufferedWriter(directory.resolve("scores.csv"));csv.write("input_end_frame,input_seconds,siren_score,horn_score,model_ms,resample_ms,resample_scale,cpu_one_core_pct,rss_bytes,software_window_ms,skipped_windows,real_input_end_frame,artificial_context_padding_frames,context_due_elapsed_ms,backend_received_elapsed_ms,engine_dispatched_elapsed_ms,file_result_lag_ms,result_poll_delay_ms\n");}
             try{
                 if(directory!=null){clock=Files.newBufferedWriter(directory.resolve("input-clock.csv"));clock.write("input_end_frame,planned_end_elapsed_ms,arrival_elapsed_ms,late_ms,read_ms,offer_ms,result_dispatch_and_score_log_ms,previous_clock_write_ms\n");Files.writeString(directory.resolve("runtime.json"),Json.pretty(Map.of("backend",DetectorBackend.label(),"java_runtime",System.getProperty("java.runtime.version"),"retained_results_capacity",64,"input_queue_capacity",1,"timing_scope","Chunk-end paced software file clock; model result lag excludes GUI/physical sound. Padded contexts have no natural due time","source_file_sha256",sourceSha,"wait_implementation","LockSupport.parkNanos, monotonic deadline loop, <=20ms cancellation slices")));}
-                origin=System.nanoTime();
+                listener.prepared();if(!running.get())return;origin=System.nanoTime();
                 while(running.get()){
                     long readStart=System.nanoTime();
                     int used=0;while(used<raw.length&&running.get()){int n=stream.read(raw,used,raw.length-used);if(n<0)break;if(n==0)throw new IOException("Audio source returned zero bytes");used+=n;}

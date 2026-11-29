@@ -1,3 +1,5 @@
+> v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。
+
 # v0.5.2 迁移补充
 
 检测仍使用默认YAMNet Keras；新移动候选仅研究、差异大，不能自动替换。偏好重启只恢复数值，始终不恢复实体输出/麦克风/会话/私人路径。`TestJava17.cmd`可下载并校验项目内Temurin17 JRE，实际运行检测/控件/通信；不会复制虚拟环境、修改PATH/JAVA_HOME或探测FRC。原生包仍由既有JDK25的jpackage生成并自带JRE，Java17独立验证是额外兼容证据，不代表ThinkPad已经实测。SDK许可和实际硬件待本人。

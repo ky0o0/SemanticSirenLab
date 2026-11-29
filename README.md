@@ -1,3 +1,5 @@
+> v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。
+
 > 后续研究已保存：183人工条件/7686窗及等时间跨度研究、官方子类缓存审计均完成，正常类别不变；真实Keras/LiteRT进程退出恢复各6项通过。`ReproduceCachedResearch.cmd`无需模型/音频/私有矩阵逐行复现4575行；`TestBackendFailure.cmd`默认测试Keras，仅终止本测试自有分类器。新命令均使用开发租约，先关闭此项目其他App。详见docs/SHORT_HOP_V054.md、TARGET_TAXONOMY_V054.md、BACKEND_FAILURE_V054.md与CACHED_REPRODUCTION_V054.md。
 
 > v0.5.4安全修复：输出失败会解除声音许可、停止检测并请求恢复音乐，即使Swing堵塞也先执行安全动作；修复PCM短写和资源释放异常。19音频代理+6 Swing+3输入清理检查、实际Java17文件模型/EOF及可见软件故障GUI通过；实体拔插/声学仍待验证。见[输出故障说明](docs/OUTPUT_SAFETY_V054.md)。

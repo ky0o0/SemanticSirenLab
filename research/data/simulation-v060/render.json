@@ -1,0 +1,32 @@
+{
+  "kind": "AI-driven synthetic music/cue render; not a physical recording",
+  "backend": "YAMNet · original Keras CPU",
+  "windows": 32,
+  "cues": 1,
+  "cue_frames": [
+    64699
+  ],
+  "environment_frames": 684032,
+  "output_frames": 6564096,
+  "sample_rate": 44100,
+  "channels": 2,
+  "master_attenuation": 0.9944111934678347,
+  "music_reference_level": 1,
+  "cue_to_music_level_ratio": 1.0,
+  "environment_mixed_into_output": false,
+  "timeline": "Context end plus measured model/IPC software-window time; no GUI/device/acoustic delay. Final zero-padded context is artificial. EOF releases latch; include restore tail and whole music, loop shorter music.",
+  "settings": {
+    "duck": 0.5,
+    "horn": 0.35,
+    "hold": 1.5,
+    "cooldown": 8.0,
+    "restore": 2.0,
+    "confirm": 2,
+    "siren": 0.35
+  },
+  "microphone_opened": false,
+  "playback_opened": false,
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "environment_sha256": "3f633c4fb01e35fae7e1a75373dbe85de4127b6b889918d4ca4aa06711d5a24f",
+  "accuracy_claimed": false
+}

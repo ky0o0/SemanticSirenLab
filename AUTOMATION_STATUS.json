@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
-  "priority_version": 11,
-  "prompt_updated_utc": "2026-11-29T01:58:30.947429+00:00",
+  "priority_version": 12,
+  "prompt_updated_utc": "2026-11-29T02:48:33.360183+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "v054 research packages verified; R66 Japanese388 and97+97 parity complete/private synced; D67 bounded real-results access evaluation next, no UI implementation claimed"
+  "current_priority": "UX68 default local music, full simulation, actual AI-driven WAV and independent tracks implemented; actual GUI first pass32windows1cue and3exports succeeded; final regression/docs/package before D67"
 }
