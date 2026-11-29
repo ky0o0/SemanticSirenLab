@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
-  "priority_version": 12,
-  "prompt_updated_utc": "2026-11-29T02:48:33.360183+00:00",
+  "priority_version": 13,
+  "prompt_updated_utc": "2026-11-29T03:17:01.822638+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "UX68/D67/300s transport stress complete; v060 final delivery verification then D70 migration/cancel boundaries; no physical audio or old valid research reruns"
+  "current_priority": "UX68/D67/300s transport stress/v0603packages all verified; next D70 migration/missing-dependency messaging/cancel restart boundaries; fixed package sourcec22/private42d2"
 }
