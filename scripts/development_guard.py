@@ -5,14 +5,31 @@ import psutil
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def related_native(root,executable):
+    if not executable:return False
+    root=root.resolve();exe=Path(executable).resolve()
+    if exe.name.casefold()!='semanticsirenlab.exe':return False
+    if exe.is_relative_to(root):return True
+    # jpackage keeps the executable next to the app source root. Source-project
+    # releases also live in explicitly named sibling portable image folders.
+    if root.name.casefold()=='app' and exe.parent==root.parent:return True
+    try:relative=exe.relative_to(root.parent)
+    except ValueError:return False
+    return len(relative.parts)==3 and relative.parts[0].casefold().startswith('semanticsirenlab-portable-') and relative.parts[1].casefold()=='semanticsirenlab'
+
 def active_jobs(root):
     marker=str(root.resolve()).replace('/','\\').casefold();found=[];ignore={os.getpid()}
     # Windows venv launcher is an additional python.exe with the same arguments.
     current=psutil.Process();parent=current.parent()
     if parent and parent.name().lower()=='python.exe' and parent.cmdline()[1:]==current.cmdline()[1:]:ignore.add(parent.pid)
-    for process in psutil.process_iter(['pid','name','cmdline']):
+    for process in psutil.process_iter(['pid','name','cmdline','exe']):
         try:
-            if process.pid in ignore or process.info['name'].lower() not in ('python.exe','pythonw.exe','java.exe','javaw.exe'):continue
+            name=(process.info['name'] or '').casefold()
+            if process.pid in ignore or name not in ('python.exe','pythonw.exe','java.exe','javaw.exe','semanticsirenlab.exe'):continue
+            if name=='semanticsirenlab.exe':
+                executable=process.info.get('exe') or next(iter(process.info['cmdline'] or []),'')
+                if related_native(root,executable):found.append(dict(pid=process.pid,name=process.info['name']))
+                continue
             command=' '.join(process.info['cmdline'] or []).replace('/','\\').casefold()
             # Coordination inspectors are not audio/development workloads. The transaction
             # lock arbitrates their simultaneous claims; counting each other can deny both.

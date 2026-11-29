@@ -15,6 +15,7 @@ def excluded(relative):
 
 def package(image,out):
     image=image.resolve();out=out.resolve()
+    if out.exists():raise FileExistsError('Preserve existing native delivery; choose a new output file')
     if not image.is_dir() or out.is_relative_to(image):raise ValueError('Select an image directory and an external ZIP destination')
     files=[];issues=[]
     candidates=[]
@@ -35,7 +36,7 @@ def package(image,out):
             found=[r for r in found if r['issue']!='unexpected large file']
         issues.extend(found);files.append((path,relative))
     if issues:raise ValueError('Native image privacy audit failed: '+json.dumps(issues))
-    with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as archive:
+    with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED,compresslevel=3) as archive:
         for path,relative in files:archive.write(path,'SemanticSirenLab-portable/'+relative.as_posix())
     with zipfile.ZipFile(out) as archive:
         if archive.testzip():raise RuntimeError('Native ZIP CRC failed')

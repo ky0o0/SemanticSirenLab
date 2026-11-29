@@ -11,6 +11,7 @@ def public_root_file(path):
     return path.suffix in {'.md','.cmd'}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT.parent/'SemanticSirenLab-migration.zip');p.add_argument('--data',action='store_true');args=p.parse_args()
+    if args.output.exists():raise FileExistsError('Preserve existing delivery; choose a new output file')
     roots=['backend','java','native','scripts','tests','config','docs','research','samples','vendor/licenses','vendor/speechbrain']
     files=[f for f in ROOT.iterdir() if f.is_file() and public_root_file(f)]
     files += [ROOT/'.gitignore',ROOT/'.gitattributes',ROOT/'vendor/manifest.json']
@@ -40,6 +41,7 @@ def main():
         files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
         files += [ROOT/name for name in ('docs/PRESETS_V062.md','docs/EXPORT_D74.md','config/preset-audio.json') if (ROOT/name).is_file()]
         files += [ROOT/name for name in ('docs/DUAL_TIMELINE_D86.md','docs/OUTPUT_MUTE_D88.md','docs/HEARING_SIMULATION_V070_ZH.md','docs/LEARNING_HEARING_ZH.md','docs/RESEARCH_HEARING_JA.md','docs/DEFAULTS_D90.md','config/xm6-isolation.json') if (ROOT/name).is_file()]
+        files += [ROOT/name for name in ('docs/ADAPTIVE_D92_ZH.md','docs/RECOVERY_D91_D77_ZH.md') if (ROOT/name).is_file()]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
@@ -47,7 +49,7 @@ def main():
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v053-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v054-*') for f in folder.rglob('*') if f.is_file() and (f.suffix in ('.py','.java','.cs','.json','.ps1','.cmd') or f.name.endswith('.java.txt'))]
         files += [f for f in (ROOT/'research/model-options-v052').glob('*') if f.is_file() and f.suffix in ('.json','.csv')]
-    with zipfile.ZipFile(args.output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+    with zipfile.ZipFile(args.output,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
         for path in sorted(set(files)):
             z.write(path,'SemanticSirenLab/'+path.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(args.output) as z:

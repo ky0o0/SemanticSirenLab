@@ -2,9 +2,23 @@ import json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from development_guard import operate
+from development_guard import operate,related_native,active_jobs
 
 class DevelopmentGuardTest(unittest.TestCase):
+    def test_native_release_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'SemanticSirenLab'
+            self.assertTrue(related_native(root,root/'build/native/SemanticSirenLab.exe'))
+            self.assertTrue(related_native(root,root.parent/'SemanticSirenLab-portable-v0.7.0/SemanticSirenLab/SemanticSirenLab.exe'))
+            self.assertTrue(related_native(root/'app',root/'SemanticSirenLab.exe'))
+            self.assertFalse(related_native(root,root.parent/'unrelated/SemanticSirenLab.exe'))
+            self.assertFalse(related_native(root,root.parent/'SemanticSirenLab-other/SemanticSirenLab.exe'))
+            self.assertFalse(related_native(root,root/'build/Other.exe'))
+    def test_native_with_empty_command_line_is_still_visible(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'SemanticSirenLab';info=dict(pid=987654,name='SemanticSirenLab.exe',cmdline=[],exe=str(root/'build/SemanticSirenLab.exe'))
+            from types import SimpleNamespace
+            with patch('development_guard.psutil.process_iter',return_value=[SimpleNamespace(pid=987654,info=info)]):self.assertEqual(active_jobs(root),[dict(pid=987654,name='SemanticSirenLab.exe')])
     def test_ownership_expiry_and_release(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

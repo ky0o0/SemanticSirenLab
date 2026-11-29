@@ -1,0 +1,17 @@
+{
+  "time_utc": "2026-11-29T22:27:19.476240+00:00",
+  "native_processes": [
+    {
+      "pid": 7540,
+      "name": "SemanticSirenLab.exe",
+      "exe_name": "SemanticSirenLab.exe"
+    },
+    {
+      "pid": 11312,
+      "name": "SemanticSirenLab.exe",
+      "exe_name": "SemanticSirenLab.exe"
+    }
+  ],
+  "before_fix_guard_jobs": [],
+  "scope": "Existing frozen project native image, no mic or playback started"
+}

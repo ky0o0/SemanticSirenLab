@@ -1,0 +1,17 @@
+{
+  "time_utc": "2026-11-29T22:27:51.651779+00:00",
+  "guard_jobs": [
+    {
+      "pid": 7540,
+      "name": "SemanticSirenLab.exe"
+    },
+    {
+      "pid": 11312,
+      "name": "SemanticSirenLab.exe"
+    }
+  ],
+  "passed": true,
+  "same_native_instance_as_before": true,
+  "microphone_opened": false,
+  "physical_output_opened": false
+}

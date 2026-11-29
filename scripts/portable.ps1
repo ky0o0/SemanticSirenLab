@@ -11,12 +11,19 @@ if($UseBuiltJar){
     $newest=Get-ChildItem (Join-Path $ProjectRoot 'java\src\lab') -Filter '*.java'|Sort-Object LastWriteTime -Descending|Select-Object -First 1
     if($newest.LastWriteTime -gt (Get-Item -LiteralPath $built).LastWriteTime){throw 'Java source is newer than the tested JAR; rebuild separately'}
 }else{& "$PSScriptRoot\build.ps1"}
-$stage=Join-Path $ProjectRoot ('build\portable-stage-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
+# Deep historical source snapshots exceed legacy Windows MAX_PATH when staging
+# below the already-long workspace. A unique short project-specific temp folder
+# avoids changing Windows long-path settings or removing historical material.
+$stage=Join-Path ([IO.Path]::GetTempPath()) ('ssl-pack-'+[guid]::NewGuid().ToString('N').Substring(0,10))
 New-Item -ItemType Directory -Force $stage | Out-Null
 $zip=Join-Path $stage 'source.zip'
 & (Join-Path $ProjectRoot '.venv\Scripts\python.exe') -X utf8 (Join-Path $PSScriptRoot 'package.py') --output $zip
 if($LASTEXITCODE -ne 0){throw 'Portable source preparation failed'}
-Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $stage 'input')
+# The Windows PowerShell archive module can fail cleaning dotfiles after a
+# partial expansion. Use the existing project Python ZIP reader for our own
+# freshly generated, CRC-verified source archive; do not install another tool.
+& (Join-Path $ProjectRoot '.venv\Scripts\python.exe') -m zipfile -e $zip (Join-Path $stage 'input')
+if($LASTEXITCODE -ne 0){throw 'Portable source extraction failed; prior output and staging preserved'}
 $input=Join-Path $stage 'input\SemanticSirenLab'
 Copy-Item -LiteralPath (Join-Path $ProjectRoot 'build\SemanticSirenLab.jar') -Destination $input
 New-Item -ItemType Directory -Force (Join-Path $input 'lib')|Out-Null
@@ -28,7 +35,7 @@ if($LASTEXITCODE -ne 0){throw 'Portable app-image creation failed'}
 $app=Join-Path $destination 'SemanticSirenLab'
 [IO.File]::WriteAllText((Join-Path $app 'FirstSetup.cmd'),"@echo off`r`ncall `"%~dp0app\DetectionPortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
 [IO.File]::WriteAllText((Join-Path $app 'FirstExtractionSetup.cmd'),"@echo off`r`ncall `"%~dp0app\PortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
-[IO.File]::WriteAllText((Join-Path $app 'SetupFloatLite.cmd'),('@echo off'+"`r`n"+'powershell -NoProfile -File "%~dp0app\scripts\setup_float_litert.ps1" -SkipJavaBuild'+"`r`n"+'if errorlevel 1 pause'+"`r`n"),[Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $app 'SetupFloatLite.cmd'),('@echo off'+"`r`n"+'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0app\scripts\setup_float_litert.ps1" -SkipJavaBuild'+"`r`n"+'if errorlevel 1 pause'+"`r`n"),[Text.Encoding]::ASCII)
 [IO.File]::WriteAllText((Join-Path $app 'StartFloatLite.cmd'),('@echo off'+"`r`n"+'"%~dp0runtime\bin\java.exe" -Xmx512m -Dfile.encoding=UTF-8 -Dsun.java2d.d3d=false -Dlab.detectorBackend=litert-float "-Dlab.root=%~dp0app" -jar "%~dp0app\SemanticSirenLab.jar" --detect'+"`r`n"+'if errorlevel 1 pause'+"`r`n"),[Text.Encoding]::ASCII)
 foreach($entry in @(@('ModelTest.cmd','--self-test'),@('Check.cmd','--diagnostics'),@('DetectionTest.cmd','--detection-test'),@('StartExtraction.cmd','--extract'))){
     $body='@echo off'+"`r`n"+'"%~dp0runtime\bin\java.exe" "-Dlab.root=%~dp0app" -jar "%~dp0app\SemanticSirenLab.jar" '+$entry[1]+"`r`n"+'if errorlevel 1 pause'+"`r`n"
