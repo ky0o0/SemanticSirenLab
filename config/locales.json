@@ -1798,5 +1798,10 @@
     "%s · 播放完成",
     "%s · 再生完了",
     "%s · Playback complete"
+  ],
+  "research.adaptive.sensitivity": [
+    "自适应参数敏感性 · 同源12条件",
+    "適応減衰の感度分析・同一音源12条件",
+    "Adaptive sensitivity · 12 same-source settings"
   ]
 }

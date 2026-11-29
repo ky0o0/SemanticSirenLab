@@ -1,3 +1,5 @@
+> R94已实际完成12组同源参数敏感性，8种增益、仅1人工混合源，零新AI；默认增益与全部组件图点精确复现D92。加大余量仍不能消除全部过渡超目标，保留默认与失败，详见docs/ADAPTIVE_SENSITIVITY_R94_ZH.md及research/data/adaptive-r94。
+
 > D92新数字控制对照：同次93真实保存窗重放，37区间音乐不高于残余由0增至35，仍有2过渡超出；非准确率或耳内测量。见docs/ADAPTIVE_D92_ZH.md和research/data/adaptive-d92。
 
 # v0.7 实际数字与软件结果

@@ -1,0 +1,71 @@
+{
+  "id": "adaptive-r94",
+  "status": "protocol_saved_before_execution_no_results_yet",
+  "purpose": "Explore music preservation versus transient target exceedance under the same saved real AI decisions",
+  "primary_source": {
+    "kind": "Same45s city artificial mixture as D92, not independent recordings per condition",
+    "environment_sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+    "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+    "score_csv_sha256": "d2c9b560491855b9d77e768c950226e4258219177deec9081b4572fac16cc6b4",
+    "baseline_publication": "research/data/adaptive-d92/publication.json",
+    "private_cached_fixture": ".runtime/adaptive-d92-actual-v2",
+    "frames": 1984500,
+    "rate": 44100
+  },
+  "gates_before_grid": [
+    "Obtain own valid development lease; use exact prepared WAVs and immutable saved scores/mask identity",
+    "Reconstruct exact same hypothetical pressure/FIR path once, without PCM re-quantization as the controller input",
+    "Default3dB/.5ceiling/2srestore condition must reproduce D92 applied gain and published component bins within stated numeric tolerance; diagnose mismatch before other conditions",
+    "Do not alter model, scores, warning active intervals, waveform normalization, source levels or eligibility to make results look better"
+  ],
+  "grid": {
+    "margin_db": [
+      0,
+      3,
+      6
+    ],
+    "maximum_warning_target_gain": [
+      0.25,
+      0.5
+    ],
+    "restore_seconds": [
+      1,
+      2
+    ]
+  },
+  "constant_controls": {
+    "attack_seconds": 0.15,
+    "trailing_window_ms": 250,
+    "control_hop_ms": 20,
+    "minimum_gain": 0.005,
+    "residual_floor_simulated_db_SPL": 20,
+    "environment_assumed_db_SPL": 75,
+    "music_assumed_db_SPL": 65,
+    "warning_mask": "Exact same real Java active mask for every condition"
+  },
+  "metrics": [
+    "All-time gain bounds and finite values, no pre-warning attenuation, complete45s timeline retained",
+    "Music-minus-residual simulated dB per250ms bin, including every attack/recovery and the existing2exceedance bins",
+    "Fixed D92 eligibility: complete250ms bins wholly active and >=400ms after onset; same37bins, not a detection metric",
+    "Median/P95/max music-minus-residual, counts<=0dB and<=-3dB in those same eligible bins",
+    "Warning-interval music energy ratio relative to original music over exactly the same sample mask",
+    "Gain total variation and largest per-sample change to describe smoothness, no human comfort claim",
+    "Controller CPU wall time and process resource scope, not AI or physical acoustic latency"
+  ],
+  "execution_limits": {
+    "conditions": 12,
+    "new_AI_inference_calls": 0,
+    "microphone_opened": false,
+    "physical_audio_opened": false,
+    "per_run_deadline_minutes": 5,
+    "save_each_condition_incrementally": true,
+    "rerun_valid_baseline_AI": false,
+    "audio_export": "Only a small representative set after numeric analysis, label as artificial digital renders; do not overwrite D92"
+  },
+  "interpretation": [
+    "Exploratory within-source controller comparison;12conditions are not12independent recordings or statistical replicates",
+    "No event labels, classification accuracy, SI-SDR, human listening, measured ear SPL or road safety claims",
+    "Do not select a universal optimal policy from one artificial scene; preserve failure intervals and tradeoffs",
+    "The controller uses past samples but residual comes from the known offline symmetric static ANC approximation"
+  ]
+}

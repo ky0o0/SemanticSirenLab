@@ -1,0 +1,22 @@
+{
+  "case": "m6-g0.25-r1",
+  "margin_db": 6,
+  "ceiling": 0.25,
+  "restore_seconds": 1,
+  "eligible_bins": 37,
+  "median_gap_db": -6.279629999999997,
+  "P95_gap_db": -2.563900000000013,
+  "max_gap_db": 1.9625099999999946,
+  "bins_at_or_below_residual": 35,
+  "bins_at_least_3db_below": 35,
+  "warning_music_energy_ratio": 0.03254604275404383,
+  "gain_total_variation": 7.717315040528774,
+  "largest_sample_gain_change": 0.00013935565948486328,
+  "gain_min": 0.030017448589205742,
+  "gain_max": 1.0,
+  "gain_sha256": "f1de6840adb08f7af16f2f50bf8bad4845318bcb97c830cc2e7b7bb3b8d91040",
+  "controller_wall_seconds": 0.1192146999965189,
+  "controller_process_cpu_seconds": 0.125,
+  "baseline_controller_reused": false,
+  "process_rss_after_case": 230809600
+}
