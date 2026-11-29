@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "actual_visible_CUA": true,
+  "checks": [
+    "normal launch with voluntary mute; no autoplay",
+    "playing text and preserved prior-result flag",
+    "playing slider seek stayed playing; shared charts aligned",
+    "natural EOF displayed playback complete",
+    "final callback revision showed immediate playing and pause",
+    "paused slider seek stayed paused and labeled paused",
+    "slider EOF displayed complete"
+  ],
+  "new_inference_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "human_listening": false
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "actual_visible_CUA": true,
+  "exported_csv_sha256": "0e1e4e2067eecd1edf6350b8133c1fa3a59decc7dbb36f3e99bf9da93b131ed1",
+  "source_byte_identical": true,
+  "sidecar_hash_valid": true,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false
+}

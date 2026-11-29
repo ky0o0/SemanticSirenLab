@@ -1,0 +1,21 @@
+{
+  "physical_audio_opened": false,
+  "scope": "Handled errors/cancellation on local files; two names are not atomically visible to readers; no process-crash, disk-full or power-loss test",
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "new pair staged and published completely",
+    "approved pair replacement complete",
+    "approval checked independently for both targets before publication",
+    "pre-cancellation preserves both originals",
+    "cancellation between publications restores both original files",
+    "second target appearing as directory rolls back first new file, preserves concurrent target",
+    "identical pair destinations rejected",
+    "worker interruption rolls back then restores interrupt flag",
+    "observed external change preserved with recovery original retained, no false rollback success",
+    "actual reviewed scores byte-identical; sidecar identifies exact exported CSV",
+    "offline replay pair retains deterministic CSV and source identity",
+    "source folder protected; measured and replay exports both reject changed reviewed source"
+  ],
+  "passed": true,
+  "new_inference_calls": 0
+}

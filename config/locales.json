@@ -1783,5 +1783,20 @@
     "自适应音乐降音 · 同次真实AI对照",
     "適応音楽減衰・同一AI判定の比較",
     "Adaptive music ducking · same saved AI"
+  ],
+  "sim.audition.playing": [
+    "%s · 正在试听",
+    "%s · 試聴中",
+    "%s · Playing"
+  ],
+  "sim.audition.paused": [
+    "%s · 已暂停",
+    "%s · 一時停止",
+    "%s · Paused"
+  ],
+  "sim.audition.complete": [
+    "%s · 播放完成",
+    "%s · 再生完了",
+    "%s · Playback complete"
   ]
 }
