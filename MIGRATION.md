@@ -51,3 +51,8 @@ Java17实际运行和当前Windows的文件流程已经验证，ThinkPad从零�
 
 
 > 2026-11-29 v0.5.3更新：60min及750窗对照已完成；实际四页静音GUI与导出已验证。源码/CSV/截图见docs/DETECTION_RESULTS_V053.md、docs/WORKSPACE_V053.md。最终显示后继JAR9bf2180不冒充冻结1306dcb的60min构件；新迁移包使用v0.5.3-workspace独立命名，旧包不覆盖。
+
+
+## 新机先复核缓存研究
+
+完成项目Java/Python环境后运行ReproduceCachedResearch.cmd，可从源码附带公开CSV逐行复现4575行状态计算，不下载AI模型或原音频、不需要旧机私有521矩阵。它不替代新机器的真实推理和声学测试。TestAudioFaults.cmd仅内存代理/关闭设备的GUI回调；TestBackendFailure.cmd需默认YAMNet环境及已许可fixture，只终止经核实属于本测试的分类器，支持-Backend litert-float。三者共享开发租约，不抢其他作业。当前旧固定v054-safety包不包含之后新增研究命令，使用最新研究源码补充包获取，旧包不覆盖。

@@ -1,3 +1,5 @@
+> 后续研究已保存：183人工条件/7686窗及等时间跨度研究、官方子类缓存审计均完成，正常类别不变；真实Keras/LiteRT进程退出恢复各6项通过。`ReproduceCachedResearch.cmd`无需模型/音频/私有矩阵逐行复现4575行；`TestBackendFailure.cmd`默认测试Keras，仅终止本测试自有分类器。新命令均使用开发租约，先关闭此项目其他App。详见docs/SHORT_HOP_V054.md、TARGET_TAXONOMY_V054.md、BACKEND_FAILURE_V054.md与CACHED_REPRODUCTION_V054.md。
+
 > v0.5.4安全修复：输出失败会解除声音许可、停止检测并请求恢复音乐，即使Swing堵塞也先执行安全动作；修复PCM短写和资源释放异常。19音频代理+6 Swing+3输入清理检查、实际Java17文件模型/EOF及可见软件故障GUI通过；实体拔插/声学仍待验证。见[输出故障说明](docs/OUTPUT_SAFETY_V054.md)。
 
 > v0.5.3阶段已完成：实际Java17静音四页GUI、文件检测/提示事件/音乐PCM50%与恢复、参数分数重放和CSV导出均验证。60min冻结核心7498/7498、0跳过，仍有2/180000输入点>20ms；新来源75片段/65组/750窗全521数值对照通过。默认Keras保留，可选 `SetupFloatLite.cmd → StartFloatLite.cmd`。最新实际数据与限制见[阶段结果](docs/DETECTION_RESULTS_V053.md)，四页截图及操作见[工作区说明](docs/WORKSPACE_V053.md)。旧39.pt与所有研究成果保留，开发继续。

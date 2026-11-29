@@ -1,0 +1,47 @@
+{
+  "created_utc": "2026-11-29T01:17:19.658538+00:00",
+  "kind": "Post-hoc state replay after taxonomy and child-only score coverage, fixed before state outcomes",
+  "fixed_threshold": 0.35,
+  "settings": [
+    [
+      120,
+      1
+    ],
+    [
+      120,
+      2
+    ],
+    [
+      120,
+      5
+    ],
+    [
+      240,
+      1
+    ],
+    [
+      240,
+      2
+    ],
+    [
+      240,
+      3
+    ],
+    [
+      480,
+      1
+    ],
+    [
+      480,
+      2
+    ]
+  ],
+  "variants": [
+    "baseline302",
+    "research_max302303"
+  ],
+  "siren_unchanged": 390,
+  "normal_app_unchanged": true,
+  "new_model_calls": 0,
+  "accuracy_measured": false
+}

@@ -1,0 +1,13 @@
+Selected AudioSet ontology metadata attribution
+
+Source: Google Inc., AudioSet Ontology
+https://github.com/audioset/ontology/tree/d417d32bf59c711abb5910fd2f76a0eb44697991
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The selected graph metadata in research/data/target-taxonomy-v054/official-edges.json
+is derived from this ontology. Modifications: select warning-related nodes and map
+their IDs to the separately licensed official YAMNet class map. Attribution and
+license are also embedded in that JSON. The full upstream ontology is not bundled.
+This notice does not change the licenses of App source code, source audio, model
+weights or unrelated research artifacts.

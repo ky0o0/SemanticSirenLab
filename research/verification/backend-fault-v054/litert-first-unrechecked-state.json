@@ -1,0 +1,17 @@
+{
+  "source_run_intentionally_incomplete": true,
+  "scope": "Actual classifier-process termination after healthy file inference; controlled software fault, not spontaneous App crash or physical unplug/acoustic latency",
+  "physical_audio_opened": false,
+  "checks": [
+    "actual recorded-file model warned and silent PCM reached0.5 before fault",
+    "actual Python process loss reached terminal UI and restored internal PCM1",
+    "real failure remains error status, no active warning or physical output",
+    "only owned classifier process tree terminated and released",
+    "engine backend, input stream and capture references released",
+    "normal close reclaimed owned import while original fixture remains"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "fixture_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+  "software_fault_to_internal_restored_ms": 458,
+  "passed": true
+}

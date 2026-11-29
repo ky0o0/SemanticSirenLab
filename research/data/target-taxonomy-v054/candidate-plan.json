@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-29T01:15:27.135061+00:00",
+  "kind": "Post-hoc taxonomy analysis after short-hop candidate examples; not original pre-registration",
+  "frozen_before_aggregate_comparison": true,
+  "candidate_horn": "max(score302,score303); not probability addition or a learned model",
+  "siren_unchanged": 390,
+  "fixed_threshold": 0.35,
+  "input_caches": [
+    "75-source full521 v053, nonpadded contexts only",
+    "183-condition short-hop full521 v054, all full observed contexts"
+  ],
+  "labels_unreviewed": true,
+  "normal_app_classes_unchanged": [
+    390,
+    302
+  ],
+  "no_new_model_inference": true,
+  "question": "Does the documented child class cross the same threshold when its parent does not? Counts are score-coverage descriptors, not accuracy or false-positive rates"
+}

@@ -1,0 +1,12 @@
+{
+  "initial458ms_record": "Natural warning state was not rechecked after preparation; retained, excluded from final restore measurement",
+  "late_preparation_trace": "Engine remained running while warning naturally released over2.9s preparation; not evidence of spontaneous App failure",
+  "keras_initial_timeout": "Test used15s while production allows60s; early test cancellation, not corrupt model. Final waited within65s and observed startup17545ms",
+  "current_app_jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "normal_warning_settings_changed": false,
+  "model_weights_modified": false,
+  "first_unrechecked_test_source": "Exact first source was not archived; do not claim full reproduction from later test source",
+  "lite_success_test_variant": "Prepared helper first;15s startup budget. Do not backfill the later startup fields into this result",
+  "keras_success_test_variant": "Same helper-first algorithm,65s test startup budget and explicit startup fields",
+  "physical_audio_opened": false
+}

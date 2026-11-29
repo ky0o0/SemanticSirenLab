@@ -1,0 +1,82 @@
+[
+  {
+    "hop_ms": 120,
+    "confirm_windows": 1,
+    "minimum_observation_span_ms": 0,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 60,
+    "candidate_activated_cases": 71,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 120,
+    "confirm_windows": 2,
+    "minimum_observation_span_ms": 120,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 45,
+    "candidate_activated_cases": 53,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 120,
+    "confirm_windows": 5,
+    "minimum_observation_span_ms": 480,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 24,
+    "candidate_activated_cases": 30,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 240,
+    "confirm_windows": 1,
+    "minimum_observation_span_ms": 0,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 55,
+    "candidate_activated_cases": 64,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 240,
+    "confirm_windows": 2,
+    "minimum_observation_span_ms": 240,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 37,
+    "candidate_activated_cases": 44,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 240,
+    "confirm_windows": 3,
+    "minimum_observation_span_ms": 480,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 26,
+    "candidate_activated_cases": 30,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 480,
+    "confirm_windows": 1,
+    "minimum_observation_span_ms": 0,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 47,
+    "candidate_activated_cases": 57,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  },
+  {
+    "hop_ms": 480,
+    "confirm_windows": 2,
+    "minimum_observation_span_ms": 480,
+    "constructed_target_recording_cases": 180,
+    "baseline_activated_cases": 22,
+    "candidate_activated_cases": 27,
+    "baseline_background_activated": 0,
+    "candidate_background_activated": 0
+  }
+]

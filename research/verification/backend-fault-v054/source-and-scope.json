@@ -1,0 +1,17 @@
+{
+  "app_jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "sources_sha256": {
+    "tests/java/DetectorBackendFailureTest.java": "2758bd16858a002dccf87aa188d700f47e90fb7afce1062e484c35cf7ee357e4",
+    "scripts/terminate_test_classifier.py": "8680e262b14c86746d6a7e1e10915f374affcd61169d779d437d7ad85c2dd826",
+    "scripts/test_backend_failure.ps1": "920a8500716f93c842c59df2fd9069c93f3eb61d7f63afbcdf9237ab24b28583",
+    "scripts/test_audio_faults.ps1": "e3c6c183353c8bec535daf3b53adee9c21758dded4c97b15c85e6c3c7ed90ca1",
+    "scripts/test-lease.ps1": "e2f9c2314733cf9355b21ee31eb9f7554e06c2ef5103b1a9a4c2d23c6679cf7a",
+    "scripts/reproduce_cached_research.ps1": "ca0a13d4fa3b155e6b5927bc74e6ea96cf8b0ed9d2855a28f77705a25d963ee3",
+    "TestBackendFailure.cmd": "d2eaf5be245c732011ca4df8c94ee349df161366552ac7993af75038fa3e2d9b",
+    "ReproduceCachedResearch.cmd": "10865bc83142373b82638cfc40f36ceaf4469f7a65c6244676bbebf0c01d02f0"
+  },
+  "actual_java17": true,
+  "software_only": true,
+  "visible_backend_termination_CUA": false,
+  "notes": "Final Keras source snapshot; Lite variant differs only startup wait/report fields, not App or fault semantics. Labelled visible output-fault GUI is separate earlier evidence"
+}

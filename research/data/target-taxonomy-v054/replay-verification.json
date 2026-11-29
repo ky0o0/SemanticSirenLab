@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "baseline_all_initial_and_matched_settings_exact": true,
+  "java_runtime": "17.0.21.1+2",
+  "production_state_sha256": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+  "cached_component_csv_sha256": "b6a74a7e5763712f2cde0f1cf3a09ecba42686963147901a87a351e4fa45c790",
+  "candidate_replay_source_sha256": "f95deb0bd01cde538f8ac27c836189e838bb7e2fa567ad2e6c39bf47e2d1ea20",
+  "physical_audio_opened": false,
+  "new_model_calls": 0,
+  "normal_app_unchanged": true
+}

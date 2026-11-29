@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "test": "ShortHopReplayStudy",
+      "expected": "research/data/short-hop-v054/replay.csv",
+      "rows": 1098,
+      "normalized_csv_equal": true,
+      "actual_sha256": "ae354512356b74bdec70f70862fba903ebcd0749bb18fdb3b8448506865536f9"
+    },
+    {
+      "test": "MatchedSpanReplayStudy",
+      "expected": "research/data/short-hop-v054/matched-span.csv",
+      "rows": 549,
+      "normalized_csv_equal": true,
+      "actual_sha256": "60db8083a4a7f5cb71c190a187585a4742036b21c247fa93785229f9d0d52299"
+    },
+    {
+      "test": "CandidateHornReplayStudy",
+      "expected": "research/data/target-taxonomy-v054/candidate-state-replay.csv",
+      "rows": 2928,
+      "normalized_csv_equal": true,
+      "actual_sha256": "415509b2d0c2f68eabb4f67ae952c96c1eca922ffbec5b16b2341526741a3657"
+    }
+  ],
+  "java_runtime": "jdk-17.0.21.1+2-jre",
+  "jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "new_model_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "scope": "Published non-sensitive score CSV only; reproduces state calculations, not original inference, labels or acoustic experiments"
+}

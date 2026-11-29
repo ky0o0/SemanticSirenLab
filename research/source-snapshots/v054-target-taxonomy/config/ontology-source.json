@@ -1,0 +1,16 @@
+{
+  "retrieved_utc": "2026-11-29T01:15:27.131602+00:00",
+  "repository": "https://github.com/audioset/ontology",
+  "commit": "d417d32bf59c711abb5910fd2f76a0eb44697991",
+  "source_url": "https://github.com/audioset/ontology/blob/d417d32bf59c711abb5910fd2f76a0eb44697991/ontology.json",
+  "readme_url": "https://github.com/audioset/ontology/blob/d417d32bf59c711abb5910fd2f76a0eb44697991/README.md",
+  "license": "CC BY-SA4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Google Inc., AudioSet Ontology",
+  "license_scope": "Selected ontology metadata derivatives, not App code, source audio or model weights",
+  "cache_sha256": {
+    "README.md": "ebd68d82c3663251a4985e31bc09ab5d599948f22f5b6dde77cd0162ad479d73",
+    "ontology.json": "9c685f4403eecc3ca9be37fd7285cf212feaaea6ff7229d3e7ca89e0d1f2d15d"
+  },
+  "full_ontology_redistributed": false
+}

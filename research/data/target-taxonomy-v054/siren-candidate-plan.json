@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-29T01:17:20.752738+00:00",
+  "kind": "Post-hoc question from official taxonomy, fixed before family coverage results",
+  "baseline": [
+    390
+  ],
+  "road_candidate": [
+    390,
+    317,
+    318,
+    319
+  ],
+  "all_descendants_candidate": [
+    390,
+    317,
+    318,
+    319,
+    391
+  ],
+  "threshold": 0.35,
+  "aggregation": "max per-class sigmoid; no calibrated probability",
+  "no_new_inference": true,
+  "normal_app_unchanged": true,
+  "reviewed_events": false
+}

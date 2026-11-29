@@ -1,0 +1,62 @@
+{
+  "complete": true,
+  "official_car_horn_has_toot_child": true,
+  "old_source_nonpadded_contexts": 675,
+  "source_groups": 65,
+  "short_artificial_contexts": 7686,
+  "short_source_groups": 8,
+  "coverage": [
+    {
+      "category_metadata": "car_horn",
+      "source_groups": 29,
+      "observed_contexts": 288,
+      "parent302_above035": 48,
+      "candidate_above035": 61,
+      "additional_child_only_contexts": 13,
+      "child_score_greater_than_parent": 63
+    },
+    {
+      "category_metadata": "engine",
+      "source_groups": 5,
+      "observed_contexts": 45,
+      "parent302_above035": 0,
+      "candidate_above035": 0,
+      "additional_child_only_contexts": 0,
+      "child_score_greater_than_parent": 0
+    },
+    {
+      "category_metadata": "rain",
+      "source_groups": 5,
+      "observed_contexts": 45,
+      "parent302_above035": 0,
+      "candidate_above035": 0,
+      "additional_child_only_contexts": 0,
+      "child_score_greater_than_parent": 0
+    },
+    {
+      "category_metadata": "siren",
+      "source_groups": 21,
+      "observed_contexts": 252,
+      "parent302_above035": 4,
+      "candidate_above035": 4,
+      "additional_child_only_contexts": 0,
+      "child_score_greater_than_parent": 0
+    },
+    {
+      "category_metadata": "wind",
+      "source_groups": 5,
+      "observed_contexts": 45,
+      "parent302_above035": 0,
+      "candidate_above035": 0,
+      "additional_child_only_contexts": 0,
+      "child_score_greater_than_parent": 1
+    }
+  ],
+  "short_additional_child_only_contexts": 70,
+  "short_background_additional_child_only_contexts": 0,
+  "new_model_calls": 0,
+  "normal_app_classes_unchanged": true,
+  "physical_audio_opened": false,
+  "accuracy_measured": false,
+  "scope": "Post-hoc score coverage descriptors on cached model outputs; source class metadata is not reviewed event ground truth or negative labels"
+}

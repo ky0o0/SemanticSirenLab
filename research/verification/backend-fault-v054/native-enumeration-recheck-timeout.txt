@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: Bounded backend failure condition timed out
+	at lab.DetectorBackendFailureTest.waitFor(DetectorBackendFailureTest.java:13)
+	at lab.DetectorBackendFailureTest.main(DetectorBackendFailureTest.java:29)

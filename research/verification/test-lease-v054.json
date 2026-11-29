@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "existing_owner_assert_renew": true,
+  "existing_parent_lease_preserved": true,
+  "independent_acquire_refused_existing_lease": true,
+  "physical_audio_opened": false,
+  "source": "scripts/test-lease.ps1",
+  "scope": "Actual PowerShell coordination helper; no other owner token read and no lease stolen"
+}

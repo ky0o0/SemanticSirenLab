@@ -1,0 +1,55 @@
+{
+  "coverage": [
+    {
+      "category_metadata": "car_horn",
+      "contexts": 288,
+      "source_groups": 29,
+      "siren390_above035": 4,
+      "road_candidate_above035": 13,
+      "all_candidate_above035": 13,
+      "additional_road_contexts": 9
+    },
+    {
+      "category_metadata": "engine",
+      "contexts": 45,
+      "source_groups": 5,
+      "siren390_above035": 0,
+      "road_candidate_above035": 0,
+      "all_candidate_above035": 0,
+      "additional_road_contexts": 0
+    },
+    {
+      "category_metadata": "rain",
+      "contexts": 45,
+      "source_groups": 5,
+      "siren390_above035": 0,
+      "road_candidate_above035": 0,
+      "all_candidate_above035": 0,
+      "additional_road_contexts": 0
+    },
+    {
+      "category_metadata": "siren",
+      "contexts": 252,
+      "source_groups": 21,
+      "siren390_above035": 186,
+      "road_candidate_above035": 189,
+      "all_candidate_above035": 189,
+      "additional_road_contexts": 3
+    },
+    {
+      "category_metadata": "wind",
+      "contexts": 45,
+      "source_groups": 5,
+      "siren390_above035": 1,
+      "road_candidate_above035": 1,
+      "all_candidate_above035": 1,
+      "additional_road_contexts": 0
+    }
+  ],
+  "contexts": 675,
+  "new_model_calls": 0,
+  "labels_reviewed": false,
+  "normal_app_unchanged": true,
+  "source_script_sha256": "a74f7cfe877f3e691c0388b703d6374a525575171cd1cce74e14e8c70ab6881a",
+  "scope": "Score threshold coverage, not detection accuracy or guaranteed emergency-vehicle labels"
+}

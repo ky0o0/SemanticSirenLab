@@ -1,0 +1,7 @@
+{
+  "script_sha256": "3ff3ba6413fd38cffafc043b68bd63f03e7c4c5a101804f45a1dbf5b63fc738a",
+  "yamnet_code_commit": "c14bf9ad91962cf189f9f58db2132c06247fcd53",
+  "production_params_sha256": "925bb1e62461016031f98aea09aeac28975dd516f5747513767de5d1b06b6145",
+  "production_yamnet_code_sha256": "7ef3df32b7ecb782490b5a04d7581a23cfcf701dbf476bc4d03deefe22cdb040",
+  "notes": "params.py classifier_activation sigmoid; yamnet.py Dense logits then per-class activation, no parent-child constraint introduced by this project"
+}
