@@ -36,8 +36,10 @@ final class SavedScorePlot extends JPanel {
             if(!(bundle.report().get("actual_AI_windows") instanceof Number count)||count.intValue()!=total)throw new IOException("Saved score count mismatch");
         }
         ArrayList<Long> events=new ArrayList<>();for(Object value:(List<?>)bundle.timeline().get("cue_frames")){long frame=((Number)value).longValue();if(frame<0||frame>bundle.frames())throw new IOException("Invalid saved warning marker");events.add(frame);}
-        frames=bundle.frames();environmentFrames=extent;sirenThreshold=st;hornThreshold=ht;samples=List.copyOf(result);cues=List.copyOf(events);position=0;theme();position(0);
+        List<HearingRun.Interval> savedBands=HearingRun.warningIntervals(bundle);frames=bundle.frames();bands=savedBands;environmentFrames=extent;sirenThreshold=st;hornThreshold=ht;samples=List.copyOf(result);cues=List.copyOf(events);position=0;theme();position(0);
     }
+    private List<HearingRun.Interval> bands=List.of();private boolean showMarkers=true,showBands=true;
+    void overlays(boolean markers,boolean shaded){showMarkers=markers;showBands=shaded;canvas.repaint();}
     private static boolean valid(double value){return Double.isFinite(value)&&value>=0&&value<=1;}
     private static double threshold(Map<?,?> settings,String key)throws IOException{if(!(settings.get(key) instanceof Number n)||!valid(n.doubleValue()))throw new IOException("Missing saved threshold");return n.doubleValue();}
     void onSeek(LongConsumer listener){seek=listener;}
@@ -57,10 +59,10 @@ final class SavedScorePlot extends JPanel {
         protected void paintComponent(Graphics raw){super.paintComponent(raw);Graphics2D g=(Graphics2D)raw.create();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);int left=HearingTimeAxis.LEFT,right=HearingTimeAxis.end(getWidth()),top=20,bottom=Math.max(top+1,getHeight()-34);g.setColor(Ui.chartBackground());g.fillRect(left,top,right-left,bottom-top);
             for(int i=0;i<=4;i++){int y=top+(bottom-top)*i/4;g.setColor(new Color(110,125,140,85));g.drawLine(left,y,right,y);g.setColor(Ui.foreground());g.drawString(String.format(Locale.ROOT,"%.2f",1-i/4.),6,y+4);}
             if(frames<=0){g.setColor(Ui.foreground());g.drawString(Ui.t("hear.score.wait"),left+8,top+28);g.dispose();return;}
-            int eof=HearingTimeAxis.x(environmentFrames,frames,getWidth());g.setColor(new Color(110,125,140,18));g.fillRect(eof,top,right-eof,bottom-top);
+            if(showBands){g.setColor(new Color(220,150,60,30));for(var band:bands){int start=HearingTimeAxis.x(band.start(),frames,getWidth()),end=HearingTimeAxis.x(band.end(),frames,getWidth());g.fillRect(start,top,Math.max(1,end-start),bottom-top);}}int eof=HearingTimeAxis.x(environmentFrames,frames,getWidth());g.setColor(new Color(110,125,140,18));g.fillRect(eof,top,right-eof,bottom-top);
             for(int i=0;i<=5;i++){int x=HearingTimeAxis.x(Math.round(frames*i/5.),frames,getWidth());g.setColor(Ui.foreground());g.drawString(String.format(Locale.ROOT,"%.1fs",frames/44100.*i/5),Math.max(left,x-16),bottom+22);}
             Stroke solid=g.getStroke();for(int target=0;target<2;target++){g.setColor(target==0?SIREN:HORN);g.setStroke(new BasicStroke(1,0,0,10,new float[]{5,5},target*5));int y=top+(int)Math.round((1-threshold(target))*(bottom-top));g.drawLine(left,y,eof,y);g.setStroke(new BasicStroke(1.7f));Sample previous=null;for(Sample sample:samples){int x=HearingTimeAxis.x(sample.availableFrame(),frames,getWidth()),sy=top+(int)Math.round((1-(target==0?sample.siren():sample.horn()))*(bottom-top));if(previous!=null&&sample.contextEnd()-previous.contextEnd()==WarningBackend.HOP){int px=HearingTimeAxis.x(previous.availableFrame(),frames,getWidth()),py=top+(int)Math.round((1-(target==0?previous.siren():previous.horn()))*(bottom-top));g.drawLine(px,py,x,sy);}else g.fillOval(x-2,sy-2,4,4);previous=sample;}}
-            g.setStroke(solid);g.setColor(new Color(223,113,113));for(long frame:cues){int x=HearingTimeAxis.x(frame,frames,getWidth());g.drawLine(x,top,x,bottom);g.fillPolygon(new int[]{x-3,x+3,x},new int[]{top,top,top+6},3);}
+            g.setStroke(solid);g.setColor(new Color(223,113,113));for(long frame:showMarkers?cues:List.<Long>of()){int x=HearingTimeAxis.x(frame,frames,getWidth());g.drawLine(x,top,x,bottom);g.fillPolygon(new int[]{x-3,x+3,x},new int[]{top,top,top+6},3);}
             g.setColor(Ui.foreground());g.drawLine(eof,top,eof,bottom);if(right-eof>155)g.drawString(Ui.t("hear.score.unmeasured"),eof+10,bottom-10);int cursor=HearingTimeAxis.x(position,frames,getWidth());g.drawLine(cursor,top,cursor,bottom);g.dispose();
         }
     }

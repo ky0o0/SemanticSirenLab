@@ -16,6 +16,53 @@ TAPS=16385
 STEP=11025  # 250ms rectangular RMS, NOT IEC Fast time weighting.
 MODES=['open','passive','anc','anc_music','anc_music_ai']
 
+def adaptive_music_gain(residual,music,active,maximum,restore_seconds,margin_db=3.,floor_db_spl=20.,minimum=.005):
+    """Causal trailing-RMS controller for hypothetical pressure signals, never device volume.
+
+    Each 20ms decision uses samples strictly before that decision. Mask edges also
+    create decision points, so attenuation cannot precede the actual AI warning.
+    A finite linear ramp follows each changed target; recovery uses the saved time.
+    """
+    if residual.shape!=music.shape or residual.ndim!=2 or len(active)!=len(music):raise ValueError('Adaptive inputs must share exact frames/channels')
+    if not (np.isfinite(residual).all() and np.isfinite(music).all() and np.isin(active,[0,1]).all()):raise ValueError('Nonfinite adaptive input/mask')
+    if not all(math.isfinite(v) for v in [maximum,restore_seconds,margin_db,floor_db_spl,minimum]):raise ValueError('Invalid adaptive setting')
+    if not (0<=maximum<=1 and .1<=restore_seconds<=15 and 0<=margin_db<=12 and 0<=floor_db_spl<=60 and 0<=minimum<=.1):raise ValueError('Adaptive setting outside supported domain')
+    n=len(music);minimum=min(minimum,maximum)
+    def cumulative(x):return np.concatenate(([0.],np.cumsum(np.mean(np.square(x,dtype=np.float64),axis=1))))
+    rp,mp=cumulative(residual),cumulative(music)
+    hop=882;window=11025;edges=np.flatnonzero(active[1:]!=active[:-1])+1
+    boundaries=np.unique(np.concatenate((np.arange(0,n+1,hop),edges,[n])))
+    gains=np.empty(n,dtype=np.float32);offsets=np.arange(hop,dtype=np.float64)
+    target=start_value=1.;ramp_start=0;ramp_frames=1;floor_power=(P0*10**(floor_db_spl/20))**2;floor_steps=0;silent_music_steps=0
+    for start,end in zip(boundaries[:-1],boundaries[1:]):
+        current=start_value+(target-start_value)*min(1.,(start-ramp_start)/ramp_frames)
+        desired=1.
+        if active[start]:
+            left=max(0,start-window);count=start-left
+            residual_power=max(0.,(rp[start]-rp[left])/count) if count else 0.
+            music_power=max(0.,(mp[start]-mp[left])/count) if count else 0.
+            if residual_power<=floor_power:
+                desired=minimum;floor_steps+=1
+            elif music_power<=1e-24:
+                desired=minimum;silent_music_steps+=1
+            else:desired=max(minimum,min(maximum,math.sqrt(residual_power/music_power)*10**(-margin_db/20)))
+        changed=abs(desired-target)>max(1e-6,abs(target)*.005)
+        if changed:
+            start_value=current;ramp_start=int(start);ramp_frames=max(1,round((.150 if desired<current else restore_seconds)*RATE));target=desired
+        phase=np.clip((start+offsets[:end-start]-ramp_start)/ramp_frames,0,1)
+        gains[start:end]=start_value+(target-start_value)*phase
+    np.clip(gains,0,1,out=gains)
+    if not np.isfinite(gains).all():raise ValueError('Adaptive gain must remain finite')
+    return gains,dict(mode='adaptive',margin_db=margin_db,residual_floor_simulated_db_spl=floor_db_spl,
+        minimum_gain=minimum,maximum_warning_target_gain=maximum,reference_window_frames=window,control_hop_frames=hop,
+        reference='Trailing per-channel mean-square pressure, strictly before current decision; not measured ear SPL',
+        attack_seconds=.150,restore_seconds=restore_seconds,floor_control_steps=floor_steps,silent_music_control_steps=silent_music_steps,
+        limitation='Ramps and rapidly changing residuals can temporarily exceed the target. Near silence the bounded minimum may exceed residual; never divide by silence or amplify.')
+
+def warning_intervals(mask):
+    edges=np.flatnonzero(np.diff(np.r_[0,mask,0].astype(np.int16)))
+    return [[int(a),int(b)] for a,b in zip(edges[::2],edges[1::2])]
+
 def sha(path):
     h=hashlib.sha256()
     with Path(path).open('rb') as f:
@@ -66,8 +113,11 @@ def stereo(path):
     if rate!=RATE or x.shape[1]!=2 or not np.isfinite(x).all():raise ValueError('Prepared 44100Hz stereo finite WAV required')
     return x
 
-def render(directory,environment,music,profile_path,levels):
+def render(directory,environment,music,profile_path,levels,duck_mode='fixed',adaptive_margin_db=3.,adaptive_floor_db_spl=20.,adaptive_minimum=.005):
     started=time.perf_counter();proc=psutil.Process();cpu0=sum(proc.cpu_times()[:2])
+    if duck_mode not in ['fixed','adaptive']:raise ValueError('Unknown music ducking mode')
+    expected=[f'{i+1:02d}-{name}.wav' for i,name in enumerate(MODES)]+['hearing.json','hearing-timeline.json','hearing-levels.csv','music-gain-applied.f32le']
+    if any((directory/name).exists() for name in expected):raise FileExistsError('Preserve previous hearing output; choose a new result directory')
     meta=json.loads((directory/'render.json').read_text(encoding='utf-8'))
     if meta.get('microphone_opened') or meta.get('playback_opened'):raise ValueError('Expected silent recorded-file inference evidence')
     if sha(environment)!=meta['environment_sha256'] or sha(music)!=meta['music_sha256']:raise ValueError('Actual AI input/reference digest mismatch')
@@ -89,13 +139,31 @@ def render(directory,environment,music,profile_path,levels):
         end=min(n,at+len(cue_source),meta['cue_frames'][index+1] if index+1<len(meta['cue_frames']) else n)
         cue_signal[at:end]=cue_source[:end-at]
     hp,ep=filter_design(profile,'passive_gain_db');ha,ea=filter_design(profile,'anc_on_gain_db')
-    passive=apply(env,hp);anc=apply(env,ha);ducked=track*gain[:,None]
+    passive=apply(env,hp);anc=apply(env,ha);fixed_gain=gain;intervals=None
+    mask_file=directory/'warning-active.u8';mask=None
+    if mask_file.exists():
+        mask=np.fromfile(mask_file,dtype=np.uint8)
+        if len(mask)!=n or not np.isin(mask,[0,1]).all() or sha(mask_file)!=meta.get('warning_active_sha256'):raise ValueError('Actual Java active-state evidence mismatch')
+        intervals=warning_intervals(mask)
+        if intervals!=meta.get('warning_intervals'):raise ValueError('Warning interval metadata mismatch')
+    control=dict(mode='fixed',ratio=meta['settings']['duck'],restore_seconds=meta['settings']['restore'])
+    if duck_mode=='adaptive':
+        if mask is None:raise ValueError('Adaptive mode needs actual Java warning-state mask; regenerate controls with current version')
+        gain,control=adaptive_music_gain(anc,track,mask,meta['settings']['duck'],meta['settings']['restore'],adaptive_margin_db,adaptive_floor_db_spl,adaptive_minimum)
+    gain.astype('<f4').tofile(directory/'music-gain-applied.f32le')
+    ducked=track*gain[:,None]
     components=dict(environment=env,passive=passive,anc=anc,music=track,ducked_music=ducked,cue=cue_signal)
     # Include individual components in the common bound, too. No independent normalization.
     peak=max(float(np.max(np.abs(x))) for x in components.values())
     for name in MODES:
         x={'open':lambda:env,'passive':lambda:passive,'anc':lambda:anc,'anc_music':lambda:anc+track,'anc_music_ai':lambda:anc+ducked+cue_signal}[name]()
         peak=max(peak,float(np.max(np.abs(x))))
+    # Adaptive attenuation must never cause an automatic master-level increase
+    # relative to the fixed reference. Extra headroom is only taken if needed.
+    if duck_mode=='adaptive':
+        fixed_peak=max(float(np.max(np.abs(x))) for x in (env,passive,anc,track,cue_signal,anc+track,anc+track*fixed_gain[:,None]+cue_signal))
+        peak=max(peak,fixed_peak)
+        control['fixed_reference_pcm_per_pa']=.90/max(fixed_peak,1e-12)
     common=.90/max(peak,1e-12)
     af=np.linspace(0,RATE/2,32769);ah=firwin2(TAPS,af,a_gain(af),fs=RATE,window=('kaiser',8)).astype(np.float32)
     curves={}
@@ -120,6 +188,7 @@ def render(directory,environment,music,profile_path,levels):
     count=len(curves['environment']['spl']);times=[min(n,(i*STEP+min(STEP,n-i*STEP)/2))/RATE for i in range(count)]
     timeline=dict(sample_rate=RATE,frames=n,step_frames=STEP,time_seconds=times,modes=mode_curves,
         gain_mean=[float(np.mean(gain[i:i+STEP])) for i in range(0,n,STEP)],cue_frames=meta['cue_frames'],
+        fixed_gain_mean=[float(np.mean(fixed_gain[i:i+STEP])) for i in range(0,n,STEP)],warning_intervals=intervals,music_control=control,
         scores=[dict(frame=int(r['decision_frame']),siren=float(r['siren_score']),horn=float(r['horn_score'])) for r in records])
     (directory/'hearing-timeline.json').write_text(json.dumps(timeline,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8')
     with (directory/'hearing-levels.csv').open('w',encoding='utf-8',newline='') as f:
@@ -132,6 +201,7 @@ def render(directory,environment,music,profile_path,levels):
     report=dict(complete=True,kind='Uncalibrated assumed-pressure digital simulation; not measured ear SPL or adaptive ANC',
         rate=RATE,frames=n,seconds=n/RATE,files=outputs,levels=levels,common_pcm_per_pa=common,common_peak_target=.9,
         duration_policy=meta.get('duration_policy','legacy-whole-music-and-restore-tail'),
+        music_control=control,applied_music_gain_sha256=sha(directory/'music-gain-applied.f32le'),
         calibration='Each source full active file RMS assigned assumed SPL; cue single source RMS, not whole-timeline silence. Both channels mean-square. No hardware calibration.',
         sum_method='Synchronous per-channel waveform sum, including cross terms; dB values never directly added',
         chart_method='250ms rectangular block RMS; A-weight static FIR; final values measured from exported PCM, components before final quantization. Not IEC-certified meter or Fast weighting.',
@@ -150,6 +220,7 @@ def render(directory,environment,music,profile_path,levels):
 def main():
     p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('environment',type=Path);p.add_argument('music',type=Path);p.add_argument('profile',type=Path)
     for name,default in [('environment',75),('music',65),('cue',65)]:p.add_argument('--'+name+'-spl',type=float,default=default)
-    a=p.parse_args();render(a.directory,a.environment,a.music,a.profile,dict(environment=a.environment_spl,music=a.music_spl,cue=a.cue_spl))
+    p.add_argument('--duck-mode',choices=['fixed','adaptive'],default='fixed');p.add_argument('--adaptive-margin-db',type=float,default=3.);p.add_argument('--adaptive-floor-db-spl',type=float,default=20.);p.add_argument('--adaptive-minimum',type=float,default=.005)
+    a=p.parse_args();render(a.directory,a.environment,a.music,a.profile,dict(environment=a.environment_spl,music=a.music_spl,cue=a.cue_spl),a.duck_mode,a.adaptive_margin_db,a.adaptive_floor_db_spl,a.adaptive_minimum)
 
 if __name__=='__main__':main()

@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": [
+    "fixed: all five actual WAVs match saved hashes, frame counts, peak bounds and every final dBFS chart bin; finite bounded applied gain",
+    "adaptive: all five actual WAVs match saved hashes, frame counts, peak bounds and every final dBFS chart bin; finite bounded applied gain",
+    "paired source/music/profile/scores/active-state identity; adaptive never raises common master reference"
+  ],
+  "new_inference_calls": 0,
+  "actual_saved_windows": 93,
+  "metrics": {
+    "fixed": {
+      "eligible_bins": 37,
+      "music_minus_residual_median_db": 15.494079999999997,
+      "music_minus_residual_P95_db": 18.245652,
+      "music_minus_residual_max_db": 18.48912,
+      "bins_music_not_above_residual": 0,
+      "bins_at_least_3db_below": 0,
+      "minimum_gain": 0.5,
+      "maximum_gain": 1.0
+    },
+    "adaptive": {
+      "eligible_bins": 37,
+      "music_minus_residual_median_db": -3.4029199999999946,
+      "music_minus_residual_P95_db": 0.2866499999999895,
+      "music_minus_residual_max_db": 4.163109999999996,
+      "bins_music_not_above_residual": 35,
+      "bins_at_least_3db_below": 23,
+      "minimum_gain": 0.04239760339260101,
+      "maximum_gain": 1.0
+    }
+  },
+  "eligibility": "Complete 250ms bins fully within actual warning intervals, at least400ms after onset; fixed before comparison, not a detection metric",
+  "source_csv_sha256": "d2c9b560491855b9d77e768c950226e4258219177deec9081b4572fac16cc6b4",
+  "fixed_report_sha256": "589e94cf66fd6dd6e38d4ba3d23681a23cab4f5801ff7b3832b0d563562e361e",
+  "adaptive_report_sha256": "bd2ce93901a3cc81ce54dd9b376686a8dc9a9aea5bedbfc6040ca33fca8c7938",
+  "scope": "Uncalibrated simulated pressure components; one artificial mixture, no independent recordings, labels or listening tests"
+}

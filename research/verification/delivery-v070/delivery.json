@@ -1,0 +1,59 @@
+{
+  "version": "0.7.0-hearing",
+  "source_commit": "2d1129d9eb3303d5a45c7ac7236e8c59942d71e9",
+  "source_private_snapshot": "fc7552fa22c0257f752348f5a3251caafffd48bd",
+  "jar_sha256": "edc68ed06ae13cd5a38791fbda5bad501d515eedaa7bb0db973f792aaf0ad081",
+  "java_code_major": 61,
+  "private_repository": "https://github.com/ky0o0/SemanticSirenLab",
+  "packages": [
+    {
+      "file": "SemanticSirenLab-source-v0.7.0-hearing.zip",
+      "kind": "source",
+      "bytes": 62956403,
+      "sha256": "41325cb5b7b43acee66bc3b65e9f8a78271c639cec34aa88e2888314167a5577"
+    },
+    {
+      "file": "SemanticSirenLab-data-v0.7.0-hearing.zip",
+      "kind": "numeric_research",
+      "bytes": 51695107,
+      "sha256": "eed0d7e213e2751d8e75da2cd030b65d24ca4677debb4958c06c34539a0fc268"
+    },
+    {
+      "file": "SemanticSirenLab-native-v0.7.0-hearing.zip",
+      "kind": "native_JRE25_Java17compatible_code",
+      "bytes": 93649819,
+      "sha256": "ece2dd5b69916e955a11e88a08dc660314d503b983c67a8d9e18630f1db92244"
+    },
+    {
+      "file": "SemanticSirenLab-preset-audio-v0.7.0-14-scenes.zip",
+      "kind": "14licensed_presets_noncommercial_separate_local_pack",
+      "bytes": 9188713,
+      "sha256": "cb03b6b503a2fafe1ee39dde3fb3d352738969f6e66a890e8c30c1ce9125076d"
+    }
+  ],
+  "all_CRC_passed": true,
+  "source_correspondence": {
+    "passed": true,
+    "frozen_source_commit": "2d1129d9eb3303d5a45c7ac7236e8c59942d71e9",
+    "exact_Git_byte_matches": 797,
+    "text_EOL_only_matches": 4049,
+    "legacy_CRCRLF_text_only": [
+      "research/verification/v04-unit48/test-log-redacted.txt"
+    ],
+    "source_archive_files": 4846,
+    "source_files_identical_in_native_image": 4846,
+    "unexpected_untracked_files": [],
+    "mismatches": [],
+    "native_and_project_jar_sha256": "edc68ed06ae13cd5a38791fbda5bad501d515eedaa7bb0db973f792aaf0ad081",
+    "interpretation": "Source ZIP and native source copies are byte-identical. Git text differs only by counted CRLF/LF and one existing redacted157byte log with CRCRLF; newline-folded content is identical, including test count/timing. No semantic differences accepted; historical log not rewritten."
+  },
+  "preset_restore_passed": true,
+  "model_or_venv_bundled": false,
+  "default_music_bundled": false,
+  "microphone_or_private_audio_bundled": false,
+  "preset_pack_not_pushed_to_GitHub": true,
+  "ThinkPad_clean_install_verified": false,
+  "acoustic_calibration_verified": false,
+  "human_listening_performed": false,
+  "latest_Results_visible_followup_pending_user_window_idle": true
+}

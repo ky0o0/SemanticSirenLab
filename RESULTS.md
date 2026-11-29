@@ -1,3 +1,5 @@
+> D92新数字控制对照：同次93真实保存窗重放，37区间音乐不高于残余由0增至35，仍有2过渡超出；非准确率或耳内测量。见docs/ADAPTIVE_D92_ZH.md和research/data/adaptive-d92。
+
 # v0.7 实际数字与软件结果
 
 D87的0.35／2条件93窗2提示保留；用户指定新0.20／1条件实际GUI93窗4提示，均同一45秒人工场景，不是独立录音或准确率。两套原CSV／JSON／图在research/data/hearing-d87和defaults-d90；五WAV等长、0.5音乐PCM差最大0.5LSB。实际正常启动／低音量播放／Mute和双图同步已验证，人耳／声学校准未验证。详见docs/DEFAULTS_D90.md、HEARING_SIMULATION_V070_ZH.md。

@@ -1,0 +1,25 @@
+{
+  "actual_visible_CUA": true,
+  "java_runtime": "17.0.21.1+2",
+  "new_inference_calls_this_recovery": 0,
+  "prior_core_GUI_run_actual_windows": 93,
+  "prior_core_GUI_run_cues": 4,
+  "source_environment_sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+  "source_music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "frames": 1984500,
+  "checks": [
+    "both overlays visible",
+    "markers hidden, bands remain in both plots",
+    "both overlays hidden",
+    "markers alone visible",
+    "both overlays restored",
+    "9.46s seek in upper plot synchronized both plots and showed gain0.180 with recovery status",
+    "muted playback advanced and lower-plot seek synchronized both charts",
+    "pause worked",
+    "adaptive selector usable without inference",
+    "published D90 research method visibly loaded"
+  ],
+  "microphone_opened": false,
+  "physical_playback_this_recovery": false,
+  "human_listening": false
+}

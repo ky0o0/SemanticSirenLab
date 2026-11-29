@@ -1,0 +1,24 @@
+{
+  "new_inference_calls": 0,
+  "actual_saved_windows": 93,
+  "eligible_full_warning_bins_after_400ms": 37,
+  "scope": "Digital250ms music-versus-residual component levels, not detection accuracy or measured ear sound",
+  "fixed": {
+    "minimum_gain": 0.5,
+    "maximum_gain": 1.0,
+    "music_minus_residual_median_db": 15.494079999999997,
+    "music_minus_residual_P95_db": 18.245652,
+    "music_minus_residual_max_db": 18.48912,
+    "bins_music_not_above_residual": 0,
+    "bins_at_least_3db_below": 0
+  },
+  "adaptive": {
+    "minimum_gain": 0.04239760339260101,
+    "maximum_gain": 1.0,
+    "music_minus_residual_median_db": -3.4029199999999946,
+    "music_minus_residual_P95_db": 0.2866499999999895,
+    "music_minus_residual_max_db": 4.163109999999996,
+    "bins_music_not_above_residual": 35,
+    "bins_at_least_3db_below": 23
+  }
+}

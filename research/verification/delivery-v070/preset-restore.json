@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "first": {
+    "action": "restore",
+    "restored": 14,
+    "identical_skipped": 0,
+    "changed_files_overwritten": 0,
+    "network_used": false
+  },
+  "second": {
+    "action": "restore",
+    "restored": 0,
+    "identical_skipped": 14,
+    "changed_files_overwritten": 0,
+    "network_used": false
+  },
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "scope": "New independent project-local directory,14registeredlicensed files; not a clean Windows/ThinkPad install"
+}

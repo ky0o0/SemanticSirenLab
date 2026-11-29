@@ -1733,5 +1733,55 @@
     "五种听觉模拟 · 保留0.35／2基线",
     "5条件の聴覚シミュレーション・保存0.35／2基準",
     "Five hearing modes · preserved0.35/2baseline"
+  ],
+  "hear.duck.mode": [
+    "模拟音乐降音",
+    "音楽抑制（シミュレーション）",
+    "Simulation music control"
+  ],
+  "hear.duck.fixed": [
+    "固定比例",
+    "固定比率",
+    "Fixed ratio"
+  ],
+  "hear.duck.adaptive": [
+    "自适应残余环境",
+    "残留環境音に適応",
+    "Adaptive residual level"
+  ],
+  "hear.adaptive.margin": [
+    "目标低于残余环境（dB）",
+    "残留環境音より低くする目標（dB）",
+    "Target below residual (dB)"
+  ],
+  "hear.adaptive.floor": [
+    "近静音参考下限（模拟dB SPL）",
+    "ほぼ無音の基準下限（仮定dB SPL）",
+    "Near-silence floor (assumed dB SPL)"
+  ],
+  "hear.adaptive.minimum": [
+    "最小音乐比例（%）",
+    "最小音楽比率（%）",
+    "Minimum music gain (%)"
+  ],
+  "hear.adaptive.note": [
+    "仅用于完整模拟与结果文件：根据过去的残余环境和音乐声级降低音乐，增益不放大。近静音时受最小比例限制，平滑过程未必始终低于目标；不控制设备音量。",
+    "ファイルシミュレーション専用。過去の残留環境音と音楽レベルで音楽を抑制し、増幅しません。ほぼ無音時は最小比率を使用。遷移中は目標を超える場合があり、機器音量は変更しません。",
+    "File simulation only: reduce music using past residual/music levels, never boost. Near silence uses the bounded minimum; ramps may temporarily exceed the target. Device volume is unchanged."
+  ],
+  "hear.markers": [
+    "警告触发线",
+    "警告トリガー線",
+    "Warning markers"
+  ],
+  "hear.bands": [
+    "警告／降音区间",
+    "警告・音楽抑制区間",
+    "Warning / ducking bands"
+  ],
+  "research.adaptive": [
+    "自适应音乐降音 · 同次真实AI对照",
+    "適応音楽減衰・同一AI判定の比較",
+    "Adaptive music ducking · same saved AI"
   ]
 }

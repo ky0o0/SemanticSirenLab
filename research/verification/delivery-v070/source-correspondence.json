@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "frozen_source_commit": "2d1129d9eb3303d5a45c7ac7236e8c59942d71e9",
+  "exact_Git_byte_matches": 797,
+  "text_EOL_only_matches": 4049,
+  "legacy_CRCRLF_text_only": [
+    "research/verification/v04-unit48/test-log-redacted.txt"
+  ],
+  "source_archive_files": 4846,
+  "source_files_identical_in_native_image": 4846,
+  "unexpected_untracked_files": [],
+  "mismatches": [],
+  "native_and_project_jar_sha256": "edc68ed06ae13cd5a38791fbda5bad501d515eedaa7bb0db973f792aaf0ad081",
+  "interpretation": "Source ZIP and native source copies are byte-identical. Git text differs only by counted CRLF/LF and one existing redacted157byte log with CRCRLF; newline-folded content is identical, including test count/timing. No semantic differences accepted; historical log not rewritten."
+}

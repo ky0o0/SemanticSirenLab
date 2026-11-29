@@ -1,4 +1,9 @@
+param([string]$OutputJar='')
 . "$PSScriptRoot\java-common.ps1"
+if(!$OutputJar){$OutputJar=Join-Path $ProjectRoot 'build\SemanticSirenLab.jar'}
+$OutputJar=[IO.Path]::GetFullPath($OutputJar)
+$buildFolder=[IO.Path]::GetFullPath((Join-Path $ProjectRoot 'build'))+[IO.Path]::DirectorySeparatorChar
+if(!$OutputJar.StartsWith($buildFolder,[StringComparison]::OrdinalIgnoreCase)-or [IO.Path]::GetExtension($OutputJar) -ne '.jar'){throw 'Build output must be a JAR inside this project build directory'}
 & "$PSScriptRoot\fetch_ui.ps1"
 $classes = Join-Path $ProjectRoot 'build\classes'
 if(Test-Path -LiteralPath $classes){
@@ -13,6 +18,6 @@ $sources = Get-ChildItem (Join-Path $ProjectRoot 'java\src\lab') -Filter '*.java
 if ($LASTEXITCODE -ne 0) { throw 'Java compile failed' }
 $manifest=Join-Path $ProjectRoot 'build/application-manifest.mf'
 [IO.File]::WriteAllText($manifest,"Class-Path: lib/flatlaf-3.8.jar`r`n",[Text.UTF8Encoding]::new($false))
-& (Join-Path $LabJdk 'bin\jar.exe') --create --file (Join-Path $ProjectRoot 'build\SemanticSirenLab.jar') --main-class lab.Main --manifest $manifest -C $classes .
+& (Join-Path $LabJdk 'bin\jar.exe') --create --file $OutputJar --main-class lab.Main --manifest $manifest -C $classes .
 if ($LASTEXITCODE -ne 0) { throw 'JAR packaging failed' }
-Write-Host 'Built with --release 17:' (Join-Path $ProjectRoot 'build\SemanticSirenLab.jar')
+Write-Host 'Built with --release 17:' $OutputJar

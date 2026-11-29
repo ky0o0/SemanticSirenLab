@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    "bounded finite gains; no attenuation before actual warning",
+    "settled constant reference: music is3dB below residual within0.08dB",
+    "warning end restores smoothly over saved2seconds; no gain jump",
+    "silent residual and silent music use bounded minimum; no zero division or amplification",
+    "no warning leaves all music gain exactly1",
+    "zero maximum duck ratio is supported without invalid minimum or NaN",
+    "future residual changes cannot affect earlier gain decisions",
+    "loud residual cannot exceed configured warning gain ceiling",
+    "actual active-mask edges, including EOF, are preserved exactly",
+    "invalid adaptive settings rejected"
+  ],
+  "settled_music_minus_residual_db": -3.0000004208153856,
+  "controller": {
+    "mode": "adaptive",
+    "margin_db": 3.0,
+    "residual_floor_simulated_db_spl": 20.0,
+    "minimum_gain": 0.005,
+    "maximum_warning_target_gain": 0.5,
+    "reference_window_frames": 11025,
+    "control_hop_frames": 882,
+    "reference": "Trailing per-channel mean-square pressure, strictly before current decision; not measured ear SPL",
+    "attack_seconds": 0.15,
+    "restore_seconds": 2,
+    "floor_control_steps": 0,
+    "silent_music_control_steps": 0,
+    "limitation": "Ramps and rapidly changing residuals can temporarily exceed the target. Near silence the bounded minimum may exceed residual; never divide by silence or amplify."
+  },
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "physical_microphone_opened": false,
+  "scope": "Synthetic pressure/controller mathematics, not detection accuracy or measured ear acoustics"
+}

@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "matching bytes accepted",
+    "same-length different bytes rejected before rendering",
+    "missing saved identity rejected"
+  ],
+  "new_inference_calls": 0,
+  "passed": true
+}
