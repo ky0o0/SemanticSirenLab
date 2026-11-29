@@ -9,7 +9,7 @@ import java.util.function.*;
 public final class WarningOutputRecoveryVisibleTest {
     private static Object field(Object value,String name)throws Exception{Field f=value.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(value);}
     @SuppressWarnings("unchecked") public static void main(String[] args)throws Exception{
-        System.setProperty("lab.testMode","true");System.setProperty("lab.warningSettingsTest","visible-fault-"+UUID.randomUUID());Path root=Path.of(args[0]);
+        System.setProperty("lab.testMode","true");System.setProperty("lab.startMuted","true");System.setProperty("lab.warningSettingsTest","visible-fault-"+UUID.randomUUID());Path root=Path.of(args[0]);
         SwingUtilities.invokeAndWait(()->{try{
             Ui.initialize(root);DetectionWindow window=new DetectionWindow(root);window.setTitle("SemanticSirenLab · SOFTWARE FAULT TEST · no microphone or sound");
             JPanel north=(JPanel)((BorderLayout)window.getContentPane().getLayout()).getLayoutComponent(BorderLayout.NORTH);JButton inject=new JButton("Inject software output error");north.add(Main.row(new JLabel("TEST HARNESS: synthetic state; no model, microphone or sound"),inject));

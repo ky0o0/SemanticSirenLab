@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": 16,
+  "java_runtime": "17.0.21.1+2",
+  "physical_output_opened": false,
+  "physical_microphone_opened": false,
+  "scope": "Actual isolated Swing save/reopen/integer validation/corrupt recovery; stdout result separately observed"
+}

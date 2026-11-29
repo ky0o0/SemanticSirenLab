@@ -1,0 +1,36 @@
+{
+  "kind": "AI-driven synthetic music/cue render; not a physical recording",
+  "backend": "YAMNet · original Keras CPU",
+  "windows": 93,
+  "cues": 4,
+  "cue_frames": [
+    297462,
+    720862,
+    1250015,
+    1736949
+  ],
+  "environment_frames": 1984500,
+  "output_frames": 1984500,
+  "sample_rate": 44100,
+  "channels": 2,
+  "master_attenuation": 0.9535311304843573,
+  "music_reference_level": 1,
+  "cue_to_music_level_ratio": 1.0,
+  "environment_mixed_into_output": false,
+  "settings": {
+    "siren": 0.2,
+    "confirm": 1,
+    "restore": 2.0,
+    "cooldown": 8.0,
+    "hold": 1.5,
+    "horn": 0.2,
+    "duck": 0.5
+  },
+  "microphone_opened": false,
+  "playback_opened": false,
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "environment_sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+  "accuracy_claimed": false,
+  "duration_policy": "environment-exact-v1",
+  "timeline": "Context end plus measured model/IPC software-window time; no GUI/device/acoustic delay. All saved scores retained, including artificial final context. Output ends at exact environment EOF; truncate longer music and cue/restore tails, loop shorter music. Late decisions do not trigger output."
+}

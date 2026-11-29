@@ -1,3 +1,7 @@
+# v0.7 实际数字与软件结果
+
+D87的0.35／2条件93窗2提示保留；用户指定新0.20／1条件实际GUI93窗4提示，均同一45秒人工场景，不是独立录音或准确率。两套原CSV／JSON／图在research/data/hearing-d87和defaults-d90；五WAV等长、0.5音乐PCM差最大0.5LSB。实际正常启动／低音量播放／Mute和双图同步已验证，人耳／声学校准未验证。详见docs/DEFAULTS_D90.md、HEARING_SIMULATION_V070_ZH.md。
+
 > v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。
 
 > v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。最新证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。

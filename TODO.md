@@ -1,3 +1,7 @@
+# 当前剩余
+
+完成合并版本最终源码／数据／原生／14源迁移包校验与私有备份。随后D77原生EXE互斥识别和有价值的未覆盖边界；研究CSV导出原子发布可复用既有SafeFileExport，另做针对性检查。本人听觉／可靠标签／耳机mic声压／ThinkPad／外部实播／声学端到端仍待验证。测试按风险合并，不重跑有效研究。
+
 # 当前检查点 v0.6.2（2026-11-29）
 
 P72预设13条/默认日本救护车+本地alexgrohl免导入、S73桌面稳定StartDetection快捷方式、D74保护式导出、D75四包交付均完成。当前App b274a559/111个Java17 class。真实GUI32窗0跳过1静音提示/148.845714s WAV/4区间PCM0LSB/全13源准备；D74另10文件检查与GUI导出字节相同。D76a独立原生EXE在本机无Python/音源首启显示明确提示并正常关闭，未验证干净电脑安装。全部证据docs/DELIVERY_V062_ZH.md及research/verification/presets-v062、export-d74、delivery-v062。

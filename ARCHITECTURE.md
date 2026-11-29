@@ -1,3 +1,7 @@
+# v0.7 文件模拟数据流
+
+降噪前环境 → 真实YAMNet → scores.csv → Java WarningState精确gain/cue → Python公开幅频近似／假设Pa／五个同帧WAV／声级CSV → Live共享帧轴双图与播放器。新输出帧数严格取环境长度。输出Mute与testMode解耦；启动许可不等于启动播放，mic仍手动确认。
+
 > v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。
 
 > v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。最新证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。

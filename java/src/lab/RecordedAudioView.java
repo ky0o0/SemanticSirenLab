@@ -35,6 +35,7 @@ final class RecordedAudioView extends JPanel implements AutoCloseable {
             if(seen!=frames||snapshot!=snapshots)throw new IllegalArgumentException("Incomplete file analysis");List<java.util.List<Double>> envelope=new ArrayList<>();for(int i=0;i<bins;i++)envelope.add(java.util.List.of(min[i],max[i]));return new Analysis(frames,List.copyOf(envelope),spectra,ends);
         }
     }
+    void theme(){if(spectrum.data!=null)status.setText(String.format(Ui.t("d.file.analysis"),spectrum.data.frames()/44100.,spectrum.data.spectra().length));repaint();}
     void clear(){generation++;if(worker!=null)worker.cancel(true);wave.setData(null,null);spectrum.data=null;spectrum.repaint();status.setText(Ui.t("no.data"));}
     @Override public void close(){closed=true;clear();}
     private static final class SnapshotPlot extends JPanel{

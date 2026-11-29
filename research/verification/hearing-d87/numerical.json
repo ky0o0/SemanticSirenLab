@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "coherent +6.0206dB, orthogonal +3.0103dB, half linear gain -6.0206dB",
+    "silence remains -infinity; a silent file cannot receive invented RMS pressure",
+    "1kHz A-weighting agrees with unweighted reference within0.02dB, excluding FIR edges",
+    "five real WAVs have identical frame count/rate/channels, verified SHA and common peak bound",
+    "actual exported open-mode active input RMS equals assumed75dB SPL, not a measured ear level",
+    "every final plotted dBFS bin matches its WAV; all five modes share the same SPL/FS offset",
+    "PCM difference proves50% music during real warnings; in-range restored music equals non-AI music mode",
+    "all five modes and exact gain envelope end at true environment EOF, no extra music/cue/restore tail",
+    "music reference RMS uses the actual in-range music, not the unused remainder of the source file",
+    "actual Java envelope, cue markers and score evidence used; no new inference or fabricated detections"
+  ],
+  "actual_AI_windows": 93,
+  "actual_AI_cues": 2,
+  "duck_component_max_error_lsb": 0.5,
+  "SPL_FS_common_offset_db": 105.76530082314895,
+  "physical_audio_opened": false,
+  "new_inference_calls": 0,
+  "human_listening_performed": false
+}

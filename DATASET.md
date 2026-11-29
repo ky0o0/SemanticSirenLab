@@ -1,3 +1,7 @@
+# v0.7 新默认城市场景
+
+默认45秒人工混合由既有city/engine1/car_horn1/car_horn2来源构造，6/16/28/39秒四固定插入，在AI前冻结，不按高分筛选。来源/许可/音源SHA/成分SNR在research/data/city-n80；CC0城市源和ESC-50非商业及各片段许可继续遵守。旧13预设保留为14，原曲只本地不分发。四插入使用两个喇叭源，不当独立真实事件；听觉和精确事件标签未审核。
+
 > P72：`config/preset-audio.json`登记13个已有预设来源、SHA、许可与人工混合组件；实际时长/声道/采样率见 `research/verification/presets-v062/catalog-audit.csv`。原始音频仍不进Git，单独本地非商业研究音源包供离线迁移。详见 docs/PRESETS_V062.md。
 
 # v0.5检测数据声明

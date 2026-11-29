@@ -1,0 +1,13 @@
+{
+  "actual_normal_start_script": true,
+  "testMode": false,
+  "startup_autoplay": false,
+  "mute_initially_checked": false,
+  "manual_playback_observed_seconds": 4.7,
+  "mute_and_unmute_observed": true,
+  "physical_output_path_exercised": true,
+  "human_listening_performed": false,
+  "microphone_opened": false,
+  "software_master_gain_limit": 0.25,
+  "actual_saved_volume_choice_retained": true
+}

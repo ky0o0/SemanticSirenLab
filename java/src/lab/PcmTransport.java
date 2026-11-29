@@ -37,10 +37,11 @@ final class PcmTransport implements AutoCloseable {
     synchronized void pause(){playing=false;generation++;closeLine();if(thread!=null)thread.interrupt();}
     synchronized void stop(){pause();position=0;seek=0;}
     synchronized void seek(long frame){position=Math.max(0,Math.min(frames,frame));seek=position;closeLine();if(thread!=null)thread.interrupt();}
+    synchronized void outputPolicyChanged(){closeLine();if(thread!=null)thread.interrupt();}
     long frames(){return frames;}long position(){return position;}boolean playing(){return playing;}Path file(){return file;}double appliedFactor(){return appliedFactor;}long processedFrames(){return processedFrames;}
     private synchronized SourceDataLine output(long id)throws Exception{
         if(id!=generation||!playing)return null;
-        if(!armed.getAsBoolean()||Boolean.getBoolean("lab.testMode")){closeLine();return null;}
+        if(!armed.getAsBoolean()){closeLine();return null;}
         if(line==null)line=lines.open(device.get());return line;
     }
     private synchronized void closeLine(){SourceDataLine old=line;line=null;if(old!=null){try{old.stop();}catch(Exception ignored){}try{old.flush();}catch(Exception ignored){}try{old.close();}catch(Exception ignored){}}}
@@ -58,7 +59,7 @@ final class PcmTransport implements AutoCloseable {
                 double factorValue=Math.max(0,Math.min(1,factor.getAsDouble()));double gain=Math.max(0,Math.min(.25,volume.getAsDouble()))*factorValue;
                 for(int i=0;i<count;i+=2){short sample=(short)((pcm[i]&255)|(pcm[i+1]<<8));int out=(int)Math.round(sample*gain);pcm[i]=(byte)out;pcm[i+1]=(byte)(out>>8);}
                 appliedFactor=factorValue;processedFrames+=count/4;SourceDataLine out=output(id);
-                if(out!=null){int written=0;while(written<count&&id==generation&&playing){int n=out.write(pcm,written,count-written);if(n<=0||n%4!=0)throw new IOException("Invalid preview output write");written+=n;}}
+                if(out!=null){int written=0;while(written<count&&id==generation&&playing&&seek<0&&armed.getAsBoolean()&&line==out){int n;try{n=out.write(pcm,written,count-written);}catch(Exception e){if(id!=generation||!playing||seek>=0||!armed.getAsBoolean()||line!=out)break;throw e;}if(id!=generation||!playing||seek>=0||!armed.getAsBoolean()||line!=out)break;if(n<=0||n>count-written||n%4!=0)throw new IOException("Invalid preview output write");written+=n;}}
                 deadline+=(count/4)*1_000_000_000L/44100;
                 while(id==generation&&playing&&seek<0&&System.nanoTime()<deadline){java.util.concurrent.locks.LockSupport.parkNanos(Math.min(10_000_000L,deadline-System.nanoTime()));Thread.interrupted();}
                 synchronized(this){if(id==generation&&seek<0)position=Math.min(frames,position+count/4);}

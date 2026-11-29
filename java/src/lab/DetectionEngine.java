@@ -12,7 +12,7 @@ final class DetectionEngine implements AutoCloseable {
     private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
     void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){
-        if(file==null&&(!explicitMicrophone||Boolean.getBoolean("lab.testMode")))throw new IllegalStateException("Microphone requires explicit user action outside test mode");
+        if(file==null&&!explicitMicrophone)throw new IllegalStateException("Microphone requires explicit user action");
         if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;cleanupWarning="";
         thread=new Thread(()->run(file,mic),"warning-input");thread.setDaemon(true);thread.start();
     }

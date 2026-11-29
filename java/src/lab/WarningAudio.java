@@ -18,7 +18,7 @@ final class WarningAudio implements AutoCloseable {
     private final AtomicLong musicGeneration=new AtomicLong(),cueGeneration=new AtomicLong();
     private final AtomicInteger cueRequests=new AtomicInteger(),cuePlayed=new AtomicInteger();private volatile long musicFrames;private volatile double appliedFactor=1;private volatile String status="Output OFF";
     private Runnable cueCompletion;
-    synchronized void armed(boolean value){armed=value&&!Boolean.getBoolean("lab.testMode");status=armed?"Output enabled; indoor low-volume test only":"Output OFF; silent processing";if(!armed){closeLine(musicLine);musicLine=null;stopCue();}}
+    synchronized void armed(boolean value){armed=value;status=armed?"Output enabled; indoor low-volume test only":"Output OFF; silent processing";if(!armed){closeLine(musicLine);musicLine=null;stopCue();}}
     boolean armed(){return armed;}
     void device(AudioEngine.Device value){device=value;}
     void volumes(double music,double cue){musicVolume=Math.max(0,Math.min(.25,music));cueVolume=Math.max(0,Math.min(.25,cue));}

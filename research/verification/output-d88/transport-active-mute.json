@@ -1,0 +1,17 @@
+{
+  "java_runtime": "17.0.21.1+2",
+  "model_loaded": false,
+  "physical_microphone_opened": false,
+  "passed": true,
+  "checks": [
+    "short aligned writes completed without loss and applied 50% factor",
+    "zero error stops transport and reports failure",
+    "unaligned error stops transport and reports failure",
+    "throw error stops transport and reports failure",
+    "open error stops transport and reports failure",
+    "mute closes a blocked output write and preserves silent playback without a false error",
+    "unmute and seek resume through new software output lines without false failure"
+  ],
+  "fake_lines_only": true,
+  "physical_output_opened": false
+}

@@ -8,7 +8,7 @@ import java.lang.reflect.*;
 public final class DetectionEofTest {
     private static Object field(Object value,String name)throws Exception{Field f=value.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(value);}
     public static void main(String[] args)throws Exception{
-        System.setProperty("lab.testMode","true");boolean fresh=args.length>1&&args[1].equals("fresh");Path root=Path.of(args[0]);Path source=root.resolve("samples/esc50-siren.wav");if(!Files.isRegularFile(source))throw new IllegalArgumentException("Licensed regression fixture required");
+        System.setProperty("lab.testMode","true");System.setProperty("lab.startMuted","true");boolean fresh=args.length>1&&args[1].equals("fresh");Path root=Path.of(args[0]);Path source=root.resolve("samples/esc50-siren.wav");if(!Files.isRegularFile(source))throw new IllegalArgumentException("Licensed regression fixture required");
         DetectionWindow[] window={null};CountDownLatch release=new CountDownLatch(1),blocked=new CountDownLatch(1);Path imported=null;
         try{
             SwingUtilities.invokeAndWait(()->{try{Ui.initialize(root);window[0]=new DetectionWindow(root);window[0].importFile(source,false);}catch(Exception e){throw new RuntimeException(e);}});

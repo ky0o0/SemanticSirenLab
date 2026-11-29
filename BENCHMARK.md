@@ -1,3 +1,7 @@
+# v0.7 测量范围
+
+D87模型均值9.350061/P9510.48266/P9911.634732/max13.0611ms，480ms hop预算RTF .019479；软件窗口均值11.343139ms。五模式45s DSP1.682492s、结束RSS246419456B，仅DSP进程不是App峰内存。旧148.85s与新45s工作量不同，不能把耗时比当优化。原CSV和方法在research/data/hearing-d87及docs/HEARING_SIMULATION_V070_ZH.md；最新0.20／1软件验证另存defaults-d90，不更换原基线。
+
 > v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。
 
 > v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。最新证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。

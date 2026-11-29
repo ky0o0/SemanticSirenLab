@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-29T09:10:56.633660+00:00",
+  "phase": "GUI full simulation generated and started silent; mode/seek/export/theme checks ongoing",
+  "jar_sha256": "6e85f6f7e03e1083ecda7a567d2e92a09754b058913f114580be8bfffbcacf80",
+  "gui_process_id": 28168,
+  "gui_result_id": "b0deb551-fb09-44cb-84d4-fa3d4229cb57",
+  "first_fixture_result": "0df1db27-47ab-42c9-930f-2c8811ddf501",
+  "source_default_sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+  "physical_audio_opened": false,
+  "remaining": "Complete actualGUI mode3 WAV/CSV exports, language/theme/settings and pages checks; normalclose. Fix display-only stopped-status/common axis range if warranted. Add automated mode-switch/level-state tests, independent GUI PCMcheck; publish only numeric data/figures/docs, source/data/native+14asset migration, Git private backup. No real output/mic. Keep gain/AI evidence and frozen source LTT31profile."
+}

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "normal startup: output enabled, mute unchecked; no playback or microphone start",
+    "normal mute is freely reversible; no mode-specific output lock",
+    "normal audition starts10percent; simulated SPL cannot raise physical gain",
+    "normal immediate stop mutes output and clears playback permission",
+    "development startup: output enabled, mute unchecked; no playback or microphone start",
+    "development mute is freely reversible; no mode-specific output lock",
+    "development audition starts10percent; simulated SPL cannot raise physical gain",
+    "development immediate stop mutes output and clears playback permission",
+    "testMode permits real cue path through software output proxy at10percent gain",
+    "testMode track transport follows explicit mute setting, software line only",
+    "microphone cannot start without an explicit manual request"
+  ],
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "physical_microphone_opened": false,
+  "model_loaded": false,
+  "software_output_lines_only": true,
+  "physical_audio_opened": false
+}

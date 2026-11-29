@@ -1,3 +1,7 @@
+# v0.7 当前迁移入口
+
+桌面快捷方式固定指向现有项目StartDetection.cmd。新机仍DetectionSetup→CheckDetection→TestDetection→StartDetection，重建Python环境，不复制venv或模型。新14许可预设包另行恢复，不分发alexgrohl原曲；本地自行放入Downloads或导入。新默认0.20／1，可选Mute，启动不自动播放。TestOutputModes/TestDetectionDefaults/TestSynchronizedCharts提供针对性检查；后两者需已有真实五模式结果。合并阶段新包将单独命名，不覆盖v062历史包。
+
 > v0.6.2预设迁移：源码/原生包仍不含音频、音乐、模型或venv；另复制本地SemanticSirenLab-presets-v0.6.2.zip，安装依赖后关闭App并拖入项目的RestorePresetAudio.cmd。原生包时使用app目录的该命令。默认alexgrohl音乐需本人复制到Downloads/Music；来源/许可详docs/PRESETS_V062.md。持续开发用源码项目，运行CreateDesktopShortcut.cmd创建指向该项目StartDetection.cmd的固定桌面快捷方式；移动项目后重建。该快捷方式没有指向固定版本便携包。
 
 > v0.6 操作体验更新：默认本地 alexgrohl 音乐、一键完整模拟、真实 AI 驱动 WAV 与三轨独立进度/导出；完整说明及验证范围见 [SIMULATION_V060](docs/SIMULATION_V060.md)。旧实验结论不变。

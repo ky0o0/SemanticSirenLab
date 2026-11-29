@@ -12,6 +12,8 @@ import java.util.*;
 final class ResearchBrowser extends JDialog {
     record Study(String key,String report,String summary,String csv,String figure){@Override public String toString(){return Ui.t(key);}}
     static final java.util.List<Study> STUDIES=java.util.List.of(
+        new Study("research.hearing.current","docs/DEFAULTS_D90.md","research/data/defaults-d90/publication.json","research/data/defaults-d90/hearing-levels.csv","research/data/defaults-d90/aligned-timeline.png"),
+        new Study("research.hearing.baseline","docs/HEARING_SIMULATION_V070_ZH.md","research/data/hearing-d87/publication.json","research/data/hearing-d87/hearing-levels.csv","research/data/hearing-d87/aligned-timeline.png"),
         new Study("research.simulation","docs/SIMULATION_V060.md","research/data/simulation-v060/render.json","research/data/simulation-v060/scores.csv","research/figures/simulation-v060-actual.png"),
         new Study("research.japan","docs/JAPAN_INPUT_V055.md","research/data/japan-input-v055/summary.json","research/data/japan-input-v055/windows.csv","research/figures/japan-input-v055.png"),
         new Study("research.hop","docs/SHORT_HOP_V054.md","research/data/short-hop-v054/summary.json","research/data/short-hop-v054/configuration-summary.csv","research/figures/short-hop-v054.png"),

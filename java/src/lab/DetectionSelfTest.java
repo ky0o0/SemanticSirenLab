@@ -22,7 +22,7 @@ final class DetectionSelfTest {
         s.end(7000);check(s.factor(9000)==1,"stop restores baseline");
         check(WarningAudio.scale((short)10000,.1,.5)==500,"actual PCM scaling");
         try(WarningAudio a=new WarningAudio()){
-            a.armed(true);check(!a.armed(),"test mode cannot arm output");
+            a.armed(false);check(!a.armed(),"explicit mute keeps this self-test silent");
             a.cue(WarningAudio.builtinCue(),()->{throw new AssertionError("output opened");},()->{});
             check(a.cueRequests()==1&&a.cuePlayed()==0,"silent cue never opens playback device");
             a.music(DetectionWindow.createTestMusic(root),()->.5);Thread.sleep(250);

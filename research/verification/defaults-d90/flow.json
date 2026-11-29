@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "new live settings and controls share0.20/0.20/1defaults",
+    "historical graph thresholds remain the original saved values",
+    "manual and pending editor values apply atomically; edits invalidate previous result, unchanged settings preserve identity",
+    "changed cue invalidates captured render inputs; identical cue does not force regeneration",
+    "full simulation validates current settings before cache playback or inference",
+    "result generation validates the same current settings before inference",
+    "live file detection shares the same validation and leaves previous valid settings on error",
+    "saved scores/thresholds stay independent of new live controls; explicit test mute retained",
+    "historical CSV bytes unchanged; zero new inference or audio"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "new_inference_calls": 0,
+  "passed": true
+}

@@ -39,6 +39,7 @@ def main():
             'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json','vendor/yamnet-manifest.json') if (ROOT/name).exists()]
         files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
         files += [ROOT/name for name in ('docs/PRESETS_V062.md','docs/EXPORT_D74.md','config/preset-audio.json') if (ROOT/name).is_file()]
+        files += [ROOT/name for name in ('docs/DUAL_TIMELINE_D86.md','docs/OUTPUT_MUTE_D88.md','docs/HEARING_SIMULATION_V070_ZH.md','docs/LEARNING_HEARING_ZH.md','docs/RESEARCH_HEARING_JA.md','docs/DEFAULTS_D90.md','config/xm6-isolation.json') if (ROOT/name).is_file()]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]

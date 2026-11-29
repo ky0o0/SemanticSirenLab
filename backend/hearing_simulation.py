@@ -77,8 +77,12 @@ def render(directory,environment,music,profile_path,levels):
     if len(gain)!=n or not np.isfinite(gain).all() or np.min(gain)<0 or np.max(gain)>1:raise ValueError('Invalid exact Java music gain envelope')
     profile=json.loads(profile_path.read_text(encoding='utf-8'))
     raw=stereo(environment);track=stereo(music);cue=stereo(directory/'selected-cue.wav')
+    if meta.get('duration_policy')=='environment-exact-v1' and (n!=len(raw) or n!=meta['environment_frames']):
+        raise ValueError('Environment-exact timeline mismatch')
+    if n<len(raw):raise ValueError('Output shorter than actual environment')
     env=np.zeros((n,2),dtype=np.float32);env[:len(raw)]=pressure(raw,levels['environment'])
-    track=pressure(track,levels['music']);track=track[np.arange(n)%len(track)]
+    track=track[np.arange(n)%len(track)]
+    track=pressure(track,levels['music'])
     cue_source=pressure(cue,levels['cue']);cue_signal=np.zeros_like(env)
     # Java's exact cue frames; later cues interrupt an earlier one, as in the mixer.
     for index,at in enumerate(meta['cue_frames']):
@@ -127,6 +131,7 @@ def render(directory,environment,music,profile_path,levels):
     elapsed=time.perf_counter()-started
     report=dict(complete=True,kind='Uncalibrated assumed-pressure digital simulation; not measured ear SPL or adaptive ANC',
         rate=RATE,frames=n,seconds=n/RATE,files=outputs,levels=levels,common_pcm_per_pa=common,common_peak_target=.9,
+        duration_policy=meta.get('duration_policy','legacy-whole-music-and-restore-tail'),
         calibration='Each source full active file RMS assigned assumed SPL; cue single source RMS, not whole-timeline silence. Both channels mean-square. No hardware calibration.',
         sum_method='Synchronous per-channel waveform sum, including cross terms; dB values never directly added',
         chart_method='250ms rectangular block RMS; A-weight static FIR; final values measured from exported PCM, components before final quantization. Not IEC-certified meter or Fast weighting.',

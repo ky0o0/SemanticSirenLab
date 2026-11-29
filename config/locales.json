@@ -830,9 +830,9 @@
     "AI warning detection · YAMNet"
   ],
   "d.safety": [
-    "室内研究原型；默认静音；不能保障道路安全",
-    "室内研究用・初期設定は無音・道路の安全を保証しません",
-    "Indoor research prototype · silent by default · no road safety guarantee"
+    "室内研究原型；低音量试听；不能保障道路安全",
+    "室内研究用・低音量試聴・道路安全の保証なし",
+    "Indoor research prototype · low-volume audition · no road safety guarantee"
   ],
   "d.input": [
     "检测输入（不自动播放）",
@@ -1445,9 +1445,9 @@
     "Test purpose"
   ],
   "preset.note": [
-    "类别依据来源说明，非人工审核标签；默认静音。",
-    "分類は出典の記述に基づき、人手確認ラベルではありません。既定は無音。",
-    "Classes are source descriptions, not reviewed event labels; silent by default."
+    "类别依据来源说明，非人工审核标签；音源载入不自动播放。",
+    "分類は出典の記述に基づき、人手確認ラベルではありません。読み込みだけでは再生しません。",
+    "Classes are source descriptions, not reviewed event labels; loading never starts playback."
   ],
   "preset.loading": [
     "正在校验并载入预设音源…",
@@ -1485,9 +1485,9 @@
     "Not loaded"
   ],
   "preset.sim.ready": [
-    "音源和音乐已就绪，可开始完整模拟或生成结果（默认静音）",
-    "音源と音楽の準備完了。完全シミュレーション・WAV生成が可能（既定は無音）",
-    "Audio and music ready: start full simulation or generate WAV (silent by default)"
+    "音源和音乐已就绪",
+    "音源と音楽の準備完了",
+    "Environment and music ready"
   ],
   "hear.calculating": [
     "正在计算五种模式、声级与同步曲线…",
@@ -1655,9 +1655,9 @@
     "Music restoring smoothly"
   ],
   "hear.source.note": [
-    "AI读取降噪前的环境文件；五模式同时间轴。试听音量独立受限，默认关闭声音。",
-    "AI入力はANC前の環境ファイル。5モードは同じ時間軸。試聴音量は別制限、既定は無音。",
-    "AI reads the pre-ANC environment. Five modes share a timeline. Preview volume is separately limited; output is off by default."
+    "AI读取降噪前的环境文件；完整模拟与环境音等长。试听音量独立受限，启动不自动播放。",
+    "AIはANC前の環境ファイルを検出。シミュレーションは環境音と同じ長さです。試聴音量は別に制限し、起動時は再生しません。",
+    "AI reads the pre-ANC environment. Simulation ends with the environment. Preview volume is separately limited; startup never plays."
   ],
   "hear.research.live": [
     "详细模型分数",
@@ -1703,5 +1703,35 @@
     "当前时间没有保存的有效检测分数",
     "現在時刻に保存された有効スコアなし",
     "No saved valid detection score at this position"
+  ],
+  "d.mute": [
+    "静音",
+    "ミュート",
+    "Mute"
+  ],
+  "d.mute.note": [
+    "不勾选时，点击播放或开始模拟后以当前试听音量输出；启动本身不播放。",
+    "未選択の場合、再生またはシミュレーション開始の操作後に現在の試聴音量で出力します。起動だけでは再生しません。",
+    "When unchecked, Play or Start simulation outputs at the current audition volume. Startup itself never plays."
+  ],
+  "d.development.test.mode": [
+    "开发验证窗口：配置不写入日常设置；静音可自由切换，麦克风仍需手动开启。",
+    "開発テスト：通常設定には保存しません。ミュートは切替可能、マイクは手動開始です。",
+    "Development test: settings are isolated; Mute is optional and microphone start remains manual."
+  ],
+  "d.defaults.migrated": [
+    "旧默认参数已升级为警笛0.20／喇叭0.20／确认1窗；历史实验不变。",
+    "旧既定値をSiren0.20／CarHorn0.20／確認1窓に更新しました。過去の実験結果は変更しません。",
+    "Legacy defaults upgraded to Siren0.20 / CarHorn0.20 /1 confirmation window; historical results unchanged."
+  ],
+  "research.hearing.current": [
+    "五种听觉模拟 · 当前0.20／1配置",
+    "5条件の聴覚シミュレーション・現在0.20／1",
+    "Five hearing modes · current0.20/1settings"
+  ],
+  "research.hearing.baseline": [
+    "五种听觉模拟 · 保留0.35／2基线",
+    "5条件の聴覚シミュレーション・保存0.35／2基準",
+    "Five hearing modes · preserved0.35/2baseline"
   ]
 }

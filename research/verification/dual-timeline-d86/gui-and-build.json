@@ -29,13 +29,14 @@
     "full plots, real thresholds and common warning markers",
     "divider dragged and both plots resized",
     "lower plot dragged to30.89s; both cursors and player aligned",
-    "upper plot dragged to81.26s; both cursors and player aligned; EOF scores blank"
+    "upper plot dragged to81.26s; both cursors and player aligned; EOF scores blank",
+    "silent playback and lower-plot drag preserve playing; both cursors advance30.68->36.06s together",
+    "pause after advancing, normal window close requested"
   ],
-  "actual_GUI_not_completed": [
-    "playback and seek during playback; subsequent inputs rejected by desktop user-input protection"
-  ],
+  "actual_GUI_not_completed": [],
   "new_inference_calls": 0,
   "physical_microphone_opened": false,
   "physical_audio_opened": false,
-  "human_listening_performed": false
+  "human_listening_performed": false,
+  "input_protection_recovery": "Initial user-input protection respected. Fresh observation and activation later allowed normal actions; no bypass."
 }

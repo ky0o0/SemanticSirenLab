@@ -8,7 +8,7 @@ import java.util.*;
 public final class WarningPreferencesGuiTest {
     private static DetectionWindow window;private static int checks;
     public static void main(String[] args)throws Exception{
-        System.setProperty("lab.testMode","true");System.setProperty("lab.warningSettingsTest","gui-regression-"+ProcessHandle.current().pid());Path root=Path.of(args[0]);Path file=WarningPreferences.location(root);
+        System.setProperty("lab.testMode","true");System.setProperty("lab.startMuted","true");System.setProperty("lab.warningSettingsTest","gui-regression-"+ProcessHandle.current().pid());Path root=Path.of(args[0]);Path file=WarningPreferences.location(root);
         try{
             open(root);SwingUtilities.invokeAndWait(()->{try{
                 spinner("siren").setValue(.42);spinner("horn").setValue(.61);spinner("confirm").setValue(3.0);slider("musicVolume").setValue(8);slider("cueVolume").setValue(4);apply();
@@ -17,9 +17,9 @@ public final class WarningPreferencesGuiTest {
             require(Files.isRegularFile(file));require(WarningPreferences.load(file).values().config().sirenThreshold()==.42);
             SwingUtilities.invokeAndWait(()->{try{spinner("confirm").setValue(2.5);apply();require(((WarningState.Config)field("config")).confirmWindows()==3);require(((JLabel)field("status")).getText().contains("integer"));}catch(Exception e){throw new RuntimeException(e);}});
             close();open(root);
-            SwingUtilities.invokeAndWait(()->{try{require(((Number)spinner("siren").getValue()).doubleValue()==.42);require(((Number)spinner("horn").getValue()).doubleValue()==.61);require(((Number)spinner("confirm").getValue()).intValue()==3);require(slider("musicVolume").getValue()==8);require(slider("cueVolume").getValue()==4);require(!((JCheckBox)field("arm")).isSelected());require(!((JCheckBox)field("external")).isSelected());require(field("input")==null&&field("music")==null);require(((java.util.List<?>)field("selectedSessions")).isEmpty());}catch(Exception e){throw new RuntimeException(e);}});
+            SwingUtilities.invokeAndWait(()->{try{require(((Number)spinner("siren").getValue()).doubleValue()==.42);require(((Number)spinner("horn").getValue()).doubleValue()==.61);require(((Number)spinner("confirm").getValue()).intValue()==3);require(slider("musicVolume").getValue()==8);require(slider("cueVolume").getValue()==4);require(((JCheckBox)field("mute")).isSelected());require(!((JCheckBox)field("external")).isSelected());require(field("input")==null&&field("music")==null);require(((java.util.List<?>)field("selectedSessions")).isEmpty());}catch(Exception e){throw new RuntimeException(e);}});
             close();Files.writeString(file,"{invalid");open(root);
-            SwingUtilities.invokeAndWait(()->{try{require(((Number)spinner("siren").getValue()).doubleValue()==.35);require(((JTextArea)field("events")).getText().contains("Invalid warning preferences"));require(!((WarningAudio)field("audio")).armed());}catch(Exception e){throw new RuntimeException(e);}});
+            SwingUtilities.invokeAndWait(()->{try{require(((Number)spinner("siren").getValue()).doubleValue()==.20);require(((JTextArea)field("events")).getText().contains("Invalid warning preferences"));require(!((WarningAudio)field("audio")).armed());}catch(Exception e){throw new RuntimeException(e);}});
             System.out.println(Json.pretty(Map.of("passed",true,"checks",checks,"scope","isolated Swing apply / invalid integer / close and reopen / corrupt file recovery; actual CUA checked separately","physical_microphone_opened",false,"physical_output_opened",false)));
         }finally{close();Files.deleteIfExists(file);System.clearProperty("lab.warningSettingsTest");}
     }

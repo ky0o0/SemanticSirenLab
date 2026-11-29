@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "causal: no duck before second confirmed window",
+    "150ms linear attack",
+    "steady duck exactly 50% for controlled PCM",
+    "smooth release after low evidence and hold",
+    "music stops exactly at shorter environment EOF; earlier restoration remains intact",
+    "one cue under latch/cooldown",
+    "no-target control: unchanged music prefix with exact environment duration, no cue",
+    "constant peak attenuation prevents clipping; active cue is cut at environment EOF",
+    "scores at or after environment EOF do not trigger audio or extend the result",
+    "short music loops to exact longer environment duration",
+    "render cancellation before output; source retained",
+    "silent transport advances and pause holds position",
+    "seek then resume stays on independent track position",
+    "EOF and test-mode hardware gate, zero device opens even if armed supplier true"
+  ],
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "model_loaded": false,
+  "synthetic_fixtures": true,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "One artificial-source software validation, not a detection-accuracy study",
+  "independent_conditions": 1,
+  "actual_AI_windows": 93,
+  "actual_warning_requests": 4,
+  "human_listening_performed": false,
+  "ground_truth_reviewed": false,
+  "new_inference_calls_by_publisher": 0,
+  "model_ms": {
+    "mean": 8.397047311827956,
+    "p50": 8.1973,
+    "p95": 9.4685,
+    "p99": 9.782224,
+    "max": 10.2747
+  },
+  "software_window_mean_ms": 10.442960215053763,
+  "model_RTF_mean": 0.017493848566308243,
+  "timing_scope": "Saved model/window values, not precomputation startup, GUI playback or acoustic latency",
+  "files": {
+    "hearing.json": "1655a2148dfac4ed18b5231684060efb5cac3fec6dbaba3315c4dfbed6101bdd",
+    "hearing-timeline.json": "80637d929736c237ac26d416870ee6d30ea365e22d049c59f40e235a61c928a2",
+    "hearing-levels.csv": "12bdf5a9187db8e4cf1f93b4f73c4737bd71fa79f981ce5a76edecb7c9368920",
+    "scores.csv": "d2c9b560491855b9d77e768c950226e4258219177deec9081b4572fac16cc6b4",
+    "render.json": "594a65b12cce11389bad2525b28d071e1aa392ee55cb5ff69f366f7b34ee6ec7"
+  }
+}
