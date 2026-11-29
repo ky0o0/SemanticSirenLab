@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_files_byte_identical_to_native": 4892,
+  "jar_sha256": "a8d810b3985753d49f51e4798d241e3ca2fcd2628a2ad8e148dd9073f4f54021",
+  "java_class_major": 61,
+  "old_packages_overwritten": false,
+  "portable_sources_include_D92_D91a_D77": true,
+  "verification_path_note": "Absolute resolved image paths; relative Windows path open failed at deep historical snapshot, not an image content failure"
+}

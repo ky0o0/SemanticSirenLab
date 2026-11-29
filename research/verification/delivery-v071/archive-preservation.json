@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "existing SemanticSirenLab-source-v0.7.1-adaptive.zip refused",
+    "existing SemanticSirenLab-data-v0.7.1-adaptive.zip refused"
+  ],
+  "existing_archives_unchanged": true
+}

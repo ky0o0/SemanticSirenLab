@@ -1,0 +1,64 @@
+{
+  "version": "0.7.1-adaptive-r2",
+  "generated_utc": "2026-11-29T22:39:29.675792+00:00",
+  "source_commit": "d4e09418176774a8e84a7c9a7ac12857b700627a",
+  "private_backup": {
+    "repository": "https://github.com/ky0o0/SemanticSirenLab",
+    "private": true,
+    "sync": "verified",
+    "remote_branch": "main",
+    "remote_commit": "0743204603ff6d7aebccb4cc1e6b8f2e26532aae",
+    "local_source_commit": "d4e09418176774a8e84a7c9a7ac12857b700627a",
+    "updated_utc": "2026-11-29T22:38:18.9158881Z",
+    "original_local_history_preserved": true,
+    "force_push_used": false
+  },
+  "artifacts": [
+    {
+      "file": "SemanticSirenLab-source-v0.7.1-adaptive-r2.zip",
+      "bytes": 64589464,
+      "sha256": "7a1688a58a5b557d0efd51df2f0e297051039b821bf18dd63d89586ca4ef390b",
+      "entries": 4892,
+      "CRC_passed": true
+    },
+    {
+      "file": "SemanticSirenLab-data-v0.7.1-adaptive.zip",
+      "bytes": 53292565,
+      "sha256": "9d6b3c9d47a8a3859e123d3330f47de7fa69022474fcbf735a7a3519dceb8af0",
+      "entries": 4294,
+      "CRC_passed": true
+    },
+    {
+      "file": "SemanticSirenLab-native-v0.7.1-adaptive-r2.zip",
+      "bytes": 95290689,
+      "sha256": "cb59f46cdc11e9612ad1021e9c09234298ee5fb5b12d351e50047d99f60de2ab",
+      "entries": 5060,
+      "CRC_passed": true
+    }
+  ],
+  "correspondence": {
+    "passed": true,
+    "source_files_byte_identical_to_native": 4892,
+    "jar_sha256": "a8d810b3985753d49f51e4798d241e3ca2fcd2628a2ad8e148dd9073f4f54021",
+    "java_class_major": 61,
+    "old_packages_overwritten": false,
+    "portable_sources_include_D92_D91a_D77": true,
+    "verification_path_note": "Absolute resolved image paths; relative Windows path open failed at deep historical snapshot, not an image content failure"
+  },
+  "reused_preset_pack": {
+    "file": "SemanticSirenLab-preset-audio-v0.7.0-14-scenes.zip",
+    "catalog_byte_identical": true,
+    "sha256": "cb03b6b503a2fafe1ee39dde3fb3d352738969f6e66a890e8c30c1ce9125076d"
+  },
+  "native_startup_visible_CUA": true,
+  "native_no_sources_or_python_installed_state_shown": true,
+  "native_normal_close": true,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "scope": "Existing-computer startup and package integrity, not clean ThinkPad install or human listening",
+  "failed_attempts_preserved": [
+    "initial PowerShell cleanup error",
+    "r1 Python long source-staging path failure"
+  ],
+  "later_evidence_in_Git_not_inside_frozen_archives": true
+}
