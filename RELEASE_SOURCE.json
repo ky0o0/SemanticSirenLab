@@ -171,6 +171,7 @@
     "scripts/profile_extra_v04.py": "845510c6797b4b2441cfadf0c1679497351799066733a39e833ef1a60e0e3e8a",
     "scripts/publish_adaptive_evidence.py": "5ce61327af4e2566a45ed3c0b8323dae21e4726edbcefe924a507995d8dcb6a0",
     "scripts/publish_hearing_evidence.py": "4168d8eb0c004ef335d181e6116083909c07c19fde6a9f55aab290f3bec37a43",
+    "scripts/publish_portable_provenance.py": "857cb8e59663b891c67d66026501b1173062c417ad8dafc4a832b21d637e8823",
     "scripts/release_check.py": "7627a514e3a97442b736ceadf7fae2f58cba91c384f33b6a209aa0ef01beb08a",
     "scripts/release_metadata_v053.py": "2784a8272bd54d24b9682d18fd513b73bcdd483bce5a6827ffeca10709429baa",
     "scripts/report.py": "35d13ca8ea0c49c61258d242d33ccdc747ac1e3536b7d1ed656ae5f24eb6a849",
@@ -234,7 +235,7 @@
     "scripts/verify_detection.py": "2f413d89ca1b2f445d5b88b04a64932d1017105020ed3231fdcec607ae87a6b8",
     "scripts/verify_simulation_render.py": "44bd53f1e312758ad0731fbd6c0e5586c24d8e2602631fc9de2ce5266e2d4edb"
   },
-  "runtime_fingerprint_sha256": "be648202cb2d4b48e1a884baab17ede858498c7ad1e92d412aafeef0a2c25c63",
+  "runtime_fingerprint_sha256": "2fe1e273af058cfcd3a95e410807a8c7faea0439c3716fb32f73637a35037dbb",
   "fingerprint_scheme": "SHA256 of newline-joined sorted relative-path + NUL + lowercase-SHA256",
   "latest_jar_sha256": "15a7c912df49d573813abe5e0e085fcb045a5fb1f96889a6d43744f624c65b66",
   "java_class_major": 61,

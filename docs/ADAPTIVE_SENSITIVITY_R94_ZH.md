@@ -20,6 +20,8 @@
 
 数值来源：`summary.csv`、`all-bins.csv`、每条件JSON、`baseline-gate.json`、`publication.json`保存源／协议／驱动代码SHA及输出SHA，`sensitivity.png`为自己的数字绘图。协议文件保持执行前的状态字样，是否完成看后生成的 `summary.json.complete`。图／CSV不包含原音乐或录音。
 
+`publication.json`中的输出SHA对应生成时的原始Windows文件字节。Git会将文本CRLF规整成LF，因此另外保存 `portable-provenance.json`，同时给出原始字节SHA及仅CRLF→LF后的跨设备文本SHA，PNG不变。已将全部研究文件的规范SHA与实际Git提交字节核对；不改原数字CSV／JSON，也不把换行差异当成数值修改。
+
 复现：项目 `.venv-yamnet` Python运行 `scripts/adaptive_sensitivity.py`，依次传入D92自适应结果目录、原准备环境WAV、原准备音乐WAV、全新输出目录；源码SHA和实际mask必须匹配。驱动只做控制数字计算，不加载YAMNet或调用设备。图由 `.venv` Python运行 `scripts/plot_adaptive_sensitivity.py 结果目录`。每个条件先独立保存，整个网格5分钟上限；已有输出拒绝覆盖。
 
 限制：残余来自离线对称静态FIR，不是真实动态ANC；严格过去窗口的控制器不意味着整个残余系统可实时实现。假设SPL未声学校准。下一步应按独立许可音源扩展条件、保留相同规则，并由本人试听比较音乐可用性；不能把本结果当作耳内可听性、分类准确率或道路安全证明。
