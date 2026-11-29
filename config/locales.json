@@ -1076,6 +1076,7 @@
   ],
   "csv.export": ["导出 CSV…", "CSVを書き出す…", "Export CSV…"],
   "d.context.gap": ["检测上下文缺失，已重置连续证据", "検出区間の欠落・連続判定をリセット", "Missing context; consecutive evidence reset"],
+  "d.stale.result": ["界面分数已过期：忽略迟到提示并恢复音乐；原始分数仍在文件记录中", "UIスコアが期限切れ・遅れた警告を抑止し音量復元。元スコアは記録に保持", "UI score expired: late cue suppressed and music restored; measured scores remain in the file record"],
   "d.test.note": ["仅分析所选文件，不自动播放；警告参数和音乐在 Live 页设置。此模型不生成提取音频。", "選択ファイルの分析のみ・自動再生なし。警告と音楽の設定はLive。音源分離出力はありません。", "Selected-file analysis only; no automatic playback. Configure warnings/music in Live. No extracted audio is generated."],
   "d.file.wave": ["真实输入波形包络", "実入力の波形包絡", "Actual input waveform envelope"],
   "d.file.left": ["输入左声道", "入力左チャンネル", "Input left channel"],

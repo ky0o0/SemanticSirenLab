@@ -48,3 +48,6 @@ Windows VC++运行库本机存在；若新机缺失，需本人按官方系统�
 Java17实际运行和当前Windows的文件流程已经验证，ThinkPad从零安装、硬件/耳机/声学表现仍待测。可选项目JRE17由scripts/setup_jre17.ps1下载校验；性能脚本支持-Java17、-Backend litert-float及-UseBuiltJar -ExpectedJarSha256，避免测量时重建覆盖构件。
 
 研究音频可在检测环境安装后运行FetchResearchAudio.cmd，下载固定版本已筛选语料；活动开发或实验会阻止其独立租约，不强制停进程。原录音不在源码包内。新来源对照用scripts/new_source_float_study_v053.py先准备独立输出目录，再--run；原始源码/模型/清单SHA若改变则拒绝旧协议，需要新建研究输出，不能覆盖旧成绩。
+
+
+> 2026-11-29 v0.5.3更新：60min及750窗对照已完成；实际四页静音GUI与导出已验证。源码/CSV/截图见docs/DETECTION_RESULTS_V053.md、docs/WORKSPACE_V053.md。最终显示后继JAR9bf2180不冒充冻结1306dcb的60min构件；新迁移包使用v0.5.3-workspace独立命名，旧包不覆盖。

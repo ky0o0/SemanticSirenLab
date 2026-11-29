@@ -1,0 +1,19 @@
+{
+  "inference_cua_jar_sha256": "a67dd9e917839d273dadee45bb66171cbecfe4c52e20455b888312479c9ee4b5",
+  "final_jar_sha256": "9bf21804193622239cba902b798c250524be174ce66044c5e37e95590bb7d389",
+  "all_other_class_bytes_identical": true,
+  "changed_classes": [
+    "lab/DetectionRecordsPanel$1.class",
+    "lab/DetectionRecordsPanel$2.class",
+    "lab/DetectionRecordsPanel$3.class",
+    "lab/DetectionRecordsPanel$4.class",
+    "lab/DetectionRecordsPanel$ScoreTimeline.class",
+    "lab/DetectionRecordsPanel.class",
+    "lab/RecordedAudioView$SnapshotPlot.class"
+  ],
+  "class_count": 93,
+  "class_major": 61,
+  "reason": "Left-align record rows and move FFT caption above graph; no model, engine, DSP or warning state change",
+  "final_visible_layout_checked": true,
+  "final_model_experiment_repeated": false
+}

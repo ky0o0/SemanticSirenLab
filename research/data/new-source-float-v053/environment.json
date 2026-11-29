@@ -1,0 +1,9 @@
+{
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "soundfile": "0.12.1",
+  "litert_version_enforced_by_loader": "2.4.1",
+  "cpu_threads_each_model": 1,
+  "physical_audio_opened": false
+}

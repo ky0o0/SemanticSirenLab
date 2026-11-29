@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "jar_sha256": "a67dd9e917839d273dadee45bb66171cbecfe4c52e20455b888312479c9ee4b5",
+  "java_runtime": "17.0.21.1+2",
+  "outcomes": {
+    "fresh": {
+      "observed_stdout": "PASS fresh real-model EOF: cue observed, music restored, physical playback=0",
+      "private_log_sha256": "695badb95adec596482d1a2f051ebf6cddd1ee25aa7c18f9761e69f16fb92ea6"
+    },
+    "stale": {
+      "observed_stdout": "PASS real-model EOF with deliberately backlogged EDT: stale cues suppressed, music restored, physical playback=0",
+      "private_log_sha256": "95d5091c8ddc2bf21baee896546ab4c7e4d7523c4638884acc711c9cb449628a"
+    }
+  },
+  "source_test": "tests/java/DetectionEofTest.java",
+  "physical_output_opened": false
+}

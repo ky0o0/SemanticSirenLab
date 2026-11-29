@@ -1,4 +1,5 @@
-> v0.5.3研究进行中：新增可选原图全浮点CPU入口 `SetupFloatLite.cmd → StartFloatLite.cmd`，默认Keras不变。739输入数值控制、Java17完整文件时钟修复与真实静音警告/50%PCM/恢复GUI已验证；兼容前端失败保留，未训练或改权重。60min长测和新四页UI最终集成仍在进行，实际状态以DEVELOPMENT_STATUS.md为准。见[原图研究](docs/ORIGINAL_FLOAT_V053.md)及[文件时钟诊断](docs/DETECTION_CLOCK_V053.md)。
+> v0.5.3阶段已完成：实际Java17静音四页GUI、文件检测/提示事件/音乐PCM50%与恢复、参数分数重放和CSV导出均验证。60min冻结核心7498/7498、0跳过，仍有2/180000输入点>20ms；新来源75片段/65组/750窗全521数值对照通过。默认Keras保留，可选 `SetupFloatLite.cmd → StartFloatLite.cmd`。最新实际数据与限制见[阶段结果](docs/DETECTION_RESULTS_V053.md)，四页截图及操作见[工作区说明](docs/WORKSPACE_V053.md)。旧39.pt与所有研究成果保留，开发继续。
+
 
 > v0.5.2：30min核心3748/3748、0跳过；输入块仍有2次>20ms迟到。实际Java17/参数保存与状态切换/静音GUI重启验证通过。官方移动资产732窗出现127窗0.35决策变化，未替换桌面模型、无准确率。证据见[docs/DETECTION_RESULTS_V052.md](docs/DETECTION_RESULTS_V052.md)。全部旧结果保留。
 

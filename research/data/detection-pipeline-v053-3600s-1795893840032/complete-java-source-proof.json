@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "measured_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
+  "base_source_commit": "efa5ae66f594ddac5926dd864811673cfc012ff1",
+  "overlay_source_sha256": {
+    "build/SemanticSirenLab.jar": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
+    "backend/detection_worker.py": "2c3290b3e12642ba91c5466587c7782d33d7583a20e15d2b6b6d938b05bebc3c",
+    "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
+    "backend/litert_detection_worker.py": "3dc90437cfea3fd6748f9860e0f08777aeb3fec468d0ce39a94ba79a16a51a5f",
+    "backend/litert_yamnet.py": "6fb5ae35c00490f024c0424cada77acc4803b2475856d97d24895fdb46c31491",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "java/src/lab/DetectorBackend.java": "20d84fdcc3b7f62396201c9a677ea8a23c9bb822739c8a9eae1d0f1cea6b09f4",
+    "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
+    "java/src/lab/WarningBackend.java": "da58220a6ae9596cf225c52465a6d765f6fb15b955567b2d0afed3ea8817527b",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningAudio.java": "84f9b77fbfa84a8bc6a6ba2bbb5d2ec0bd948f9bf813b8fa39168720f9e3b837",
+    "java/src/lab/DetectionEngine.java": "974888d3d2752b118b7aeb7dc368e3ae808f4198bdb3b9dccd268ba1dc4be90c",
+    "java/src/lab/DetectionWindow.java": "0d1e31bd722189b834fcbc04a86142c5f87e97cbd1d14f3e3566a935a4f501d3",
+    "java/src/lab/SystemCpuSampler.java": "da0770a934b33b49c764b8bd9b267acae89565610443b06c414c9773e77624ba",
+    "java/src/lab/PacedClock.java": "888fa8597eb1226177893f7d0ec5b1eb67348a564e205cc873414abadc0f99bf",
+    "java/src/lab/GcTelemetry.java": "2e262d7349d87f023ec4c9acc712b974962160f975dc2b56c81f3c7d3fd8e108",
+    "java/src/lab/DetectionPipelineStability.java": "80b4089780c137d82697b37de6c73c7c06dae9155c5c08525b99c997c266b89d"
+  },
+  "java_source_files": 42,
+  "class_files": 76,
+  "classes_differing": [],
+  "method": "All class bytes reconstructed with project JDK25.0.5.1 --release17; JAR timestamps/manifest not used as an equality proxy",
+  "physical_audio_opened": false,
+  "ai_model_loaded": false
+}

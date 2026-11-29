@@ -15,7 +15,11 @@ final class DetectionRecordsPanel extends JPanel implements AutoCloseable {
         super(new BorderLayout(6,6));this.root=root;this.experiment=experiment;setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         JButton refresh=new JButton(Ui.t("d.records.refresh")),analyze=new JButton(Ui.t("d.replay.run")),png=new JButton(Ui.t("save.plot"));JPanel top=new JPanel();top.setLayout(new BoxLayout(top,BoxLayout.Y_AXIS));top.add(Main.row(refresh,records,export,png));top.add(Ui.note(experiment?"d.replay.note":"d.records.note"));
         if(experiment){top.add(Main.row(new JLabel(Ui.t("d.siren.threshold")),siren,new JLabel(Ui.t("d.horn.threshold")),horn,new JLabel(Ui.t("d.confirm")),confirm));top.add(Main.row(new JLabel(Ui.t("d.hold")),hold,new JLabel(Ui.t("d.cooldown")),cooldown,new JLabel(Ui.t("d.ratio")),ratio,new JLabel(Ui.t("d.restore")),restore,analyze));}
-        top.add(status);add(top,BorderLayout.NORTH);details.setEditable(false);details.setLineWrap(true);details.setWrapStyleWord(true);JSplitPane split=new JSplitPane(JSplitPane.VERTICAL_SPLIT,plot,new JScrollPane(details));split.setResizeWeight(.6);add(split,BorderLayout.CENTER);export.setEnabled(false);
+        top.add(status);
+        // BoxLayout otherwise combines the centered panel defaults with left-aligned
+        // notes, moving record controls to the right after long IDs are loaded.
+        for(Component child:top.getComponents())if(child instanceof JComponent component)component.setAlignmentX(Component.LEFT_ALIGNMENT);
+        add(top,BorderLayout.NORTH);details.setEditable(false);details.setLineWrap(true);details.setWrapStyleWord(true);JSplitPane split=new JSplitPane(JSplitPane.VERTICAL_SPLIT,plot,new JScrollPane(details));split.setResizeWeight(.6);add(split,BorderLayout.CENTER);export.setEnabled(false);
         refresh.addActionListener(e->refresh());records.addActionListener(e->{if(!refreshing)select();});analyze.addActionListener(e->runReplay());export.addActionListener(e->export());png.addActionListener(e->Ui.savePlot(plot));
     }
     private static JSpinner spin(double v,double min,double max,double step){return new JSpinner(new SpinnerNumberModel(v,min,max,step));}

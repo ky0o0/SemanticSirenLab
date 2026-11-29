@@ -1,0 +1,42 @@
+{
+  "complete": true,
+  "source_recordings": 75,
+  "source_groups": 65,
+  "windows": 750,
+  "artificial_padded_windows": 75,
+  "fixed_all521_tolerance": 0.0001,
+  "maximum_all521_error": 1.1458992958068848e-05,
+  "numerical_tolerance_passed": true,
+  "windows_over_tolerance": 0,
+  "target_threshold_035_changes": 0,
+  "maximum_siren_error": 1.0862946510314941e-05,
+  "maximum_horn_error": 3.814697265625e-06,
+  "timing_ms": {
+    "keras_ms": {
+      "mean": 8.095974267072355,
+      "p50": 8.032700017793104,
+      "p95": 8.909755005151965,
+      "p99": 9.890250987373292,
+      "max": 14.752099988982081
+    },
+    "litert_model_ms": {
+      "mean": 4.120323601023604,
+      "p50": 4.051650001201779,
+      "p95": 4.708705024677329,
+      "p99": 4.94043801445514,
+      "max": 6.272200029343367
+    },
+    "litert_roundtrip_ms": {
+      "mean": 4.286363332144295,
+      "p50": 4.219649999868125,
+      "p95": 4.910399988875724,
+      "p99": 5.1513019925914705,
+      "max": 6.778199982363731
+    }
+  },
+  "model_sessions": 1,
+  "timing_scope": "Alternating calls across separate processes, batch not paced; no acoustic response. If resumed, timing spans multiple process sessions.",
+  "semantic_metrics": "Not measured: metadata categories are not independently reviewed interval labels; backgrounds are not verified target-free.",
+  "physical_audio_opened": false,
+  "default_backend_changed": false
+}

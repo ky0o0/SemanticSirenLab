@@ -1,0 +1,9 @@
+{
+  "input_queue_capacity": 1,
+  "wait_implementation": "LockSupport.parkNanos, monotonic deadline loop, <=20ms cancellation slices",
+  "source_file_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+  "retained_results_capacity": 64,
+  "java_runtime": "17.0.21.1+2",
+  "backend": "YAMNet · same-HDF5 float LiteRT CPU (research)",
+  "timing_scope": "Chunk-end paced software file clock; model result lag excludes GUI/physical sound. Padded contexts have no natural due time"
+}

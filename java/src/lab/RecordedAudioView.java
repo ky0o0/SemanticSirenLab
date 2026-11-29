@@ -43,7 +43,7 @@ final class RecordedAudioView extends JPanel implements AutoCloseable {
             int l=48,r=getWidth()-20,t=45,m=getHeight()/2,b=getHeight()-35;int chosen=Math.min(selected,data.spectra().length-1);double[] db=data.spectra()[chosen];g.setColor(new Color(83,176,247));int px=l,py=m;
             for(int i=0;i<db.length&&i*44100./2048<=8000;i++){int x=l+(int)((r-l)*i*44100./2048/8000),y=t+(int)((m-t)*Math.max(0,Math.min(1,-db[i]/120)));g.drawLine(px,py,x,y);px=x;py=y;}
             for(int col=0;col<data.spectra().length;col++)for(int y=0;y<96;y++){int bin=(int)Math.round((95-y)/95.*8000*2048/44100);float level=(float)Math.max(0,Math.min(1,(data.spectra()[col][bin]+110)/90));g.setColor(Color.getHSBColor(.67f-level*.67f,.85f,.15f+level*.85f));int x1=l+(r-l)*col/data.spectra().length,x2=l+(r-l)*(col+1)/data.spectra().length,y1=m+12+(b-m-12)*y/96,y2=m+12+(b-m-12)*(y+1)/96;g.fillRect(x1,y1,Math.max(1,x2-x1),Math.max(1,y2-y1));}
-            g.setColor(Ui.foreground());g.drawString(String.format(Locale.ROOT,"FFT 2048 Hann · mono mean · 0–8kHz · dBFS/Hz · end %.3fs",data.snapshotEnds()[chosen]),l,m+3);g.drawString(String.format(Ui.t("d.file.sparse"),data.frames()/44100.),l,getHeight()-10);g.drawLine(l+(r-l)*chosen/data.spectra().length,m+12,l+(r-l)*chosen/data.spectra().length,b);g.dispose();
+            g.setColor(Ui.foreground());g.drawString(String.format(Locale.ROOT,"FFT 2048 Hann · mono mean · 0–8kHz · dBFS/Hz · end %.3fs",data.snapshotEnds()[chosen]),l,t-7);g.drawString(String.format(Ui.t("d.file.sparse"),data.frames()/44100.),l,getHeight()-10);g.drawLine(l+(r-l)*chosen/data.spectra().length,m+12,l+(r-l)*chosen/data.spectra().length,b);g.dispose();
         }
     }
 }

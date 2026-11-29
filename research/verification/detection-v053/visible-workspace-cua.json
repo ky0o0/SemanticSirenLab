@@ -1,0 +1,38 @@
+{
+  "actual_visible_gui": true,
+  "java_runtime": "17.0.21.1+2",
+  "measured_jar_sha256": "a67dd9e917839d273dadee45bb66171cbecfe4c52e20455b888312479c9ee4b5",
+  "display_successor_jar_sha256": "9bf21804193622239cba902b798c250524be174ce66044c5e37e95590bb7d389",
+  "source_fixture_sha256": "0bb6782b0bc6719614ade99313508a0135905351cdde35e3d27649ef106f87db",
+  "measured_run": "research/data/workspace-cua-v053",
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "observed": [
+    "Test import, waveform and actual 6.082s FFT snapshot",
+    "Live recorded-file model detection with silent music PCM factor0.500 then1.000",
+    "Two GUI runs of same fixture for screen observation; not independent research samples",
+    "Two accumulated cue requests, played0; EOF restored and skipped0",
+    "Experiment threshold0.45 replay, CSV+scope JSON saved, Live stays0.35",
+    "Results loaded actual49-row measured history",
+    "Final display successor Test/Experiment/Results and default silent Live visible",
+    "Both windows closed normally; own windows absent after close"
+  ],
+  "screenshots_sha256": {
+    "workspace-experiment-before-align-a67.jpg": "9e9fec119b30d7040a7911d59fa37816d7d714c5bd8226f829bff49a739b9708",
+    "workspace-experiment-exported-a67.jpg": "8997ac972073a658ed356b8dabc771a18a63d5c4168276d99e9fad6965253e05",
+    "workspace-experiment-final-9bf.jpg": "20ce81eecbc3fac25a4c77f9890064450c7be17d6ac8ba271d6c244a7cf3695e",
+    "workspace-live-alert-a67.jpg": "0350b248b326267c7505e9346a7ce3a34ebcb18b03fc44398d8ae39efd444257",
+    "workspace-live-eof-a67.jpg": "4b665ce2372fde06d13e43b02b5fc3477f99f73d968c0a97c9389c42293ca882",
+    "workspace-live-final-9bf.jpg": "751d29e2b87ef691379c7f5381074338f48657e76fc2077cb5ed60665b1ca011",
+    "workspace-live-replay-isolated-a67.jpg": "5fc7ecc3b9b9e8cd38366bb58981dcfc79ba00d42efca04b5d4f20c520a7621d",
+    "workspace-live-restored-a67.jpg": "c0def4d4e2c5b70d2d4f0e6d92575f8e5fb3f0f846a1df9512d27e6666a61208",
+    "workspace-results-a67.jpg": "0e082183bc63b66e6a35d4176111f95e41e695b054f0267328c96e8a775e3fe3",
+    "workspace-results-final-9bf.jpg": "85c4453b723a068db73a65be9531aeeb6e3c2f01df50a0f16b1e5bc783133a1a",
+    "workspace-test-a67.jpg": "ba0ced1710a8a7b6d53b8419f721796bba363711ca04198e1acc42e3ab1231c6",
+    "workspace-test-final-9bf.jpg": "c34a9f52c02fba2509b89778c17b441ec2e7a968b9e0c2ceefc14b1b93c8e882",
+    "workspace-test-silence-final-9bf.jpg": "70f6a813ec0272563651209dc301ecfe5676b54e423a34af314ee07359dce9c5"
+  },
+  "screenshot_privacy_review": "Only reviewed main App windows and known licensed artificial fixture; file dialogs not saved",
+  "resize_note": "A border drag did not change dimensions; do not claim native resize verification from this attempt",
+  "limitations": "No human listening, external music playback, real microphone/headphones, acoustic or fresh ThinkPad validation"
+}

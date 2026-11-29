@@ -1,0 +1,12 @@
+start_jvm_uptime_ms,end_jvm_uptime_ms,duration_ms,collector,action,cause
+34227,34232,5,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+118234,118236,2,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+503187,503189,2,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+886232,886234,2,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+1265901,1265904,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+1645594,1645597,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+2025111,2025114,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+2404948,2404951,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+2784631,2784634,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+3161433,3161436,3,G1 Young Generation,end of minor GC,G1 Evacuation Pause
+3535826,3535830,4,G1 Young Generation,end of minor GC,G1 Evacuation Pause

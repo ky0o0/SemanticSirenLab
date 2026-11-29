@@ -28,9 +28,12 @@ if($LASTEXITCODE -ne 0){throw 'Portable app-image creation failed'}
 $app=Join-Path $destination 'SemanticSirenLab'
 [IO.File]::WriteAllText((Join-Path $app 'FirstSetup.cmd'),"@echo off`r`ncall `"%~dp0app\DetectionPortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
 [IO.File]::WriteAllText((Join-Path $app 'FirstExtractionSetup.cmd'),"@echo off`r`ncall `"%~dp0app\PortableSetup.cmd`"`r`n",[Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $app 'SetupFloatLite.cmd'),('@echo off'+"`r`n"+'powershell -NoProfile -File "%~dp0app\scripts\setup_float_litert.ps1" -SkipJavaBuild'+"`r`n"+'if errorlevel 1 pause'+"`r`n"),[Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $app 'StartFloatLite.cmd'),('@echo off'+"`r`n"+'"%~dp0runtime\bin\java.exe" -Xmx512m -Dfile.encoding=UTF-8 -Dsun.java2d.d3d=false -Dlab.detectorBackend=litert-float "-Dlab.root=%~dp0app" -jar "%~dp0app\SemanticSirenLab.jar" --detect'+"`r`n"+'if errorlevel 1 pause'+"`r`n"),[Text.Encoding]::ASCII)
 foreach($entry in @(@('ModelTest.cmd','--self-test'),@('Check.cmd','--diagnostics'),@('DetectionTest.cmd','--detection-test'),@('StartExtraction.cmd','--extract'))){
     $body='@echo off'+"`r`n"+'"%~dp0runtime\bin\java.exe" "-Dlab.root=%~dp0app" -jar "%~dp0app\SemanticSirenLab.jar" '+$entry[1]+"`r`n"+'if errorlevel 1 pause'+"`r`n"
     [IO.File]::WriteAllText((Join-Path $app $entry[0]),$body,[Text.Encoding]::ASCII)
 }
 Write-Host ('Portable native launcher: '+(Join-Path $app 'SemanticSirenLab.exe'))
 Write-Host 'FirstSetup.cmd installs the detector. FirstExtractionSetup.cmd restores the preserved extraction environment. No venv or model is bundled.'
+Write-Host 'Optional CPU float path: SetupFloatLite.cmd then StartFloatLite.cmd. It uses the bundled Java runtime and does not rebuild the tested JAR.'

@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-11-28T19:51:04.101455+00:00",
+  "purpose": "New-source-only all521 numerical control, official default Keras vs original-graph isolated LiteRT2.4.1; not semantic accuracy",
+  "source_recordings": 75,
+  "source_groups": 65,
+  "previous_source_groups_excluded": true,
+  "source_kind": "Real5s ESC mono fragments; correlated takes share source group, country/subtype unverified",
+  "preprocessing": "Reproduce production detect_prepare in memory: duplicate mono (not binaural), global min(1,0.98/peak), soundfile PCM16 write/read; Java-grid42998 context/21168 hop at44100, stereo mean, per-window resample_poly160/441 and classifier_range; explicit EOF zero context",
+  "expected_windows": 750,
+  "fixed_absolute_tolerance_all521": 0.0001,
+  "threshold_descriptors": [
+    0.35
+  ],
+  "threshold_comparison": "float32 values converted to float64 before >=0.35, matching Java double",
+  "call_order": "Alternate original then Lite / Lite then original;5 extra zero warmups each, no parallel inference",
+  "metrics_excluded": [
+    "accuracy",
+    "false_positive_rate",
+    "miss_rate",
+    "SI-SDR",
+    "acoustic_end_to_end_latency"
+  ],
+  "clean_reference_available": false,
+  "events_reviewed": false,
+  "default_backend_changed": false,
+  "physical_audio_opened": false,
+  "hashes": {
+    "scripts/new_source_float_study_v053.py": "2f98fcf58606a27e4e29af3e32aeb244eb6612654cc688f5590fd05bcf086a83",
+    "scripts/litert_fullscore_worker_v053.py": "9799bafb512c6c64d72f9cc5f3d63c5d7f7121df6e30048781d8d7f4f2a6f1f4",
+    "backend/litert_yamnet.py": "6fb5ae35c00490f024c0424cada77acc4803b2475856d97d24895fdb46c31491",
+    "backend/litert_detection_worker.py": "3dc90437cfea3fd6748f9860e0f08777aeb3fec468d0ce39a94ba79a16a51a5f",
+    "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "backend/detect_prepare.py": "675774254dbee589a700d4bd6968fbc773f6328c8e3b01ad3b7817413f00aa4d",
+    "vendor/yamnet-manifest.json": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+    "vendor/litert-runtime-manifest.json": "bce4ef1835136cc51eeac0b159d7c17791654daff524eb93b391146dd6decf29",
+    "requirements-litert-lock.txt": "4edde6606581adf88ef3954ecd95ee812bf04043f4de0e0710edbfcbd587ead0",
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    "samples/esc-targets-v053/manifest.json": "c8d03a9434999af9df834b6c3c160fd35ce156b46f77f909129b19e0983a73e5",
+    ".runtime/models/yamnet-h5-float.json": "5cfe594a6321082f6cc580ff52b26d63d9e6a079765af4663a1aae9b996755b6"
+  }
+}

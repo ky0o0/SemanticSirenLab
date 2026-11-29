@@ -132,3 +132,6 @@ KMP_BLOCKTIME=0仅作用于Python子进程，不改系统环境或FRC。对照�
 新增[Java17文件时钟对照](docs/DETECTION_CLOCK_V053.md)：实际GUI旧路径跳4窗、默认未警告；修复后相同文件/参数49/49、0跳过、提示事件1、静音PCM0.500→1.000，GUI1200点最大迟到16.005ms。另一次无GUI仍有1点28.257ms，单独保留。它们均不是声学响应或准确率。
 
 新60min原图LiteRT/Java17在experiments/detection-pipeline-v053-3600s-1795893840032运行，冻结JAR1306dcb及16源码，未结束不报通过。历史源加测量覆盖重新编译的76个class与实际JAR全部字节一致。并发开发工作有单独日志，系统CPU峰值不能当隔离机器基准。等待全部summary后再作对比，不重复旧有效30min。
+
+
+> 2026-11-29 v0.5.3更新：60min及750窗对照已完成；实际四页静音GUI与导出已验证。源码/CSV/截图见docs/DETECTION_RESULTS_V053.md、docs/WORKSPACE_V053.md。最终显示后继JAR9bf2180不冒充冻结1306dcb的60min构件；新迁移包使用v0.5.3-workspace独立命名，旧包不覆盖。
