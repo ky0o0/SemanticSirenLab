@@ -1,0 +1,18 @@
+{
+  "preflight_cases": 4,
+  "remaining_cases_second_session": 179,
+  "model_sessions": 2,
+  "threads_per_model": 1,
+  "window_contexts": 7686,
+  "source_groups": 8,
+  "offline_batch_not_isolated_machine": true,
+  "no_parallel_model_job_started": true,
+  "posthoc_new_model_calls": 0,
+  "default_app_changed": false,
+  "measured_script_sha256": "36c35dec705ffc6e1bf5c560cdca540a5a3088dda18ea53964cb561b1bba976e",
+  "initial_java_replay_sha256": "aa99956decdde8f44a10c9438e3595cd53bdd1e5ef9d43d1ad5fccdc38853eba",
+  "posthoc_java_sha256": "f15588f4232a8321d118f9263ba5bc43ffba624ddddb929fc90d279baf321033",
+  "production_warning_state_sha256": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+  "app_jar_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
+  "cached_windows_csv_sha256": "75118751da027ff62205e73b5168a596ba37773661ed90653988710084fb8a9d"
+}

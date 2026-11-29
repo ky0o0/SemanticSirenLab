@@ -1,0 +1,172 @@
+[
+  {
+    "case_id": "h0-b0-d960-s15",
+    "source_group": "freesound:180156",
+    "maximum_horn_in_scheduled_region": 0.22933711111545563,
+    "siren_at_same_context": 0.00018200893828179687,
+    "top5_at_horn_max": [
+      {
+        "index": 294,
+        "name": "Vehicle",
+        "score": 0.648444652557373
+      },
+      {
+        "index": 321,
+        "name": "Traffic noise, roadway noise",
+        "score": 0.5474598407745361
+      },
+      {
+        "index": 300,
+        "name": "Motor vehicle (road)",
+        "score": 0.46127161383628845
+      },
+      {
+        "index": 303,
+        "name": "Toot",
+        "score": 0.45548832416534424
+      },
+      {
+        "index": 302,
+        "name": "Vehicle horn, car horn, honking",
+        "score": 0.22933711111545563
+      }
+    ],
+    "scope": "Metadata horn recording excerpt; no reviewed event or error label"
+  },
+  {
+    "case_id": "h1-b0-d960-s15",
+    "source_group": "freesound:179865",
+    "maximum_horn_in_scheduled_region": 0.5846157073974609,
+    "siren_at_same_context": 0.026049761101603508,
+    "top5_at_horn_max": [
+      {
+        "index": 302,
+        "name": "Vehicle horn, car horn, honking",
+        "score": 0.5846157073974609
+      },
+      {
+        "index": 294,
+        "name": "Vehicle",
+        "score": 0.4373544454574585
+      },
+      {
+        "index": 312,
+        "name": "Air horn, truck horn",
+        "score": 0.31997159123420715
+      },
+      {
+        "index": 304,
+        "name": "Car alarm",
+        "score": 0.3043724298477173
+      },
+      {
+        "index": 300,
+        "name": "Motor vehicle (road)",
+        "score": 0.24818359315395355
+      }
+    ],
+    "scope": "Metadata horn recording excerpt; no reviewed event or error label"
+  },
+  {
+    "case_id": "h2-b0-d960-s15",
+    "source_group": "freesound:145577",
+    "maximum_horn_in_scheduled_region": 0.10185708105564117,
+    "siren_at_same_context": 0.04674966633319855,
+    "top5_at_horn_max": [
+      {
+        "index": 294,
+        "name": "Vehicle",
+        "score": 0.466564416885376
+      },
+      {
+        "index": 300,
+        "name": "Motor vehicle (road)",
+        "score": 0.24813023209571838
+      },
+      {
+        "index": 310,
+        "name": "Truck",
+        "score": 0.17837293446063995
+      },
+      {
+        "index": 304,
+        "name": "Car alarm",
+        "score": 0.14707311987876892
+      },
+      {
+        "index": 316,
+        "name": "Emergency vehicle",
+        "score": 0.12652558088302612
+      }
+    ],
+    "scope": "Metadata horn recording excerpt; no reviewed event or error label"
+  },
+  {
+    "case_id": "h3-b0-d960-s15",
+    "source_group": "freesound:28808",
+    "maximum_horn_in_scheduled_region": 0.6110388040542603,
+    "siren_at_same_context": 3.348806785652414e-05,
+    "top5_at_horn_max": [
+      {
+        "index": 302,
+        "name": "Vehicle horn, car horn, honking",
+        "score": 0.6110388040542603
+      },
+      {
+        "index": 294,
+        "name": "Vehicle",
+        "score": 0.5433056950569153
+      },
+      {
+        "index": 300,
+        "name": "Motor vehicle (road)",
+        "score": 0.1659029722213745
+      },
+      {
+        "index": 503,
+        "name": "Outside, urban or manmade",
+        "score": 0.12704668939113617
+      },
+      {
+        "index": 315,
+        "name": "Bus",
+        "score": 0.1007547453045845
+      }
+    ],
+    "scope": "Metadata horn recording excerpt; no reviewed event or error label"
+  },
+  {
+    "case_id": "h4-b0-d960-s15",
+    "source_group": "freesound:175856",
+    "maximum_horn_in_scheduled_region": 0.8711657524108887,
+    "siren_at_same_context": 1.2577606867125724e-05,
+    "top5_at_horn_max": [
+      {
+        "index": 302,
+        "name": "Vehicle horn, car horn, honking",
+        "score": 0.8711657524108887
+      },
+      {
+        "index": 294,
+        "name": "Vehicle",
+        "score": 0.5239787101745605
+      },
+      {
+        "index": 503,
+        "name": "Outside, urban or manmade",
+        "score": 0.21684306859970093
+      },
+      {
+        "index": 303,
+        "name": "Toot",
+        "score": 0.21510517597198486
+      },
+      {
+        "index": 300,
+        "name": "Motor vehicle (road)",
+        "score": 0.2035428136587143
+      }
+    ],
+    "scope": "Metadata horn recording excerpt; no reviewed event or error label"
+  }
+]

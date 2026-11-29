@@ -1,0 +1,12 @@
+{
+  "source_groups": 8,
+  "java_runtime": "17.0.21.1+2",
+  "default_app_configuration_changed": false,
+  "cases": 183,
+  "actual_production_state": "lab.WarningState",
+  "configurations_per_case": 6,
+  "rows": 1098,
+  "scope": "Offline cached-score replay on context-end milliseconds; delays relative to scheduled recording insertion, not reviewed semantic events or acoustic output; nominal model budget excludes IO and all App overhead",
+  "accuracy_measured": false,
+  "physical_audio_opened": false
+}

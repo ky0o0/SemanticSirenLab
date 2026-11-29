@@ -1,0 +1,32 @@
+[
+  {
+    "hop_ms": 120,
+    "confirm_windows": 5,
+    "minimum_observation_span_ms": 480,
+    "constructed_cases": 180,
+    "activated_cases": 24,
+    "no_activation_cases": 156,
+    "context_delay_p50_ms": 615.0,
+    "context_delay_p95_ms": 1076.9999999999998
+  },
+  {
+    "hop_ms": 240,
+    "confirm_windows": 3,
+    "minimum_observation_span_ms": 480,
+    "constructed_cases": 180,
+    "activated_cases": 26,
+    "no_activation_cases": 154,
+    "context_delay_p50_ms": 615.0,
+    "context_delay_p95_ms": 1035.0
+  },
+  {
+    "hop_ms": 480,
+    "confirm_windows": 2,
+    "minimum_observation_span_ms": 480,
+    "constructed_cases": 180,
+    "activated_cases": 22,
+    "no_activation_cases": 158,
+    "context_delay_p50_ms": 855.0,
+    "context_delay_p95_ms": 855.0
+  }
+]

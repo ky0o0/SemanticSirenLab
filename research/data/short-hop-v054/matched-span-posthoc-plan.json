@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-11-29T01:09:08.322405+00:00",
+  "kind": "Post-hoc extension, not part of original confirm1/2 protocol",
+  "observed_motivation": "Confirm2 at120ms requires only120ms between high observations vs480ms at480ms; raw activation counts confound observation spacing and evidence span",
+  "fixed_before_matched_results": true,
+  "settings": [
+    {
+      "hop_ms": 120,
+      "confirm_windows": 5
+    },
+    {
+      "hop_ms": 240,
+      "confirm_windows": 3
+    },
+    {
+      "hop_ms": 480,
+      "confirm_windows": 2
+    }
+  ],
+  "minimum_first_to_last_observation_span_ms": 480,
+  "thresholds_unchanged": 0.35,
+  "no_new_inference": true,
+  "limitation": "Equal first-to-last span still has different numbers of intermediate score checks; not identical semantic evidence or independent observations"
+}

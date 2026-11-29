@@ -52,3 +52,5 @@
 {"time_utc": "2026-11-29T00:46:57.687676+00:00", "kind": "v053_stage_packaged", "note": "3 independent archives CRC/privacy/source matchPASS;5e06a825 privateaef95eb verified. JAR9bf17compat; native25device enumeration only; no mic/playback/freshThinkPad. D64 output failures now inspecting; packages immutable."}
 
 {"time_utc": "2026-11-29T01:00:18.831886+00:00", "kind": "D64_software_output_recovery_complete", "note": "Reproduced real pre-fix cue-open assertion;19 audio proxies+6 Swing/blockedEDT+3 input cleanupPASS; finalB563Java17 real model/EOF silentPCM PASS; labelled visible software test error/panic/close actualCUA. Intermediate182 preserved. No physical audio; v054package/checkpoint then R63."}
+
+{"time_utc": "2026-11-29T01:13:44.683638+00:00", "kind": "R63_completed_then_taxonomy_research", "note": "183 artificial conditions/8 source groups/7686 actual CPU1 cached windows; Java1098 initial+549 declared posthoc replay. Fixed2 activation45/37/22, matched480ms24/26/22; no accuracy/human listening.9 local mixes verified SHA, no audio/model export. v054 packages/source8b96 privateceb verified. R64 official taxonomy+cached302/303 next."}

@@ -1,0 +1,57 @@
+[
+  {
+    "target_index": 0,
+    "source_group": "freesound:180156",
+    "source_sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a",
+    "prior_fullsource_checkpoint_sha256": "77b685b45a8b8eba8c974be9ab73b150e0d0eda68633e569bff65ef1bbdafc56",
+    "prior_fullsource_nonpadded_contexts": 9,
+    "prior_fullsource480ms_max_horn": 0.3645571172237396,
+    "artificial960ms_engine15db_120msgrid_max_horn": 0.22933711111545563,
+    "prior_fullsource_max_toot303": 0.6550065279006958,
+    "scope": "Descriptive reuse; different context grids, crop/mix/level and background. Not matched causal proof or semantic accuracy"
+  },
+  {
+    "target_index": 1,
+    "source_group": "freesound:179865",
+    "source_sha256": "0a452b37b0c8c89f33babe75c5c6af3d6bb80daf683559130a1716fb1f0c0948",
+    "prior_fullsource_checkpoint_sha256": "548cf2fe292b934e3c629763fbfbc0fcfaace889cc9deb8b26b7cd526d123e74",
+    "prior_fullsource_nonpadded_contexts": 9,
+    "prior_fullsource480ms_max_horn": 0.8361048698425293,
+    "artificial960ms_engine15db_120msgrid_max_horn": 0.5846157073974609,
+    "prior_fullsource_max_toot303": 0.15609529614448547,
+    "scope": "Descriptive reuse; different context grids, crop/mix/level and background. Not matched causal proof or semantic accuracy"
+  },
+  {
+    "target_index": 2,
+    "source_group": "freesound:145577",
+    "source_sha256": "0cfe3103f197d1f8d23cb7afb5b81468f44a66ca86e7cc1b6051fc2892f9c4e3",
+    "prior_fullsource_checkpoint_sha256": "e059a2a8663ea01ef2d73af3e163507fc26bf92183d24e63afa65f948296bc9d",
+    "prior_fullsource_nonpadded_contexts": 9,
+    "prior_fullsource480ms_max_horn": 0.4999687373638153,
+    "artificial960ms_engine15db_120msgrid_max_horn": 0.10185708105564117,
+    "prior_fullsource_max_toot303": 0.1988925188779831,
+    "scope": "Descriptive reuse; different context grids, crop/mix/level and background. Not matched causal proof or semantic accuracy"
+  },
+  {
+    "target_index": 3,
+    "source_group": "freesound:28808",
+    "source_sha256": "23c54679c820a7f6a71674df1ef064afffd3344d8ea859d9c5978301ce2736a5",
+    "prior_fullsource_checkpoint_sha256": "dd8f6dc91b2684848f47a4418bf2739833ae422d9115132fbae0b2a87067b064",
+    "prior_fullsource_nonpadded_contexts": 9,
+    "prior_fullsource480ms_max_horn": 0.29886573553085327,
+    "artificial960ms_engine15db_120msgrid_max_horn": 0.6110388040542603,
+    "prior_fullsource_max_toot303": 0.692459225654602,
+    "scope": "Descriptive reuse; different context grids, crop/mix/level and background. Not matched causal proof or semantic accuracy"
+  },
+  {
+    "target_index": 4,
+    "source_group": "freesound:175856",
+    "source_sha256": "2ef0a166b66435ecd822f654692dc8e128835fb438bc8a5b061502271176e3d2",
+    "prior_fullsource_checkpoint_sha256": "09259f22313ec7214220232f13ebce7dc0bcc6a03dbaac81541c652b57e45506",
+    "prior_fullsource_nonpadded_contexts": 9,
+    "prior_fullsource480ms_max_horn": 0.8688039779663086,
+    "artificial960ms_engine15db_120msgrid_max_horn": 0.8711657524108887,
+    "prior_fullsource_max_toot303": 0.7965226173400879,
+    "scope": "Descriptive reuse; different context grids, crop/mix/level and background. Not matched causal proof or semantic accuracy"
+  }
+]

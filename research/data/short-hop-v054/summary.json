@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "cases": 183,
+  "source_groups": 8,
+  "contexts": 7686,
+  "model_ms": {
+    "mean": 3.813221259683314,
+    "p50": 3.6673500144388527,
+    "p95": 4.42935002502054,
+    "p99": 5.070405048900277,
+    "max": 13.251999975182116
+  },
+  "resample_ms": {
+    "mean": 1.3406939240940852,
+    "p50": 1.2374999932944775,
+    "p95": 1.9272000063210726,
+    "p99": 2.3169050051365043,
+    "max": 7.742599991615862
+  },
+  "physical_audio_opened": false,
+  "labels_reviewed": false,
+  "accuracy_measured": false,
+  "default_config_changed": false,
+  "scope": "Cached original Float LiteRT scores; hop/confirmation evaluation must use real Java WarningState, not labels"
+}

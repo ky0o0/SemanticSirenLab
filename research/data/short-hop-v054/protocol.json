@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-29T01:04:36.067680+00:00",
+  "purpose": "Short car-horn recording excerpts: context update/confirmation/budget tradeoff; no classification accuracy",
+  "cases": 183,
+  "source_groups": 8,
+  "source_selection": "5 horn groups and one each engine/wind/rain, previously unused at v053 corpus expansion; smallest SHA256 per distinct group, before this study scores",
+  "excerpt_selection": "Centered on highest240ms RMS region, selected without AI;5ms sin-squared fades. Artificial excerpt duration, not human-verified horn event duration",
+  "mixture": "6s artificial mono recording mixture; background5s repeated, excerpt inserted at3s; component RMS SNR computed over insertion region after fades; target recording may contain noise",
+  "component_snr_db": [
+    -5,
+    5,
+    15
+  ],
+  "excerpt_ms": [
+    120,
+    240,
+    480,
+    960
+  ],
+  "input_rate": 44100,
+  "input_frames": 264600,
+  "scheduled_insertion_frame": 132300,
+  "preprocessing": "Production-compatible common min(1,0.98/peak), duplicate mono to stereo (not binaural), soundfile WAV PCM16 roundtrip, stereo mean,42998 context; per-window resample_poly160/441 to15600 then classifier_range",
+  "score_cache": "Infer120ms5292frame grid once, retain full521 local checkpoints;240/480ms are exact index subsets2/4 with same975ms context; only full observed windows, no tail padding",
+  "replay": "Actual Java WarningState; thresholds0.35,confirm1/2,hold1.5s,cooldown8s,ratio0.5,restore2s. Default App config is unchanged",
+  "timing": "Offline model/preprocess measured calls; subset sums/6s are nominal budget estimates, not paced full-App RTF or acoustic latency; before-insertion activation and no activation retained without correctness labels",
+  "metrics_excluded": [
+    "accuracy",
+    "false_positive_rate",
+    "miss_rate",
+    "semantic_SNR",
+    "SI-SDR",
+    "human_listening",
+    "acoustic_response"
+  ],
+  "physical_audio_opened": false,
+  "expected_contexts": 7686,
+  "hashes": {
+    "scripts/short_hop_study_v054.py": "36c35dec705ffc6e1bf5c560cdca540a5a3088dda18ea53964cb561b1bba976e",
+    "backend/litert_yamnet.py": "6fb5ae35c00490f024c0424cada77acc4803b2475856d97d24895fdb46c31491",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "backend/litert_detection_worker.py": "3dc90437cfea3fd6748f9860e0f08777aeb3fec468d0ce39a94ba79a16a51a5f",
+    "samples/esc-targets-v053/manifest.json": "c8d03a9434999af9df834b6c3c160fd35ce156b46f77f909129b19e0983a73e5",
+    "vendor/yamnet-manifest.json": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+    "vendor/litert-runtime-manifest.json": "bce4ef1835136cc51eeac0b159d7c17791654daff524eb93b391146dd6decf29",
+    "requirements-litert-lock.txt": "4edde6606581adf88ef3954ecd95ee812bf04043f4de0e0710edbfcbd587ead0",
+    ".runtime/models/yamnet-h5-float.json": "5cfe594a6321082f6cc580ff52b26d63d9e6a079765af4663a1aae9b996755b6"
+  }
+}

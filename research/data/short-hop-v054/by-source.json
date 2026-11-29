@@ -1,0 +1,182 @@
+[
+  {
+    "target_index": 0,
+    "source_group": "freesound:180156",
+    "source_sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a",
+    "hop_ms": 120,
+    "confirm": 1,
+    "cases": 36,
+    "activated_cases": 6
+  },
+  {
+    "target_index": 0,
+    "source_group": "freesound:180156",
+    "source_sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a",
+    "hop_ms": 120,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 3
+  },
+  {
+    "target_index": 0,
+    "source_group": "freesound:180156",
+    "source_sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a",
+    "hop_ms": 240,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 3
+  },
+  {
+    "target_index": 0,
+    "source_group": "freesound:180156",
+    "source_sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a",
+    "hop_ms": 480,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 0
+  },
+  {
+    "target_index": 1,
+    "source_group": "freesound:179865",
+    "source_sha256": "0a452b37b0c8c89f33babe75c5c6af3d6bb80daf683559130a1716fb1f0c0948",
+    "hop_ms": 120,
+    "confirm": 1,
+    "cases": 36,
+    "activated_cases": 13
+  },
+  {
+    "target_index": 1,
+    "source_group": "freesound:179865",
+    "source_sha256": "0a452b37b0c8c89f33babe75c5c6af3d6bb80daf683559130a1716fb1f0c0948",
+    "hop_ms": 120,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 7
+  },
+  {
+    "target_index": 1,
+    "source_group": "freesound:179865",
+    "source_sha256": "0a452b37b0c8c89f33babe75c5c6af3d6bb80daf683559130a1716fb1f0c0948",
+    "hop_ms": 240,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 7
+  },
+  {
+    "target_index": 1,
+    "source_group": "freesound:179865",
+    "source_sha256": "0a452b37b0c8c89f33babe75c5c6af3d6bb80daf683559130a1716fb1f0c0948",
+    "hop_ms": 480,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 2
+  },
+  {
+    "target_index": 2,
+    "source_group": "freesound:145577",
+    "source_sha256": "0cfe3103f197d1f8d23cb7afb5b81468f44a66ca86e7cc1b6051fc2892f9c4e3",
+    "hop_ms": 120,
+    "confirm": 1,
+    "cases": 36,
+    "activated_cases": 6
+  },
+  {
+    "target_index": 2,
+    "source_group": "freesound:145577",
+    "source_sha256": "0cfe3103f197d1f8d23cb7afb5b81468f44a66ca86e7cc1b6051fc2892f9c4e3",
+    "hop_ms": 120,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 5
+  },
+  {
+    "target_index": 2,
+    "source_group": "freesound:145577",
+    "source_sha256": "0cfe3103f197d1f8d23cb7afb5b81468f44a66ca86e7cc1b6051fc2892f9c4e3",
+    "hop_ms": 240,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 3
+  },
+  {
+    "target_index": 2,
+    "source_group": "freesound:145577",
+    "source_sha256": "0cfe3103f197d1f8d23cb7afb5b81468f44a66ca86e7cc1b6051fc2892f9c4e3",
+    "hop_ms": 480,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 1
+  },
+  {
+    "target_index": 3,
+    "source_group": "freesound:28808",
+    "source_sha256": "23c54679c820a7f6a71674df1ef064afffd3344d8ea859d9c5978301ce2736a5",
+    "hop_ms": 120,
+    "confirm": 1,
+    "cases": 36,
+    "activated_cases": 16
+  },
+  {
+    "target_index": 3,
+    "source_group": "freesound:28808",
+    "source_sha256": "23c54679c820a7f6a71674df1ef064afffd3344d8ea859d9c5978301ce2736a5",
+    "hop_ms": 120,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 15
+  },
+  {
+    "target_index": 3,
+    "source_group": "freesound:28808",
+    "source_sha256": "23c54679c820a7f6a71674df1ef064afffd3344d8ea859d9c5978301ce2736a5",
+    "hop_ms": 240,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 13
+  },
+  {
+    "target_index": 3,
+    "source_group": "freesound:28808",
+    "source_sha256": "23c54679c820a7f6a71674df1ef064afffd3344d8ea859d9c5978301ce2736a5",
+    "hop_ms": 480,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 8
+  },
+  {
+    "target_index": 4,
+    "source_group": "freesound:175856",
+    "source_sha256": "2ef0a166b66435ecd822f654692dc8e128835fb438bc8a5b061502271176e3d2",
+    "hop_ms": 120,
+    "confirm": 1,
+    "cases": 36,
+    "activated_cases": 19
+  },
+  {
+    "target_index": 4,
+    "source_group": "freesound:175856",
+    "source_sha256": "2ef0a166b66435ecd822f654692dc8e128835fb438bc8a5b061502271176e3d2",
+    "hop_ms": 120,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 15
+  },
+  {
+    "target_index": 4,
+    "source_group": "freesound:175856",
+    "source_sha256": "2ef0a166b66435ecd822f654692dc8e128835fb438bc8a5b061502271176e3d2",
+    "hop_ms": 240,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 11
+  },
+  {
+    "target_index": 4,
+    "source_group": "freesound:175856",
+    "source_sha256": "2ef0a166b66435ecd822f654692dc8e128835fb438bc8a5b061502271176e3d2",
+    "hop_ms": 480,
+    "confirm": 2,
+    "cases": 36,
+    "activated_cases": 11
+  }
+]
