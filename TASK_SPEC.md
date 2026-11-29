@@ -1,3 +1,5 @@
+> P72/S73/D74/D75已实际交付，D76a为本机原生首启检查。当前队列优先D77原生进程互斥覆盖与打包入口，先复现再修；继续自主，无需本人答复。最新冻结包及限制见docs/DELIVERY_V062_ZH.md，旧任务要求保留。
+
 > P72/S73完成后已按自主授权继续D74导出数据保护，下一D75交付/D76独立源码迁移；最新实际状态以DEVELOPMENT_STATUS首段为准。
 
 > S73已完成：Windows桌面SemanticSirenLab快捷方式实际创建并从桌面文件读回核验，固定指向本项目StartDetection.cmd、工作目录为本项目、无版本便携包路径。中文重定向桌面导致WScript直接Save失败，改为项目暂存/Unicode文件复制/实际读回后成功；无系统设置改动或声音。可用CreateDesktopShortcut.cmd在迁移后重建。下一D74继续未覆盖导出失败/关闭时保护已有文件。

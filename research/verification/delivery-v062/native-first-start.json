@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_visible_native_exe": true,
+  "scope": "Same desktop host, separate native image before FirstSetup; not a ThinkPad installation",
+  "missing_python_shows_FirstSetup_and_source_DetectionSetup": true,
+  "missing_presets_shows_restore_or_custom": true,
+  "unloaded_simulation_and_generation_disabled": true,
+  "false_model_data_shown": false,
+  "default_output_off": true,
+  "hard_test_mode": true,
+  "new_downloads": 0,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "normal_window_close": true,
+  "screenshot": "docs/screenshots/d76-native-setup/01-missing-setup-safe-disabled.png"
+}

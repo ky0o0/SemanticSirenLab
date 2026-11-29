@@ -1,0 +1,48 @@
+{
+  "time_utc": "2026-11-29T08:09:31.374208+00:00",
+  "passed": true,
+  "source_commit": "2b167c8646b83d8dbd0b9f922baf54e3a9859321",
+  "source_backup_commit": "806ba893265677f2ca6c76463d8f66b8db2b1d4f",
+  "app_jar_sha256": "b274a559c7f32ba1e600c236ab3962b8a435d47344383079c6f7f78e9caa067d",
+  "java_class_major": 61,
+  "app_classes": 111,
+  "source_data_privacy_crc_passed": true,
+  "native_privacy_crc_passed": true,
+  "native_generated_settings_excluded": true,
+  "native_exe_devices_exit": 0,
+  "native_first_setup_visible_verified": true,
+  "all_native_embedded_source_same_as_migration": true,
+  "desktop_shortcut_targets_current_project": true,
+  "physical_audio_verified": false,
+  "human_listening_performed": false,
+  "archives": [
+    {
+      "file": "SemanticSirenLab-migration-v0.6.2-presets.zip",
+      "bytes": 57904986,
+      "sha256": "b6a54c93f1c8fb58745ae1ec00ef61cb512eb7b4f5c9ed948202545a07195c47",
+      "contains_raw_audio": false,
+      "uploaded_to_GitHub": false
+    },
+    {
+      "file": "SemanticSirenLab-data-v0.6.2-presets.zip",
+      "bytes": 50779943,
+      "sha256": "47bf74a46733f5af023086aa4c9317c3d8e52a0b3c4f37a316e53ee3b79ed3b2",
+      "contains_raw_audio": false,
+      "uploaded_to_GitHub": false
+    },
+    {
+      "file": "SemanticSirenLab-native-v0.6.2-presets.zip",
+      "bytes": 88566287,
+      "sha256": "3de000d29aa8180bc8d1458b4bb17244a4b381dce0c7b7ea7dfd9b0b9a4439a7",
+      "contains_raw_audio": false,
+      "uploaded_to_GitHub": false
+    },
+    {
+      "file": "SemanticSirenLab-presets-v0.6.2.zip",
+      "bytes": 5118242,
+      "sha256": "a492cfa4632ce32bab219a2838de6045edf2b03715c5d90073f8b9971732571f",
+      "contains_raw_audio": true,
+      "uploaded_to_GitHub": false
+    }
+  ]
+}

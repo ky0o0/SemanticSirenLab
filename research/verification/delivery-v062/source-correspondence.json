@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_commit": "2b167c8646b83d8dbd0b9f922baf54e3a9859321",
+  "source_members": 4733,
+  "source_bytes_match_current_frozen_tree": true,
+  "native_embedded_source_all_same": true,
+  "known_legacy_experiment_metadata_excluded": [
+    "experiments/annotations-template.csv",
+    "experiments/quality-assessment.json",
+    "experiments/ui-export-results.csv"
+  ],
+  "jar_sha256": "b274a559c7f32ba1e600c236ab3962b8a435d47344383079c6f7f78e9caa067d",
+  "native_runtime": "Bundled JRE25, application class major61; independently exercised actual Java17 elsewhere",
+  "native_exe_devices_exit": 0,
+  "physical_audio_opened": false,
+  "venv_or_models_copied": false
+}

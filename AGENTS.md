@@ -1,9 +1,3 @@
-> D74已完成：三轨导出改为同目录临时完整复制后发布，取消/失败保留已有目标，新目标并发出现不覆盖，关闭不交付陈旧状态。10项实际Java17文件检查及真实GUI确认导出/逐字节相同通过。当前JAR b274a559、111个Java17 class；109class与P72相同。见 docs/EXPORT_D74.md。P72预设与S73桌面快捷方式已完成；下一D75制作核验新交付，再D76独立迁移目录无环境提示/取消。默认静音，未开硬件。
-
-> S73已完成：Windows桌面SemanticSirenLab快捷方式实际创建并从桌面文件读回核验，固定指向本项目StartDetection.cmd、工作目录为本项目、无版本便携包路径。中文重定向桌面导致WScript直接Save失败，改为项目暂存/Unicode文件复制/实际读回后成功；无系统设置改动或声音。可用CreateDesktopShortcut.cmd在迁移后重建。下一D74继续未覆盖导出失败/关闭时保护已有文件。
-
-> 最新P72已完成：13个真实/人工混合预设、三语名称/时长/类别/目的、默认日本救护车与本地alexgrohl自动加载；真实GUI32窗0跳过1提示、148.845714s WAV/静音试听定位、四PCM区间0LSB，13源SHA/实际准备检查通过。见 docs/PRESETS_V062.md 和 research/verification/presets-v062。旧v060固定包保留；下一S73按用户要求创建指向本项目StartDetection.cmd的桌面快捷方式，然后继续D74未覆盖导出异常。当前无实体音频。
-
 # SemanticSirenLab 持续开发规则
 
 仅适用于本项目。先阅读TASK_SPEC.md、DEVELOPMENT_STATUS.md、TASK_QUEUE.md、AUTOMATION_LOG.md和实际Git状态，保留有效旧成果，不重建主项目。旧版稳定性、数据与测试结果保留为基线，不能覆盖为新成绩。
@@ -15,3 +9,15 @@
 Java17兼容，编译--release17；CPU Python/PyTorch和官方39.pt不变，不训练、不改权重/原网络/官方vendor源码。自行车铃识别必须和声音分离分开；不支持的指标/功能写明未验证或不适用。
 
 无人值守只能使用许可明确的文件，禁止打开麦克风或播放声音、上传私录/凭证/模型、改FRC/全局环境/系统安全配置、付费、自动关机重启、强推/改其他仓库/公开仓库。旧Git本地历史及独立私有快照备份机制继续沿用。重要阶段测试、更新状态、commit，再用backup.ps1普通推送并核验；失败保留本地成果继续其他工作。
+
+
+当前正常路线为YAMNet Siren390/CarHorn302，Java17/CPU；39.pt与旧提取研究暂停保留，自行车铃不进入正常流程。
+
+# 当前检查点 v0.6.2（2026-11-29）
+
+P72预设13条/默认日本救护车+本地alexgrohl免导入、S73桌面稳定StartDetection快捷方式、D74保护式导出、D75四包交付均完成。当前App b274a559/111个Java17 class。真实GUI32窗0跳过1静音提示/148.845714s WAV/4区间PCM0LSB/全13源准备；D74另10文件检查与GUI导出字节相同。D76a独立原生EXE在本机无Python/音源首启显示明确提示并正常关闭，未验证干净电脑安装。全部证据docs/DELIVERY_V062_ZH.md及research/verification/presets-v062、export-d74、delivery-v062。
+
+固定v062包源码2b167c8/私有806ba89，三源码/数据/原生包与独立5.1MB许可音源包均CRC/隐私/SHA通过，4733源码逐一对应，旧包不覆盖。原生JAR等同本机b274，公开JRE25，源码实际Java17；音乐/venv/AI权重不分发，原始音频仅单独本地音源包。6+1+1本轮审查App截图入Git，没有文件选择器或他人窗口截图。日常从Desktop同一快捷方式运行当前源项目，迁移后可CreateDesktopShortcut重建。
+
+下一D77：先受控静音证实并修复guard只识别Python/Java、未识别原生EXE的代码缺口；核查包装器旧包保留/可选FloatLite安装入口兼容，再D76b源码迁移相关必要检查。缺口目前是代码检查发现，未伪称实测失败。只对新发现问题做针对性测试，不重跑旧7498/750/R63/R64/R66。本人硬件/听觉/标签/ThinkPad/外部实播仍待验证。每小时自动化同ID保持至Dec2 13:11JST，独占租约/静音，不绕限；本轮关闭自己测试窗口后释放自己的租约。
+
