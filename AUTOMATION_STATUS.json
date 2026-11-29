@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
-  "priority_version": 13,
-  "prompt_updated_utc": "2026-11-29T03:17:01.822638+00:00",
+  "priority_version": 14,
+  "prompt_updated_utc": "2026-11-29T07:27:47.855623+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "UX68/D67/300s transport stress/v0603packages all verified; next D70 migration/missing-dependency messaging/cancel restart boundaries; fixed package sourcec22/private42d2"
+  "current_priority": "D70 software17edge checks/regressions passed; sourcec399, v060888e packages immutable. D71 visible GUI body deferred due unreliable foreground capture; no stealing focus or saving other app content. Then patch release and other independent export/error boundaries."
 }
