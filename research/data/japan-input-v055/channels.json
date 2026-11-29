@@ -1,0 +1,65 @@
+[
+  {
+    "source_id": "japan_kyoto",
+    "native_rate": 44100,
+    "native_channels": 2,
+    "prepared_frames": 684032,
+    "production_import": {
+      "ready": true,
+      "source_rate": 44100,
+      "source_channels": 2,
+      "seconds": 15.51092970521542,
+      "common_scale": 0.9979469923090631
+    },
+    "production_wav_sha256": "3f633c4fb01e35fae7e1a75373dbe85de4127b6b889918d4ca4aa06711d5a24f",
+    "left_rms": 0.11951090286797826,
+    "right_rms": 0.10738359226021887,
+    "mean_rms": 0.10953299142927884,
+    "channel_correlation": 0.8639808336951529,
+    "left_right_samples_identical": false,
+    "mono_duplicate_float_equivalence": true,
+    "notes": "Container stereo is not certified binaural; duplicate float mean is a mathematical control, not another recording or hardware test"
+  },
+  {
+    "source_id": "japan_chiba",
+    "native_rate": 48000,
+    "native_channels": 2,
+    "prepared_frames": 971667,
+    "production_import": {
+      "ready": true,
+      "source_rate": 48000,
+      "source_channels": 2,
+      "seconds": 22.03326530612245,
+      "common_scale": 1
+    },
+    "production_wav_sha256": "51837563a9ab2c4f7c0d0e50861d886f6f75dc19c9451978c94851ff73dbd0e5",
+    "left_rms": 0.21619206716616757,
+    "right_rms": 0.14353615707252157,
+    "mean_rms": 0.15619489908467568,
+    "channel_correlation": 0.4873413872326825,
+    "left_right_samples_identical": false,
+    "mono_duplicate_float_equivalence": true,
+    "notes": "Container stereo is not certified binaural; duplicate float mean is a mathematical control, not another recording or hardware test"
+  },
+  {
+    "source_id": "japan_kyoto2",
+    "native_rate": 44100,
+    "native_channels": 2,
+    "prepared_frames": 442370,
+    "production_import": {
+      "ready": true,
+      "source_rate": 44100,
+      "source_channels": 2,
+      "seconds": 10.031065759637189,
+      "common_scale": 1
+    },
+    "production_wav_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+    "left_rms": 0.17232962438142366,
+    "right_rms": 0.20486336655964532,
+    "mean_rms": 0.18024906303910798,
+    "channel_correlation": 0.82557722423428,
+    "left_right_samples_identical": false,
+    "mono_duplicate_float_equivalence": true,
+    "notes": "Container stereo is not certified binaural; duplicate float mean is a mathematical control, not another recording or hardware test"
+  }
+]

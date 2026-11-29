@@ -1,0 +1,10 @@
+{
+  "recovered": true,
+  "new_model_calls": 0,
+  "inference_checkpoints_complete": 12,
+  "observations": 388,
+  "reporter_sha256": "3631ad4c069e25ba16f7e1d43f3a91f659eae4987d6274bab767dc88d26e4024",
+  "measured_script_sha256": "c4aff40bacb104cb4cf1516a0defd1b1969dd8c5ca350f1e111e64313e280440",
+  "failed_csv_header_only_sha256": "2f12daf31d8c15aba6d83dc73c25dae0137ccf372f986d3d39c8127482fc7fdd",
+  "scores_or_metric_rules_changed": false
+}

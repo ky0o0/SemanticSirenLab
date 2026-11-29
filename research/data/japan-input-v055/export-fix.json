@@ -1,0 +1,7 @@
+{
+  "changed_after_measurement": true,
+  "change": "CSV writer/list serialization fix and retain already-complete study before changed-code check; no input/model/metric change",
+  "current_script_sha256": "e77b80ed7b08a38ed6ecda409ced53d4046c0fd488af43046fa69848b4ce153f",
+  "measured_script_snapshot": "research/source-snapshots/v055-japan-measured/scripts/japan_input_study_v055.py",
+  "completed_study_no_inference_skip_verified": true
+}

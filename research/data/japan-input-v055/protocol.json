@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-29T01:49:45.420688+00:00",
+  "purpose": "Japanese field-preview sources: parent/subclass scores, actual App import vs legacy raw and controlled left/right; no semantic accuracy",
+  "source_recordings": 3,
+  "source_groups": 3,
+  "conditions": 12,
+  "expected_context_observations": 388,
+  "source_scope": "Three existing licensed public lossy MP3 previews, not clean references/original masters; author-described Japan location/subtype, no human event review; no new audio download",
+  "modes": [
+    "legacy_reference: exact input vectors from original graph control, no production .98 gain/PCM16",
+    "app_stereo_mean: actual detect_prepare WAV, Java-equivalent left*.5+right*.5",
+    "app_left_only and app_right_only: same imported PCM and shared gain; controlled channel selection, no independent renormalization"
+  ],
+  "channel_scope": "Original files have stereo containers, not verified binaural; duplicating the same float mono is proven equivalent and not reinferred",
+  "sample_rate_scope": "Native44.1/48k decoded by actual production importer to44.1; different recording sources are not a controlled sample-rate effect. Synthetic rate roundtrips remain a separate future study",
+  "input": "42998frame/44100 contexts,21168 hop; explicit last zero-padded context flagged. resample_poly160/441 to15600 + unchanged classifier_range",
+  "runtime": "One isolated Float LiteRT2.4.1 CPU1 child, full521 outputs; identical vector SHA reused because feedforward classifier has no streaming state",
+  "numerical_control": "All97 legacy vectors match frozen input SHA before inference; compare only saved390/302 against original_graph_lite fixed1e-4, no new all521 baseline claim",
+  "metrics_excluded": [
+    "accuracy",
+    "miss_rate",
+    "false_positive_rate",
+    "SI-SDR",
+    "true_binaural_quality",
+    "physical_device_latency",
+    "acoustic_response"
+  ],
+  "labels_reviewed": false,
+  "physical_audio_opened": false,
+  "default_app_changed": false,
+  "preparation_environment": {
+    "python": "3.10.11",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "soundfile": "0.12.1",
+    "tensorflow_imported": false
+  },
+  "hashes": {
+    "scripts/japan_input_study_v055.py": "c4aff40bacb104cb4cf1516a0defd1b1969dd8c5ca350f1e111e64313e280440",
+    "scripts/litert_fullscore_worker_v053.py": "9799bafb512c6c64d72f9cc5f3d63c5d7f7121df6e30048781d8d7f4f2a6f1f4",
+    "backend/detect_prepare.py": "675774254dbee589a700d4bd6968fbc773f6328c8e3b01ad3b7817413f00aa4d",
+    "backend/litert_yamnet.py": "6fb5ae35c00490f024c0424cada77acc4803b2475856d97d24895fdb46c31491",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "vendor/yamnet-manifest.json": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+    "vendor/litert-runtime-manifest.json": "bce4ef1835136cc51eeac0b159d7c17791654daff524eb93b391146dd6decf29",
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    ".runtime/models/yamnet-h5-float.json": "5cfe594a6321082f6cc580ff52b26d63d9e6a079765af4663a1aae9b996755b6"
+  }
+}

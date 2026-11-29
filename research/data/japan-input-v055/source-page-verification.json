@@ -1,0 +1,32 @@
+{
+  "checked_utc_date": "2026-11-29",
+  "primary_author_pages": [
+    {
+      "source_id": "japan_kyoto",
+      "url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+      "author": "MrAuralization",
+      "license": "CC BY4.0",
+      "author_claim": "京都经过的救护车，Zoom H1，原始44.1kHz/24bit立体声",
+      "preview_actual": "Registered lossy MP3 decoded44100Hz stereo,15.51093s"
+    },
+    {
+      "source_id": "japan_chiba",
+      "url": "https://freesound.org/people/RutgerMuller/sounds/613280/",
+      "author": "RutgerMuller",
+      "license": "CC0",
+      "author_claim": "日本千叶场景，作者推测松户，2016年10月Zoom H2n Stereo MS/96kHz/24bit，开头警笛截断",
+      "preview_actual": "Registered lossy MP3 decoded48000Hz stereo,22.03325s; not96kHz master"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "url": "https://freesound.org/people/Trinity101/sounds/70052/",
+      "author": "Trinity101",
+      "license": "CC BY-NC3.0 noncommercial",
+      "author_claim": "作者标为京都的日本救护车警笛，原始44.1kHz/16bit立体声",
+      "preview_actual": "Registered lossy MP3 decoded44100Hz stereo,10.03107s"
+    }
+  ],
+  "human_listened": false,
+  "no_new_audio_download": true,
+  "claims_not_independent_event_labels": true
+}

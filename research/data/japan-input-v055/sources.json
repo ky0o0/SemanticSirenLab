@@ -1,0 +1,77 @@
+[
+  {
+    "id": "japan_kyoto",
+    "category": "japanese_ambulance",
+    "author": "MrAuralization",
+    "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "target_label_from_source": true,
+    "clean_isolated_reference": false,
+    "recording_type": "field recording; compressed preview",
+    "training_overlap": "possible / unknown",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 684032,
+    "seconds": 15.51092970521542,
+    "sha256": "3bb59f8b83a07a1296f36de158296761588d5c707bb46e8d816e9cc5010bad94",
+    "file": "samples/japanese-ambulance-preview.mp3",
+    "manually_audited_target_presence": null,
+    "source_group": "freesound:168621",
+    "traffic_target_types_from_source": [
+      "siren"
+    ],
+    "country_from_source": "Japan",
+    "download_url": "https://cdn.freesound.org/previews/168/168621_2843367-hq.mp3"
+  },
+  {
+    "id": "japan_chiba",
+    "category": "japanese_siren_scene",
+    "author": "RutgerMuller",
+    "source_url": "https://freesound.org/people/RutgerMuller/sounds/613280/",
+    "download_url": "https://cdn.freesound.org/previews/613/613280_179538-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "target_label_from_source": true,
+    "clean_isolated_reference": false,
+    "recording_type": "real field/mechanical recording; lossy public preview, not original master",
+    "training_overlap": "possible / unknown",
+    "sample_rate": 48000,
+    "channels": 2,
+    "frames": 1057596,
+    "seconds": 22.03325,
+    "sha256": "cf41d9f45ad45c80517b2cadfd0a9c7e2cfdd5a913eed61854c8c94b199039fe",
+    "file": "samples/dataset/japan_chiba.mp3",
+    "manually_audited_target_presence": null,
+    "source_group": "freesound:613280",
+    "traffic_target_types_from_source": [
+      "siren"
+    ],
+    "country_from_source": "Japan"
+  },
+  {
+    "id": "japan_kyoto2",
+    "category": "japanese_ambulance",
+    "author": "Trinity101",
+    "source_url": "https://freesound.org/people/Trinity101/sounds/70052/",
+    "download_url": "https://cdn.freesound.org/previews/70/70052_1002557-hq.mp3",
+    "license": "https://creativecommons.org/licenses/by-nc/3.0/",
+    "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+    "target_label_from_source": true,
+    "clean_isolated_reference": false,
+    "recording_type": "real field/mechanical recording; lossy public preview, not original master",
+    "training_overlap": "possible / unknown",
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 442370,
+    "seconds": 10.031065759637189,
+    "sha256": "dcaf7984de4d0eea987696bfa6f0c9a5bdae11c7563df9d73433554e1eeaf47a",
+    "file": "samples/dataset/japan_kyoto2.mp3",
+    "manually_audited_target_presence": null,
+    "source_group": "freesound:70052",
+    "traffic_target_types_from_source": [
+      "siren"
+    ],
+    "country_from_source": "Japan"
+  }
+]

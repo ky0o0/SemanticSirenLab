@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "source_recordings": 3,
+  "source_groups": 3,
+  "conditions": 12,
+  "context_observations": 388,
+  "unique_inferred_vectors": 388,
+  "maximum_legacy_two_target_difference": 1.2814998626708984e-06,
+  "legacy_fixed_tolerance": 0.0001,
+  "legacy_two_target_tolerance_passed": true,
+  "actual_java_pcm_window_parity_contexts": 97,
+  "unique_model_ms": {
+    "mean": 4.2069930408915654,
+    "p50": 4.113500006496906,
+    "p95": 4.914824978914112,
+    "p99": 5.685017980867995,
+    "max": 6.675900018308312
+  },
+  "maximum_observed_backend_rss_bytes": 110968832,
+  "physical_audio_opened": false,
+  "default_app_changed": false,
+  "accuracy_measured": false,
+  "export_recovered_without_new_inference": true,
+  "notes": "All12 inference checkpoints completed before CSV DictWriter/list reporting failure. Separate exporter validates protocol/input/score hashes and recovers derived CSV without changing scores or metric rules. Timing uses unique actual calls only, excludes import/GUI/acoustics"
+}

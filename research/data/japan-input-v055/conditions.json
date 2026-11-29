@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "japan_kyoto__legacy_reference",
+    "source_id": "japan_kyoto",
+    "mode": "legacy_reference",
+    "frames": 684032,
+    "windows": 32,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "cb4ea521ade0f8dedcc050a6cca06504d7eb5cbb83ed8252358d6fc7ed84c988"
+  },
+  {
+    "case_id": "japan_kyoto__app_stereo_mean",
+    "source_id": "japan_kyoto",
+    "mode": "app_stereo_mean",
+    "frames": 684032,
+    "windows": 32,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "d9440723dd9f9fe376ca4a2264c3c0c6b5ca5ab39fd1445b72cd166ec9907ab4"
+  },
+  {
+    "case_id": "japan_kyoto__app_left_only",
+    "source_id": "japan_kyoto",
+    "mode": "app_left_only",
+    "frames": 684032,
+    "windows": 32,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "f1a15d0400d407c23dc09cbd70f89c491d72099f5ff6c8605a15607df02b923b"
+  },
+  {
+    "case_id": "japan_kyoto__app_right_only",
+    "source_id": "japan_kyoto",
+    "mode": "app_right_only",
+    "frames": 684032,
+    "windows": 32,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "72bc389a260931e115e829942ca891c2f8ddf858a24cefb630047b3ee402a303"
+  },
+  {
+    "case_id": "japan_chiba__legacy_reference",
+    "source_id": "japan_chiba",
+    "mode": "legacy_reference",
+    "frames": 971667,
+    "windows": 45,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "bbfed017a86ce11d340fd3ee1b65821a16b1a57d58df8c469abf45ba2068c21c"
+  },
+  {
+    "case_id": "japan_chiba__app_stereo_mean",
+    "source_id": "japan_chiba",
+    "mode": "app_stereo_mean",
+    "frames": 971667,
+    "windows": 45,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "3b340a6ca291d8e92b15a74d7bd7db4bba0afb30ada9c1fda8dc0834d5641246"
+  },
+  {
+    "case_id": "japan_chiba__app_left_only",
+    "source_id": "japan_chiba",
+    "mode": "app_left_only",
+    "frames": 971667,
+    "windows": 45,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "4c0da428b5a7e91276306c495f531b25cc030af74980dd06d0a216e0422b7c4d"
+  },
+  {
+    "case_id": "japan_chiba__app_right_only",
+    "source_id": "japan_chiba",
+    "mode": "app_right_only",
+    "frames": 971667,
+    "windows": 45,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "59df0c0185487de388685444e592cce2e375ed6f367dcd38436748bc68ffbf3e"
+  },
+  {
+    "case_id": "japan_kyoto2__legacy_reference",
+    "source_id": "japan_kyoto2",
+    "mode": "legacy_reference",
+    "frames": 442370,
+    "windows": 20,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "36ce574723edda22a715d4178594ae8d7def83910b5c2a7a0fc13bb0d4238cc6"
+  },
+  {
+    "case_id": "japan_kyoto2__app_stereo_mean",
+    "source_id": "japan_kyoto2",
+    "mode": "app_stereo_mean",
+    "frames": 442370,
+    "windows": 20,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "aebe3de1659f8fcd8cc7c923dcc46cd5126a8f16ed72e96572ee518af356cf97"
+  },
+  {
+    "case_id": "japan_kyoto2__app_left_only",
+    "source_id": "japan_kyoto2",
+    "mode": "app_left_only",
+    "frames": 442370,
+    "windows": 20,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "279eb493db1959a33dc45902798f10423ec8a419cbf8eacc8668988ffd563161"
+  },
+  {
+    "case_id": "japan_kyoto2__app_right_only",
+    "source_id": "japan_kyoto2",
+    "mode": "app_right_only",
+    "frames": 442370,
+    "windows": 20,
+    "padded_contexts": 1,
+    "vector_archive_sha256": "66a45af7f0d4efe1c90aef266ef4b899aa8247076be98a58477a69f6c0766323"
+  }
+]

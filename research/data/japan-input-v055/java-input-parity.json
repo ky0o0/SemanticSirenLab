@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "contexts": 97,
+  "sources": [
+    {
+      "source_id": "japan_kyoto",
+      "contexts": 32,
+      "java_context_csv_sha256": "8f303fa5987392d289cc36fc3f47663b0375add0cae5167fde9bb3fbbf7b7c0d"
+    },
+    {
+      "source_id": "japan_chiba",
+      "contexts": 45,
+      "java_context_csv_sha256": "36cdd194a144e14020d62f7e7c12d8758c4ab06d4f2065043d8aa7b029fb5d58"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "contexts": 20,
+      "java_context_csv_sha256": "41a9d7207a9208bf75c73a4ac76630b942ddef5d8dc2e4601669d5c92a35df68"
+    }
+  ],
+  "code": "tests/java/JapanInputWindowParity.java",
+  "scope": "Actual production AudioEngine.decodeInto and WarningWindowBuffer against NumPy prepared window hashes on imported PCM file; no devices/models"
+}

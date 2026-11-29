@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "japan_kyoto",
+    "paired_nonpadded_windows": 31,
+    "raw_to_app_max_abs_siren390": 0.0028073936700820923,
+    "raw_to_app_max_abs_ambulance318": 0.0036449432373046875,
+    "siren035_decisions_changed": 0,
+    "police_score_above_ambulance_and035": 12,
+    "mean_rms_relative_equal_power_channels_db": -0.317369568558299,
+    "scope": "Descriptive same-source output/electric amplitude differences; not event accuracy, perceptual quality, verified subtype or future physical mic effect"
+  },
+  {
+    "source_id": "japan_chiba",
+    "paired_nonpadded_windows": 44,
+    "raw_to_app_max_abs_siren390": 0.0002855062484741211,
+    "raw_to_app_max_abs_ambulance318": 0.00037783384323120117,
+    "siren035_decisions_changed": 0,
+    "police_score_above_ambulance_and035": 10,
+    "mean_rms_relative_equal_power_channels_db": -1.3991998835668422,
+    "scope": "Descriptive same-source output/electric amplitude differences; not event accuracy, perceptual quality, verified subtype or future physical mic effect"
+  },
+  {
+    "source_id": "japan_kyoto2",
+    "paired_nonpadded_windows": 19,
+    "raw_to_app_max_abs_siren390": 0.0002498030662536621,
+    "raw_to_app_max_abs_ambulance318": 0.00027954578399658203,
+    "siren035_decisions_changed": 0,
+    "police_score_above_ambulance_and035": 9,
+    "mean_rms_relative_equal_power_channels_db": -0.4254015809046075,
+    "scope": "Descriptive same-source output/electric amplitude differences; not event accuracy, perceptual quality, verified subtype or future physical mic effect"
+  }
+]
