@@ -1,0 +1,186 @@
+{
+  "seconds": 45,
+  "sample_rate": 44100,
+  "source_ids": [
+    "city",
+    "engine1",
+    "car_horn1",
+    "car_horn2"
+  ],
+  "city_loop_crossfade_ms": 100,
+  "engine_rms_relative_city_db": -12,
+  "events": [
+    {
+      "at_s": 6,
+      "excerpt_s": 0.8,
+      "component_snr_db": 9,
+      "source_id": "car_horn1",
+      "source_start_frame": 3306,
+      "source_frames_used": 35280,
+      "applied_linear_gain": 1.0235568362978091
+    },
+    {
+      "at_s": 16,
+      "excerpt_s": 1.4,
+      "component_snr_db": 5,
+      "source_id": "car_horn2",
+      "source_start_frame": 1102,
+      "source_frames_used": 61740,
+      "applied_linear_gain": 0.3741872756775752
+    },
+    {
+      "at_s": 28,
+      "excerpt_s": 1.0,
+      "component_snr_db": 11,
+      "source_id": "car_horn1",
+      "source_start_frame": 3306,
+      "source_frames_used": 44100,
+      "applied_linear_gain": 1.7717468111997499
+    },
+    {
+      "at_s": 39,
+      "excerpt_s": 1.8,
+      "component_snr_db": 7,
+      "source_id": "car_horn2",
+      "source_start_frame": 1102,
+      "source_frames_used": 79380,
+      "applied_linear_gain": 0.5620426202129684
+    }
+  ],
+  "crop_rule": "First 25ms source-energy window above 20% of maximum window RMS; not an AI score",
+  "edge_fade_ms": 8,
+  "selection_frozen_before_AI": true,
+  "new_downloads": 0,
+  "human_listening_verified": false,
+  "independent_real_recordings": 4,
+  "warning": "Four inserted source excerpts, not four independently reviewed real horn events; city may contain other distant events or speech",
+  "common_linear_scale": 0.5026241129768471,
+  "sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+  "frames": 1984500,
+  "source_entries": [
+    {
+      "id": "city",
+      "file": "samples/dataset/city.mp3",
+      "name": [
+        "城市交通街景",
+        "都市交通の環境音",
+        "Urban traffic scene"
+      ],
+      "category": [
+        "城市交通 / 混合街景",
+        "都市交通 / 複合環境音",
+        "Urban traffic / mixed ambience"
+      ],
+      "purpose": [
+        "检查复杂背景；可能含远处目标，不能当作确定负样本",
+        "複雑な背景を観察。遠方の対象音を含む可能性がある",
+        "Inspect complex ambience; distant targets may be present"
+      ],
+      "kind": "recording",
+      "seconds": 29.466041666666666,
+      "sample_rate": 48000,
+      "channels": 1,
+      "sha256": "47465774541814ec629368a4b05308fe90315b4db84f98c8283c5abb7a9db4b3",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "city",
+      "author": "craigsmith",
+      "source_url": "https://freesound.org/people/craigsmith/sounds/479562/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "engine1",
+      "file": "samples/dataset/1-18527-A-44.wav",
+      "name": [
+        "发动机与车辆背景",
+        "エンジン・車両の背景音",
+        "Engine and vehicle background"
+      ],
+      "category": [
+        "发动机 / 车辆",
+        "エンジン / 車両",
+        "Engine / vehicle"
+      ],
+      "purpose": [
+        "检查非目标干扰的输出；没有人工审核的无目标真值",
+        "非対象の干渉を観察。人による無対象ラベルは未確認",
+        "Inspect interference output; no human-verified target-absence labels"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "83eb3e6065246fd87d1acbbe414aa5bfb7c2081a57c188713cdc017819ffc38f",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "engine1",
+      "author": "- [1-18527-A.ogg]: clip derived from garbage_truck.wav (http://www.freesound.org/people/Corsica_S/sounds/18527/) by Corsica_S [CC-BY]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "car_horn1",
+      "file": "samples/dataset/1-17124-A-43.wav",
+      "name": [
+        "汽车喇叭 · 尖短型",
+        "車のクラクション・短い音",
+        "Car horn · sharp excerpt"
+      ],
+      "category": [
+        "汽车喇叭",
+        "車のクラクション",
+        "Car Horn"
+      ],
+      "purpose": [
+        "观察短促喇叭能否满足两窗口确认，不预先保证触发",
+        "短い音が2ウィンドウ確認を満たすか観察。検出は保証しない",
+        "Inspect two-window confirmation on brief horns; triggering is not guaranteed"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "9d5e01e07a386ee36c2e73f40817d132a54d91c936eccc01414280abca5a4209",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "car_horn1",
+      "author": "- [1-17124-A.ogg]: clip derived from car sharp horn.wav (http://www.freesound.org/people/cognito%20perceptu/sounds/17124/) by cognito perceptu [CC0]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "car_horn2",
+      "file": "samples/dataset/1-19026-A-43.wav",
+      "name": [
+        "汽车喇叭 · 另一音色",
+        "車のクラクション・別の音色",
+        "Car horn · different timbre"
+      ],
+      "category": [
+        "汽车喇叭",
+        "車のクラクション",
+        "Car Horn"
+      ],
+      "purpose": [
+        "比较喇叭音色，观察迟滞、冷却与恢复",
+        "音色を比較し、ヒステリシス・クールダウン・復帰を観察",
+        "Compare horn timbre; inspect hysteresis, cooldown and restoration"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "67bb2fe5cf138930eb6a6a84bedeb7284093076738cd47ef73cc8b3b8393ff40",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "car_horn2",
+      "author": "- [1-19026-A.ogg]: clip derived from claxon.wav (http://www.freesound.org/people/han1/sounds/19026/) by han1 [CC-BY]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    }
+  ]
+}

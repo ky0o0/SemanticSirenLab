@@ -1,3 +1,5 @@
+> N80–N85现在实施（用户明确即时执行）：城市交通新默认、XM6频率衰减、未校准模拟SPL/dBA/dBFS、五模式对齐、真实外部源AI与声级时间图、静音GUI验收。旧13预设/音乐/历史/稳定桌面保留。已确认原项目窗口停止检测且试听暂停后正常关闭，以便更新；新测试强制静音，不继承其已开启的输出许可。当前自有租约hearing-simulation-n80-20261129。
+
 # 当前检查点 v0.6.2（2026-11-29）
 
 P72预设13条/默认日本救护车+本地alexgrohl免导入、S73桌面稳定StartDetection快捷方式、D74保护式导出、D75四包交付均完成。当前App b274a559/111个Java17 class。真实GUI32窗0跳过1静音提示/148.845714s WAV/4区间PCM0LSB/全13源准备；D74另10文件检查与GUI导出字节相同。D76a独立原生EXE在本机无Python/音源首启显示明确提示并正常关闭，未验证干净电脑安装。全部证据docs/DELIVERY_V062_ZH.md及research/verification/presets-v062、export-d74、delivery-v062。

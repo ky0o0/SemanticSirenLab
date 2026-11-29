@@ -1,0 +1,45 @@
+{
+  "seconds": 45,
+  "sample_rate": 44100,
+  "source_ids": [
+    "city",
+    "engine1",
+    "car_horn1",
+    "car_horn2"
+  ],
+  "city_loop_crossfade_ms": 100,
+  "engine_rms_relative_city_db": -12,
+  "events": [
+    {
+      "at_s": 6,
+      "excerpt_s": 0.8,
+      "component_snr_db": 9,
+      "source_id": "car_horn1"
+    },
+    {
+      "at_s": 16,
+      "excerpt_s": 1.4,
+      "component_snr_db": 5,
+      "source_id": "car_horn2"
+    },
+    {
+      "at_s": 28,
+      "excerpt_s": 1.0,
+      "component_snr_db": 11,
+      "source_id": "car_horn1"
+    },
+    {
+      "at_s": 39,
+      "excerpt_s": 1.8,
+      "component_snr_db": 7,
+      "source_id": "car_horn2"
+    }
+  ],
+  "crop_rule": "First 25ms source-energy window above 20% of maximum window RMS; not an AI score",
+  "edge_fade_ms": 8,
+  "selection_frozen_before_AI": true,
+  "new_downloads": 0,
+  "human_listening_verified": false,
+  "independent_real_recordings": 4,
+  "warning": "Four inserted source excerpts, not four independently reviewed real horn events; city may contain other distant events or speech"
+}

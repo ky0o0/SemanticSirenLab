@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "id": "xm6-ltt-2025-right-average",
+  "device": "Sony WH-1000XM6",
+  "source_url": "https://www.lttlabs.com/articles/2025/05/15/sounds-like-a-plan",
+  "image_url": "https://storage.ghost.io/c/68/2d/682dc4d0-6daf-426a-b3d4-9f443976d0d8/content/images/2026/01/isolation-xm6.png",
+  "source_image_sha256": "fab75f6774f684fdd5bd4e7e7ce2ab30830bd35ad97eca76a23694208b1c74e2",
+  "method": "31 log-frequency anchors digitized from reviewed plot, rounded0.5dB; signed amplitude gain, not uniform attenuation",
+  "conditions": "LTT chart SC-SONYWH1000XM6-2025 version01; B&K5128; right cup; mean5reseats; pinknoise90dBA; ANC@MAX; plot under development",
+  "passive_definition": "ANC OFF relative to no-headphone reference",
+  "anc_on_definition": "Total ANC ON relative to same open reference; do not add passive loss again",
+  "approximate_pixel_read_error_db": 0.7,
+  "error_scope": "Axis/trace pixel reading only, not total measurement uncertainty or ear-to-ear fit variation",
+  "phase_measured": false,
+  "raw_measurements_available": false,
+  "physical_XM6_validated": false,
+  "interpolation": "Linear dB on logHz; constant endpoint extrapolation below20Hz and above20kHz, unmeasured bands",
+  "rendering": "Static linear-phase FIR, offline delay compensation; not real adaptive ANC",
+  "points": [
+    {
+      "hz": 20,
+      "anc_on_gain_db": -6.5,
+      "passive_gain_db": 0.0
+    },
+    {
+      "hz": 25,
+      "anc_on_gain_db": -11.0,
+      "passive_gain_db": -1.5
+    },
+    {
+      "hz": 31.5,
+      "anc_on_gain_db": -17.0,
+      "passive_gain_db": -1.5
+    },
+    {
+      "hz": 40,
+      "anc_on_gain_db": -22.0,
+      "passive_gain_db": 0.0
+    },
+    {
+      "hz": 50,
+      "anc_on_gain_db": -20.5,
+      "passive_gain_db": -2.0
+    },
+    {
+      "hz": 63,
+      "anc_on_gain_db": -20.0,
+      "passive_gain_db": 0.0
+    },
+    {
+      "hz": 80,
+      "anc_on_gain_db": -17.0,
+      "passive_gain_db": 3.5
+    },
+    {
+      "hz": 100,
+      "anc_on_gain_db": -29.0,
+      "passive_gain_db": 0.0
+    },
+    {
+      "hz": 125,
+      "anc_on_gain_db": -29.0,
+      "passive_gain_db": 1.0
+    },
+    {
+      "hz": 160,
+      "anc_on_gain_db": -31.0,
+      "passive_gain_db": 1.0
+    },
+    {
+      "hz": 200,
+      "anc_on_gain_db": -33.0,
+      "passive_gain_db": -2.0
+    },
+    {
+      "hz": 250,
+      "anc_on_gain_db": -31.5,
+      "passive_gain_db": -7.5
+    },
+    {
+      "hz": 315,
+      "anc_on_gain_db": -31.5,
+      "passive_gain_db": -16.0
+    },
+    {
+      "hz": 400,
+      "anc_on_gain_db": -32.0,
+      "passive_gain_db": -21.5
+    },
+    {
+      "hz": 500,
+      "anc_on_gain_db": -28.5,
+      "passive_gain_db": -19.0
+    },
+    {
+      "hz": 630,
+      "anc_on_gain_db": -30.0,
+      "passive_gain_db": -20.0
+    },
+    {
+      "hz": 800,
+      "anc_on_gain_db": -33.0,
+      "passive_gain_db": -23.5
+    },
+    {
+      "hz": 1000,
+      "anc_on_gain_db": -31.5,
+      "passive_gain_db": -28.0
+    },
+    {
+      "hz": 1250,
+      "anc_on_gain_db": -30.0,
+      "passive_gain_db": -29.5
+    },
+    {
+      "hz": 1600,
+      "anc_on_gain_db": -28.5,
+      "passive_gain_db": -30.0
+    },
+    {
+      "hz": 2000,
+      "anc_on_gain_db": -33.5,
+      "passive_gain_db": -34.5
+    },
+    {
+      "hz": 2500,
+      "anc_on_gain_db": -36.0,
+      "passive_gain_db": -37.0
+    },
+    {
+      "hz": 3150,
+      "anc_on_gain_db": -35.5,
+      "passive_gain_db": -37.0
+    },
+    {
+      "hz": 4000,
+      "anc_on_gain_db": -38.5,
+      "passive_gain_db": -41.0
+    },
+    {
+      "hz": 5000,
+      "anc_on_gain_db": -39.5,
+      "passive_gain_db": -41.0
+    },
+    {
+      "hz": 6300,
+      "anc_on_gain_db": -39.5,
+      "passive_gain_db": -41.0
+    },
+    {
+      "hz": 8000,
+      "anc_on_gain_db": -37.5,
+      "passive_gain_db": -40.0
+    },
+    {
+      "hz": 10000,
+      "anc_on_gain_db": -36.5,
+      "passive_gain_db": -42.0
+    },
+    {
+      "hz": 12500,
+      "anc_on_gain_db": -41.5,
+      "passive_gain_db": -45.0
+    },
+    {
+      "hz": 16000,
+      "anc_on_gain_db": -46.0,
+      "passive_gain_db": -47.0
+    },
+    {
+      "hz": 20000,
+      "anc_on_gain_db": -43.5,
+      "passive_gain_db": -45.5
+    }
+  ]
+}

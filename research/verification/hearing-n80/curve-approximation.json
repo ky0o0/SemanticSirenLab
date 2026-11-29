@@ -1,0 +1,17 @@
+{
+  "anc_on_gain_db": {
+    "compared_columns": 1097,
+    "coverage": 0.9803395889186773,
+    "maximum_absolute_interpolation_vs_pixel_curve_db": 3.4608109736471846,
+    "rms_interpolation_vs_pixel_curve_db": 0.9319130123414884
+  },
+  "passive_gain_db": {
+    "compared_columns": 1118,
+    "coverage": 0.9991063449508489,
+    "maximum_absolute_interpolation_vs_pixel_curve_db": 2.512992217645699,
+    "rms_interpolation_vs_pixel_curve_db": 0.7133546694582563
+  },
+  "scope": "31point interpolation relative to the same digitized image, not physical ear uncertainty",
+  "plot_not_raw_data": true,
+  "pixel_axis_read_error_estimate_db": 0.7
+}

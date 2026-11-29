@@ -1488,5 +1488,195 @@
     "音源和音乐已就绪，可开始完整模拟或生成结果（默认静音）",
     "音源と音楽の準備完了。完全シミュレーション・WAV生成が可能（既定は無音）",
     "Audio and music ready: start full simulation or generate WAV (silent by default)"
+  ],
+  "hear.calculating": [
+    "正在计算五种模式、声级与同步曲线…",
+    "5モード・音圧・同期グラフを計算中…",
+    "Calculating five modes, levels and synchronized curves…"
+  ],
+  "hear.spl": [
+    "模拟 dB SPL",
+    "仮定 dB SPL",
+    "Simulated dB SPL"
+  ],
+  "hear.dba": [
+    "模拟 dBA",
+    "仮定 dBA",
+    "Simulated dBA"
+  ],
+  "hear.chart.title": [
+    "模拟听觉声级 · 文件试听时间轴",
+    "聴覚シミュレーション・ファイルの時間軸",
+    "Simulated listening levels · file timeline"
+  ],
+  "hear.not.calibrated": [
+    "基于XM6公开曲线的静态数字近似；未经声学校准，非实测耳内分贝。不控制实体ANC。",
+    "XM6公開曲線による静的なデジタル近似。音響校正なし・実耳測定値ではありません。実機ANCは操作しません。",
+    "Static approximation from published XM6 curves. Uncalibrated; not measured ear SPL or physical ANC control."
+  ],
+  "hear.curve.environment": [
+    "原环境",
+    "元の環境音",
+    "External"
+  ],
+  "hear.curve.residual": [
+    "残余环境",
+    "残留環境音",
+    "Residual"
+  ],
+  "hear.curve.music": [
+    "音乐",
+    "音楽",
+    "Music"
+  ],
+  "hear.curve.cue": [
+    "提示音",
+    "通知音",
+    "Cue"
+  ],
+  "hear.curve.final": [
+    "最终声音",
+    "合成音",
+    "Final sum"
+  ],
+  "hear.raw.scores": [
+    "真实AI分数（非概率）",
+    "実AIスコア（確率ではない）",
+    "Actual AI scores (not probabilities)"
+  ],
+  "hear.no.data": [
+    "生成五模式结果后显示计算曲线；尚无模拟声级数据。",
+    "5モード生成後に計算曲線を表示。シミュレーション音圧データなし。",
+    "Generate the five modes to see calculated levels; no simulated level data yet."
+  ],
+  "hear.cursor": [
+    "当前时间",
+    "再生位置",
+    "Position"
+  ],
+  "hear.mode": [
+    "听觉模拟模式",
+    "聴覚シミュレーション",
+    "Listening simulation mode"
+  ],
+  "hear.mode.0": [
+    "1 · 未戴耳机：原环境",
+    "1 · ヘッドホンなし：元の環境音",
+    "1 · No headphones: external sound"
+  ],
+  "hear.mode.1": [
+    "2 · ANC OFF：被动隔音",
+    "2 · ANC OFF：受動遮音",
+    "2 · ANC OFF: passive isolation"
+  ],
+  "hear.mode.2": [
+    "3 · ANC ON：残余环境",
+    "3 · ANC ON：残留環境音",
+    "3 · ANC ON: residual environment"
+  ],
+  "hear.mode.3": [
+    "4 · ANC ON + 音乐",
+    "4 · ANC ON + 音楽",
+    "4 · ANC ON + music"
+  ],
+  "hear.mode.4": [
+    "5 · ANC ON + 音乐 + AI",
+    "5 · ANC ON + 音楽 + AI",
+    "5 · ANC ON + music + AI"
+  ],
+  "hear.compare": [
+    "切换 A/B（保留进度）",
+    "A/B切替（位置維持）",
+    "Switch A/B (same position)"
+  ],
+  "hear.export.csv": [
+    "导出声级CSV",
+    "音圧CSVを書き出す",
+    "Export level CSV"
+  ],
+  "hear.reference": [
+    "模拟参考声级（不改变设备音量）",
+    "仮定の基準音圧（機器音量と独立）",
+    "Assumed source levels (independent of device volume)"
+  ],
+  "hear.environment.level": [
+    "环境 dB SPL",
+    "環境 dB SPL",
+    "Environment dB SPL"
+  ],
+  "hear.music.level": [
+    "音乐 dB SPL",
+    "音楽 dB SPL",
+    "Music dB SPL"
+  ],
+  "hear.cue.level": [
+    "提示 dB SPL",
+    "通知 dB SPL",
+    "Cue dB SPL"
+  ],
+  "hear.level.note": [
+    "参考值以各音源RMS假定；五模式统一缩放，非独立归一化。图表为250ms均方声级，dBA另作A加权。",
+    "各音源RMSへの仮定値。5モード共通スケール。グラフは250ms平均二乗、dBAはA補正。",
+    "Assumed source RMS levels. All modes share one scale. Curves use 250ms RMS; dBA uses A-weighting."
+  ],
+  "hear.generated": [
+    "五种模式已生成（真实AI，未播放）",
+    "5モード生成済み（実AI・未再生）",
+    "Five modes ready (actual AI; not played)"
+  ],
+  "hear.previous": [
+    "上次生成结果；当前输入或参数改变，请重新生成",
+    "前回の結果。入力・設定変更後は再生成してください",
+    "Previous results; inputs/settings changed. Generate again."
+  ],
+  "hear.playing": [
+    "文件模拟试听（预计算AI结果）",
+    "ファイル試聴（事前計算した実AI）",
+    "File simulation playback (precomputed actual AI)"
+  ],
+  "hear.replay.gain": [
+    "当前模拟音乐增益 %.3f · %s",
+    "シミュレーション音楽ゲイン %.3f ・ %s",
+    "Simulated music gain %.3f · %s"
+  ],
+  "hear.steady": [
+    "音乐正常",
+    "通常音量",
+    "Normal music"
+  ],
+  "hear.ducked": [
+    "警告触发 / 音乐降低",
+    "警告 / 音楽低減",
+    "Warning / music ducked"
+  ],
+  "hear.restoring": [
+    "音乐平滑恢复中",
+    "音楽を滑らかに復帰中",
+    "Music restoring smoothly"
+  ],
+  "hear.source.note": [
+    "AI读取降噪前的环境文件；五模式同时间轴。试听音量独立受限，默认关闭声音。",
+    "AI入力はANC前の環境ファイル。5モードは同じ時間軸。試聴音量は別制限、既定は無音。",
+    "AI reads the pre-ANC environment. Five modes share a timeline. Preview volume is separately limited; output is off by default."
+  ],
+  "hear.research.live": [
+    "详细模型分数",
+    "詳細モデルスコア",
+    "Detailed model scores"
+  ],
+  "hear.research.parameters": [
+    "参数重放",
+    "パラメータ再生",
+    "Parameter replay"
+  ],
+  "hear.originals": [
+    "原始音乐 / 环境音独立试听",
+    "元の音楽・環境音を個別試聴",
+    "Original music / environment players"
+  ],
+  "hear.current": [
+    "当前输入的已生成结果 · 所有模式共用参考电平",
+    "現在の入力から生成した結果・全モード共通基準",
+    "Generated from current inputs · all modes share one reference"
   ]
 }
