@@ -1,0 +1,14 @@
+{
+  "actual_visible_CUA": false,
+  "real_environment_modified": false,
+  "physical_audio_opened": false,
+  "checks": [
+    "environment import gives source/native setup instructions without task or cache allocation",
+    "music import gives source/native setup instructions without task or cache allocation",
+    "missing setup leaves silent output and microphone test gates intact"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "actual_Swing": true,
+  "model_loaded": false,
+  "passed": true
+}

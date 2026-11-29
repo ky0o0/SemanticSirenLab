@@ -25,12 +25,21 @@ final class ProcessTask implements AutoCloseable {
                 Process child=new ProcessBuilder(command).directory(root.toFile()).redirectErrorStream(true).start();process=child;
                 if(cancelled||closed||timedOut)kill(child);
                 try(BufferedReader reader=child.inputReader(StandardCharsets.UTF_8)){
-                    String line;while((line=reader.readLine())!=null){if(text.length()<100000)text.append(line).append('\n');String value=line;SwingUtilities.invokeLater(()->progress.accept(value));}
+                    String line;while((line=reader.readLine())!=null){if(text.length()<100000)text.append(line).append('\n');String value=line;SwingUtilities.invokeLater(()->{synchronized(this){if(!closed&&!cancelled&&generation==taskId)progress.accept(value);}});}
                 }
                 exit=child.waitFor();if(cancelled)exit=-2;else if(timedOut){exit=-3;text.append("Bounded task timeout after ").append(timeoutMillis).append(" ms");}
             }catch(Exception e){if(cancelled)exit=-2;else if(timedOut){exit=-3;text.append("Bounded task timeout: ");}text.append(e);}
-            finally{timeout.cancel(false);Process child=process;if(child!=null&&child.isAlive())kill(child);process=null;synchronized(this){busy=false;}}
-            int result=exit;String log=text.toString();SwingUtilities.invokeLater(()->finished.accept(result,log));
+            finally{timeout.cancel(false);Process child=process;if(child!=null&&child.isAlive())kill(child);process=null;}
+            int result=exit;String log=text.toString();SwingUtilities.invokeLater(()->{
+                synchronized(this){
+                    if(generation!=taskId)return;
+                    // The transaction includes its UI delivery, not merely child exit.
+                    // Release on EDT immediately before the callback: user events cannot
+                    // start another import before old state is applied, and the callback
+                    // itself may reentrantly start the next task under this same lock.
+                    busy=false;finished.accept(cancelled?-2:result,log);
+                }
+            });
         });
     }
     private static void kill(Process child){child.descendants().forEach(p->p.destroyForcibly());child.destroyForcibly();}

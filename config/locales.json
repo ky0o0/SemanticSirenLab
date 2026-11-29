@@ -1398,5 +1398,20 @@
     "R64 · 官方声音本体及子类研究",
     "R64 · 公式音響オントロジー・下位クラス",
     "R64 · Official ontology and child-class study"
+  ],
+  "d.setup.required": [
+    "缺少音频准备环境：源码版先运行 DetectionSetup.cmd；原生版运行 FirstSetup.cmd。不会自动安装或下载。",
+    "音声準備環境なし：ソース版は DetectionSetup.cmd、ポータブル版は FirstSetup.cmd を実行してください。自動インストール・ダウンロードは行いません。",
+    "Audio preparation environment missing: run DetectionSetup.cmd for source, or FirstSetup.cmd for portable. No automatic install/download."
+  ],
+  "d.setup.incomplete": [
+    "项目缺少音频准备脚本，请重新解压完整源码/原生包；不会修改原始音频。",
+    "音声準備スクリプトがありません。完全なソース・ポータブルパッケージを展開してください。元音声は変更しません。",
+    "Audio preparation script missing; extract the complete source/portable package. Original audio is unchanged."
+  ],
+  "sim.failed": [
+    "检测 / 模拟未完成；已停止音乐，错误详情见下方",
+    "検出・シミュレーション未完了。音楽を停止しました。詳細は下部へ。",
+    "Detection / simulation did not complete; music stopped. See error details below."
   ]
 }

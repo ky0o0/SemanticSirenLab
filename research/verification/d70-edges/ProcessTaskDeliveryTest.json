@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "busy remains true while completed child awaits EDT delivery",
+    "new task rejected until prior UI completion is delivered",
+    "cancel after child exit suppresses queued progress and delivers cancelled code",
+    "same task restarts successfully after cancellation delivery",
+    "completion callback can reentrantly start the next task",
+    "bounded auxiliary timeout retains code -3 and releases task after delivery",
+    "close while completion queued suppresses stale progress, cancels result, terminates executor and rejects restart"
+  ],
+  "java_runtime": "17.0.21.1+2",
+  "scope": "Actual auxiliary Python children and blocked Swing queue; not model inference or hardware",
+  "physical_audio_opened": false,
+  "model_loaded": false
+}

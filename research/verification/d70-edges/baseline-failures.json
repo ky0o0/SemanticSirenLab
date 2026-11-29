@@ -1,0 +1,10 @@
+{
+  "baseline_jar_sha256": "888e7dd8b9dd2b32685bb39fef6d0fdde750fd42b72325fb9b46a0c196c9bb52",
+  "actual_assertion_failures_observed": [
+    "ProcessTask released busy before queued EDT completion; a new import can race with the old callback",
+    "Missing-environment import must explain source/native setup instead of generic failure: Task failed; see log:"
+  ],
+  "scope": "Targeted regression assertions; not App crash or model accuracy",
+  "raw_traces_private": true,
+  "physical_audio_opened": false
+}
