@@ -38,6 +38,7 @@ def main():
             'research/detection-v051-export-manifest.json',
             'samples/dataset/manifest.json','samples/quality-v04/manifest.json','vendor/manifest.json','vendor/yamnet-manifest.json') if (ROOT/name).exists()]
         files += [f for f in (ROOT/'research/provenance-v04').rglob('*.json') if f.is_file()]
+        files += [ROOT/name for name in ('docs/PRESETS_V062.md','docs/EXPORT_D74.md','config/preset-audio.json') if (ROOT/name).is_file()]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v04-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v05-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]
         files += [f for folder in (ROOT/'research/source-snapshots').glob('v051-*') for f in folder.rglob('*') if f.is_file() and f.suffix in ('.py','.java','.cs','.json')]

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "scope": "Actual local export data integrity; not disk-full or power-loss emulation",
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "new export byte-identical",
+    "approved replacement byte-identical",
+    "existing unapproved destination preserved",
+    "pre-cancellation preserves destination",
+    "mid-copy cancellation preserves destination and removes partial",
+    "source self-export protected",
+    "missing source preserves destination",
+    "shutdown interruption preserves destination",
+    "destination created during copy is not overwritten",
+    "missing destination directory rejected"
+  ]
+}

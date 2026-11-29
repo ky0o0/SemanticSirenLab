@@ -30,7 +30,7 @@ final class DetectionWindow extends JFrame {
     private final JLabel inputLabel=new JLabel(Ui.t("d.no.file")),musicLabel=new JLabel(Ui.t("d.no.music")),status=new JLabel(Ui.t("d.idle")),scores=new JLabel(Ui.t("no.data")),gain=new JLabel(),resources=new JLabel(),outputStatus=new JLabel(),sessionStatus=new JLabel(Ui.t("d.session.pending"));
     private final JButton startFile=new JButton(Ui.t("d.start.file")),startMic=new JButton(Ui.t("d.start.mic")),stop=new JButton(Ui.t("d.stop"));
     private final DefaultListModel<SessionRow> sessionModel=new DefaultListModel<>();private final JList<SessionRow> sessionList=new JList<>(sessionModel);private volatile java.util.List<String> selectedSessions=java.util.List.of();
-    private final JTextArea events=new JTextArea();private final ScoreChart chart=new ScoreChart();private volatile WarningBackend.Score latest;private final AtomicInteger modelCues=new AtomicInteger();private final javax.swing.Timer timer;private boolean closing;
+    private final JTextArea events=new JTextArea();private final ScoreChart chart=new ScoreChart();private volatile WarningBackend.Score latest;private final AtomicInteger modelCues=new AtomicInteger();private final javax.swing.Timer timer;private volatile boolean closing;
     private record SessionRow(String id,String name,int pid,double volume,boolean muted,int active){public String toString(){return name+" · PID "+pid+String.format(Locale.ROOT," · %.0f%%",volume*100)+(muted?" · muted":"")+(active==0?" · inactive":"");}}
     static long now(){return System.nanoTime()/1_000_000;}
     private static JSpinner spinner(double value,double min,double max,double step){return new JSpinner(new SpinnerNumberModel(value,min,max,step));}
@@ -154,8 +154,8 @@ final class DetectionWindow extends JFrame {
         JFileChooser chooser=new JFileChooser();chooser.setSelectedFile(source.getFileName().toFile());if(chooser.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION)return;Path target=chooser.getSelectedFile().toPath();
         try{String original=source.getFileName().toString(),extension=original.lastIndexOf('.')<0?"":original.substring(original.lastIndexOf('.'));if(!extension.isEmpty()&&!target.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(extension.toLowerCase(Locale.ROOT)))target=target.resolveSibling(target.getFileName()+extension);
             for(Path protectedSource:new Path[]{source,originalInput,originalMusic,input,music,resultFile})if(protectedSource!=null&&(target.toAbsolutePath().normalize().equals(protectedSource.toAbsolutePath().normalize())||(Files.exists(target)&&Files.isSameFile(target,protectedSource))))throw new IOException(Ui.t("sim.source.protected"));
-            if(Files.exists(target)&&JOptionPane.showConfirmDialog(this,Ui.t("sim.overwrite"),Ui.t("sim.export"),JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;
-            Path destination=target;simulationWorker.execute(()->{try{Files.copy(source,destination,StandardCopyOption.REPLACE_EXISTING);SwingUtilities.invokeLater(()->status.setText(Ui.t("sim.exported")+": "+destination.getFileName()));}catch(Exception failure){SwingUtilities.invokeLater(()->status.setText(Ui.publicText(failure.toString())));}});
+            boolean replace=Files.exists(target);if(replace&&JOptionPane.showConfirmDialog(this,Ui.t("sim.overwrite"),Ui.t("sim.export"),JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;
+            Path destination=target;simulationWorker.execute(()->{try{SafeFileExport.copy(source,destination,replace,()->closing);SwingUtilities.invokeLater(()->{if(!closing)status.setText(Ui.t("sim.exported")+": "+destination.getFileName());});}catch(Exception failure){SwingUtilities.invokeLater(()->{if(!closing)status.setText(Ui.publicText(failure.toString()));});}});
         }catch(Exception failure){status.setText(Ui.publicText(failure.toString()));}
     }
     private void renderSimulation(){

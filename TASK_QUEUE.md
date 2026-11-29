@@ -1,3 +1,5 @@
+> D74已完成：三轨导出改为同目录临时完整复制后发布，取消/失败保留已有目标，新目标并发出现不覆盖，关闭不交付陈旧状态。10项实际Java17文件检查及真实GUI确认导出/逐字节相同通过。当前JAR b274a559、111个Java17 class；109class与P72相同。见 docs/EXPORT_D74.md。P72预设与S73桌面快捷方式已完成；下一D75制作核验新交付，再D76独立迁移目录无环境提示/取消。默认静音，未开硬件。
+
 > S73已完成：Windows桌面SemanticSirenLab快捷方式实际创建并从桌面文件读回核验，固定指向本项目StartDetection.cmd、工作目录为本项目、无版本便携包路径。中文重定向桌面导致WScript直接Save失败，改为项目暂存/Unicode文件复制/实际读回后成功；无系统设置改动或声音。可用CreateDesktopShortcut.cmd在迁移后重建。下一D74继续未覆盖导出失败/关闭时保护已有文件。
 
 > 最新P72已完成：13个真实/人工混合预设、三语名称/时长/类别/目的、默认日本救护车与本地alexgrohl自动加载；真实GUI32窗0跳过1提示、148.845714s WAV/静音试听定位、四PCM区间0LSB，13源SHA/实际准备检查通过。见 docs/PRESETS_V062.md 和 research/verification/presets-v062。旧v060固定包保留；下一S73按用户要求创建指向本项目StartDetection.cmd的桌面快捷方式，然后继续D74未覆盖导出异常。当前无实体音频。

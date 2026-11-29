@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_visible_gui": true,
+  "approved_replace_test": true,
+  "bytes": 4763062,
+  "source_equals_export": true,
+  "sha256": "d8e6926e9b78f96469fa132a60668710938976713677ca29f4b9fec18de459fe",
+  "partial_files_remaining": 0,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "private_audio_uploaded": false,
+  "screenshot": "docs/screenshots/d74-export/01-approved-export-complete.png"
+}

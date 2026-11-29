@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$AudioPack,[string]$LeaseOwner='',[string]$LeaseToken='')
 $ErrorActionPreference='Stop'
-. "$PSScriptRoot/java-common.ps1"
+$ProjectRoot=Split-Path $PSScriptRoot -Parent
 . "$PSScriptRoot/test-lease.ps1"
 $lease=Enter-LabTestLease $LeaseOwner $LeaseToken 'preset-restore'
 try{

@@ -34,3 +34,7 @@ BACKUP_STATUS.json
 research/verification/**/test-log.txt
 local.json
 *.log
+
+# Shortcut binaries contain private absolute paths; interrupted exports are private.
+*.lnk
+.siren-export-*.partial
