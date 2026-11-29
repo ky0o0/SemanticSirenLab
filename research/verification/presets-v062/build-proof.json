@@ -1,0 +1,29 @@
+{
+  "time_utc": "2026-11-29T07:55:07.808761+00:00",
+  "jar_sha256": "2feb39b0ed7994ddc711665ea8130874f43c1f22e12889cb789782be00c736a4",
+  "java17_class_count": 110,
+  "class_major": 61,
+  "final_display_change": "After import/reselect, show files ready instead of asking to import; no inference, mixer or player edits",
+  "physical_audio_opened": false,
+  "initial_visible_build_byte_identity": "not frozen; do not claim byte identity",
+  "baseline_jar_sha256": "888e7dd8b9dd2b32685bb39fef6d0fdde750fd42b72325fb9b46a0c196c9bb52",
+  "baseline_unchanged_classes": 99,
+  "changed_vs_baseline": [
+    "DetectionWindow$1.class",
+    "DetectionWindow$2.class",
+    "DetectionWindow$ScoreChart.class",
+    "DetectionWindow$SessionRow.class",
+    "DetectionWindow.class",
+    "ProcessTask.class"
+  ],
+  "added_vs_baseline": [
+    "DetectionWindow$3.class",
+    "PresetAudio$Catalog.class",
+    "PresetAudio$Entry.class",
+    "PresetAudio$Renderer.class",
+    "PresetAudio.class"
+  ],
+  "final_visible_ready_status_verified": true,
+  "final_visible_screenshot": "docs/screenshots/v062-presets/06-final-ready-status.png",
+  "final_visible_new_inference_calls": 0
+}

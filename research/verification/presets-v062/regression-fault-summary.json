@@ -1,0 +1,15 @@
+{
+  "physical_output_opened": false,
+  "fake_lines_only": true,
+  "checks": [
+    "short aligned writes completed without loss and applied 50% factor",
+    "zero error stops transport and reports failure",
+    "unaligned error stops transport and reports failure",
+    "throw error stops transport and reports failure",
+    "open error stops transport and reports failure"
+  ],
+  "passed": true,
+  "physical_microphone_opened": false,
+  "model_loaded": false,
+  "java_runtime": "17.0.21.1+2"
+}

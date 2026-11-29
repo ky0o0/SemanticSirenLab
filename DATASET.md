@@ -1,3 +1,5 @@
+> P72：`config/preset-audio.json`登记13个已有预设来源、SHA、许可与人工混合组件；实际时长/声道/采样率见 `research/verification/presets-v062/catalog-audit.csv`。原始音频仍不进Git，单独本地非商业研究音源包供离线迁移。详见 docs/PRESETS_V062.md。
+
 # v0.5检测数据声明
 
 未下载新录音。使用原许可manifest的日本京都救护车、ESC警笛/汽车喇叭、雨/人群共5个来源。36种人工混合和5个源条件不是41个独立录音。GUI测试文件是ESC录音重复两次加静音，明确标人工时间序列；samples/detection-v05/manifest.json保存来源许可与SHA256。没有人工事件标签，不伪造率指标。方法见docs/DETECTION_EVALUATION_V05.md。音频不上传Git/源码包。

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "immediate panic cancels actual environment import and discards partial cache",
+    "same window successfully imports actual file after cancellation",
+    "music import panic cancels independently and preserves completed environment input",
+    "music import restarts successfully, output remains unarmed",
+    "explicit simulated tail state rejects source replacement after detector EOF; no AI fixture claimed"
+  ],
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "model_loaded": false,
+  "scope": "Actual auxiliary-environment PCM import and Swing action, not AI or hearing",
+  "actual_visible_CUA": false,
+  "physical_audio_opened": false
+}

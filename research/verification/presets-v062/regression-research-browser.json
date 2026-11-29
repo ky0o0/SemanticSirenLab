@@ -1,0 +1,17 @@
+{
+  "java_runtime": "17.0.21.1+2",
+  "passed": true,
+  "new_inference_calls": 0,
+  "checks": [
+    "research.simulation report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.japan report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.hop report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.taxonomy report/JSON/CSV and available figure loaded from real saved artifacts",
+    "reject unpublished/traversal path: private-runtime-example",
+    "reject unpublished/traversal path: ../README.md",
+    "reject unpublished/traversal path: research/../README.md",
+    "reject unpublished/traversal path: README.md",
+    "enforces artifact byte cap"
+  ],
+  "physical_audio_opened": false
+}

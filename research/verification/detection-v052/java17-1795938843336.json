@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Actual isolated Temurin Java17 runtime; no physical audio",
+  "time_utc": "2026-11-29T07:54:03.3276025Z",
+  "runtime_version": "jdk-17.0.21.1+2-jre",
+  "jar_sha256": "2feb39b0ed7994ddc711665ea8130874f43c1f22e12889cb789782be00c736a4",
+  "model_test_included": false,
+  "tests": [
+    {
+      "test": "WarningPreferencesTest",
+      "exit_code": 0
+    },
+    {
+      "test": "WarningStateSettingsTest",
+      "exit_code": 0
+    },
+    {
+      "test": "WarningPreferencesGuiTest",
+      "exit_code": 0
+    },
+    {
+      "test": "DetectionWindowBufferTest",
+      "exit_code": 0
+    },
+    {
+      "test": "DetectionWindowSmoke",
+      "exit_code": 0
+    }
+  ],
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

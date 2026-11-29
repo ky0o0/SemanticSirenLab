@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "default_id": "japan_kyoto",
+  "scope": "Existing local registered recordings and existing artificial mixtures; source metadata is not reviewed event ground truth",
+  "entries": [
+    {
+      "id": "japan_kyoto",
+      "file": "samples/japanese-ambulance-preview.mp3",
+      "name": [
+        "日本救护车 · 京都",
+        "日本の救急車・京都",
+        "Japanese ambulance · Kyoto"
+      ],
+      "category": [
+        "警笛 / 日本救护车",
+        "サイレン / 日本の救急車",
+        "Siren / Japanese ambulance"
+      ],
+      "purpose": [
+        "默认场景；观察真实街头警笛的检测、降音和恢复",
+        "既定シーン：街頭サイレンの検出・低減・復帰",
+        "Default: inspect detection, ducking and restoration on a field preview"
+      ],
+      "kind": "recording",
+      "seconds": 15.51092970521542,
+      "sample_rate": 44100,
+      "channels": 2,
+      "sha256": "3bb59f8b83a07a1296f36de158296761588d5c707bb46e8d816e9cc5010bad94",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "japan_kyoto",
+      "author": "MrAuralization",
+      "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "japan_chiba",
+      "file": "samples/dataset/japan_chiba.mp3",
+      "name": [
+        "日本警笛 · 千叶街景",
+        "日本のサイレン・千葉",
+        "Japanese siren · Chiba streets"
+      ],
+      "category": [
+        "警笛 / 街道背景",
+        "サイレン / 街の背景音",
+        "Siren / street ambience"
+      ],
+      "purpose": [
+        "比较另一地点、48kHz立体声输入；不是新机麦克风测试",
+        "別地域・48kHzステレオ入力の比較。実機マイク試験ではない",
+        "Compare another location and 48kHz stereo input; not a hardware microphone test"
+      ],
+      "kind": "recording",
+      "seconds": 22.03325,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sha256": "cf41d9f45ad45c80517b2cadfd0a9c7e2cfdd5a913eed61854c8c94b199039fe",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "japan_chiba",
+      "author": "RutgerMuller",
+      "source_url": "https://freesound.org/people/RutgerMuller/sounds/613280/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "japan_kyoto2",
+      "file": "samples/dataset/japan_kyoto2.mp3",
+      "name": [
+        "日本救护车 · 京都另一录音",
+        "日本の救急車・京都の別録音",
+        "Japanese ambulance · another Kyoto recording"
+      ],
+      "category": [
+        "警笛 / 日本救护车",
+        "サイレン / 日本の救急車",
+        "Siren / Japanese ambulance"
+      ],
+      "purpose": [
+        "观察不同距离及背景的分数变化；类别来自作者描述",
+        "距離・背景によるスコアの違い。分類は作者記述に基づく",
+        "Inspect score variation with different background/distance; author-described class"
+      ],
+      "kind": "recording",
+      "seconds": 10.031065759637189,
+      "sample_rate": 44100,
+      "channels": 2,
+      "sha256": "dcaf7984de4d0eea987696bfa6f0c9a5bdae11c7563df9d73433554e1eeaf47a",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "japan_kyoto2",
+      "author": "Trinity101",
+      "source_url": "https://freesound.org/people/Trinity101/sounds/70052/",
+      "license": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "esc_siren",
+      "file": "samples/esc50-siren.wav",
+      "name": [
+        "其他紧急车辆警笛",
+        "その他の緊急車両サイレン",
+        "Other emergency-vehicle siren"
+      ],
+      "category": [
+        "警笛",
+        "サイレン",
+        "Siren"
+      ],
+      "purpose": [
+        "与日本警笛对照，检查连续确认与警告保持",
+        "日本のサイレンと比較し、連続確認・保持を観察",
+        "Compare with Japanese sirens; inspect confirmation and hold"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "9e8901e0a7f22c3546c2f1b42bcc3e2ca8077e94f755702ba744feb2f39d55ac",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "esc_siren",
+      "author": "radiopassiveboy / ESC-50",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0; source CC0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "car_horn1",
+      "file": "samples/dataset/1-17124-A-43.wav",
+      "name": [
+        "汽车喇叭 · 尖短型",
+        "車のクラクション・短い音",
+        "Car horn · sharp excerpt"
+      ],
+      "category": [
+        "汽车喇叭",
+        "車のクラクション",
+        "Car Horn"
+      ],
+      "purpose": [
+        "观察短促喇叭能否满足两窗口确认，不预先保证触发",
+        "短い音が2ウィンドウ確認を満たすか観察。検出は保証しない",
+        "Inspect two-window confirmation on brief horns; triggering is not guaranteed"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "9d5e01e07a386ee36c2e73f40817d132a54d91c936eccc01414280abca5a4209",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "car_horn1",
+      "author": "- [1-17124-A.ogg]: clip derived from car sharp horn.wav (http://www.freesound.org/people/cognito%20perceptu/sounds/17124/) by cognito perceptu [CC0]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "car_horn2",
+      "file": "samples/dataset/1-19026-A-43.wav",
+      "name": [
+        "汽车喇叭 · 另一音色",
+        "車のクラクション・別の音色",
+        "Car horn · different timbre"
+      ],
+      "category": [
+        "汽车喇叭",
+        "車のクラクション",
+        "Car Horn"
+      ],
+      "purpose": [
+        "比较喇叭音色，观察迟滞、冷却与恢复",
+        "音色を比較し、ヒステリシス・クールダウン・復帰を観察",
+        "Compare horn timbre; inspect hysteresis, cooldown and restoration"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "67bb2fe5cf138930eb6a6a84bedeb7284093076738cd47ef73cc8b3b8393ff40",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "car_horn2",
+      "author": "- [1-19026-A.ogg]: clip derived from claxon.wav (http://www.freesound.org/people/han1/sounds/19026/) by han1 [CC-BY]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "engine1",
+      "file": "samples/dataset/1-18527-A-44.wav",
+      "name": [
+        "发动机与车辆背景",
+        "エンジン・車両の背景音",
+        "Engine and vehicle background"
+      ],
+      "category": [
+        "发动机 / 车辆",
+        "エンジン / 車両",
+        "Engine / vehicle"
+      ],
+      "purpose": [
+        "检查非目标干扰的输出；没有人工审核的无目标真值",
+        "非対象の干渉を観察。人による無対象ラベルは未確認",
+        "Inspect interference output; no human-verified target-absence labels"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "83eb3e6065246fd87d1acbbe414aa5bfb7c2081a57c188713cdc017819ffc38f",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "engine1",
+      "author": "- [1-18527-A.ogg]: clip derived from garbage_truck.wav (http://www.freesound.org/people/Corsica_S/sounds/18527/) by Corsica_S [CC-BY]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "rain",
+      "file": "samples/esc50-rain.wav",
+      "name": [
+        "雨声背景",
+        "雨の背景音",
+        "Rain background"
+      ],
+      "category": [
+        "雨声",
+        "雨音",
+        "Rain"
+      ],
+      "purpose": [
+        "观察背景条件下的误触发候选；不据此编造误报率",
+        "背景での誤通知候補を観察。誤報率は算出しない",
+        "Inspect candidate false triggers; do not infer a false-positive rate"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "rain",
+      "author": "cognito perceptu / ESC-50",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-10 CC BY 3.0; source CC0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "wind1",
+      "file": "samples/dataset/1-137296-A-16.wav",
+      "name": [
+        "风声与雨打玻璃",
+        "風・ガラスに当たる雨",
+        "Wind and rain on glass"
+      ],
+      "category": [
+        "风声 / 雨声",
+        "風 / 雨",
+        "Wind / rain"
+      ],
+      "purpose": [
+        "观察宽带噪声干扰与输出稳定性",
+        "広帯域雑音の干渉と出力安定性を観察",
+        "Inspect broadband interference and output stability"
+      ],
+      "kind": "recording",
+      "seconds": 5.0,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sha256": "73e2dd5e66dda29f76a54b53c3c8e33441d105fc35c1d231bfbd8f7a18442969",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "wind1",
+      "author": "- [1-137296-A.ogg]: clip derived from Rain And Wind On Glass.flac (http://www.freesound.org/people/Benboncan/sounds/137296/) by Benboncan [CC-BY]",
+      "source_url": "https://github.com/karolpiczak/ESC-50",
+      "license": "ESC-50 CC BY-NC 3.0 plus per-clip source license",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "crowd",
+      "file": "samples/dataset/crowd.mp3",
+      "name": [
+        "人群交谈背景",
+        "人混み・会話の背景音",
+        "Crowd conversation background"
+      ],
+      "category": [
+        "人声 / 人群",
+        "会話 / 人混み",
+        "Speech / crowd"
+      ],
+      "purpose": [
+        "检查人声干扰；并非已人工确认无警笛的负样本",
+        "会話の干渉を観察。人が無サイレンと確認した陰性例ではない",
+        "Inspect speech interference; not a human-confirmed siren-free negative"
+      ],
+      "kind": "recording",
+      "seconds": 12.816,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sha256": "75cebe8e950ee613b640037c5f8dc33dea386a9ff175c51c9226f64f3fcd866c",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "crowd",
+      "author": "nincamindza07",
+      "source_url": "https://freesound.org/people/nincamindza07/sounds/845919/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "city",
+      "file": "samples/dataset/city.mp3",
+      "name": [
+        "城市交通街景",
+        "都市交通の環境音",
+        "Urban traffic scene"
+      ],
+      "category": [
+        "城市交通 / 混合街景",
+        "都市交通 / 複合環境音",
+        "Urban traffic / mixed ambience"
+      ],
+      "purpose": [
+        "检查复杂背景；可能含远处目标，不能当作确定负样本",
+        "複雑な背景を観察。遠方の対象音を含む可能性がある",
+        "Inspect complex ambience; distant targets may be present"
+      ],
+      "kind": "recording",
+      "seconds": 29.466041666666666,
+      "sample_rate": 48000,
+      "channels": 1,
+      "sha256": "47465774541814ec629368a4b05308fe90315b4db84f98c8283c5abb7a9db4b3",
+      "source_manifest": "samples/dataset/manifest.json",
+      "source_id": "city",
+      "author": "craigsmith",
+      "source_url": "https://freesound.org/people/craigsmith/sounds/479562/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "h0-b0-d960-s15",
+      "file": "samples/detection-hop-v054/h0-b0-d960-s15.wav",
+      "name": [
+        "人工混合 · 960ms喇叭 + 发动机",
+        "人工混合・960msクラクション + エンジン",
+        "Artificial mix · 960ms horn + engine"
+      ],
+      "category": [
+        "汽车喇叭 / 发动机",
+        "車のクラクション / エンジン",
+        "Car Horn / engine"
+      ],
+      "purpose": [
+        "片段在3秒处插入、成分SNR +15dB；观察960ms片段与确认窗口的关系",
+        "3秒に挿入・成分SNR +15dB。960ms断片と確認窓の関係",
+        "Inserted at 3s, component SNR +15dB; inspect 960ms excerpt versus confirmation"
+      ],
+      "kind": "mixture",
+      "seconds": 6.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "sha256": "2c224d9991fc3f8cbe27c7a0f545e82219912abc8b2fb3e82bd9865f5150add1",
+      "source_manifest": "samples/detection-hop-v054/manifest.json",
+      "source_id": "h0-b0-d960-s15",
+      "recipe": "research/data/short-hop-v054/protocol.json",
+      "license": "Noncommercial research; ESC-50 CC BY-NC3.0 and individual source attribution retained",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "source_components": [
+        {
+          "filename": "5-243783-A-44.wav",
+          "author": "fastson",
+          "original_url": "http://www.freesound.org/people/fastson/sounds/243783/",
+          "source_license": "CC0",
+          "dataset_license": "CC BY-NC3.0; noncommercial research only, per-source attribution retained",
+          "dataset_license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "sha256": "07aa41b5f501d8eed5e346b5cc2b4a6efb1f592449a72035588d6f2fbab10f43"
+        },
+        {
+          "filename": "5-180156-B-43.wav",
+          "author": "klankbeeld",
+          "original_url": "http://www.freesound.org/people/klankbeeld/sounds/180156/",
+          "source_license": "CC-BY",
+          "dataset_license": "CC BY-NC3.0; noncommercial research only, per-source attribution retained",
+          "dataset_license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a"
+        }
+      ],
+      "event_labels_human_verified": false
+    },
+    {
+      "id": "h0-b0-d120-s15",
+      "file": "samples/detection-hop-v054/h0-b0-d120-s15.wav",
+      "name": [
+        "人工混合 · 120ms喇叭 + 发动机",
+        "人工混合・120msクラクション + エンジン",
+        "Artificial mix · 120ms horn + engine"
+      ],
+      "category": [
+        "汽车喇叭 / 发动机",
+        "車のクラクション / エンジン",
+        "Car Horn / engine"
+      ],
+      "purpose": [
+        "片段在3秒处插入、成分SNR +15dB；观察120ms片段与确认窗口的关系",
+        "3秒に挿入・成分SNR +15dB。120ms断片と確認窓の関係",
+        "Inserted at 3s, component SNR +15dB; inspect 120ms excerpt versus confirmation"
+      ],
+      "kind": "mixture",
+      "seconds": 6.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "sha256": "feaa43512fbe6d7f2a9eda83068a2d707758d9a6f041c25d71ffc56fb380df26",
+      "source_manifest": "samples/detection-hop-v054/manifest.json",
+      "source_id": "h0-b0-d120-s15",
+      "recipe": "research/data/short-hop-v054/protocol.json",
+      "license": "Noncommercial research; ESC-50 CC BY-NC3.0 and individual source attribution retained",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "source_components": [
+        {
+          "filename": "5-243783-A-44.wav",
+          "author": "fastson",
+          "original_url": "http://www.freesound.org/people/fastson/sounds/243783/",
+          "source_license": "CC0",
+          "dataset_license": "CC BY-NC3.0; noncommercial research only, per-source attribution retained",
+          "dataset_license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "sha256": "07aa41b5f501d8eed5e346b5cc2b4a6efb1f592449a72035588d6f2fbab10f43"
+        },
+        {
+          "filename": "5-180156-B-43.wav",
+          "author": "klankbeeld",
+          "original_url": "http://www.freesound.org/people/klankbeeld/sounds/180156/",
+          "source_license": "CC-BY",
+          "dataset_license": "CC BY-NC3.0; noncommercial research only, per-source attribution retained",
+          "dataset_license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+          "sha256": "0593cc83b35ce0a14c18f6a176f90044a38600e77e8cfe6806a5ccbd3f2e0d1a"
+        }
+      ],
+      "event_labels_human_verified": false
+    }
+  ]
+}

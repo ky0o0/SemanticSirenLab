@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "causal: no duck before second confirmed window",
+    "150ms linear attack",
+    "steady duck exactly 50% for controlled PCM",
+    "smooth release after low evidence and hold",
+    "complete music retained and restored",
+    "one cue under latch/cooldown",
+    "no-target control: reference music unchanged, no cue",
+    "constant peak attenuation prevents clipping and retains cue tail",
+    "render cancellation before output; source retained",
+    "silent transport advances and pause holds position",
+    "seek then resume stays on independent track position",
+    "EOF and test-mode hardware gate, zero device opens even if armed supplier true"
+  ],
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "model_loaded": false,
+  "synthetic_fixtures": true,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

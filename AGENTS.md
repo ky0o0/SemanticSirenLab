@@ -1,3 +1,5 @@
+> 最新P72已完成：13个真实/人工混合预设、三语名称/时长/类别/目的、默认日本救护车与本地alexgrohl自动加载；真实GUI32窗0跳过1提示、148.845714s WAV/静音试听定位、四PCM区间0LSB，13源SHA/实际准备检查通过。见 docs/PRESETS_V062.md 和 research/verification/presets-v062。旧v060固定包保留；下一S73按用户要求创建指向本项目StartDetection.cmd的桌面快捷方式，然后继续D74未覆盖导出异常。当前无实体音频。
+
 # SemanticSirenLab 持续开发规则
 
 仅适用于本项目。先阅读TASK_SPEC.md、DEVELOPMENT_STATUS.md、TASK_QUEUE.md、AUTOMATION_LOG.md和实际Git状态，保留有效旧成果，不重建主项目。旧版稳定性、数据与测试结果保留为基线，不能覆盖为新成绩。

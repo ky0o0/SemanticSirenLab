@@ -1413,5 +1413,80 @@
     "检测 / 模拟未完成；已停止音乐，错误详情见下方",
     "検出・シミュレーション未完了。音楽を停止しました。詳細は下部へ。",
     "Detection / simulation did not complete; music stopped. See error details below."
+  ],
+  "preset.title": [
+    "预设测试音源",
+    "プリセット試験音源",
+    "Preset test scene"
+  ],
+  "preset.custom": [
+    "自定义音频（点击导入）",
+    "カスタム音声（読み込み）",
+    "Custom audio (import)"
+  ],
+  "preset.recording": [
+    "真实录音",
+    "実録音",
+    "Real recording"
+  ],
+  "preset.mixture": [
+    "人工混合",
+    "人工ミックス",
+    "Artificial mixture"
+  ],
+  "preset.category": [
+    "声音类别",
+    "音の種類",
+    "Sound category"
+  ],
+  "preset.purpose": [
+    "测试目的",
+    "試験の目的",
+    "Test purpose"
+  ],
+  "preset.note": [
+    "类别依据来源说明，非人工审核标签；默认静音。",
+    "分類は出典の記述に基づき、人手確認ラベルではありません。既定は無音。",
+    "Classes are source descriptions, not reviewed event labels; silent by default."
+  ],
+  "preset.loading": [
+    "正在校验并载入预设音源…",
+    "プリセットを検証・読み込み中…",
+    "Verifying and loading preset…"
+  ],
+  "preset.missing": [
+    "预设音源尚未安装；请恢复预设音源包，或导入自定义音频。",
+    "プリセット音源がありません。音源パックを復元するか、カスタム音声を読み込んでください。",
+    "Preset file missing; restore the preset audio pack or import custom audio."
+  ],
+  "preset.hash.failed": [
+    "预设文件校验不一致，未载入；保留现有文件，请核查音源包。",
+    "プリセットの検証不一致。読み込まず既存ファイルを保持しました。",
+    "Preset digest mismatch; file was not loaded or overwritten. Check the audio pack."
+  ],
+  "preset.catalog.failed": [
+    "预设目录不可用；仍可自定义导入。",
+    "プリセット一覧なし。カスタム読み込みは利用可能。",
+    "Preset catalog unavailable; custom import remains available."
+  ],
+  "preset.custom.note": [
+    "使用“导入音频”选择自定义环境音。",
+    "「音声を読み込む」で環境音を選択。",
+    "Use Import audio to choose a custom environment file."
+  ],
+  "preset.ready": [
+    "已载入",
+    "読み込み済み",
+    "Loaded"
+  ],
+  "preset.not.loaded": [
+    "尚未载入",
+    "未読み込み",
+    "Not loaded"
+  ],
+  "preset.sim.ready": [
+    "音源和音乐已就绪，可开始完整模拟或生成结果（默认静音）",
+    "音源と音楽の準備完了。完全シミュレーション・WAV生成が可能（既定は無音）",
+    "Audio and music ready: start full simulation or generate WAV (silent by default)"
   ]
 }

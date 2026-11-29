@@ -1,0 +1,18 @@
+{
+  "scenarios": 13,
+  "actual_visible_CUA": false,
+  "new_inference_calls": 0,
+  "passed": true,
+  "new_downloads": 0,
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "all13 registered existing files have metadata, valid duration and matching SHA256",
+    "path traversal and non-sample paths rejected",
+    "hash verification cancellation works without creating audio cache",
+    "startup automatically loads Japanese ambulance and existing alexgrohl music without manual import",
+    "all13 dropdown scenarios actually prepare their selected input, including both artificial mixtures",
+    "custom import retained and reflected separately from presets",
+    "all automatic loading remains hard silent and microphone disabled"
+  ],
+  "physical_audio_opened": false
+}

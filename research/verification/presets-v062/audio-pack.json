@@ -1,0 +1,16 @@
+{
+  "action": "pack",
+  "files": 13,
+  "sha256": "a492cfa4632ce32bab219a2838de6045edf2b03715c5d90073f8b9971732571f",
+  "bytes": 5118242,
+  "passed": true,
+  "checks": [
+    "13 real registered files restored with original SHA and ZIP CRC",
+    "identical existing files skipped; no redownload or overwrite",
+    "changed existing file preserved and restore refused",
+    "extra/path traversal archive rejected before writes"
+  ],
+  "physical_audio_opened": false,
+  "network_used": false,
+  "private_music_included": false
+}

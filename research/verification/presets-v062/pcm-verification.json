@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "scope": "Existing GUI-produced real YAMNet scores and PCM; fixed known fixture, not detection accuracy or listening",
+  "windows": 32,
+  "cue_count": 1,
+  "output_seconds": 148.84571428571428,
+  "master_attenuation": 0.9759707846755703,
+  "model_ms": {
+    "mean": 9.231796875,
+    "p50": 9.145299999999999,
+    "p95": 10.090589999999999,
+    "p99": 10.722413000000001,
+    "maximum": 10.9914
+  },
+  "pcm_checks": [
+    {
+      "interval": "before_confirmation",
+      "start_s": 0.2,
+      "end_s": 1.2,
+      "expected_relative_factor": 1,
+      "measured_projection": 0.9759708662989682,
+      "expected_projection": 0.9759707846755703,
+      "maximum_error_pcm_lsb": 0.0
+    },
+    {
+      "interval": "steady_warning",
+      "start_s": 2,
+      "end_s": 3,
+      "expected_relative_factor": 0.5,
+      "measured_projection": 0.4879854554962292,
+      "expected_projection": 0.48798539233778515,
+      "maximum_error_pcm_lsb": 0.0
+    },
+    {
+      "interval": "restored_after_EOF",
+      "start_s": 20,
+      "end_s": 21,
+      "expected_relative_factor": 1,
+      "measured_projection": 0.9759708222781708,
+      "expected_projection": 0.9759707846755703,
+      "maximum_error_pcm_lsb": 0.0
+    },
+    {
+      "interval": "music_tail_retained",
+      "start_s": 140,
+      "end_s": 141,
+      "expected_relative_factor": 1,
+      "measured_projection": 0.9759708348859074,
+      "expected_projection": 0.9759707846755703,
+      "maximum_error_pcm_lsb": 0.0
+    }
+  ],
+  "independent_cue_residual_rms_pcm": 3475.8903629363836,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "java_gain_logic_reimplemented": false
+}
