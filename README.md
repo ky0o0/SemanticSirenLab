@@ -1,3 +1,5 @@
+> Live新双图：上方听觉声级、下方完整YAMNet分数，可拖动分隔线和任意图进度，使用保存阈值与真实分数，未检测区间留空。见[验证说明](docs/DUAL_TIMELINE_D86.md)。
+
 > 最新v0.6.2：13预设、桌面固定项目启动、保护式导出、完整新迁移/数据/原生包及单独本地音源包均已核验；[交付/使用说明](docs/DELIVERY_V062_ZH.md)。当前b274/Java17，默认静音，旧包保留。
 
 > 桌面SemanticSirenLab快捷方式已创建，指向当前项目StartDetection.cmd，持续使用最新项目版本。移动/迁移后可运行CreateDesktopShortcut.cmd重建。

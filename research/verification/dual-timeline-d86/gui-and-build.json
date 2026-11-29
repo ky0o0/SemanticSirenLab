@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-11-29T13:01:05.595294+00:00",
+  "jar_sha256": "5894c0964d6649754e5e2981408e8e745c09aa4ea506e9720b2cc9c69db5f45b",
+  "class_count": 124,
+  "class_major_versions": [
+    61
+  ],
+  "java17_class_major": 61,
+  "source_csv_sha256": "0eca021b3fbaf0426cb0ca4a2bc2326571eedc2af4c2e743c0ec9568ddde6641",
+  "environment_frames": 1984500,
+  "output_frames": 6564096,
+  "saved_windows": 93,
+  "visible_saved_windows": 92,
+  "last_visible_decision_s": 44.66451247165533,
+  "saved_thresholds": {
+    "duck": 0.5,
+    "horn": 0.35,
+    "hold": 1.5,
+    "cooldown": 8.0,
+    "restore": 2.0,
+    "confirm": 2,
+    "siren": 0.35
+  },
+  "actual_warning_frames": [
+    1271155,
+    1758026
+  ],
+  "actual_GUI_observed": [
+    "full plots, real thresholds and common warning markers",
+    "divider dragged and both plots resized",
+    "lower plot dragged to30.89s; both cursors and player aligned",
+    "upper plot dragged to81.26s; both cursors and player aligned; EOF scores blank"
+  ],
+  "actual_GUI_not_completed": [
+    "playback and seek during playback; subsequent inputs rejected by desktop user-input protection"
+  ],
+  "new_inference_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "human_listening_performed": false
+}

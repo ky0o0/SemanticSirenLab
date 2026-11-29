@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "actual_visible_CUA": false,
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "vertical splitter resizes both actual Swing plots",
+    "real saved scores retained; padded/late EOF rows and unmeasured tail excluded",
+    "both threshold lines use the saved inference configuration",
+    "101 frame locations align exactly in the two chart coordinate spaces",
+    "dragging either plot seeks the shared audio cursor and preserves pause; EOF values blank",
+    "three languages and two themes keep the chart controls and labels available",
+    "seeking during hard-silent playback preserves playback state",
+    "original score CSV unchanged; no new inference or physical audio"
+  ]
+}

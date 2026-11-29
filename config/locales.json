@@ -1678,5 +1678,30 @@
     "当前输入的已生成结果 · 所有模式共用参考电平",
     "現在の入力から生成した結果・全モード共通基準",
     "Generated from current inputs · all modes share one reference"
+  ],
+  "hear.score.title": [
+    "YAMNet · 警笛 / 汽车喇叭真实保存分数（非概率）",
+    "YAMNet・保存されたサイレン / クラクションの実スコア（確率ではない）",
+    "YAMNet · saved Siren / Car Horn scores (not probabilities)"
+  ],
+  "hear.score.thresholds": [
+    "Siren 阈值 %.3f · Car Horn 阈值 %.3f · 警告线为保存的实际触发",
+    "Sirenしきい値 %.3f・Car Hornしきい値 %.3f・警告線は保存済み実イベント",
+    "Siren threshold %.3f · Car Horn threshold %.3f · saved actual warning markers"
+  ],
+  "hear.score.wait": [
+    "生成或载入结果后显示真实分数；两图均可拖动进度",
+    "結果生成・読み込み後に実スコアを表示。両グラフで位置をドラッグ可能",
+    "Generate or load results for scores; drag either chart to seek"
+  ],
+  "hear.score.unmeasured": [
+    "此区间未检测（环境音已结束）",
+    "この区間は未検出（環境音終了）",
+    "Not evaluated: environment ended"
+  ],
+  "hear.score.no.sample": [
+    "当前时间没有保存的有效检测分数",
+    "現在時刻に保存された有効スコアなし",
+    "No saved valid detection score at this position"
   ]
 }

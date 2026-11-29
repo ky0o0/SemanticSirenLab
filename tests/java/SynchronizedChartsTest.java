@@ -1,0 +1,36 @@
+package lab;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.lang.reflect.*;
+import java.nio.file.*;
+import java.security.*;
+import java.util.*;
+import java.util.List;
+
+/** Cache-only integration. Native visible drag verification is recorded separately. */
+public final class SynchronizedChartsTest {
+    static Object field(Object value,String name)throws Exception{Field f=value.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(value);}
+    static void require(boolean ok,String message){if(!ok)throw new AssertionError(message);}
+    static void layout(Container c){c.doLayout();for(Component child:c.getComponents())if(child instanceof Container nested)layout(nested);}
+    static void seek(JComponent canvas,int x,int y){long time=System.currentTimeMillis();canvas.dispatchEvent(new MouseEvent(canvas,MouseEvent.MOUSE_PRESSED,time,InputEvent.BUTTON1_DOWN_MASK,x,y,1,false,MouseEvent.BUTTON1));canvas.dispatchEvent(new MouseEvent(canvas,MouseEvent.MOUSE_DRAGGED,time+1,InputEvent.BUTTON1_DOWN_MASK,x,y,0,false,MouseEvent.NOBUTTON));canvas.dispatchEvent(new MouseEvent(canvas,MouseEvent.MOUSE_RELEASED,time+2,0,x,y,1,false,MouseEvent.BUTTON1));}
+    public static void main(String[] args)throws Exception{
+        System.setProperty("lab.testMode","true");System.setProperty("lab.warningSettingsTest","dual-charts-"+UUID.randomUUID());Path root=Path.of(args[0]),directory=Path.of(args[1]),output=Path.of(args[2]);Ui.initialize(root);var bundle=HearingRun.read(directory);byte[] before=MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(directory.resolve("scores.csv")));List<String> checks=new ArrayList<>();DetectionWindow[] windows={null};HearingView[] view={null};PcmTransport[] transport={null};
+        try{
+            SwingUtilities.invokeAndWait(()->{try{
+                DetectionWindow window=new DetectionWindow(root);windows[0]=window;window.addNotify();window.setSize(1280,920);Method load=DetectionWindow.class.getDeclaredMethod("loadHearing",HearingRun.Bundle.class);load.setAccessible(true);load.invoke(window,bundle);view[0]=(HearingView)field(window,"hearing");transport[0]=((AudioTrackPanel)field(window,"resultTrack")).transport;layout(window);view[0].graphSplit.setDividerLocation(290);layout(window);
+                require(view[0].graphSplit.getOrientation()==JSplitPane.VERTICAL_SPLIT,"Right side not vertically split");require(SwingUtilities.isDescendingFrom(view[0].savedScores,view[0]),"Saved full plot missing");int old=view[0].levelCanvas().getHeight();view[0].graphSplit.setDividerLocation(350);layout(window);require(view[0].levelCanvas().getHeight()!=old,"Divider does not resize plots");checks.add("vertical splitter resizes both actual Swing plots");
+                var samples=view[0].savedScores.savedSamples();require(!samples.isEmpty(),"Real saved scores absent");for(var sample:samples)require(sample.contextEnd()<=view[0].savedScores.environmentFrames()&&sample.availableFrame()<=view[0].savedScores.environmentFrames(),"Artificial/late tail plotted");require(view[0].savedScores.sampleAt(0)==null&&view[0].savedScores.sampleAt(view[0].savedScores.environmentFrames()+1)==null&&view[0].savedScores.sampleAt(bundle.frames())==null,"Unmeasured interval held last score");checks.add("real saved scores retained; padded/late EOF rows and unmeasured tail excluded");
+                @SuppressWarnings("unchecked") Map<String,Object> base=(Map<String,Object>)Json.parse(Files.readString(directory.resolve("render.json")));Map<?,?> saved=(Map<?,?>)base.get("settings");((JSpinner)field(window,"siren")).setValue(.72);require(view[0].savedScores.threshold(0)==((Number)saved.get("siren")).doubleValue()&&view[0].savedScores.threshold(1)==((Number)saved.get("horn")).doubleValue(),"Threshold uses current controls instead of saved settings");checks.add("both threshold lines use the saved inference configuration");
+                JComponent upper=view[0].levelCanvas(),lower=view[0].savedScores.canvas;require(upper.getWidth()==lower.getWidth()&&upper.getWidth()>200,"Plot widths differ");for(int i=0;i<=100;i++){long frame=bundle.frames()*i/100;Point a=SwingUtilities.convertPoint(upper,HearingTimeAxis.x(frame,bundle.frames(),upper.getWidth()),0,view[0]),b=SwingUtilities.convertPoint(lower,HearingTimeAxis.x(frame,bundle.frames(),lower.getWidth()),0,view[0]);require(a.x==b.x,"Axes/cursor do not align");}checks.add("101 frame locations align exactly in the two chart coordinate spaces");
+                int ux=HearingTimeAxis.LEFT+(upper.getWidth()-HearingTimeAxis.LEFT-HearingTimeAxis.RIGHT)/5;seek(upper,ux,Math.max(31,(upper.getHeight()-10)/2));long expected=HearingTimeAxis.frame(ux,bundle.frames(),upper.getWidth());require(transport[0].position()==expected&&view[0].cursorFrame()==expected&&view[0].savedScores.cursorFrame()==expected&&!transport[0].playing(),"Upper seek desynchronized or started playback");
+                int lx=HearingTimeAxis.LEFT+(lower.getWidth()-HearingTimeAxis.LEFT-HearingTimeAxis.RIGHT)*3/5;seek(lower,lx,Math.max(21,(lower.getHeight()-14)/2));expected=HearingTimeAxis.frame(lx,bundle.frames(),lower.getWidth());require(transport[0].position()==expected&&view[0].cursorFrame()==expected&&view[0].savedScores.cursorFrame()==expected&&!transport[0].playing(),"Lower seek desynchronized or started playback");view[0].replayScores();require(view[0].siren.getString().contains("—")&&view[0].horn.getString().contains("—"),"Stale target score shown after EOF");checks.add("dragging either plot seeks the shared audio cursor and preserves pause; EOF values blank");
+                for(String language:new String[]{"zh","ja","en"})for(boolean dark:new boolean[]{true,false}){Ui.language=language;Ui.dark=dark;Ui.applyDefaults();Ui.apply(window.getContentPane());view[0].theme();}require(Ui.missing.isEmpty(),"Missing locale keys: "+Ui.missing);checks.add("three languages and two themes keep the chart controls and labels available");
+                transport[0].seek(44100);transport[0].play(false);
+            }catch(Exception e){throw new RuntimeException(e);}});
+            Thread.sleep(150);
+            SwingUtilities.invokeAndWait(()->{JComponent lower=view[0].savedScores.canvas;seek(lower,lower.getWidth()/3,Math.max(21,(lower.getHeight()-14)/2));require(transport[0].playing(),"Seeking changed playback to paused");transport[0].pause();checks.add("seeking during hard-silent playback preserves playback state");});
+        }finally{SwingUtilities.invokeAndWait(()->{if(windows[0]!=null)windows[0].dispatchEvent(new WindowEvent(windows[0],WindowEvent.WINDOW_CLOSING));});}
+        require(Arrays.equals(before,MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(directory.resolve("scores.csv")))),"Saved evidence modified");checks.add("original score CSV unchanged; no new inference or physical audio");Files.createDirectories(output.getParent());Files.writeString(output,Json.pretty(Map.of("passed",true,"checks",checks,"new_inference_calls",0,"physical_audio_opened",false,"java_runtime",System.getProperty("java.runtime.version"),"actual_visible_CUA",false)));System.out.println("PASS "+checks.size()+" dual-chart cache-only groups");
+    }
+}
