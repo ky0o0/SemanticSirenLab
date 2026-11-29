@@ -1343,5 +1343,60 @@
     "先前结果（不随当前导入改变）",
     "以前の結果（現在の読み込みとは別）",
     "Previous result (independent of current imports)"
+  ],
+  "research.open": [
+    "研究报告 / 图表 / CSV",
+    "研究資料 / 図表 / CSV",
+    "Research reports / figures / CSV"
+  ],
+  "research.note": [
+    "只读取已发布的真实研究文件；不重新推理、不播放。不把人工条件、缓存重放或模型分数称为准确率。",
+    "保存済みの実研究資料のみ表示。再推論・再生なし。人工条件・キャッシュ再評価・モデルスコアは精度ではありません。",
+    "Reads published measured artifacts only; no inference or playback. Constructed cases, cached replays and scores are not accuracy."
+  ],
+  "research.report": [
+    "方法与限制",
+    "方法・限界",
+    "Methods and limits"
+  ],
+  "research.summary": [
+    "实际汇总 JSON",
+    "実測集計 JSON",
+    "Actual summary JSON"
+  ],
+  "research.figure": [
+    "研究图表",
+    "研究図表",
+    "Research figure"
+  ],
+  "research.loaded": [
+    "已读取既有成果（没有启动新实验）",
+    "既存成果を読み込み済み（新規実験なし）",
+    "Existing results loaded (no new experiment)"
+  ],
+  "research.no.figure": [
+    "此研究没有附图；实际数值见 JSON / CSV",
+    "この研究には図がありません。実数値はJSON / CSVへ",
+    "No figure for this study; actual values are in JSON / CSV"
+  ],
+  "research.simulation": [
+    "UX68 · 真实AI驱动音乐降音与结果WAV",
+    "UX68 · 実AIによる音楽低減・結果WAV",
+    "UX68 · Actual AI-driven music ducking and WAV"
+  ],
+  "research.japan": [
+    "R66 · 日本救护车输入方式对照",
+    "R66 · 日本の救急車・入力方式比較",
+    "R66 · Japanese ambulance input comparison"
+  ],
+  "research.hop": [
+    "R63 · 短片段与检测步长研究",
+    "R63 · 短音・検出ホップ研究",
+    "R63 · Short-event and detector-hop study"
+  ],
+  "research.taxonomy": [
+    "R64 · 官方声音本体及子类研究",
+    "R64 · 公式音響オントロジー・下位クラス",
+    "R64 · Official ontology and child-class study"
   ]
 }

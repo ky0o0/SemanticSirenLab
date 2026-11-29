@@ -1,0 +1,23 @@
+{
+  "requested_seconds": 300,
+  "wall_seconds": 300.2497078,
+  "physical_output_opened": false,
+  "scope": "Synthetic file-only silent looping/seek/pause stress; no AI, acoustic continuity or hardware claim",
+  "pause_resume_actions": 29,
+  "model_loaded": false,
+  "transport_threads_closed": true,
+  "passed": true,
+  "processed_frames": 13194624,
+  "seek_actions": 145,
+  "resource_samples": 296,
+  "resource_interval_seconds": 1,
+  "cpu_one_core_mean": 0.7978449267881795,
+  "cpu_one_core_observed_peak": 23.280184155568744,
+  "rss_first_bytes": 44208128,
+  "rss_last_bytes": 19165184,
+  "rss_observed_peak_bytes": 63451136,
+  "rss_change_bytes": -25042944,
+  "java_max_heap_mib": 128,
+  "memory_interpretation": "Observed RSS includes JVM startup/reservation and heap allocation; no forced-GC comparison. This bounded pass does not prove absence of a long-term leak.",
+  "resource_scope": "Actual dedicated Java17 process, ordinary host development load; not entire-system CPU or isolated hardware benchmark"
+}

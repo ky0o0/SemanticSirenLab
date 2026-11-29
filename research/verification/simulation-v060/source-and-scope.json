@@ -1,9 +1,9 @@
 {
   "stage": "UX68 simulation",
   "java17_actual": true,
-  "latest_jar_sha256": "7524e58477ea2c6f344939c74df0b533b05f707cfbf6d3bfea1e257c0ab4b4d6",
+  "latest_jar_sha256": "888e7dd8b9dd2b32685bb39fef6d0fdde750fd42b72325fb9b46a0c196c9bb52",
   "gui_full_complete_and_cancel_jar_sha256": "a03305bb0fff59bbc562352a2d8144bf1c94dedf05410e2c45fbdcb8605640f8",
-  "latest_display_successor": "Only select retained transport counters after fullSimulation flag clears; final visible counter check pending",
+  "latest_display_successor": "Final visible EOF retained counters + actual research methods/figures/JSON/CSV export and normal close verified",
   "actual_GUI_full_music_seconds": 148.84571428571428,
   "real_Japanese_render_windows": 32,
   "real_Japanese_render_cues": 1,
@@ -11,9 +11,10 @@
   "model_EOF_fresh_pass": true,
   "model_EOF_backlogged_EDT_pass": true,
   "class_major": 61,
-  "class_count": 100,
+  "class_count": 105,
   "physical_audio_opened": false,
   "human_listening": false,
   "old_B563_preserved_sha256": "b563ec191374bfc21b64a463dfa39a0e0292b92feac7c2d5668b58505d1426bc",
-  "time_utc": "2026-11-29T02:58:09.836481+00:00"
+  "time_utc": "2026-11-29T03:06:15.804929+00:00",
+  "actual_visible_CUA_screenshots": 20
 }

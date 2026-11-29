@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "application_class_bytes_equal_final_test_classes": true,
+  "application_class_count": 105,
+  "jar_sha256": "888e7dd8b9dd2b32685bb39fef6d0fdde750fd42b72325fb9b46a0c196c9bb52",
+  "actual_java_runtime": "17.0.21.1+2",
+  "synthetic_render_transport_checks": 12,
+  "injected_transport_fault_checks": 5,
+  "published_research_checks": 9,
+  "three_languages_two_themes_import_close_pass": true,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "time_utc": "2026-11-29T03:09:47.488498+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "before_jar_sha256": "7524e58477ea2c6f344939c74df0b533b05f707cfbf6d3bfea1e257c0ab4b4d6",
+  "final_jar_sha256": "888e7dd8b9dd2b32685bb39fef6d0fdde750fd42b72325fb9b46a0c196c9bb52",
+  "changed_classes": [
+    "lab/DetectionRecordsPanel.class"
+  ],
+  "added_classes": [
+    "lab/ResearchBrowser$1.class",
+    "lab/ResearchBrowser$2.class",
+    "lab/ResearchBrowser$Loaded.class",
+    "lab/ResearchBrowser$Study.class",
+    "lab/ResearchBrowser.class"
+  ],
+  "all_other_classes_byte_identical": true,
+  "actual_GUI_verified": true,
+  "actual_GUI_research_csv_export_byte_identical": true,
+  "final_transport_EOF_counter_retained": true,
+  "physical_audio_opened": false
+}
