@@ -1,3 +1,5 @@
+> 桌面SemanticSirenLab快捷方式已创建，指向当前项目StartDetection.cmd，持续使用最新项目版本。移动/迁移后可运行CreateDesktopShortcut.cmd重建。
+
 > 新增13种预设音源：打开即自动载入日本救护车与本地默认音乐，可直接完整模拟/生成结果，自定义导入保留。场景、真实验证及音源迁移见 [预设音源说明](docs/PRESETS_V062.md)。默认静音。
 
 > 开发补丁D70：修复导入取消/重启和EDT交付竞态、补充迁移提示。`TestDetectionEdges.cmd`提供17项边界检查；可见GUI补充验证尚未通过，正式v060包仍保留888e。见 [D70说明](docs/DETECTION_EDGES_D70.md)。

@@ -41,3 +41,7 @@
 安装依赖后，关闭App，把这个ZIP拖到 `RestorePresetAudio.cmd` 可离线恢复。恢复使用同一开发租约；严格按安装目录登记的路径/SHA读取，不解压任意路径，先全面检查再写入，不覆盖不同内容的现有文件。已存在相同文件全部跳过。实际空目录恢复13条、重复跳过13条、保留已改变文件、拒绝额外/穿越成员均通过；4项证据见 `audio-pack.json`。不把临时复制目录视为ThinkPad实机验证。
 
 物理耳机/麦克风、听觉、回声、Spotify/浏览器实际播放、ThinkPad及声学延迟仍待本人。该原型不作为道路安全保障。
+
+## 桌面启动快捷方式（S73）
+
+已在Windows实际桌面创建SemanticSirenLab，指向此项目的StartDetection.cmd，工作目录为项目根目录。StartDetection会检查最新源码并在需要时重建，故同一个快捷方式持续启动当前项目版本，而不是固定便携包。没有替换旧便携版。迁移/移动项目后，在新项目运行CreateDesktopShortcut.cmd重建；如旧同名快捷方式指向其他目标，会先备份。脚本不自动启动App。中文重定向桌面下原COM保存失败已修复为本地暂存、Unicode复制与实际桌面文件读回；脱敏证据见desktop-shortcut.json。

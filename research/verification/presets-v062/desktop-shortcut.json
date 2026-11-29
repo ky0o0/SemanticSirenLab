@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-11-29T07:58:42.460669+00:00",
+  "passed": true,
+  "shortcut_name": "SemanticSirenLab.lnk",
+  "target_project_relative": "StartDetection.cmd",
+  "working_directory_is_current_project": true,
+  "target_is_versioned_portable": false,
+  "arguments_empty": true,
+  "properties_reread_from_actual_desktop_file": true,
+  "previous_shortcut_backed_up": false,
+  "unicode_redirected_desktop_copy_verified": true,
+  "launch_script_checks_source_timestamp_and_rebuilds": true,
+  "physical_microphone_opened": false,
+  "physical_playback_opened": false,
+  "shortcut_launched": false
+}
