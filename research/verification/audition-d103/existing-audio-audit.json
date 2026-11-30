@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "Bounded existing simulation history and known R95/R98/R100 research render folders only; source/margin condition count, not independent recordings",
+  "metadata_headers_checked": 20,
+  "existing_production_WAV_conditions": 6,
+  "existing_joint_WAV_conditions": 0,
+  "source_recordings": 3,
+  "new_AI_calls": 0,
+  "new_audio_exports": 0,
+  "invalid_headers": 0,
+  "physical_audio_opened": false,
+  "anonymous_mapping_published": false
+}

@@ -1,7 +1,7 @@
 {
-  "version": "0.7.3-development",
-  "development_in_progress": true,
-  "generated_utc": "2026-11-30T08:24:37.415809+00:00",
+  "version": "0.7.3",
+  "development_in_progress": false,
+  "generated_utc": "2026-11-30T09:30:20.141004+00:00",
   "runtime_source_sha256": {
     "backend/audio_tool.py": "ed572fa724cd6fb54ef6668973a4d4463e78de22b6cb046955f5b84f5c464390",
     "backend/boundary_audit.py": "89e0bfbfde4a41a3fc961d41c70e00830ac8964fe52e32195a785ee92fe9aa66",
@@ -109,7 +109,7 @@
   "class_count": 133,
   "verification": "research/verification/readable-d102/visible-gui.json",
   "frozen_60min_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
-  "scope": "D102 safe local readable report subset and R101 twelfth Results entry; no DSP/model/default/cache calculation changes; no repackaging",
+  "scope": "D99 tools,R98/R100/R101 saved research,D102 bounded reports,D103 local-only listening preparation; no AI/DSP/model/default changes",
   "defaults": {
     "siren_threshold": 0.2,
     "horn_threshold": 0.2,
@@ -120,7 +120,7 @@
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
   "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
-  "release_stage": "D102 interface increment; v072r1 frozen archives preserved",
+  "release_stage": "D1040.7.3 source freeze before new immutable artifacts; actual package acceptance in external DELIVERY_CHECK-v0.7.3.json",
   "developer_test_scripts_sha256": {
     "scripts/developer-test-tools.ps1": "73bbe095941067068f5452aa4f33e4db6d28e778d06a3e756e5bac3808d585ae",
     "scripts/prepare_developer_tests.ps1": "66a8edbb94e56e81f7ec1936fbc3dbe2ac2adb3f0cb5000e7e204cd53d0acda5",

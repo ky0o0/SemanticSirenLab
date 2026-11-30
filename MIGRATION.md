@@ -1,3 +1,5 @@
+> 0.7.3新包准备中，见docs/DELIVERY_V073_ZH.md及最终外部DELIVERY_CHECK-v0.7.3.json。新data包补齐当前方法／协议／只读数值复现器；匿名试听音频与映射仅本地，不迁入公共包，旧v072r1不变。
+
 > R98数值复现可直接用`ReproduceJapaneseControls.cmd`，只需既有检测Python／NumPy和Git中的数值资料，不必安装旧提取PyTorch环境或绘图库，也不需要Java开发工具；开发Java测试仍用PrepareDeveloperTests／DeveloperChecks。
 
 > D99现在提供`PrepareDeveloperTests.cmd -CheckOnly`、`PrepareDeveloperTests.cmd`及`DeveloperChecks.cmd`。先完成DetectionSetup／FirstSetup以便用项目Python取得租约；已有JDK17+与实际Java17复用，只缺失部分在项目内安装。38完整性／108虚拟桥等检查默认无AI／无声音；不把便携JRE25当成javac或Java17实测。方法与未验证安装路径见docs/DEVELOPER_TESTS_D99_ZH.md。

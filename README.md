@@ -1,3 +1,7 @@
+> 0.7.3合并交付候选正在生成，[说明](docs/DELIVERY_V073_ZH.md)。是否通过以父目录DELIVERY_CHECK-v0.7.3.json为准；旧0.7.2-r1包保留。当前源码／同一桌面入口不变。
+
+> [D103本地试听材料说明](docs/AUDITION_PREPARATION_D103_ZH.md)：6对12WAV已数字生成并核验，未试听、未评分；含音乐与许可限制的音频／对应表仅本地。正在进行0.7.3合并交付，旧包保留。
+
 > Results研究报告现在可直接阅读排版后的标题、段落和数据表，保留JSON／CSV／真实图表；新增R101。[使用与验证](docs/READABLE_RESEARCH_D102_ZH.md)。
 
 > [R101边界敏感性](docs/BOUNDARY_SENSITIVITY_R101_ZH.md)／[日文](docs/BOUNDARY_SENSITIVITY_R101_JA.md)：实际对照不支持所测边界假设能解释京都完整点的骤降，保留原失败与默认。

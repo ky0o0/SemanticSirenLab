@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "independently_verified_WAV_files": 12,
+  "byte_identical_reused_baselines": 6,
+  "numerically_nonidentical_pairs": 6,
+  "prewarning_PCM_identical_pairs": 6,
+  "original_source_recordings": 3,
+  "dependent_pairs": 6,
+  "current_nonempty_questionnaire_cells": 0,
+  "new_AI_calls": 0,
+  "new_DSP_exports": 0,
+  "playback_opened": false,
+  "microphone_opened": false,
+  "scope": "Stored file SHA, standard wave-header/PCM, original baseline and private assignment consistency; numerical difference is not perceptual audibility or completed listening"
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "prepared_comparison_pairs": 6,
+  "listener_WAV_files": 12,
+  "original_source_recordings": 3,
+  "original_production_WAV_reused": 6,
+  "newly_exported_joint_WAV": 6,
+  "original_reference_PCM_exact_pairs": 6,
+  "original_reference_WAV_bytes_exact_pairs": 6,
+  "frozen_gain_hash_checks": 12,
+  "same_time_reference_cue_and_mask": true,
+  "per_file_normalization": false,
+  "ratings_filled": 0,
+  "listening_performed": false,
+  "new_AI_calls": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "original_policy_ends_before_EOF": 0,
+  "production_model_defaults_changed": false,
+  "source_audio_music_or_alias_mapping_uploaded": false,
+  "scope": "Anonymous filenames for future indoor comparison only; not an executed or validated blind study; repeated source/margin conditions are dependent"
+}

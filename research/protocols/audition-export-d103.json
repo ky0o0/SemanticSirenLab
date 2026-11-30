@@ -1,0 +1,76 @@
+{
+  "id": "audition-export-d103",
+  "created_utc": "2026-11-30T09:24:51.592921+00:00",
+  "purpose": "Necessary local export of frozen R100 conditions for later voluntary indoor manual comparison, no new scientific outcome",
+  "sources": [
+    {
+      "id": "japan_kyoto",
+      "kind": "author-described field preview",
+      "source_group": "freesound:168621",
+      "environment_file": ".runtime/japan-r95-inputs/japan_kyoto.wav",
+      "environment_sha256": "3f633c4fb01e35fae7e1a75373dbe85de4127b6b889918d4ca4aa06711d5a24f",
+      "frames": 684032,
+      "baseline_directory": ".runtime/japan-r95-render/adaptive",
+      "previous_grid_summary": "research/data/japan-r95/sensitivity/summary.json",
+      "score_csv_sha256": "d786d3c9c1c7abb103eaaa49b8d43102e816d6ff4f0f7fd9e7c5ee5d6434e561",
+      "warning_mask_sha256": "54f0138505a099c599b293b0344267769e94c08a346565020d196fef0514e669",
+      "default_gain_sha256": "e62b4a4d956a034081d405455b71ae81ad48fa8479b2b6b8b214b3cc701857f9"
+    },
+    {
+      "id": "japan_chiba",
+      "kind": "author-described field preview",
+      "source_group": "freesound:613280",
+      "environment_file": ".runtime/japan-r95-inputs/japan_chiba.wav",
+      "environment_sha256": "51837563a9ab2c4f7c0d0e50861d886f6f75dc19c9451978c94851ff73dbd0e5",
+      "frames": 971667,
+      "baseline_directory": ".runtime/japan-r98-render/japan_chiba/adaptive",
+      "previous_grid_summary": "research/data/japan-r98/japan_chiba/sensitivity/summary.json",
+      "score_csv_sha256": "2d63855ff3291e81e07676b14734985f464caea1b00e7088301e64cd5542f56c",
+      "warning_mask_sha256": "2c59216a125aa42c13126cd42dbee0e956f6332b2d250ffa62ebdf2a09c5e53d",
+      "default_gain_sha256": "cc05d3751727b92c7dd0c17be42bebba149b19884341b81ff6a37777bf9bc1d4"
+    },
+    {
+      "id": "japan_kyoto2",
+      "kind": "author-described field preview",
+      "source_group": "freesound:70052",
+      "environment_file": ".runtime/japan-r95-inputs/japan_kyoto2.wav",
+      "environment_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+      "frames": 442370,
+      "baseline_directory": ".runtime/japan-r98-render/japan_kyoto2/adaptive",
+      "previous_grid_summary": "research/data/japan-r98/japan_kyoto2/sensitivity/summary.json",
+      "score_csv_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+      "warning_mask_sha256": "ebf9990f6ea58687d1c874f84f00740ffe6e0f974487f9b3a8439447ab554abd",
+      "default_gain_sha256": "c6504cfa40739418ea1c3122ae5efd827931ad21c863d1c8411f032ba738b273"
+    }
+  ],
+  "music_file": ".runtime/n80-fixture/music.wav",
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "audited_metadata_headers": 20,
+  "already_verified_production_WAV_conditions": 6,
+  "already_verified_joint_WAV_conditions": 0,
+  "frozen_fingerprints": {
+    "scripts/prepare_audition_d103.py": "ac29113c9c001430d87d5b27d3d0ad97853ac1e1c3c1f1028af5fb909cdee007",
+    "scripts/research_adaptive_controller_r100.py": "5be07bd2b6b81554b0e8aac198b48064650a84df9b31bb3bd034322301455fc8",
+    "backend/hearing_simulation.py": "ea679154a61f13f50486451dd45818e3821dfa511dca4517d387668bd9427394",
+    "config/xm6-isolation.json": "099fd2d4b6bed24a38065b6ef3b1f61a10b5e608485f0b477fa0c7834452a9c1",
+    "research/data/causal-r100/publication.json": "035c7b28eeb61de9e0bd8b278d262b2e459ce255cd7063b9ca0ecf0b8ebb7a2e",
+    "research/protocols/causal-ablation-r100.json": "4ea5b9bacbde36a131656a281fbbeb621f510c452f8379386c2b85378145e9f0",
+    "docs/AUDITION_D103_ZH.md": "90bc9d41091f1a044fcebd5ea2157f2e244241dab5bd1ac46b48f6372fd33642",
+    "docs/AUDITION_D103_JA.md": "29c4dac3a03745dd82505ff74c857d8ed3bb4f78908daafcdd5890eea52f9e2b",
+    ".runtime/n80-fixture/music.wav": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+    "vendor/yamnet/yamnet.h5": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2"
+  },
+  "selection": "All3Japanese sources and both margins3/6, no score-based selection; production250/150 and joint100/50 only",
+  "normalization": "Exact existing per-source common gain shared by both conditions, no independent normalization; peak<=.9001 before quantization, otherwise fail and retain partial evidence",
+  "gates": [
+    "6 production references reconstructed PCM16 bit-identically; existing WAV files reused byte-identically",
+    "12 production/joint gain SHA checks match prior R100; same original source/mask/score/frames and cue times",
+    "No source pointer, model, production code, default or original WAV changes",
+    "No audio device, microphone or AI call; no appended recovery segment",
+    "6pairs/12WAV are dependent,3recordings; all questionnaire score cells empty"
+  ],
+  "anonymization": "Random naming only, private mapping and per-file hashes excluded from Git; not a verified blind study and baseline hashes may reveal settings",
+  "local_directory": ".runtime/audition-d103/listener",
+  "maximum_seconds": 180
+}
