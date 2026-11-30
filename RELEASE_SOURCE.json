@@ -1,7 +1,7 @@
 {
-  "version": "0.7.2-development",
-  "development_in_progress": true,
-  "generated_utc": "2026-11-30T03:17:52.409377+00:00",
+  "version": "0.7.2",
+  "development_in_progress": false,
+  "generated_utc": "2026-11-30T03:36:11.999522+00:00",
   "runtime_source_sha256": {
     "backend/audio_tool.py": "ed572fa724cd6fb54ef6668973a4d4463e78de22b6cb046955f5b84f5c464390",
     "backend/boundary_audit.py": "89e0bfbfde4a41a3fc961d41c70e00830ac8964fe52e32195a785ee92fe9aa66",
@@ -87,7 +87,7 @@
     "java/src/lab/SavedScorePlot.java": "2ea31dd93b8a2543cca39e05743d483dbbe500b974cf5b4e390476b82abafeaa",
     "java/src/lab/SelfTest.java": "d2a6e3a44217bc7dd20121fe5940ee4297c44fa2f38e159cddc9618f26353f0d",
     "java/src/lab/SessionLog.java": "5c4b83cacfc28ecc12081e8ff6bc1ff5cf62738f61624a8802269729eed92139",
-    "java/src/lab/SessionVolume.java": "2b022c61bdafc721767c0f274280e792dab4a600f3c0ed26838dd5a12c92aa81",
+    "java/src/lab/SessionVolume.java": "69ee15c0189febc443fc52ca4b089ac2baad019fad2dabc5c4421aa5a92e9587",
     "java/src/lab/SimulationRender.java": "007f5f74fadfb979fc172a34a84588d9e97eaab075252264b6fc2c1bdfd204fc",
     "java/src/lab/SpectralPanel.java": "0a4edcdedfe0294ff90288ea9199d7bf40c2778bd508cd71a2acde0c8e4c8a4f",
     "java/src/lab/StackPanel.java": "2bcc20f95ca12316870fa174ad97785e734a72e4504b92e65562b58d2bd58684",
@@ -104,14 +104,14 @@
     "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
     "java/src/lab/WrapPanel.java": "67c3738cfa000c6fc27f8849311c45acd3995348114e3960d421f42d01321be1"
   },
-  "runtime_fingerprint_sha256": "eec019a9df00ac5dfea1eb170e9727034b0162420d27d2fa6bb82b3610359f4f",
+  "runtime_fingerprint_sha256": "0f60ed89481351f5242b3e3d477059af52edc61020c354a5857078afbb37de44",
   "fingerprint_scheme": "SHA256 of newline-joined sorted relative-path + NUL + lowercase-SHA256",
-  "latest_jar_sha256": "5bf4e2580fc9f1d601576a6ac79af7abc341b724521f341de8234608caf48470",
+  "latest_jar_sha256": "15eabdda00971938aafffd32653540d7f05eff353e59d4897a25c6ec64ea66f0",
   "java_class_major": 61,
-  "class_count": 131,
-  "verification": "research/verification/saved-results-d96/visible-gui.json",
+  "class_count": 132,
+  "verification": "research/verification/delivery-v072/visible-gui.json",
   "frozen_60min_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
-  "scope": "D96 identity-gated cross-start saved result reuse; new version not yet packaged",
+  "scope": "D93/D91b, R94/R95, D96 verified saved reuse, D97 bounded bridge and JVM exit; native archives pending separate manifest",
   "defaults": {
     "siren_threshold": 0.2,
     "horn_threshold": 0.2,
@@ -121,5 +121,6 @@
   "physical_microphone_verified": false,
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
-  "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained"
+  "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
+  "release_stage": "tested source freeze; archive verification is recorded externally"
 }

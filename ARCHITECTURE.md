@@ -1,3 +1,7 @@
+# v0.7.2增量
+
+D96在模拟后台线程比较准备WAV／cue／设置／实际模型与计算类／DSP／依赖身份及15文件SHA，历史与导入未完成时禁操作，不在EDT做哈希；完全一致才能复用并明确无新AI。D97序列化会话桥有握手／排队预算、协议上限、终止心跳后的恢复宽限和JVM退出钩子，原生会话恢复算法不变。详见docs/SAVED_RESULT_REUSE_D96_ZH.md、SESSION_BRIDGE_D97_ZH.md。
+
 # v0.7 文件模拟数据流
 
 降噪前环境 → 真实YAMNet → scores.csv → Java WarningState精确gain/cue → Python公开幅频近似／假设Pa／五个同帧WAV／声级CSV → Live共享帧轴双图与播放器。新输出帧数严格取环境长度。输出Mute与testMode解耦；启动许可不等于启动播放，mic仍手动确认。

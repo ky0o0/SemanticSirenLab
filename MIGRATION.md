@@ -1,3 +1,5 @@
+> v0.7.2迁移源码冻结及包目录见docs/DELIVERY_V072_ZH.md，最终SHA／CRC及启动证据以父目录DELIVERY_CHECK-v0.7.2.json为准。新增TestSavedResults.cmd与TestSessionBridge.cmd；旧14音源包复用v070，不复制私有缓存／音乐／venv／模型。
+
 # v0.7 当前迁移入口
 
 桌面快捷方式固定指向现有项目StartDetection.cmd。新机仍DetectionSetup→CheckDetection→TestDetection→StartDetection，重建Python环境，不复制venv或模型。新14许可预设包另行恢复，不分发alexgrohl原曲；本地自行放入Downloads或导入。新默认0.20／1，可选Mute，启动不自动播放。TestOutputModes/TestDetectionDefaults/TestSynchronizedCharts提供针对性检查；后两者需已有真实五模式结果。合并阶段新包将单独命名，不覆盖v062历史包。

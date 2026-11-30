@@ -1,3 +1,5 @@
+> v0.7.2新增的是缓存／生命周期验证，不冒称模型推理加速。保存结果复用无新推理，旧model_ms不能计为复用实时性能；虚拟桥close后约21秒前后对照是观察时刻，不是精确退出延迟。见docs/SAVED_RESULT_REUSE_D96_ZH.md和SESSION_BRIDGE_D97_ZH.md。
+
 # v0.7 测量范围
 
 D87模型均值9.350061/P9510.48266/P9911.634732/max13.0611ms，480ms hop预算RTF .019479；软件窗口均值11.343139ms。五模式45s DSP1.682492s、结束RSS246419456B，仅DSP进程不是App峰内存。旧148.85s与新45s工作量不同，不能把耗时比当优化。原CSV和方法在research/data/hearing-d87及docs/HEARING_SIMULATION_V070_ZH.md；最新0.20／1软件验证另存defaults-d90，不更换原基线。

@@ -1,0 +1,31 @@
+{
+  "all_equal": true,
+  "checks": {
+    "class:lab.AudioEngine": true,
+    "class:lab.AudioEngine$Device": true,
+    "class:lab.AudioEngine$Listener": true,
+    "class:lab.AudioEngine$Metrics": true,
+    "class:lab.DetectorBackend": true,
+    "class:lab.HearingIdentity": true,
+    "class:lab.HearingIdentity$Snapshot": true,
+    "class:lab.HearingRun": true,
+    "class:lab.HearingRun$Bundle": true,
+    "class:lab.HearingRun$Ducking": true,
+    "class:lab.HearingRun$Interval": true,
+    "class:lab.HearingRun$Levels": true,
+    "class:lab.Json": true,
+    "class:lab.PcmTransport": true,
+    "class:lab.PcmTransport$Lines": true,
+    "class:lab.SimulationRender": true,
+    "class:lab.SimulationRender$Event": true,
+    "class:lab.SimulationRender$Result": true,
+    "class:lab.WarningBackend": true,
+    "class:lab.WarningBackend$Score": true,
+    "class:lab.WarningBackend$Window": true,
+    "class:lab.WarningState": true,
+    "class:lab.WarningState$Config": true,
+    "class:lab.WarningState$Decision": true,
+    "class:lab.WarningWindowBuffer": true,
+    "class:lab.WarningWindowBuffer$Window": true
+  }
+}

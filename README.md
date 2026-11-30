@@ -1,3 +1,5 @@
+> 当前v0.7.2源码已冻结：跨启动复用、会话桥退出保护及R94/R95研究合并。包的最终验证以父目录DELIVERY_CHECK-v0.7.2.json为准。见[交付说明](docs/DELIVERY_V072_ZH.md)、[保存结果复用](docs/SAVED_RESULT_REUSE_D96_ZH.md)、[会话桥说明](docs/SESSION_BRIDGE_D97_ZH.md)。
+
 > 新增：重启后可安全复用身份一致的保存结果，明确无新AI。见[中文说明](docs/SAVED_RESULT_REUSE_D96_ZH.md)。旧结果保持先前状态，点击才播放。
 
 > 最新D92：Live可选自适应音乐降音，独立隐藏红色触发线或警告阴影。方法、实际结果和边界见[自适应说明](docs/ADAPTIVE_D92_ZH.md)。正常桌面快捷方式仍启动当前StartDetection.cmd，v070历史包保留。

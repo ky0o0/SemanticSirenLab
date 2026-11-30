@@ -1,0 +1,11 @@
+{
+  "virtual_helper_no_Core_Audio": true,
+  "microphone_opened": false,
+  "observation_after_close_ms": 21005.5189,
+  "native_watchdog_not_emulated": true,
+  "physical_audio_opened": false,
+  "helper_and_io_still_alive_after_close": true,
+  "expected_stuck": true,
+  "request_failed_by_deadline": true,
+  "failure_cause": "java.util.concurrent.TimeoutException"
+}

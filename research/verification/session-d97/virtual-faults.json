@@ -1,0 +1,18 @@
+{
+  "production_deadlines_ms": [
+    10000,
+    8000,
+    20000
+  ],
+  "passed": true,
+  "microphone_opened": false,
+  "virtual_Core_Audio_bridge": true,
+  "checks": 108,
+  "physical_audio_opened": false,
+  "real_session_volume_changed": false,
+  "short_test_deadlines_ms": [
+    3000,
+    750,
+    1000
+  ]
+}

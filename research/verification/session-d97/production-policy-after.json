@@ -1,0 +1,11 @@
+{
+  "failure_cause": "java.io.IOException: Session API unavailable; use built-in player: Session bridge request deadline exceeded",
+  "request_failed_by_deadline": true,
+  "expected_stuck": false,
+  "helper_and_io_still_alive_after_close": false,
+  "physical_audio_opened": false,
+  "native_watchdog_not_emulated": true,
+  "observation_after_close_ms": 21004.3619,
+  "microphone_opened": false,
+  "virtual_helper_no_Core_Audio": true
+}
