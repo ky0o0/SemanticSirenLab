@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "error": "Collector expected a sidecar under the Windows venv launcher PID, but the Python worker had a different PID",
+  "completed_trials": 1,
+  "private_raw_log_preserved_locally": true,
+  "private_raw_sha256": "6cb4cab7ac9e2f3fd1124829fcd573262849a1d89f78f0fb15a64db57eb71e72"
+}

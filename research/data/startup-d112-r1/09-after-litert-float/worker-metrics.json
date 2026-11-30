@@ -1,0 +1,22 @@
+{
+  "30200": {
+    "pid": 33192,
+    "parent_pid": 30200,
+    "ancestor_pids": [
+      30200,
+      30416,
+      35632,
+      16088
+    ],
+    "worker_import_ms": 777.0579000061844,
+    "worker_until_model_ready_ms": 907.3500000085915,
+    "model": {
+      "model_init_including_first_inference_ms": 45.16629999852739,
+      "framework_import_ms": 10.302499998942949,
+      "assets_interpreter_ms": 31.009000013000332,
+      "first_inference_ms": 3.854799986584112
+    },
+    "rss_after_model_init_bytes": 111230976,
+    "scope": "Fresh Python process, existing constructor zero warmup; no recording or notification"
+  }
+}

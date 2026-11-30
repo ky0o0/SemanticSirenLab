@@ -1,0 +1,248 @@
+{
+  "id": "D109",
+  "preregistered_before_execution": true,
+  "scope": "Synthetic score-state interventions; separate ideal frame/read-clock echo gate model; no AI classification accuracy or hardware claims",
+  "fixed": {
+    "siren_threshold": 0.2,
+    "horn_threshold": 0.2,
+    "confirmation": 1,
+    "hold_ms": 1500,
+    "class_cooldown_ms": 8000,
+    "ratio": 0.5,
+    "restore_ms": 2000,
+    "window_frames": 42998,
+    "hop_frames": 21168,
+    "sample_rate": 44100
+  },
+  "research_variants": [
+    "per-class latch/cooldown8s, coalesce simultaneous classes, global spacing0ms",
+    "same with1500ms global spacing; pending only while current class high; cancel on low"
+  ],
+  "primary_outputs": [
+    "notification commands and masks",
+    "unmatched synthetic rises (NOT real misses)",
+    "command delay from scripted score rise (NOT acoustic response)",
+    "bit-identical music/active state to production"
+  ],
+  "echo_model": {
+    "block_frames": 882,
+    "cue_frames": [
+      10584,
+      44100,
+      88200
+    ],
+    "start_phase_frames": [
+      0,
+      220,
+      837
+    ],
+    "tail_frames": 15435,
+    "variants": [
+      "current read-end gate predicate",
+      "isolated discard-first-read"
+    ],
+    "timebase": "Ideal capture frame time equals read wall-clock time; excludes capture buffers, conversion histories, playback drain, UI delays and device clocks",
+    "sentinel": "Any frame before ideal gate end is1; later input0; actual WarningWindowBuffer collects first fresh context",
+    "metrics": [
+      "retained pre-gate-end frames",
+      "first context frame and nominal unavailable duration",
+      "first possible offer at20ms read end, separately from context input endpoint"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "continuous_horn",
+      "siren_high_indices": [],
+      "horn_high_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "cross_class_after_release_inside8s",
+      "siren_high_indices": [
+        7,
+        8
+      ],
+      "horn_high_indices": [
+        0,
+        1
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "simultaneous_classes",
+      "siren_high_indices": [
+        0,
+        1,
+        2
+      ],
+      "horn_high_indices": [
+        0,
+        1,
+        2
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "new_horn_during_siren",
+      "siren_high_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "horn_high_indices": [
+        5,
+        6
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "near_short_second_class",
+      "siren_high_indices": [
+        0,
+        1
+      ],
+      "horn_high_indices": [
+        1
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "near_sustained_second_class",
+      "siren_high_indices": [
+        0,
+        1
+      ],
+      "horn_high_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "same_class_repeat_inside8s",
+      "siren_high_indices": [],
+      "horn_high_indices": [
+        0,
+        1,
+        7,
+        8
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "same_class_repeat_outside8s",
+      "siren_high_indices": [],
+      "horn_high_indices": [
+        0,
+        1,
+        21,
+        22
+      ],
+      "missing_indices": [],
+      "grid_length": 42
+    },
+    {
+      "id": "missing_contexts_then_other_class",
+      "siren_high_indices": [
+        12,
+        13
+      ],
+      "horn_high_indices": [
+        0,
+        1
+      ],
+      "missing_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "grid_length": 42
+    }
+  ],
+  "frozen_source_sha256": {
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
+    "java/src/lab/DetectionEngine.java": "b8442e299dba4528fa005c6695c69e34bfdb966ba39b599ba4945b30c6ce4403",
+    "scripts/CooldownStudyD109.java": "6961cb641e3df56d0f68cd46977168a869da62feda509729c35e2e5a7f14d735"
+  },
+  "prohibited_interpretations": [
+    "natural-event accuracy/FPR/FNR",
+    "hardware echo cancellation",
+    "real microphone acceptance",
+    "default change recommendation from synthetic counts alone"
+  ],
+  "frozen_source_lf_sha256": {
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
+    "java/src/lab/DetectionEngine.java": "4f2c3c010ed9bc405bd444fdc7242c76d14d378a4a71b70dbfb7ac5253b4b7af",
+    "scripts/CooldownStudyD109.java": "6961cb641e3df56d0f68cd46977168a869da62feda509729c35e2e5a7f14d735"
+  },
+  "loaded_production_class_sha256": {
+    "WarningState": "ba6a60cfe8e7432ce7579fa073058974e7c54a307fdd91fd7a8f57ca69405dfb",
+    "WarningWindowBuffer": "3c15bc61284fc64f2cad521167f5d228a0c8a520ed2d3cbc13a7bfbd0384971a"
+  },
+  "newline_policy": "Exact raw or exact canonical CRLF-to-LF SHA only; no other source rewriting accepted"
+}

@@ -8,7 +8,12 @@ if(!(Test-Path $gh)-or !(Test-Path (Join-Path $auth 'token.dpapi'))){throw 'Proj
 # Audit exact committed bytes before any network push, independent of working-tree edits.
 $python=Join-Path $root '.venv\Scripts\python.exe'
 if(!(Test-Path $python)){throw 'Project Python is needed for the committed-tree privacy audit'}
-& $python -X utf8 (Join-Path $PSScriptRoot 'release_check.py') --ref HEAD --output (Join-Path $auth 'release-audit.json')|Out-Null
+$policyPath=Join-Path $root 'config/publication-policy.json'
+$expectedVisibility='private'
+if(Test-Path -LiteralPath $policyPath){$policy=Get-Content -LiteralPath $policyPath -Raw -Encoding utf8|ConvertFrom-Json;if($policy.repository -ne $repository){throw 'Unexpected publication policy destination'};$expectedVisibility=$policy.expected_visibility;if($expectedVisibility -notin @('private','public')){throw 'Unsupported repository visibility policy'};if($expectedVisibility -eq 'public' -and $policy.public_upload_authorized -ne $true){throw 'Public upload not authorized by project policy'}}
+$auditArgs=@('-X','utf8',(Join-Path $PSScriptRoot 'release_check.py'),'--ref','HEAD','--output',(Join-Path $auth 'release-audit.json'))
+if($expectedVisibility -eq 'public'){$auditArgs+='--public'}
+& $python @auditArgs|Out-Null
 if($LASTEXITCODE -ne 0){throw 'Committed-tree privacy audit failed; local commit retained, nothing pushed'}
 $oldToken=$env:GH_TOKEN;$oldPath=$env:PATH;$oldPrompt=$env:GIT_TERMINAL_PROMPT
 try{
@@ -19,7 +24,8 @@ try{
     $env:GIT_TERMINAL_PROMPT='0'
     $login=& $gh api user --jq .login
     $private=& $gh api "repos/$repository" --jq .private
-    if($LASTEXITCODE -ne 0 -or $login -ne 'ky0o0' -or $private -ne 'true'){throw 'GitHub identity/privacy check failed'}
+    $actualVisibility=if($private -eq 'true'){'private'}elseif($private -eq 'false'){'public'}else{'unknown'}
+    if($LASTEXITCODE -ne 0 -or $login -ne 'ky0o0' -or $actualVisibility -ne $expectedVisibility){throw 'GitHub identity/expected visibility check failed'}
     $origin=git -C $root remote get-url origin
     if($origin -ne "https://github.com/$repository.git"){throw 'Refusing to touch an unexpected remote'}
     $source=git -C $root rev-parse HEAD
@@ -50,7 +56,7 @@ try{
     if($LASTEXITCODE -ne 0){throw 'Normal fast-forward push failed; no force push attempted'}
     $actualLine=git -C $root -c credential.helper= -c 'credential.helper=!gh auth git-credential' ls-remote origin refs/heads/main
     if($LASTEXITCODE -ne 0 -or ($actualLine -split '\s+')[0] -ne $snapshot){throw 'Remote SHA verification failed'}
-    $status=[ordered]@{repository="https://github.com/$repository";private=$true;sync='verified';remote_branch='main';remote_commit=$snapshot;local_source_commit=$source;updated_utc=(Get-Date).ToUniversalTime().ToString('o');original_local_history_preserved=$true;force_push_used=$false}
+    $status=[ordered]@{repository="https://github.com/$repository";private=($actualVisibility -eq 'private');visibility=$actualVisibility;public_upload_review=($expectedVisibility -eq 'public');sync='verified';remote_branch='main';remote_commit=$snapshot;local_source_commit=$source;updated_utc=(Get-Date).ToUniversalTime().ToString('o');original_local_history_preserved=$true;force_push_used=$false}
     $status|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $root 'BACKUP_STATUS.json') -Encoding utf8
     $status|ConvertTo-Json -Compress
 }finally{

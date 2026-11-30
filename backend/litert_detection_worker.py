@@ -1,4 +1,6 @@
 """YD01-compatible optional same-HDF5 float CPU worker. No device APIs or TensorFlow import."""
+import time as _startup_clock
+_WORKER_START=_startup_clock.perf_counter()
 import os
 os.environ['CUDA_VISIBLE_DEVICES']='-1';os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
 import struct,sys,time
@@ -14,9 +16,12 @@ def read_exact(stream,n):
         offset+=count
     return data
 def main():
+    imports_done=_startup_clock.perf_counter()
     model=FloatYamnet()
     if 'tensorflow' in sys.modules:raise RuntimeError('Standalone worker must not import TensorFlow')
     process=psutil.Process();process.cpu_percent();source=sys.stdin.buffer;sink=sys.stdout.buffer
+    from startup_metrics import write_startup_metrics
+    write_startup_metrics(model,_WORKER_START,imports_done)
     sink.write(b'YD01'+struct.pack('>iiii',42998,44100,390,302));sink.flush()
     while True:
         command,=struct.unpack('>i',read_exact(source,4))

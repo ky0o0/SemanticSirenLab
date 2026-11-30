@@ -23,7 +23,7 @@ final class HearingIdentity {
         value.put("duration_policy","environment-exact-v1");value.put("warning",config.toString());value.put("levels",levels.toString());value.put("ducking",ducking.toString());
         boolean lite=DetectorBackend.floatLite();value.put("backend",lite?"litert-float":"tensorflow");
         value.put("java_runtime",System.getProperty("java.runtime.version")+" / "+System.getProperty("java.vm.vendor"));
-        for(String relative:List.of("backend/result_runtime_identity.py","backend/detect_prepare.py","backend/preprocessing.py","backend/hearing_simulation.py","config/xm6-isolation.json","vendor/yamnet-manifest.json","vendor/yamnet/params.py","vendor/yamnet/features.py","vendor/yamnet/yamnet.py","vendor/yamnet/yamnet_class_map.csv"))textFingerprint(root,relative,value,cancelled);
+        for(String relative:List.of("backend/result_runtime_identity.py","backend/detect_prepare.py","backend/preprocessing.py","backend/hearing_simulation.py","backend/startup_metrics.py","config/xm6-isolation.json","vendor/yamnet-manifest.json","vendor/yamnet/params.py","vendor/yamnet/features.py","vendor/yamnet/yamnet.py","vendor/yamnet/yamnet_class_map.csv"))textFingerprint(root,relative,value,cancelled);
         for(String relative:lite?List.of("backend/litert_detection_worker.py","backend/litert_yamnet.py"):List.of("backend/detection_worker.py","backend/yamnet_backend.py"))textFingerprint(root,relative,value,cancelled);
         if(lite){
             textFingerprint(root,".runtime/models/yamnet-h5-float.json",value,cancelled);
@@ -32,7 +32,7 @@ final class HearingIdentity {
             if(!model.toRealPath().startsWith(root.resolve(".runtime/models").toRealPath()))throw new IOException("Model identity outside project models");
             value.put("model_sha256",file(model,cancelled));
         }else value.put("model_sha256",file(root.resolve("vendor/yamnet/yamnet.h5"),cancelled));
-        for(Class<?> type:List.of(HearingIdentity.class,SimulationRender.class,HearingRun.class,WarningState.class,WarningBackend.class,WarningWindowBuffer.class,DetectorBackend.class,AudioEngine.class,PcmTransport.class,Json.class))classFingerprint(type,value,cancelled);
+        for(Class<?> type:List.of(HearingIdentity.class,SimulationRender.class,HearingRun.class,WarningState.class,WarningBackend.class,WarningRuntime.class,DetectorService.class,WarningWindowBuffer.class,DetectorBackend.class,AudioEngine.class,PcmTransport.class,Json.class))classFingerprint(type,value,cancelled);
         value.put("detector_runtime",runtime(root,DetectorBackend.python(),lite?"litert-float":"tensorflow",cancelled));
         value.put("dsp_runtime",lite?runtime(root,".venv-yamnet/Scripts/python.exe","tensorflow",cancelled):value.get("detector_runtime"));
         check(cancelled);return new Snapshot(value);

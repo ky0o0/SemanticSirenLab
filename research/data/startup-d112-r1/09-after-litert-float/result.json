@@ -1,0 +1,62 @@
+{
+  "backend": "YAMNet · same-HDF5 float LiteRT CPU (research)",
+  "java_runtime": "17.0.21.1+2",
+  "internal_ui_ready_ms": 1148.6962,
+  "runs": [
+    {
+      "run": 0,
+      "model_pid": 30200,
+      "start_to_backend_ready_observed_ms": 1447.9735,
+      "first_audio_score_model_ms": 4.651099996408448,
+      "start_to_first_model_result_ms": 2451.2457,
+      "first_warning_request_observed_ms": 2465.3444,
+      "warning_poll_interval_ms": 2,
+      "pid_alive_after_stop_120ms": true
+    },
+    {
+      "run": 1,
+      "model_pid": 30200,
+      "start_to_backend_ready_observed_ms": 3.3697,
+      "first_audio_score_model_ms": 3.861700010020286,
+      "start_to_first_model_result_ms": 995.8781,
+      "first_warning_request_observed_ms": 1012.5682,
+      "warning_poll_interval_ms": 2,
+      "pid_alive_after_stop_120ms": true
+    }
+  ],
+  "natural_score_rows": [
+    {
+      "run": 0,
+      "end_frame": 42998,
+      "siren": 0.527255654335022,
+      "horn": 5.180668667890131E-4
+    },
+    {
+      "run": 0,
+      "end_frame": 64166,
+      "siren": 0.6726316213607788,
+      "horn": 7.576894131489098E-5
+    },
+    {
+      "run": 1,
+      "end_frame": 42998,
+      "siren": 0.527255654335022,
+      "horn": 5.180668667890131E-4
+    },
+    {
+      "run": 1,
+      "end_frame": 64166,
+      "siren": 0.6726316213607788,
+      "horn": 7.576894131489098E-5
+    },
+    {
+      "run": 1,
+      "end_frame": 85334,
+      "siren": 0.3080681264400482,
+      "horn": 0.002031274139881134
+    }
+  ],
+  "scope": "Actual Japanese-recording file run in App, first explicit stop then restart; software warning requests only, no acoustic response",
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false
+}

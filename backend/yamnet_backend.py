@@ -17,11 +17,14 @@ INDICES={'siren':390,'car_horn':302,'bicycle_bell':198}
 
 class Yamnet:
     def __init__(self):
+        started=time.perf_counter()
         manifest=json.loads((ROOT/'vendor/yamnet-manifest.json').read_text(encoding='utf-8'))
         folder=ROOT/'vendor/yamnet'
         for asset in manifest['files']:
             if hashlib.sha256((folder/asset['file']).read_bytes()).hexdigest()!=asset['sha256']:raise RuntimeError('Official YAMNet asset hash mismatch: '+asset['file'])
+        assets_done=time.perf_counter()
         import tensorflow as tf
+        framework_done=time.perf_counter()
         tf.config.set_visible_devices([],'GPU')
         tf.config.threading.set_intra_op_parallelism_threads(1);tf.config.threading.set_inter_op_parallelism_threads(1)
         sys.path.insert(0,str(folder));import params,yamnet
@@ -29,7 +32,10 @@ class Yamnet:
         self.names=yamnet.class_names(str(folder/'yamnet_class_map.csv'))
         if self.names[198]!='Bicycle bell' or self.names[390]!='Siren':raise RuntimeError('Unexpected official class order')
         self.predict=tf.function(lambda x:self.model(x,training=False)[0],input_signature=[tf.TensorSpec([WINDOW],tf.float32)])
+        ready=time.perf_counter()
         self.scores(np.zeros(WINDOW,np.float32))
+        done=time.perf_counter()
+        self.startup_timings={'model_init_including_first_inference_ms':(done-started)*1000,'assets_ms':(assets_done-started)*1000,'framework_import_ms':(framework_done-assets_done)*1000,'graph_weights_ms':(ready-framework_done)*1000,'first_inference_ms':(done-ready)*1000}
     def scores(self,audio):
         if audio.shape!=(WINDOW,) or audio.dtype!=np.float32 or not np.isfinite(audio).all():raise ValueError('Expected finite float32 mono [15600]')
         if np.max(np.abs(audio))>1.00001:raise ValueError('Classifier input must be in [-1,1]; rescale explicitly and record it')

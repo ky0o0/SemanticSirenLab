@@ -1,0 +1,16 @@
+{
+  "repository": "ky0o0/SemanticSirenLab",
+  "expected_visibility": "public",
+  "public_upload_authorized": true,
+  "authorization": "User instruction on 2026-12-01 JST: repository is now public; audit all backups for privacy and copyright",
+  "require_committed_tree_audit": true,
+  "distribute_audio": false,
+  "distribute_model_weights": false,
+  "distribute_private_information": false,
+  "required_license_files": [
+    "vendor/licenses/SemanticHearing-LICENSE.txt",
+    "vendor/licenses/TensorFlow-YAMNet-LICENSE.txt",
+    "vendor/licenses/FlatLaf-LICENSE.txt",
+    "vendor/speechbrain/LICENSE"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "Synthetic policy commands and ideal read-clock equations only; not real event detection/miss rates or acoustic echo measurement",
+  "policy_conditions": 27,
+  "synthetic_observed_steps": 1107,
+  "same_ducking_trace_conditions": 27,
+  "ideal_echo_conditions": 18,
+  "current_ideal_pre_gate_end_frames_range": [
+    396,
+    661
+  ],
+  "default_cue_ideal_read_offer_unavailable_ms_range": [
+    1555.0113378684807,
+    1561.0204081632653
+  ],
+  "new_AI_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "production_changes": 0
+}

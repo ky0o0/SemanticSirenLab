@@ -1,0 +1,44 @@
+{
+  "27032": {
+    "pid": 34460,
+    "parent_pid": 27032,
+    "ancestor_pids": [
+      27032,
+      25572,
+      35632,
+      16088
+    ],
+    "worker_import_ms": 773.3341999992263,
+    "worker_until_model_ready_ms": 16882.24999999511,
+    "model": {
+      "model_init_including_first_inference_ms": 16023.770400002832,
+      "assets_ms": 13.10320000629872,
+      "framework_import_ms": 6542.233200001647,
+      "graph_weights_ms": 1720.669899994391,
+      "first_inference_ms": 7747.764100000495
+    },
+    "rss_after_model_init_bytes": 433623040,
+    "scope": "Fresh Python process, existing constructor zero warmup; no recording or notification"
+  },
+  "12332": {
+    "pid": 30708,
+    "parent_pid": 12332,
+    "ancestor_pids": [
+      12332,
+      25572,
+      35632,
+      16088
+    ],
+    "worker_import_ms": 784.9888999917312,
+    "worker_until_model_ready_ms": 16036.775599990506,
+    "model": {
+      "model_init_including_first_inference_ms": 15154.879100009566,
+      "assets_ms": 14.71230000606738,
+      "framework_import_ms": 5922.718600006192,
+      "graph_weights_ms": 1612.3346999956993,
+      "first_inference_ms": 7605.1135000016075
+    },
+    "rss_after_model_init_bytes": 433274880,
+    "scope": "Fresh Python process, existing constructor zero warmup; no recording or notification"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "jar_sha256": "19868b0fd35b09a92161b869d1e295d47e0f15e071b514e9c2cc1e88c1df916c",
+  "class_count": 146,
+  "java_class_major": 61,
+  "prediction_bodies_unchanged": {
+    "backend/yamnet_backend.py": true,
+    "backend/litert_yamnet.py": true
+  },
+  "original_h5_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "original_float_sha256": "bb233646433d6e4dabb218dbb862908981fa9a6ff21564b30af6453c7f4863eb",
+  "complete_measurement_trials": 12,
+  "real_matched_target_values": 60,
+  "maximum_before_after_target_difference": 0,
+  "actual_GUI": [
+    "Ready with blank input/scores and0PCM/cues",
+    "Manual prepare shows loading/warmup and disables prepare button",
+    "Loading-window normal close releases project jobs"
+  ],
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "GUI_audio_windows": 0,
+  "GUI_model_internal_zero_warmup": true,
+  "frozen_measurement_protocol_ref": "74f240c",
+  "post_measurement_fixes": "Idle-death UI, launcher descendant cleanup, Simulation shared lease, code-identity additions verified separately; not a second benchmark"
+}

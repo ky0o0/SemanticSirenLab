@@ -1,3 +1,5 @@
+> D112：DetectionWindow持有DetectorService，后台创建WarningRuntime／Python模型；每轮WarningBackend只租用模型、拥有独立窗口／队列／计数。Stop结束会话而不结束模型，关闭App才释放；Live／Test／Simulation共用。没有模型就绪不打开mic。异常与启动器子进程清理见docs/MODEL_STARTUP_D112_ZH.md。
+
 # v0.7.2增量
 
 D96在模拟后台线程比较准备WAV／cue／设置／实际模型与计算类／DSP／依赖身份及15文件SHA，历史与导入未完成时禁操作，不在EDT做哈希；完全一致才能复用并明确无新AI。D97序列化会话桥有握手／排队预算、协议上限、终止心跳后的恢复宽限和JVM退出钩子，原生会话恢复算法不变。详见docs/SAVED_RESULT_REUSE_D96_ZH.md、SESSION_BRIDGE_D97_ZH.md。

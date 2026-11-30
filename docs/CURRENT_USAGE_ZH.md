@@ -1,3 +1,5 @@
+> D112当前版0.9.0-development：启动后台准备AI，Live显示加载／就绪／失败与重新准备；Stop后保留，关闭才释放。麦克风仍手动，启动不播放。原0.7.3四页冻结包不具备此后功能。详[MODEL_STARTUP_D112_ZH](MODEL_STARTUP_D112_ZH.md)。仓库现公开，上传先按根PUBLICATION审查。
+
 > D110：Live右侧现在是上方实际输入RMS／峰值dBFS、下方YAMNet的可拖双图；点击查看同步游标，跟随最新恢复滚动，不暂停mic。未经校准不能叫真实SPL，启动仍不采集／播放。详[LIVE_LEVELS_D110_ZH](LIVE_LEVELS_D110_ZH.md)。当前源码0.8.1-development，冻结交付0.7.3不变。
 
 # 最新：五页面与实时优先（D107）

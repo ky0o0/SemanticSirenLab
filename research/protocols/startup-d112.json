@@ -1,0 +1,120 @@
+{
+  "id": "D112",
+  "scope": "Fresh Python process startup, not OS-cache/power-on cold boot; same Japanese excerpt and instrumented backend, before0.8.1 lifecycle vs persistent lifecycle",
+  "baseline_source_ref": "c34dc648b962c7fd42267778d7d2f52b47582ebc",
+  "baseline_jar": ".runtime/startup-d112-baseline/before.jar",
+  "input_file": ".runtime/startup-d112-baseline/japan-excerpt.wav",
+  "input_scope": "Existing Kyoto70052 recording excerpt88777frames, not an independent new recording; local-only WAV",
+  "trial_order": [
+    {
+      "trial": 0,
+      "stage": "before",
+      "backend": "tensorflow"
+    },
+    {
+      "trial": 0,
+      "stage": "after",
+      "backend": "tensorflow"
+    },
+    {
+      "trial": 0,
+      "stage": "before",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 0,
+      "stage": "after",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 1,
+      "stage": "after",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 1,
+      "stage": "before",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 1,
+      "stage": "after",
+      "backend": "tensorflow"
+    },
+    {
+      "trial": 1,
+      "stage": "before",
+      "backend": "tensorflow"
+    },
+    {
+      "trial": 2,
+      "stage": "before",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 2,
+      "stage": "after",
+      "backend": "litert-float"
+    },
+    {
+      "trial": 2,
+      "stage": "before",
+      "backend": "tensorflow"
+    },
+    {
+      "trial": 2,
+      "stage": "after",
+      "backend": "tensorflow"
+    }
+  ],
+  "fixed": {
+    "java_runtime": "17.0.21.1+2",
+    "siren_threshold": 0.2,
+    "horn_threshold": 0.2,
+    "confirm": 1,
+    "mute": true,
+    "UI_test_isolation": true,
+    "start0": "Click immediately after UI-ready; stop1650ms after model backend readiness",
+    "start1": "Restart after stop120ms; finish same short file"
+  },
+  "metrics": [
+    "parent JVM launch to UI-ready signal",
+    "internal UI creation/visibility",
+    "Python imports",
+    "model initialization including existing first-zero inference",
+    "existing constructor first inference",
+    "explicit start to model backend ready (2ms observation polling)",
+    "first actual audio model call",
+    "start to first model result",
+    "start to first muted warning request (2ms observation polling)",
+    "workerPID reuse/liveness after stop",
+    "post-initialization workerRSS"
+  ],
+  "numerical_gate": "Before/after natural Siren/Horn scores at matched frames absolute tolerance1e-4; missing warning measured null; no physical acoustic claim",
+  "default_backend": "Keras remains default; Float is validated original HDF5 export, not downloaded quantized candidate",
+  "constraints": [
+    "no microphone or physical output",
+    "no OS-cache clearing/system changes",
+    "no parallel AI trials",
+    "no forced model download/reinstall",
+    "3observations per backend/stage, descriptive only"
+  ],
+  "frozen_files_sha256": {
+    ".runtime/startup-d112-baseline/before.jar": "5999def03df6d0e516a46c455ffd4e7e80ec634bc831b5540483eaf81edda14d",
+    "build/SemanticSirenLab.jar": "fe228a654e2c489034c8ca831b91e7341ac3b6828b42171ace6a0aa222d10267",
+    ".runtime/startup-d112-baseline/japan-excerpt.wav": "8bf81bf7c90ef1ef5e226257e4363898e009a25dde842cbc15e3f5c528590588",
+    "tests/java/ModelStartupBenchmark.java": "9533f07300a2b268e158567184022db57e22caaeff96c5c6c119679cdaf590a4",
+    "scripts/benchmark_model_startup.py": "b95734682b1bead72c360105042959eb5d76a244824ff142c189f8d688297116",
+    "java/src/lab/WarningRuntime.java": "8ff7c1a80890fe3a8a89ab59fc0e2f43337938a21a03f7e98850972f9b1c98c0",
+    "java/src/lab/WarningBackend.java": "020fa558188067bf873ce97717047e8a5e7c66e69d0e4a4c356cd00fd8b8393a",
+    "java/src/lab/DetectorService.java": "853c89d279d2e1a1a5c45ff2e8fa187f1473a1333599e3ae71324d1f45853864",
+    "java/src/lab/DetectionEngine.java": "d0bd0bfa17e059fedda7d9f9884969e94feec7b9b92b4ac419c897ec276c8fa5",
+    "java/src/lab/DetectionWindow.java": "45963bd16ab2b7e7bbf4b0bdc349014f560ec83e37ce2b1e8dd70bd3c7b531b8",
+    "backend/yamnet_backend.py": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+    "backend/litert_yamnet.py": "88982e77116246a762707dea1f484fb21e7facee7d64ddad9d08f7da456b126a",
+    "backend/detection_worker.py": "563a5720885bb29e3c86abb03561d16591b1c3b62773acac31b1268f5be9d8cc",
+    "backend/litert_detection_worker.py": "968de7b431df21e1e72afb3d5e49f3d36a23a8e4e84cfc604c740d07dedf7e5b",
+    "backend/startup_metrics.py": "939b51505643a4b59454d417586305b6aa26da6df0590280890dbb3a83bbd72c"
+  },
+  "collector_amendment_before_full_suite": "Initial partial trial retained in research/data/startup-d112. Windows venv launcherPID differed from actual PythonPID, so worker metrics association failed; parent JVM-to-UI timing was not yet persisted and is unavailable. Add parent/ancestor identity and immediate observed-result persistence; use new startup-d112-r1 for complete required comparisons. No metric or model changed."
+}

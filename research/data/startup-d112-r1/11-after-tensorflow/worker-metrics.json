@@ -1,0 +1,23 @@
+{
+  "30516": {
+    "pid": 31816,
+    "parent_pid": 30516,
+    "ancestor_pids": [
+      30516,
+      32784,
+      35632,
+      16088
+    ],
+    "worker_import_ms": 780.3225999959977,
+    "worker_until_model_ready_ms": 15037.99959999742,
+    "model": {
+      "model_init_including_first_inference_ms": 14181.942499999423,
+      "assets_ms": 12.639000007766299,
+      "framework_import_ms": 5509.696799999801,
+      "graph_weights_ms": 1505.6141999957617,
+      "first_inference_ms": 7153.992499996093
+    },
+    "rss_after_model_init_bytes": 433479680,
+    "scope": "Fresh Python process, existing constructor zero warmup; no recording or notification"
+  }
+}

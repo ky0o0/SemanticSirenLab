@@ -8,9 +8,10 @@ import java.util.concurrent.atomic.*;
 /** Recorded-file or explicitly user-started microphone; YAMNet only, never extraction. */
 final class DetectionEngine implements AutoCloseable {
     interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void inputLevel(InputLevel.Sample sample){}default void prepared()throws Exception{}}
-    private final Path root;private final Listener listener;private final AtomicBoolean running=new AtomicBoolean();
+    private final Path root;private final Listener listener;private final DetectorService models;private final AtomicBoolean running=new AtomicBoolean();
     private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
-    DetectionEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
+    DetectionEngine(Path root,Listener listener){this(root,listener,null);}
+    DetectionEngine(Path root,Listener listener,DetectorService models){this.root=root;this.listener=listener;this.models=models;}
     void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){
         if(file==null&&!explicitMicrophone)throw new IllegalStateException("Microphone requires explicit user action");
         if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;cleanupWarning="";
@@ -22,7 +23,7 @@ final class DetectionEngine implements AutoCloseable {
     void cueEnded(){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}
     private void run(Path file,AudioEngine.Device mic){String finish="检测结束；恢复音乐音量";boolean blocked=false;Path directory=null;
         try{
-            listener.status(DetectorBackend.label()+" · loading classifier (not extraction)…");WarningBackend created=new WarningBackend(root,()->!running.get(),true);backend=created;if(!running.get())return;
+            listener.status(DetectorBackend.label()+" · loading classifier (not extraction)…");WarningBackend created=new WarningBackend(root,()->!running.get(),true,models);backend=created;if(!running.get())return;
             int channels=2;
             if(file!=null){AudioInputStream raw=AudioSystem.getAudioInputStream(file.toFile());try{stream=AudioSystem.getAudioInputStream(AudioEngine.STEREO,raw);}catch(Exception e){raw.close();throw e;}}
             else{

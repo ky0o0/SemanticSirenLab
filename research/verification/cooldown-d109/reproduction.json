@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "pre_execution_commits": [
+    "828f2d1",
+    "78fb889"
+  ],
+  "actual_git_source_ref": "78fb889",
+  "numeric_outputs_byte_identical": [
+    "policies.csv",
+    "traces.csv",
+    "ideal-echo-boundaries.csv"
+  ],
+  "modified_gate_source_refused_before_output": true,
+  "loaded_production_classes_pinned": {
+    "WarningState": "ba6a60cfe8e7432ce7579fa073058974e7c54a307fdd91fd7a8f57ca69405dfb",
+    "WarningWindowBuffer": "3c15bc61284fc64f2cad521167f5d228a0c8a520ed2d3cbc13a7bfbd0384971a"
+  },
+  "new_AI_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false
+}

@@ -1,0 +1,66 @@
+{
+  "backend": "YAMNet \u00b7 original Keras CPU",
+  "java_runtime": "17.0.21.1+2",
+  "internal_ui_ready_ms": 1127.7516,
+  "runs": [
+    {
+      "run": 0,
+      "model_pid": 5956,
+      "start_to_backend_ready_observed_ms": 15857.2265,
+      "first_audio_score_model_ms": 10.441100006573834,
+      "start_to_first_model_result_ms": 16866.9503,
+      "first_warning_request_observed_ms": 16876.83,
+      "warning_poll_interval_ms": 2,
+      "pid_alive_after_stop_120ms": true
+    },
+    {
+      "run": 1,
+      "model_pid": 5956,
+      "start_to_backend_ready_observed_ms": 2.6784,
+      "first_audio_score_model_ms": 8.68590000027325,
+      "start_to_first_model_result_ms": 1001.5667,
+      "first_warning_request_observed_ms": 1012.5198,
+      "warning_poll_interval_ms": 2,
+      "pid_alive_after_stop_120ms": true
+    }
+  ],
+  "natural_score_rows": [
+    {
+      "end_frame": 42998,
+      "run": 0,
+      "horn": 0.0005180681473575532,
+      "siren": 0.527255654335022
+    },
+    {
+      "end_frame": 64166,
+      "run": 0,
+      "horn": 7.576908683404326e-05,
+      "siren": 0.6726315021514893
+    },
+    {
+      "end_frame": 42998,
+      "run": 1,
+      "horn": 0.0005180681473575532,
+      "siren": 0.527255654335022
+    },
+    {
+      "end_frame": 64166,
+      "run": 1,
+      "horn": 7.576908683404326e-05,
+      "siren": 0.6726315021514893
+    },
+    {
+      "end_frame": 85334,
+      "run": 1,
+      "horn": 0.002031274139881134,
+      "siren": 0.3080695867538452
+    }
+  ],
+  "scope": "Actual Japanese-recording file run in App, first explicit stop then restart; software warning requests only, no acoustic response",
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "stage": "after",
+  "trial": 1,
+  "backend_key": "tensorflow",
+  "process_to_ui_signal_ms": 1269.3990999978269
+}

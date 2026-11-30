@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 27,
+  "priority_version": 29,
   "prompt_updated_utc": "2026-11-30T13:20:30.860465+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "D110 actual dBFS upper graph / YAMNet lower graph complete; D108 unchanged; next D109 cooldown / echo / latency, keep0.20 defaults and stable0.7.3"
+  "current_priority": "D112 complete; E113 EfficientAT fair CPU/model recognition comparison, conditional YAMNet fine tuning with source-group train/validation/test isolation; public repository uploads require audit"
 }

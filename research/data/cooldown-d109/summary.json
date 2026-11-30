@@ -1,0 +1,12 @@
+{
+  "new_AI_calls": 0,
+  "ideal_echo_conditions": 18,
+  "unchanged_music_active_envelope_checks": 738,
+  "notification_policies": 3,
+  "scope": "Synthetic classifier-score controller study and ideal read-clock/frame sentinel model; no AI, audio, device timestamps or event labels",
+  "production_unchanged": true,
+  "physical_microphone_opened": false,
+  "protocol_sha256": "e2ba363d824f37eb619072b0f3364a8dad2ea460f8f162d21b8024d7feb606f2",
+  "physical_audio_opened": false,
+  "scenarios": 9
+}

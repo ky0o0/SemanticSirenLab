@@ -1978,5 +1978,45 @@
     "回声屏蔽中（音量仍测量）",
     "回り込み抑制中（入力音量は測定継続）",
     "Echo gate active (level measurement continues)"
+  ],
+  "live.model.prepare": [
+    "准备／重新准备AI模型",
+    "AIモデルを準備／再準備",
+    "Prepare / retry AI model"
+  ],
+  "live.model.idle": [
+    "AI模型尚未准备（不会自动开启麦克风）",
+    "AIモデル未準備（マイクは自動開始しません）",
+    "AI model not prepared (microphone never starts automatically)"
+  ],
+  "live.model.loading": [
+    "AI模型后台加载／预热中；不采集或播放",
+    "AIモデルを読込／ウォームアップ中。録音・再生なし",
+    "AI model loading / warming in background; no capture or playback"
+  ],
+  "live.model.warming": [
+    "AI模型预热中（内部静音数据）",
+    "AIモデルのウォームアップ中（内部の無音データ）",
+    "AI model warming up (internal silent data)"
+  ],
+  "live.model.ready": [
+    "AI模型已就绪 · 停止检测后保留",
+    "AIモデル準備完了・検出停止後も保持",
+    "AI model ready · retained after detection stops"
+  ],
+  "live.model.inuse": [
+    "AI模型正在检测 · 使用已加载实例",
+    "読込済みAIモデルで検出中",
+    "AI model detecting · using loaded instance"
+  ],
+  "live.model.failed": [
+    "AI模型准备失败／连接中断；可重新准备",
+    "AIモデルの準備失敗／接続切断・再準備可能",
+    "AI preparation failed / connection lost; retry available"
+  ],
+  "live.model.closed": [
+    "AI模型已释放",
+    "AIモデル解放済み",
+    "AI model released"
   ]
 }

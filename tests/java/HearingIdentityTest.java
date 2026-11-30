@@ -27,6 +27,8 @@ public final class HearingIdentityTest {
         Path env=Path.of(args[2]),music=Path.of(args[3]);
         var config=new WarningState.Config(.2,.2,1,1,3,.5,2);var levels=new HearingRun.Levels(75,65,65);var duck=HearingRun.Ducking.fixed();byte[] cue=new byte[400];
         var actual=HearingIdentity.capture(root,env,music,config,cue,levels,duck,()->false);
+        require(actual.values().keySet().stream().anyMatch(k->k.contains("WarningRuntime"))&&actual.values().keySet().stream().anyMatch(k->k.contains("DetectorService")),"persistent runtime/service code included in cache identity");
+        require(actual.values().containsKey("text:backend/startup_metrics.py"),"new worker dependency included in identity");
         require(actual.equals(HearingIdentity.capture(root,env,music,config,cue,levels,duck,()->false)),"repeat runtime identity stable");
         Ui.language="ja";Ui.dark=!Ui.dark;require(actual.equals(HearingIdentity.capture(root,env,music,config,cue,levels,duck,()->false)),"language and theme excluded");
         require(!actual.equals(HearingIdentity.capture(root,env,music,new WarningState.Config(.21,.2,1,1,3,.5,2),cue,levels,duck,()->false)),"actual config changed");

@@ -11,12 +11,15 @@ final class SimulationRender {
     record Result(Path wav,Path report,int windows,int cues,long frames,double attenuation){}
     record Event(long frame,WarningBackend.Score score){}
     static Result run(Path root,Path environment,Path music,WarningState.Config config,byte[] cue,double musicLevel,double cueLevel,BooleanSupplier cancelled,Consumer<String> progress)throws Exception{
+        return run(root,environment,music,config,cue,musicLevel,cueLevel,cancelled,progress,null);
+    }
+    static Result run(Path root,Path environment,Path music,WarningState.Config config,byte[] cue,double musicLevel,double cueLevel,BooleanSupplier cancelled,Consumer<String> progress,DetectorService models)throws Exception{
         if(musicLevel<=0)throw new IllegalArgumentException("Music volume must be above zero for reference-level export");
         Path directory=root.resolve(".runtime/simulations").resolve(UUID.randomUUID().toString());Files.createDirectories(directory);
         ArrayList<Event> events=new ArrayList<>();long realFrames,total=0;
         progress.accept(Ui.t("sim.loading"));
         try{
-        try(AudioInputStream source=PcmTransport.open(environment);WarningBackend backend=new WarningBackend(root,cancelled,true)){
+        try(AudioInputStream source=PcmTransport.open(environment);WarningBackend backend=new WarningBackend(root,cancelled,true,models)){
             realFrames=source.getFrameLength();long end=realFrames<=WarningBackend.WINDOW?WarningBackend.WINDOW:WarningBackend.WINDOW+((realFrames-WarningBackend.WINDOW+WarningBackend.HOP-1)/WarningBackend.HOP)*WarningBackend.HOP;
             byte[] pcm=new byte[882*4];float[] stereo=new float[882*2];
             while(total<end){check(cancelled);int n=(int)Math.min(882,end-total),real=(int)Math.min(n,Math.max(0,realFrames-total));Arrays.fill(stereo,0);if(real>0){int used=0;while(used<real*4){int count=source.read(pcm,used,real*4-used);if(count<=0)throw new EOFException("Incomplete environment PCM");used+=count;}AudioEngine.decodeInto(pcm,2,real,stereo,0);}
