@@ -1,3 +1,5 @@
+> 当前0.9.1-development已修复实时读取跨提示门控后不再产生检测窗口的问题。[方法、真实对照及限制](docs/CAPTURE_RECOVERY_D111_ZH.md)。正常仍从StartDetection.cmd／现有桌面快捷方式启动；启动不打开麦克风或自动播放。
+
 # SemanticSirenLab · 警笛与汽车喇叭研究
 
 Windows桌面室内研究原型：官方YAMNet真实检测、提示音、固定／自适应音乐降音与五种听觉模拟。Java17兼容、CPU运行，不需要RTX。Semantic Hearing官方39.pt与旧研究保留，提取优化暂停。

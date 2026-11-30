@@ -1,0 +1,15 @@
+{
+  "preserved": [
+    "Baseline gate-span failure: backend disabled with continuing virtual PCM,0 contexts",
+    "Pre-execution Java Map.of11 fields compilation error, fixed before baseline execution",
+    "LiveWorkspace harness mistakenly invoked headless; rerun with normal GUI passed",
+    "LiveLevel harness wrong root argument; corrected targeted invocation passed",
+    "Initial default-D3D screenshot capture gray; EDT idle, normal close then per-process D3D-off replay visible",
+    "Hourly scheduling gap expired our lease while idle owned GUI remained; normal close, jobs empty, new lease acquired before writes"
+  ],
+  "not_claimed": [
+    "No physical echo acceptance",
+    "No new acoustic/hardware latency",
+    "No FPR/FNR or semantic classification metrics from markers"
+  ]
+}

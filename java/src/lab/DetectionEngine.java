@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.*;
 /** Recorded-file or explicitly user-started microphone; YAMNet only, never extraction. */
 final class DetectionEngine implements AutoCloseable {
     interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void inputLevel(InputLevel.Sample sample){}default void prepared()throws Exception{}}
-    private final Path root;private final Listener listener;private final DetectorService models;private final AtomicBoolean running=new AtomicBoolean();
+    private final Path root;private final Listener listener;private final DetectorService models;private final AtomicBoolean running=new AtomicBoolean();private final Object gateLock=new Object();
     private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this(root,listener,null);}
     DetectionEngine(Path root,Listener listener,DetectorService models){this.root=root;this.listener=listener;this.models=models;}
@@ -19,8 +19,8 @@ final class DetectionEngine implements AutoCloseable {
     }
     boolean running(){return running.get();}boolean microphone(){return microphone;}
     boolean echoSuppressed(){return microphone&&(cueActive||System.nanoTime()<suppressedUntil);}
-    void cueStarted(){if(microphone){cueActive=true;WarningBackend b=backend;if(b!=null)b.enabled(false);}}
-    void cueEnded(){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}
+    void cueStarted(){synchronized(gateLock){if(microphone){cueActive=true;WarningBackend b=backend;if(b!=null)b.enabled(false);}}}
+    void cueEnded(){synchronized(gateLock){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}}
     private void run(Path file,AudioEngine.Device mic){String finish="检测结束；恢复音乐音量";boolean blocked=false;Path directory=null;
         try{
             listener.status(DetectorBackend.label()+" · loading classifier (not extraction)…");WarningBackend created=new WarningBackend(root,()->!running.get(),true,models);backend=created;if(!running.get())return;
@@ -45,9 +45,15 @@ final class DetectionEngine implements AutoCloseable {
                     if(used==0||!running.get())break;int valid=used/(channels*2);AudioEngine.decodeInto(raw,channels,valid,stereo,0);
                     double readMs=(System.nanoTime()-readStart)/1e6;long planned=origin+(long)((total+valid)*1e9/44100);if(!microphone)PacedClock.await(planned,running::get);if(!running.get())break;long arrival=System.nanoTime();double late=Math.max(0,arrival-planned)/1e6;maxRead=Math.max(maxRead,readMs);maxLate=Math.max(maxLate,late);if(late>20)lateTicks++;ticks++;
                     if(!microphone&&late>WarningBackend.HOP*1000./44100){if(clock!=null)clock.write((total+valid)+","+((planned-origin)/1e6)+","+((arrival-origin)/1e6)+","+late+","+readMs+",0,0,"+previousClockWrite+"\n");throw new IOException("Recorded-file clock missed one480ms hop; stopped before offering stale input");}
-                    boolean suppress=cueActive||System.nanoTime()<suppressedUntil;if(suppress!=blocked){created.enabled(!suppress);blocked=suppress;listener.status(suppress?"提示音回声屏蔽；此时存在检测盲区":"重新收集约975ms上下文");}
-                    listener.inputLevel(InputLevel.measure(stereo,valid,total+valid,suppress));
-                    long offerStart=System.nanoTime();if(!suppress)created.offer(stereo,0,valid,total);total+=valid;double offerMs=(System.nanoTime()-offerStart)/1e6;
+                    long offerStart=System.nanoTime();boolean suppress;
+                    // Cue callbacks may both occur while a device read blocks. Reconcile
+                    // actual backend state on EVERY read, not only a local flag edge.
+                    // Hold the same lock through offer so cueStarted cannot be undone
+                    // by a stale enable decision from the capture thread.
+                    synchronized(gateLock){suppress=cueActive||System.nanoTime()<suppressedUntil;created.enabled(!suppress);if(!suppress)created.offer(stereo,0,valid,total);}
+                    double offerMs=(System.nanoTime()-offerStart)/1e6;
+                    if(suppress!=blocked){blocked=suppress;listener.status(suppress?"提示音回声屏蔽；此时存在检测盲区":"重新收集约975ms上下文");}
+                    listener.inputLevel(InputLevel.measure(stereo,valid,total+valid,suppress));total+=valid;
                     long dispatchStart=System.nanoTime();delivered+=deliver(created,csv,total,origin);double dispatchMs=(System.nanoTime()-dispatchStart)/1e6;maxDispatch=Math.max(maxDispatch,dispatchMs);
                     if(created.error()!=null)throw new IOException(created.error());
                     if(clock!=null){long writeStart=System.nanoTime();clock.write(total+","+((planned-origin)/1e6)+","+((arrival-origin)/1e6)+","+late+","+readMs+","+offerMs+","+dispatchMs+","+previousClockWrite+"\n");if(ticks%50==0)clock.flush();previousClockWrite=(System.nanoTime()-writeStart)/1e6;}

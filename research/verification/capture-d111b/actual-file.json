@@ -1,0 +1,28 @@
+{
+  "natural_contexts": 3,
+  "maximum_target_score_difference_from_saved_D112": 0.0,
+  "physical_microphone_opened": false,
+  "passed": true,
+  "natural_scores": [
+    {
+      "horn": 0.0005180681473575532,
+      "end_frame": 42998,
+      "siren": 0.527255654335022
+    },
+    {
+      "horn": 7.576908683404326e-05,
+      "end_frame": 64166,
+      "siren": 0.6726315021514893
+    },
+    {
+      "horn": 0.002031274139881134,
+      "end_frame": 85334,
+      "siren": 0.3080695867538452
+    }
+  ],
+  "input_level_blocks": 101,
+  "observed_all_contexts_including_padding": 4,
+  "actual_official_model_loaded": true,
+  "input_sha256": "8bf81bf7c90ef1ef5e226257e4363898e009a25dde842cbc15e3f5c528590588",
+  "physical_output_opened": false
+}

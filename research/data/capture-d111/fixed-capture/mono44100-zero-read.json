@@ -1,0 +1,57 @@
+{
+  "scenario": "mono44100-zero-read",
+  "native_rate": 44100.0,
+  "channels": 1,
+  "fixed_capture_lag_ms": 0,
+  "packet_ms": 0,
+  "zero_at_read": 3,
+  "virtual_open_calls": 1,
+  "virtual_close_calls": 1,
+  "virtual_stop_calls": 1,
+  "flush_calls": 0,
+  "gate_start_elapsed_ms": 30.7764,
+  "gate_until_elapsed_ms": -1.0,
+  "finished": "检测错误，恢复音乐：java.io.IOException: Audio source returned zero bytes",
+  "statuses": [
+    "YAMNet · original Keras CPU · loading classifier (not extraction)…",
+    "麦克风检测（不保存录音）；提示期间屏蔽并重新收集上下文",
+    "提示音回声屏蔽；此时存在检测盲区"
+  ],
+  "native_reads": [
+    {
+      "marker_frames": 882,
+      "gate_until_elapsed_ms": -1.0,
+      "start_native_frame": 0,
+      "end_native_frame": 882,
+      "read_complete_elapsed_ms": 20.6773
+    },
+    {
+      "marker_frames": 882,
+      "gate_until_elapsed_ms": -1.0,
+      "start_native_frame": 882,
+      "end_native_frame": 1764,
+      "read_complete_elapsed_ms": 50.446
+    }
+  ],
+  "input_levels": [
+    {
+      "start_frame": 0,
+      "end_frame": 882,
+      "suppressed": false,
+      "wall_elapsed_ms": 20.6965,
+      "peak_dbfs": -6.020599913279624
+    },
+    {
+      "start_frame": 882,
+      "end_frame": 1764,
+      "suppressed": true,
+      "wall_elapsed_ms": 50.4637,
+      "peak_dbfs": -6.020599913279624
+    }
+  ],
+  "published_marker_measurements": [],
+  "backend_before_stop": {},
+  "AI_model_loaded": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

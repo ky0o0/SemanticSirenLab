@@ -1,0 +1,12 @@
+{
+  "physical_microphone_opened": false,
+  "model_loaded": false,
+  "physical_output_opened": false,
+  "passed": true,
+  "checks": [
+    "capture stop failure still attempts capture close and input stream close",
+    "all three cleanup errors retained for terminal status",
+    "repeat close does not retry stale references"
+  ],
+  "java_runtime": "17.0.21.1+2"
+}

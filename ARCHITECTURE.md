@@ -1,3 +1,7 @@
+## D111b门控一致性
+
+DetectionEngine以gateLock协调提示开始／结束与每次PCM读取后的enabled／offer。局部blocked仅控制状态提示，不能再作为后端是否启用的唯一依据。持有锁的范围不包含设备read或子进程推理。测试专用JavaSound SPI仅临时classpath，不进入生产JAR。详docs/CAPTURE_RECOVERY_D111_ZH.md。
+
 > D112：DetectionWindow持有DetectorService，后台创建WarningRuntime／Python模型；每轮WarningBackend只租用模型、拥有独立窗口／队列／计数。Stop结束会话而不结束模型，关闭App才释放；Live／Test／Simulation共用。没有模型就绪不打开mic。异常与启动器子进程清理见docs/MODEL_STARTUP_D112_ZH.md。
 
 # v0.7.2增量

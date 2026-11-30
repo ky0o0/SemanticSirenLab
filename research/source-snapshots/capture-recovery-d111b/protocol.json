@@ -1,0 +1,20 @@
+{
+  "purpose": "Follow-up hypothesis from reading unchanged engine: cueStarted disables backend outside local blocked flag; if a read spans the complete cue+tail, no suppress=true completion is observed and false\u2192false comparison can leave backend disabled",
+  "observations_before_probe": "D11110 virtual groups passed. This delayed-read condition has not yet run.",
+  "method": "First generated read waits until real cueEnded+350ms tail plus50ms; then continuous20ms reads until2100ms. Check no suppressed completion, input>1.8s, backend enabled/offered state, fresh marker contexts. No physical capture or AI.",
+  "baseline_jar_sha256": "19868b0fd35b09a92161b869d1e295d47e0f15e071b514e9c2cc1e88c1df916c",
+  "hashes": {
+    "java/src/lab/DetectionEngine.java": "d0bd0bfa17e059fedda7d9f9884969e94feec7b9b92b4ac419c897ec276c8fa5",
+    "java/src/lab/WarningBackend.java": "020fa558188067bf873ce97717047e8a5e7c66e69d0e4a4c356cd00fd8b8393a",
+    "tests/java/CaptureEngineStudyD111.java": "d9c904d7b00d9ced0d415d07d76907f68d609ea4e00fda18d6417e3b4fcbbec4",
+    "tests/java/CaptureRecoveryProbeD111B.java": "2c34854828cb112d1a1610b96fd0a2ff16a340383f49c2485cd8e2b0c0e8b84a",
+    "tests/java/VirtualCaptureProviderD111.java": "28c3496bdcca59a5a30ce192bde86c3c633da4f6042a7ffdbb899f8fd3ef0c73",
+    "tests/java/CaptureMarkerWorkerD111.java": "40f1982807e43f4c34842e5ff881e91fb3dcb9813e62cd8c224e3844c3aaa4a1"
+  },
+  "baseline_prediction": "engine remains receiving PCM but backend disabled, offered0, scores0",
+  "postfix_prediction": "with coherent gate synchronization, backend enabled and >=2 fresh contexts; no threshold/tail/model/default policy change",
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "AI_model_loaded": false,
+  "pre_execution_amendment": "Java17 Map.of has at most10 pairs; fixed11-field result serialization to LinkedHashMap before any baseline execution. Production engine and scenario unchanged; prior db49c46 preserved."
+}

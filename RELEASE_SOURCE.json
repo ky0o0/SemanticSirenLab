@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0-development",
+  "version": "0.9.1-development",
   "development_in_progress": true,
-  "generated_utc": "2026-11-30T17:45:19.375977+00:00",
+  "generated_utc": "2026-11-30T22:44:01.310849+00:00",
   "runtime_source_sha256": {
     "backend/audio_tool.py": "ed572fa724cd6fb54ef6668973a4d4463e78de22b6cb046955f5b84f5c464390",
     "backend/boundary_audit.py": "89e0bfbfde4a41a3fc961d41c70e00830ac8964fe52e32195a785ee92fe9aa66",
@@ -45,7 +45,7 @@
     "java/src/lab/Backend.java": "0b221dc20848a379008b4cfd92cc8682754f1ea2419054847dbf70ce8ac0e9b3",
     "java/src/lab/Benchmark.java": "6858699a8bca577c679cf0b41ebee4113ffe4b5298373e5ff747b135aa5c3892",
     "java/src/lab/DetectionCache.java": "8a420b975332f30dde6226b9325b50e6fdcf8d5fc9622ea3b0e63938e80e3907",
-    "java/src/lab/DetectionEngine.java": "d0bd0bfa17e059fedda7d9f9884969e94feec7b9b92b4ac419c897ec276c8fa5",
+    "java/src/lab/DetectionEngine.java": "a62addafbe9e950062e32028f717063e54f6c7c628be9776168497c38d284cab",
     "java/src/lab/DetectionPipelineStability.java": "80b4089780c137d82697b37de6c73c7c06dae9155c5c08525b99c997c266b89d",
     "java/src/lab/DetectionRecord.java": "40d14de3ed99f1fe616fe9a924c926afd1ba93bf4fec4982bd02cc9e112729ea",
     "java/src/lab/DetectionRecordsPanel.java": "d54ce8de9c38b045f6e0571d6914d7af9a15ca172a081b409eb4a677c4b068bb",
@@ -107,12 +107,12 @@
     "java/src/lab/DetectorService.java": "954a0797161f93f99bdbd77fe62d5293fda46181383ed482298ea5d3a828231d",
     "backend/startup_metrics.py": "939b51505643a4b59454d417586305b6aa26da6df0590280890dbb3a83bbd72c"
   },
-  "runtime_fingerprint_sha256": "8bc7d26970d2f934852cc4b5d0bca3f316a05b36e805e48eeeddba7f49e3f8af",
+  "runtime_fingerprint_sha256": "42e2a91839943e0acd818e92f0e8e07b29ddece8fdcd884a43bafdefaa65365b",
   "fingerprint_scheme": "SHA256 of newline-joined sorted relative-path + NUL + lowercase-SHA256",
-  "latest_jar_sha256": "19868b0fd35b09a92161b869d1e295d47e0f15e071b514e9c2cc1e88c1df916c",
+  "latest_jar_sha256": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
   "java_class_major": 61,
   "class_count": 146,
-  "verification": "research/verification/startup-d112/accepted.json",
+  "verification": "research/verification/capture-d111b/visible-gui.json",
   "frozen_60min_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
   "scope": "Asynchronous CPU YAMNet model preload and retained runtime across Live/Test/Simulation sessions; explicit readiness/retry and cleanup",
   "defaults": {
@@ -124,8 +124,8 @@
   "physical_microphone_verified": false,
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
-  "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
-  "release_stage": "D112 current source;0.7.3 stable archives unchanged",
+  "source_and_backup_commits": "Check BACKUP_STATUS.json for audited public snapshot; original local history preserved",
+  "release_stage": "D111b capture gate-state recovery; previous0.9.0 and0.7.3 archives preserved",
   "developer_test_scripts_sha256": {
     "scripts/developer-test-tools.ps1": "73bbe095941067068f5452aa4f33e4db6d28e778d06a3e756e5bac3808d585ae",
     "scripts/prepare_developer_tests.ps1": "66a8edbb94e56e81f7ec1936fbc3dbe2ac2adb3f0cb5000e7e204cd53d0acda5",
@@ -133,7 +133,8 @@
     "scripts/test_saved_results.ps1": "be699bf12e023b1bcfb48a86bb474179cc2f1db06b53e9d5457caa1e44b36729",
     "scripts/test_session_bridge.ps1": "b77a5d8691e23ac238e5080ecdfcbf84df717c8aa951704ad3f7cc9dd2feb4d1",
     "scripts/test_live_workspace.ps1": "69fbec5a2c4e97f3b11f863bb1dee308bd795becb783adc464eefddfaad15985",
-    "scripts/test_persistent_model.ps1": "ae7374f9647a98417a0e6e89f21347488028059ca36f4bf6d4b225d5699c618c"
+    "scripts/test_persistent_model.ps1": "ae7374f9647a98417a0e6e89f21347488028059ca36f4bf6d4b225d5699c618c",
+    "scripts/test_virtual_capture.ps1": "851a2c23c4ba5876b245b89e45447813fefeed6abab66f86c837474ba08ddfbf"
   },
   "developer_test_verification": "research/verification/developer-tools-d99/actual-current-host.json",
   "cached_reproduction_scripts_sha256": {

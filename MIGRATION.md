@@ -1,3 +1,7 @@
+## 0.9.1的附加检查
+
+新源码包含门控恢复修复。环境准备后可运行TestVirtualCapture.cmd，用生成PCM检查10组与跨提示恢复；无需模型或实体麦克风，输出独立时间戳.runtime目录。原预注册D111研究入口故意固定旧源码哈希，请用新测试入口检查当前版本；已保存数据可用python scripts/verify_capture_d111.py离线复核。ThinkPad实体性能与耳机验收仍待。
+
 > 0.7.3三包已通过CRC／隐私／5272源码对应及实际原生首启，完整SHA在父目录DELIVERY_CHECK-v0.7.3.json；本机缺依赖状态检查不等于干净ThinkPad验收。14音源包复用v070，音乐／模型／venv／私人试听材料不分发。
 
 > 0.7.3新包准备中，见docs/DELIVERY_V073_ZH.md及最终外部DELIVERY_CHECK-v0.7.3.json。新data包补齐当前方法／协议／只读数值复现器；匿名试听音频与映射仅本地，不迁入公共包，旧v072r1不变。

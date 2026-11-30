@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "before_jar_sha256": "19868b0fd35b09a92161b869d1e295d47e0f15e071b514e9c2cc1e88c1df916c",
+  "after_jar_sha256": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
+  "changed_classes": [
+    "lab/DetectionEngine.class"
+  ],
+  "class_count": 146,
+  "class_major": 61,
+  "virtual_provider_in_production": false
+}

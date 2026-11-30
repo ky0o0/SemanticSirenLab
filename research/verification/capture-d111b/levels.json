@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "physical_microphone_opened": false,
+  "new_AI_calls": 0,
+  "scope": "Synthetic level formulas / chart model, not physical SPL",
+  "physical_audio_opened": false,
+  "checks": [
+    "digital zero is negative infinity, not a measured floor",
+    "half-scale RMS/peak -6.0206dBFS and exact input frame identity",
+    "full-scale DC has0dBFS",
+    "opposite stereo phases retain channel power, no false cancellation",
+    "partial final block excludes unused buffer suffix",
+    "invalid frames/nonfinite valid samples rejected",
+    "60second capped memory, shared30second axis, threshold changes and reset",
+    "all live level controls and limits localized in3languages"
+  ]
+}

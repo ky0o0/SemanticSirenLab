@@ -1,0 +1,28 @@
+{
+  "loaded_class_sha256": {
+    "lab.DetectionEngine": "793e38f1ccba4d4e9a1a7dcb709545900a98622c857cf4b492698b367ca6dc19",
+    "lab.WarningWindowBuffer": "3c15bc61284fc64f2cad521167f5d228a0c8a520ed2d3cbc13a7bfbd0384971a",
+    "lab.WarningBackend": "c9819208833e40124c939a7ba21a49c4b1bb12d93233a5e82b2bdacebf4331d4",
+    "lab.WarningRuntime": "1f6a25aab7087b0a1d5fcc8faa6f4d749c4a96b3329e538b472dc8ad4cebb473",
+    "lab.DetectorService": "6da6d19d77f28db0116acf10160a38fd3829cb5a3740d3c226f9f0eb5fb108b5"
+  },
+  "checks": [
+    "mono44100-phase30",
+    "stereo44100-phase35",
+    "mono44100-partial7ms",
+    "mono44100-queued80ms",
+    "mono48000-converter",
+    "mono48000-queued80ms",
+    "mono44100-backlog95ms",
+    "mono44100-zero-read",
+    "stop-during-cue-restart",
+    "stop-inflight-restart"
+  ],
+  "AI_model_loaded": false,
+  "passed": true,
+  "physical_output_opened": false,
+  "scenario_runs": 12,
+  "physical_microphone_opened": false,
+  "java_runtime": "17.0.21.1+2",
+  "scope": "Actual production DetectionEngine/JavaSound conversion with generated PCM and marker-count YD01 fixture. No physical echo or semantic metrics."
+}

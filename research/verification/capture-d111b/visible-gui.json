@@ -1,0 +1,27 @@
+{
+  "actual_visible_gui": true,
+  "jar_sha256": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
+  "java_runtime": "17.0.21.1+2",
+  "pages_checked": [
+    "Live",
+    "Simulation",
+    "Test",
+    "Experiment",
+    "Results"
+  ],
+  "saved_data_source": "research/verification/live-levels-d110",
+  "new_model_inference_during_GUI": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "playback_or_generation_started": false,
+  "normal_close_confirmed": true,
+  "per_process_capture_fallback": "Default D3D rendered gray in capture twice; current replay launched with sun.java2d.d3d=false. No global/production launcher setting changed.",
+  "screenshots_privacy_review": "Reviewed project-only main windows; no file dialogs or private paths. PIDs are transient process identifiers.",
+  "screenshots_sha256": {
+    "experiment.jpg": "de3499da8b099096a9f3677682e3bf31edd7f18bf038822a6b31c088b65addae",
+    "live.jpg": "faa7d3940b7e1e4c8c791c96c090532bb48cf3d40e78f6a9d31345e683cda3be",
+    "results.jpg": "1b9f126292c3ec1f917554ced426d80c22295113cd29deb77d6e34a378a4bc44",
+    "simulation.jpg": "6efecc1e369c54ba5baeff8c891d8cec36e80eff6e4862bdbd93bf23001e044b",
+    "test.jpg": "6da377b461abc05383522be1277cc054d3831bed179d41de1d9a34acdec41d74"
+  }
+}

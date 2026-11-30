@@ -1,0 +1,43 @@
+{
+  "scenario": "mono44100-backlog95ms",
+  "native_rate": 44100.0,
+  "channels": 1,
+  "fixed_capture_lag_ms": 95,
+  "packet_ms": 0,
+  "zero_at_read": 0,
+  "virtual_open_calls": 1,
+  "virtual_close_calls": 1,
+  "virtual_stop_calls": 1,
+  "flush_calls": 0,
+  "gate_start_elapsed_ms": 41.8606,
+  "gate_until_elapsed_ms": -1.0,
+  "finished": "检测错误，恢复音乐：java.io.IOException: Microphone backlog; detection stopped safely",
+  "statuses": [
+    "YAMNet · original Keras CPU · loading classifier (not extraction)…",
+    "麦克风检测（不保存录音）；提示期间屏蔽并重新收集上下文",
+    "提示音回声屏蔽；此时存在检测盲区",
+    "controller failure: java.lang.InterruptedException"
+  ],
+  "native_reads": [
+    {
+      "read_complete_elapsed_ms": 118.03,
+      "marker_frames": 882,
+      "gate_until_elapsed_ms": -1.0,
+      "start_native_frame": 0,
+      "end_native_frame": 882
+    }
+  ],
+  "input_levels": [
+    {
+      "start_frame": 0,
+      "end_frame": 882,
+      "suppressed": true,
+      "wall_elapsed_ms": 118.0574,
+      "peak_dbfs": -6.020599913279624
+    }
+  ],
+  "published_marker_measurements": [],
+  "AI_model_loaded": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

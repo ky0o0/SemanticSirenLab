@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "mode": "postfix",
+  "baseline_failure_reproduced": false,
+  "published_marker_measurements": 3,
+  "first_read_elapsed_ms": 686.2462,
+  "actual_gate_tail_elapsed_ms": 634.9672,
+  "backend_before_stop": {
+    "enabled": true,
+    "completed": 3,
+    "offered": 3
+  },
+  "production_engine_class_sha256": "11946e65b4b46183ee3d0bd3dd9dede25cfc4e8c6a8929950a9b44a6c691ca64",
+  "AI_model_loaded": false,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false
+}

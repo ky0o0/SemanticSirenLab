@@ -1,0 +1,51 @@
+{
+  "purpose": "Actual unchanged capture engine/Java Sound conversion under virtual source timing, no hardware echo claim",
+  "input": "Test-classpath MixerProvider supports ONLY generated TargetDataLine PCM; selected exact fake Mixer.Info. No real capture or output line requested. No system provider/driver/preferences installed.",
+  "model": "Actual WarningBackend/WarningRuntime/DetectorService with a YD01 marker-count Java child, NOT YAMNet. Siren field explicitly encodes marker_fraction, never semantic confidence.",
+  "markers": "Native source frame timestamp=prepared_origin+frame_index/rate. PCM0.5 before ACTUAL cueEnded+350ms field, zero after. Cue lasts240ms; event callback uses real System.nanoTime, not ideal frame clock.",
+  "cases": [
+    "44.1k mono phase30ms",
+    "44.1k stereo phase35ms",
+    "44.1k mono partial7ms reads",
+    "44.1k mono fixed80ms queued lag",
+    "48k mono actual stock conversion to44.1k",
+    "48k mono fixed80ms lag with conversion",
+    "44.1k mono95ms backlog safety stop",
+    "44.1k zero native read failure",
+    "stop during cue then new engine on retained worker",
+    "stop in-flight delayed200ms fixture then new engine on retained worker"
+  ],
+  "virtual_timing": "Generated source waits until virtual native end+fixed lag in real wall clock. Actual scheduling jitter retained in per-read logs. No acoustic playback or real driver clock.",
+  "expectations": "44.1k first published window marker count must equal ceil((actual_tail_deadline-source_origin)*44100/1e9) clipped to window indices.48k only observed marker counts; converter filter history not inferred by44.1k equation. Backlog/zero reads must terminate, all virtual lines close, restart gets fresh timeline and same worker PID.",
+  "measurements": [
+    "actual native read frame intervals and completion clocks",
+    "production input-level suppressed flags",
+    "first published canonical-window marker count and wall times",
+    "resource close/status",
+    "loaded production class identity"
+  ],
+  "limits": [
+    "No AI classification",
+    "No true siren/horn or false alarm metrics",
+    "No physical echo/AEC effectiveness",
+    "No device acoustic latency",
+    "Fixed simulated lag not measured device buffer",
+    "No production policy or350ms default change"
+  ],
+  "bounds": "Each session<=6.5s observed wait; whole basic-loop90s; outer JVM timeout100s; no infinite retries. Each failure retains scenario attempt and child trace.",
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "production_code_changed": false,
+  "hashes": {
+    "java/src/lab/DetectionEngine.java": "d0bd0bfa17e059fedda7d9f9884969e94feec7b9b92b4ac419c897ec276c8fa5",
+    "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
+    "java/src/lab/WarningBackend.java": "020fa558188067bf873ce97717047e8a5e7c66e69d0e4a4c356cd00fd8b8393a",
+    "java/src/lab/WarningRuntime.java": "0f33c9d4b7c7a9f59029761b2e7083c1a4498fe781960ade8fc0bc24a79afaa6",
+    "java/src/lab/DetectorService.java": "954a0797161f93f99bdbd77fe62d5293fda46181383ed482298ea5d3a828231d",
+    "java/src/lab/InputLevel.java": "b35fcd7ee5cea2b1ef0e12556708d6ba24461a82757b0495c13f4b83574ea55b",
+    "tests/java/CaptureEngineStudyD111.java": "49277f859345da2689d73e6ad2d8c9c6ca5d1d1c9f0acaaf867d3bfe0c4f1620",
+    "tests/java/CaptureMarkerWorkerD111.java": "40f1982807e43f4c34842e5ff881e91fb3dcb9813e62cd8c224e3844c3aaa4a1",
+    "tests/java/VirtualCaptureProviderD111.java": "28c3496bdcca59a5a30ce192bde86c3c633da4f6042a7ffdbb899f8fd3ef0c73",
+    "scripts/run_capture_study_d111.py": "bfa4b3a845a5d007ee19d2a0e7d1fe4d6974d190f58ca9f5db72d7733064e0a8"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "marker_window_rows": 12,
+  "source_protocols_hash_verified": 2,
+  "original_capture_groups": 10,
+  "postfix_capture_groups": 10,
+  "scope": "Saved arithmetic, raw frozen source and baseline/postfix observations; no models/devices"
+}

@@ -1,3 +1,7 @@
+## D111b不是性能加速成绩
+
+此次0窗→3窗是失效状态恢复，不报告速度提升百分比。真实单调时钟下10组虚拟采集和前后对照保存于research/data/capture-d111；固定积压不是实测设备缓存。原D112冷启动、模型耗时、软件与声学时延区分仍有效，未重跑旧基准。
+
 > D112新CPU冷启动／重开对照：12完整试验，Keras重开准备15.215s→3.121ms，软件首提示16.223s→1.014s；初次立即开始仍约15.857s准备，Float约1.448s。无声学／ThinkPad实测，不把前向时间当总响应。方法、三次中位与原CSV见docs/MODEL_STARTUP_D112_ZH.md及research/data/startup-d112-r1。
 
 > D107／D108：实时Live与Simulation已分开；D108仅保存分数策略重放，零新AI，不能拿重放时间当模型优化或声学延迟。当前首窗约975ms／hop480ms，提示门控还有盲区；实机总延迟未测。详docs/LIVE_FIRST_D107_ZH.md、HORN_THRESHOLD_D108_ZH.md。
