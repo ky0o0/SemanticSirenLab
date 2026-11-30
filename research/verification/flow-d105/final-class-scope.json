@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "class_count": 133,
+  "java_major": 61,
+  "changed_classes": [
+    "lab/AudioTrackPanel.class",
+    "lab/Ui.class"
+  ],
+  "critical_D96_calculation_classes_identical": 26,
+  "jar_sha256": "4b8a9813fe1003b041a243b435e60480e71173cb0e5f813f16046625ee7e6461",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

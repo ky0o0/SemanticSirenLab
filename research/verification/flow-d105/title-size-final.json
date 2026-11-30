@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    "sim.result zh: localized title requests repaint",
+    "sim.result zh: unchanged title avoids extra repaint",
+    "sim.result ja: localized title requests repaint",
+    "sim.result ja: unchanged title avoids extra repaint",
+    "sim.result en: localized title requests repaint",
+    "sim.result en: unchanged title avoids extra repaint",
+    "sim.result: no transport playback or PCM",
+    "sim.music zh: localized title requests repaint",
+    "sim.music zh: unchanged title avoids extra repaint",
+    "sim.music ja: localized title requests repaint",
+    "sim.music ja: unchanged title avoids extra repaint",
+    "sim.music en: localized title requests repaint",
+    "sim.music en: unchanged title avoids extra repaint",
+    "sim.music: no transport playback or PCM",
+    "sim.environment zh: localized title requests repaint",
+    "sim.environment zh: unchanged title avoids extra repaint",
+    "sim.environment ja: localized title requests repaint",
+    "sim.environment ja: unchanged title avoids extra repaint",
+    "sim.environment en: localized title requests repaint",
+    "sim.environment en: unchanged title avoids extra repaint",
+    "sim.environment: no transport playback or PCM"
+  ],
+  "failure": null,
+  "java_runtime": "17.0.21.1+2",
+  "physical_audio_opened": false,
+  "new_AI_calls": 0
+}

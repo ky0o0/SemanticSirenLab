@@ -1657,9 +1657,9 @@
     "Music restoring smoothly"
   ],
   "hear.source.note": [
-    "AI读取降噪前的环境文件；完整模拟与环境音等长。试听音量独立受限，启动不自动播放。",
-    "AIはANC前の環境ファイルを検出。シミュレーションは環境音と同じ長さです。試聴音量は別に制限し、起動時は再生しません。",
-    "AI reads the pre-ANC environment. Simulation ends with the environment. Preview volume is separately limited; startup never plays."
+    "完整模拟：AI先分析降噪前音频，再生成／播放；环境结束即停止。匹配保存结果时无新推理。音量独立，启动不自动播放；麦克风手动开启。",
+    "完全シミュレーション：ANC前音声をAI分析→生成→再生。環境音と同じ長さ、一致する保存結果は新規推論なし。音量は別、自動再生なし、マイクは手動開始。",
+    "Full simulation: pre-ANC audio → AI → render → play. Matching saved replay: no new AI. Ends with environment; separate volume, no autoplay. Start microphones manually."
   ],
   "hear.research.live": [
     "详细模型分数",

@@ -1,0 +1,22 @@
+{
+  "actual_visible_GUI": true,
+  "observed": [
+    "User-authorized idle app closure: original GUI detection stopped, playback paused, render disabled and result saved; no forced process termination",
+    "Final Chinese/Japanese/English help text fits and describes analyze/render/play and saved replay without new AI",
+    "English language popup CJK names readable after fix",
+    "Track border titles and22pt headings refresh after language changes",
+    "Original English/dark preferences restored; own muted test windows normally closed"
+  ],
+  "user_UI_preference_values_preserved": true,
+  "user_result_pointers_preserved": true,
+  "jar_sha256": "d570de7d8affc729ff8674807467604c3233ed18ce4f412748f030900922423f",
+  "class_count": 133,
+  "java_major": 61,
+  "critical_calculation_classes_unchanged": 26,
+  "new_AI_calls": 0,
+  "automation_playback_commands": 0,
+  "automation_physical_audio_opened": false,
+  "microphone_opened": false,
+  "human_listening": false,
+  "verification_scope": "Focused copy/locale/font UI check only; no full-App or new model experiment"
+}

@@ -1,3 +1,15 @@
+# D105完成，下一D106小窗口核查（2026-11-30 JST）
+
+保留D96已有预计算／缓存状态，仅补启动前中日英说明；根README矛盾历史段落完整字节归档，当前简明页和CURRENT_USAGE_ZH说明三条不同流程。修复实际边框标题变化未请求重绘，以及英文／日文物理字体缺混合文字；保留首选字体的标准Swing复合回退。中间FontUIResource导致标题字号被LAF重置，补回归后用普通派生Font修正；旧失败和中间截图均保留。最终30字形／字号＋21标题失效＋6相关试听状态组通过；实际Java17静音中文→日文→英文说明／菜单／标题／字号通过，原English/dark偏好和city指针保持，正常关闭。新AI、自动播放命令、实体音频与mic均0。
+
+当前0.7.4-development／133Java17类，JARd570de7d；只Ui、AudioTrackPanel两显示类改变，26D96计算类逐字节相同；冻结0.7.3三ZIP不重包，源码更新通过同一桌面入口。资料docs/FLOW_LOCALE_D105_ZH.md及research/verification/flow-d105/accepted-GUI.json／accepted-class-scope.json；中间标final的文件只是当时阶段，接受结果以上述accepted及font-size-final／title-size-final为准。
+
+最初guard因普通源GUI存在而拒绝；实际UI确认检测停止、播放暂停、没有生成且结果已保存，按本人既有明确授权正常关闭后才取得新租约，没有kill／抢占。以后不能这样处理活跃实验或未保存数据。
+
+下一D106先查已有尺寸验证，若已有效覆盖当前布局不重复；若缺则静音检查1050×720等小窗口控件／高级面板滚动、顶部立即停止可见、上下图分隔与进度可用。只改自有窗口尺寸，不改Windows分辨率／缩放／DPI，不冒称ThinkPad；实际缺陷才修，不重AI／长稳／打包。硬件／标签／人耳仍待；同ID小时机制与Dec2 13:11JST不变。
+
+以下保留历史检查点。
+
 # D104完成 · v0.7.3交付，下一D105（2026-11-30 JST）
 
 冻结76e9bde的source/data/native-v0.7.3三ZIP实际CRC／隐私通过，5272源码逐一对应原生，同JARc6712c06／133个Java17类。新data补齐当前方法／预提交协议／只读复现器，实际独立解包后R98/R100/R101三研究9份数值逐字节复现，无模型／原音频／JDK。原生首启四页和R101排版／图真实显示，正常默认允许低音量、Mute未选但无自动播放，0PCM／提示／新AI，缺预设提示明确，正常关闭无原生进程。旧v072r1三包及14音源包SHA保持。最终大小和SHA见父目录DELIVERY_CHECK-v0.7.3.json及research/verification/delivery-v073/delivery-manifest.json；Git后续证据晚于冻结，不回写ZIP。

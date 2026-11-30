@@ -27,7 +27,13 @@ final class AudioTrackPanel extends JPanel implements AutoCloseable {
     void markPrevious(){if(source!=null)previous=true;}
     String auditionLabel(){return Ui.literal(title)+(previous?" · "+Ui.t("sim.previous"):"");}
     void onAudition(Consumer<AudioTrackPanel> listener){auditionChanged=listener;}
-    void refresh(){updating=true;try{if(getBorder() instanceof javax.swing.border.TitledBorder border)border.setTitle(Ui.literal(title));if(source!=null)label.setText(source.getFileName()+(previous?" · "+Ui.t("sim.previous"):""));long n=transport.frames(),p=transport.position();if(!seek.getValueIsAdjusting())seek.setValue(n==0?0:(int)(10000.*p/n));time.setText(clock(p)+" / "+clock(n));play.setEnabled(source!=null&&!transport.playing());pause.setEnabled(transport.playing());export.setEnabled(source!=null);seek.setEnabled(source!=null);}finally{updating=false;}}
+    void refresh(){updating=true;try{
+        if(getBorder() instanceof javax.swing.border.TitledBorder border){
+            String localized=Ui.literal(title);
+            if(!java.util.Objects.equals(border.getTitle(),localized)){border.setTitle(localized);revalidate();repaint();}
+        }
+        if(source!=null)label.setText(source.getFileName()+(previous?" · "+Ui.t("sim.previous"):""));long n=transport.frames(),p=transport.position();if(!seek.getValueIsAdjusting())seek.setValue(n==0?0:(int)(10000.*p/n));time.setText(clock(p)+" / "+clock(n));play.setEnabled(source!=null&&!transport.playing());pause.setEnabled(transport.playing());export.setEnabled(source!=null);seek.setEnabled(source!=null);
+    }finally{updating=false;}}
     private static String clock(long frames){long seconds=frames/44100;return String.format(java.util.Locale.ROOT,"%d:%02d",seconds/60,seconds%60);}
     @Override public void close(){transport.close();}
 }

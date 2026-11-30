@@ -30,11 +30,18 @@ final class Ui {
     static Color background(){return dark?new Color(22,28,38):new Color(244,247,251);}
     static Color foreground(){return dark?new Color(229,235,244):new Color(31,45,65);}
     static Color chartBackground(){return dark?new Color(17,26,39):Color.WHITE;}
+    private static Font interfaceFont(int style,int size){
+        String family=language.equals("ja")?"Yu Gothic UI":language.equals("en")?"Segoe UI":"Microsoft YaHei UI";
+        // Standard Swing style fonts preserve the preferred face with composite glyph fallback.
+        // Keep fallback while returning an ordinary Font, so LAF updates do not
+        // replace an intentional heading size just because it is a UIResource.
+        return javax.swing.text.StyleContext.getDefaultStyleContext().getFont(family,style,size).deriveFont(style,(float)size);
+    }
     static void applyDefaults(){
         String laf="com.formdev.flatlaf."+(dark?"FlatDarkLaf":"FlatLightLaf");
         if(UIManager.getLookAndFeel()==null||!UIManager.getLookAndFeel().getClass().getName().equals(laf))try{UIManager.setLookAndFeel(laf);}catch(Exception missingLaf){try{UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());}catch(Exception ignored){}}
         Locale.setDefault(language.equals("ja")?Locale.JAPAN:language.equals("en")?Locale.US:Locale.SIMPLIFIED_CHINESE);
-        Font font=new Font(language.equals("ja")?"Yu Gothic UI":language.equals("en")?"Segoe UI":"Microsoft YaHei UI",Font.PLAIN,12);
+        Font font=interfaceFont(Font.PLAIN,12);
         for(Object key:UIManager.getDefaults().keySet().toArray())if(key.toString().endsWith(".font"))UIManager.put(key,font);
         for(String key:new String[]{"Panel.background","TabbedPane.background","Viewport.background","ScrollPane.background","Table.background","List.background","TextArea.background","TextField.background","ComboBox.background","Spinner.background"})UIManager.put(key,background());
         for(String key:new String[]{"Label.foreground","Button.foreground","CheckBox.foreground","Table.foreground","TextArea.foreground","TextField.foreground","List.foreground","ComboBox.foreground"})UIManager.put(key,foreground());
@@ -44,7 +51,7 @@ final class Ui {
     private static void applyRecursive(Component component){
         if(component instanceof JComponent jc){
             if(component instanceof JPanel||component instanceof JTabbedPane||component instanceof JScrollPane||component instanceof JViewport){component.setBackground(background());component.setForeground(foreground());}
-            if(component.getFont()!=null&&!component.getFont().getFamily().equals(Font.MONOSPACED))component.setFont(new Font(language.equals("ja")?"Yu Gothic UI":language.equals("en")?"Segoe UI":"Microsoft YaHei UI",component.getFont().getStyle(),component.getFont().getSize()));
+            if(component.getFont()!=null&&!component.getFont().getFamily().equals(Font.MONOSPACED))component.setFont(interfaceFont(component.getFont().getStyle(),component.getFont().getSize()));
             if(component instanceof JComboBox<?>||component instanceof JSpinner||component instanceof JTable||component instanceof JList<?>||component instanceof JSlider){component.setBackground(background());component.setForeground(foreground());}
             if(component instanceof JLabel label){bindText(label);label.setForeground(foreground());}
             if(component instanceof AbstractButton button){String base=Objects.toString(button.getClientProperty("ui.base"),button.getText());button.putClientProperty("ui.base",base);button.setText(literal(base));button.setBackground(background());button.setForeground(Boolean.TRUE.equals(button.getClientProperty("ui.danger"))?new Color(225,83,92):foreground());}

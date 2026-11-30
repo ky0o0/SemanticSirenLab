@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 23,
-  "prompt_updated_utc": "2026-11-30T09:39:52.216348+00:00",
+  "priority_version": 24,
+  "prompt_updated_utc": "2026-11-30T10:44:47.030719+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "D103 local-only comparison preparation and D1040.7.3 delivery verified; next bounded D105 check clarity of preprocessing/cache playback versus manual real-time path, only fix actual gaps"
+  "current_priority": "D105 flow/README clarity and localized border/composite-font fixes complete with focused checks/GUI; next bounded D106 small-window reachability after checking valid prior evidence"
 }

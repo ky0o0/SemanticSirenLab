@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "checks": [
+    "en light: 中文 renderer glyphs available",
+    "en light: 日本語 renderer glyphs available",
+    "en light: English renderer glyphs available",
+    "en light: mixed-script file label glyphs available",
+    "zh light: 中文 renderer glyphs available",
+    "zh light: 日本語 renderer glyphs available",
+    "zh light: English renderer glyphs available",
+    "zh light: mixed-script file label glyphs available",
+    "ja light: 中文 renderer glyphs available",
+    "ja light: 日本語 renderer glyphs available",
+    "ja light: English renderer glyphs available"
+  ],
+  "failure": "java.lang.AssertionError: Mixed-script filename glyph missing in ja",
+  "java_runtime": "17.0.21.1+2",
+  "scope": "Actual fonts/renderer on this Windows host, not a guarantee of installed fonts on all target machines",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

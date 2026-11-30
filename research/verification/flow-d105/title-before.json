@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "checks": [],
+  "failure": "java.lang.AssertionError: Border text changed without repaint invalidation: sim.result zh",
+  "java_runtime": "17.0.21.1+2",
+  "physical_audio_opened": false,
+  "new_AI_calls": 0
+}

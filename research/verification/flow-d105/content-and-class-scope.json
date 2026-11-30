@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "changed_catalog_keys": [
+    "hear.source.note"
+  ],
+  "languages": 3,
+  "historical_README_original_bytes_retained": true,
+  "current_local_links_verified": 20,
+  "changed_compiled_classes": [
+    "lab/AudioTrackPanel.class"
+  ],
+  "class_count": 133,
+  "java_major": 61,
+  "critical_calculation_classes_unchanged": 26,
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}
