@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 30,
-  "prompt_updated_utc": "2026-11-30T18:18:04.444672+00:00",
+  "priority_version": 31,
+  "prompt_updated_utc": "2026-11-30T18:54:01.576190+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "E113-E118 complete: preserve EfficientAT short-context anomaly and failed frozen-posterior head; E119 preregister new24 train-domain descriptive comparison and reliable new labels/confirmatory sources; public audit required"
+  "current_priority": "E119/E120 complete; D111 virtual capture/gate read-clock validation plus E121 reliable labels/new confirmatory sources; no default model or production change"
 }

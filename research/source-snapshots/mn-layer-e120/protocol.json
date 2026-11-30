@@ -1,0 +1,33 @@
+{
+  "purpose": "Follow-up localization of MN10 short-context all-class saturation; descriptive, not a unique causal explanation",
+  "source_ids": [
+    "esc_v053_1_254507_A_43",
+    "esc_v053_3_141240_A_44"
+  ],
+  "source_selection": "Same first listed horn and engine as E114; no new score-based selection",
+  "conditions": [
+    "original_prefix_0.975",
+    "original_prefix_3.0",
+    "original_prefix_5.0",
+    "975ms_plus_zeros_to5s"
+  ],
+  "models": [
+    "mn04_as",
+    "mn10_as"
+  ],
+  "model_changes": "NONE. Read-only forward hooks on unchanged official features/classifier; eval/no_grad CPU float32.",
+  "input": "Exact E114 prepared5s32k waveform and prefix/right-zero conditions. This follows E114 offline resampling, not new causal deployment inputs or latency evidence.",
+  "saved_replay_check": "Target/min/max/mean scores match saved E114 within1e-6; otherwise preserve failure and stop",
+  "profile": "Per feature block and classifier stage shape, signed/absolute mean/std/max, time-edge versus interior absolute mean. Not inference timing; hooks add work.",
+  "decomposition": "Mean all527 logit delta(975ms minus5s) equals mean final-layer W rows dot hidden delta. Bias cancels. Tolerance1e-3; report top hidden-unit terms, not acoustic semantic attribution.",
+  "limits": "Different temporal occupancy and padding/support change together. Block statistics/decomposition locate effects, not proof of one faulty layer, actual false alarms, or improved short-event detection.",
+  "expected_forward_calls": 16,
+  "physical_audio_opened": false,
+  "training": false,
+  "default_changed": false,
+  "hashes": {
+    "scripts/profile_mn_context_e120.py": "87f78898ebe3af78ce970a9a43e09d3309a40560446ab743ad98f7195f268df0",
+    "scripts/efficientat_study.py": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "config/efficientat-research.json": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c"
+  }
+}

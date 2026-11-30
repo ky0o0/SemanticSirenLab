@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_recordings": 24,
+  "station_day_groups": 24,
+  "inference_rows_verified": 1176,
+  "full_vectors_verified": 1176,
+  "derived_maximum_rows_verified": 264,
+  "independent_waveform_crop_controls": 96,
+  "source_mutation_refused": true,
+  "complete_resume_without_model_import": true,
+  "synthetic_causal_context_test_groups": 6,
+  "fixed_common_gain": 0.8802252174771599,
+  "new_model_inferences": 0,
+  "physical_audio_opened": false,
+  "semantic_labels_verified": false,
+  "scope": "Input and numerical provenance/control only, not semantic or hardware acceptance"
+}

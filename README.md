@@ -37,3 +37,6 @@ Live／Simulation共用默认警笛0.20、喇叭0.20、确认1、音乐保留增
 当前App仍为0.9.0-development，使用原YAMNet。EfficientAT短窗异常与小型分类头未改善的结果均保留，未接入默认Live。[官方模型对照](docs/EFFICIENTAT_E113_ZH.md)、[分类头与失败分析](docs/TRAFFIC_HEAD_E115_ZH.md)、[新24录音来源](docs/DATASET_E118_ZH.md)、[中文学习说明](docs/LEARNING_RESEARCH_E113_ZH.md)、[日文研究资料](docs/EFFICIENTAT_E113_JA.md)。
 
 可选研究环境通过SetupEfficientATStudy.cmd准备；不会更改App默认或打开设备。实验检查点／音源只本地；公开下载源码不包含权重及训练检查点。
+
+
+新增研究：[新域／上下文E119](docs/NEW_DOMAIN_E119_ZH.md)、[MN10末端定位E120](docs/MN_LAYER_E120_ZH.md)、[上下文学习说明](docs/LEARNING_CONTEXT_E119_ZH.md)。只有研究代码／结果增加，App默认不变。

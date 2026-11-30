@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "source_recordings": 24,
+  "station_day_groups": 24,
+  "inference_calls": 1176,
+  "derived_long_aggregates": 264,
+  "target_labels_verified": false,
+  "semantic_accuracy": null,
+  "event_false_positive_rate": null,
+  "event_miss_rate": null,
+  "acoustic_latency": null,
+  "timing": {
+    "yamnet/short16": {
+      "n": 456,
+      "mean_ms": 8.151501315583836,
+      "p50_ms": 8.09540000045672,
+      "p95_ms": 8.946949998062337,
+      "p99_ms": 9.617535000143107,
+      "max_ms": 10.187899999436922,
+      "mean_rtf": 0.008360514169829575,
+      "mean_compute_per_480ms_hop": 0.016982294407466327,
+      "over_480ms_calls": 0,
+      "max_observed_rss": 435044352
+    },
+    "mn04/short32": {
+      "n": 456,
+      "mean_ms": 7.423575877207138,
+      "p50_ms": 7.28315000742441,
+      "p95_ms": 8.25227499808534,
+      "p99_ms": 8.668399992893683,
+      "max_ms": 9.15559999702964,
+      "mean_rtf": 0.007613923976622705,
+      "mean_compute_per_480ms_hop": 0.01546578307751487,
+      "over_480ms_calls": 0,
+      "max_observed_rss": 199290880
+    },
+    "mn04/long32": {
+      "n": 264,
+      "mean_ms": 21.92387083298606,
+      "p50_ms": 21.797250003146473,
+      "p95_ms": 23.07011000739294,
+      "p99_ms": 23.776280005258744,
+      "max_ms": 26.533299998845905,
+      "mean_rtf": 0.0045532442020739475,
+      "mean_compute_per_480ms_hop": 0.045674730902054296,
+      "over_480ms_calls": 0,
+      "max_observed_rss": 199290880
+    }
+  },
+  "physical_audio_opened": false,
+  "default_backend_changed": false,
+  "training_performed": false,
+  "source_split": "original train only; no validation/test/holdout",
+  "protocol_sha256": "e0fb9388211cda9377587710cdfa8175e8553af3a43cfa1fc8a2daa10ee14d6e",
+  "scope": "Descriptive score/context behavior under uncalibrated thresholds and dominant labels, not model accuracy. No independent recordings inferred from window count.",
+  "clipping_used": false,
+  "source_specific_normalization_used": false,
+  "fixed_common_gain": 0.8802252174771599,
+  "tail_unscored_seconds": 0.385
+}

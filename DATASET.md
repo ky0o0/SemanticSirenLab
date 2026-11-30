@@ -65,3 +65,6 @@ ESC-50来自原研究使用的数据源；fold1按论文分割方式可能进入
 ## E117/E118新域录音
 
 Li等人URTSEDv1.0，DOI10.5281/zenodo.23993609，官方CC BY-NC4.0；9310元数据校验、527站点日期分组核查完成。仅按预先规则收集原train的24段实录／24站点日期组／240秒，48kHz mono PCM16，HN/AL/NB/CN/SL/LV各4段。音频仅.runtime，来源SHA／CRC及许可清单在research/data/dataset-audit-e118/sources.json。HN／AL不是精确两目标事件真值，其余类别也未核实无目标；无新AI成绩、不计作日本录音，原站点LAeq不是本项目耳内校准值。详docs/DATASET_E118_ZH.md。
+
+
+E119使用E118原24 train来源，不新增或重复计作1176实录；HN/AL等原主导标签保持。统一离线gain0.880225，输入48k先裁剪再重采样；源音频未改，LAeq不是设备校准。完整输入／模型向量仅.runtime，公开标量CSV及全部24源分数图。E120仅旧2来源的16只读配置，不是新录音。

@@ -1,0 +1,9 @@
+{
+  "stage": "Waveform preparation, before any model load/inference",
+  "error": "Some native resample_poly context peaks exceeded1.0 at unity gain; original explicit range guard rejected them.",
+  "failed_script_sha256": "1f4a7d70694416484088a2eb9344781af12b299de61b731e6cd0fc20d05cd994",
+  "successful_unity_source_input_archives": 4,
+  "raw_partial_inputs_preserved": true,
+  "ai_inferences": 0,
+  "resolution": "Waveform-only preflight all24 clips first; choose one fixed range-protection gain=min(1,0.999/maximum_peak) for the ENTIRE experiment before inference. Apply same gain to all models/contexts, no clipping, no source dropping, no threshold change. This is offline fixed gain, not causal level adaptation or acoustic calibration."
+}

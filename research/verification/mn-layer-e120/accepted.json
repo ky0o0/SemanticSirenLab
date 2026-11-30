@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "profile_conditions": 16,
+  "source_recordings": 2,
+  "recorded_layers_per_profile": 23,
+  "saved_E114_input_and_score_replay_passed": true,
+  "target_replay_max_error": 0.0,
+  "recorded_final_layer_mean_matches_profile": true,
+  "probe_arithmetic_max_error": 3.3916525410404574e-07,
+  "decomposition_scope": "Final-weight/hidden-vector arithmetic was checked during the read-only probe; complete hidden vectors not persisted for an independent post-hoc reconstruction. This checker verifies recorded logit means/deltas and prior input/score replay.",
+  "original_protocol_snapshot_sha256": "465b2ff41abfbfa0230a18e8866d153f8a2a94d1650e92f477ddd196aea22802",
+  "new_model_inferences": 0,
+  "physical_audio_opened": false,
+  "unique_causal_layer_established": false
+}
