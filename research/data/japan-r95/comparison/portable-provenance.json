@@ -1,0 +1,25 @@
+{
+  "scope": "Original Windows publication bytes retained; canonical LF text digests allow comparison across Git checkouts without altering numeric files",
+  "text_canonicalization": "Only CRLF -> LF for CSV/JSON; binary PNG unchanged; original raw SHA values are not replaced",
+  "files": {
+    "comparison.csv": {
+      "original_bytes_sha256": "525e2c75296dbfeced991f5508f105745fcf7418844e8b8a176cee343ff1bf82",
+      "canonical_LF_sha256": "76b50775d755052c531e6d0e1c47900e8c15300b17e25142560122acfaebb84b",
+      "original_bytes": 8584,
+      "canonical_bytes": 8457
+    },
+    "comparison.png": {
+      "original_bytes_sha256": "53298f9a308f8f9fa193ddf944729c76728bad73c35273d986fa725ca8977b6f",
+      "canonical_LF_sha256": "53298f9a308f8f9fa193ddf944729c76728bad73c35273d986fa725ca8977b6f",
+      "original_bytes": 157425,
+      "canonical_bytes": 157425
+    },
+    "publication.json": {
+      "original_bytes_sha256": "376305770b06fd3681d55f250ae5d5a1d4c865cb3ede199233aae033cda1f0e8",
+      "canonical_LF_sha256": "41127b218ade99289d1fe5aea0191558fdc078e079103722d07e1143e07ba1d2",
+      "original_bytes": 1868,
+      "canonical_bytes": 1831
+    }
+  },
+  "new_inference_calls": 0
+}

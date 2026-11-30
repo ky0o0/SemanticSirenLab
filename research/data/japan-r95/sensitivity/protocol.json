@@ -1,0 +1,78 @@
+{
+  "id": "japan-adaptive-r95",
+  "status": "protocol_saved_before_controller_extension",
+  "purpose": "Apply same frozen R94 controller rules to one provenance-verified Japanese ambulance field preview",
+  "primary_source": {
+    "kind": "Actual Japanese field preview, not clean isolated siren reference",
+    "environment_sha256": "3f633c4fb01e35fae7e1a75373dbe85de4127b6b889918d4ca4aa06711d5a24f",
+    "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+    "score_csv_sha256": "d786d3c9c1c7abb103eaaa49b8d43102e816d6ff4f0f7fd9e7c5ee5d6434e561",
+    "baseline_publication": "research/data/japan-r95/source-gates.json",
+    "private_cached_fixture": ".runtime/japan-r95-render",
+    "frames": 684032,
+    "rate": 44100,
+    "source_group": "freesound:168621",
+    "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+    "license": "CC BY 4.0",
+    "raw_sha256": "3bb59f8b83a07a1296f36de158296761588d5c707bb46e8d816e9cc5010bad94"
+  },
+  "gates_before_grid": [
+    "Obtain own valid development lease; use exact prepared WAVs and immutable saved scores/mask identity",
+    "Reconstruct exact same hypothetical pressure/FIR path once, without PCM re-quantization as the controller input",
+    "Default3dB/.5ceiling/2srestore condition must reproduce fresh identity-gated adaptive reference applied gain and published component bins within stated numeric tolerance; diagnose mismatch before other conditions",
+    "Do not alter model, scores, warning active intervals, waveform normalization, source levels or eligibility to make results look better"
+  ],
+  "grid": {
+    "margin_db": [
+      0,
+      3,
+      6
+    ],
+    "maximum_warning_target_gain": [
+      0.25,
+      0.5
+    ],
+    "restore_seconds": [
+      1,
+      2
+    ]
+  },
+  "constant_controls": {
+    "attack_seconds": 0.15,
+    "trailing_window_ms": 250,
+    "control_hop_ms": 20,
+    "minimum_gain": 0.005,
+    "residual_floor_simulated_db_SPL": 20,
+    "environment_assumed_db_SPL": 75,
+    "music_assumed_db_SPL": 65,
+    "warning_mask": "Exact same real Java active mask for every condition"
+  },
+  "metrics": [
+    "All-time gain bounds and finite values, no pre-warning attenuation, complete45s timeline retained",
+    "Music-minus-residual simulated dB per250ms bin, including every attack/recovery and the all transition/exceedance bins",
+    "Same frozen R94 eligibility: complete250ms bins wholly active and >=400ms after onset; all eligible bins derived from this exact actual active mask, not a detection metric",
+    "Median/P95/max music-minus-residual, counts<=0dB and<=-3dB in those same eligible bins",
+    "Warning-interval music energy ratio relative to original music over exactly the same sample mask",
+    "Gain total variation and largest per-sample change to describe smoothness, no human comfort claim",
+    "Controller CPU wall time and process resource scope, not AI or physical acoustic latency"
+  ],
+  "execution_limits": {
+    "conditions": 12,
+    "new_AI_inference_calls": 0,
+    "microphone_opened": false,
+    "physical_audio_opened": false,
+    "per_run_deadline_minutes": 5,
+    "save_each_condition_incrementally": true,
+    "rerun_valid_baseline_AI": false,
+    "audio_export": "Only a small representative set after numeric analysis, label as artificial digital renders; do not overwrite D92"
+  },
+  "interpretation": [
+    "Exploratory same-source12conditions, one licensed Japanese field preview, no independent recordings per condition",
+    "No clean isolated reference, SI-SDR, event labels, detection accuracy, human listening or measured ear SPL",
+    "No country generalization or universal optimal setting from one preview; all transitions retained",
+    "Pre-existing Keras32score windows are replayed exactly, no new model invocation; EOF padded window retained as evidence but not an in-range decision"
+  ],
+  "source_description": "one Japanese field preview",
+  "source_recordings": 1,
+  "artificial_environment_mixtures": 0
+}

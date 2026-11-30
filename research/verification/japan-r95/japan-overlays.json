@@ -1,0 +1,15 @@
+{
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "actual_visible_CUA": false,
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    "actual active-state boundaries distinguish warning, low-gain recovery and EOF",
+    "red markers hide in both actual plots independently of bands",
+    "band switch independently removes warning shading in both plots",
+    "markers and bands restore independently without changing progress",
+    "fixed and adaptive controls remain selectable; overlay actions do not seek or infer",
+    "original actual score CSV untouched; no model or physical sound"
+  ],
+  "passed": true
+}

@@ -12,6 +12,7 @@ def main():
     axes[0].plot(x,[r['P95_gap_db'] for r in rows],'o-',label='P95 music minus residual');axes[0].plot(x,[r['max_gap_db'] for r in rows],'s-',label='Maximum music minus residual');axes[0].axhline(0,color='gray',ls='--');axes[0].set_ylabel('Simulated level difference (dB)');axes[0].legend();axes[0].grid(alpha=.2)
     axes[1].bar(x,[100*r['warning_music_energy_ratio'] for r in rows],color=[{0:'#bb7b18',3:'#167fa8',6:'#298855'}[r['margin_db']] for r in rows]);axes[1].set_ylabel('Warning music energy retained (%)');axes[1].set_xticks(x,[r['case'] for r in rows],rotation=40,ha='right');axes[1].grid(axis='y',alpha=.2)
     axes[1].set_xlabel('m = target margin dB; g = warning gain ceiling; r = restoration seconds')
-    fig.suptitle('12 controller settings, one artificial mixture, same saved AI decisions\nSame37 eligible bins; not independent recordings, detection accuracy or measured ear SPL')
+    source=data.get('source_description','one artificial mixture');bins=rows[0]['eligible_bins']
+    fig.suptitle(f'{len(rows)} controller settings, {source}, same saved AI decisions\nSame{bins} eligible bins; conditions are not independent recordings or detection accuracy')
     fig.tight_layout();fig.savefig(target,dpi=160);plt.close(fig)
 if __name__=='__main__':main()

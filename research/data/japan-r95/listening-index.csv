@@ -1,0 +1,4 @@
+condition,file,frames,seconds,kind
+fixed,.runtime/japan-r95-render/fixed/05-anc_music_ai.wav,684032,15.51092970521542,"Digital mix of licensed Japanese field preview, private local music and real saved-AI driven controls; no physical recording"
+adaptive,.runtime/japan-r95-render/adaptive/05-anc_music_ai.wav,684032,15.51092970521542,"Digital mix of licensed Japanese field preview, private local music and real saved-AI driven controls; no physical recording"
+adaptive-margin6,.runtime/japan-r95-render/adaptive-margin6/05-anc_music_ai.wav,684032,15.51092970521542,"Digital mix of licensed Japanese field preview, private local music and real saved-AI driven controls; no physical recording"

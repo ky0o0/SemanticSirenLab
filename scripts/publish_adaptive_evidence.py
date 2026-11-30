@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def main():
-    p=argparse.ArgumentParser();p.add_argument('fixed',type=Path);p.add_argument('adaptive',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('fixed',type=Path);p.add_argument('adaptive',type=Path);p.add_argument('output',type=Path);p.add_argument('--source-caption',default='Same 45-second artificial mixture timeline (s)');p.add_argument('--source-kind',choices=['artificial mixture','field preview'],default='artificial mixture');a=p.parse_args()
     if a.output.exists():raise FileExistsError('Preserve previously published evidence; choose a new output directory')
     reports={};timelines={};rows=[];metrics={};checks=[]
     for mode,folder in [('fixed',a.fixed),('adaptive',a.adaptive)]:
@@ -50,8 +50,8 @@ def main():
     for axis in axes:
         for s,e in timelines['adaptive']['warning_intervals']:axis.axvspan(s/44100,e/44100,color='#b64040',alpha=.12)
         axis.grid(alpha=.2);axis.legend(loc='upper right')
-    axes[0].axhline(0,color='gray',ls='--');axes[0].axhline(-3,color='gray',ls=':');axes[0].set_ylabel('Music - ANC residual (simulated dB)');axes[1].set_ylabel('Applied mean linear gain');axes[1].set_xlabel('Same 45-second artificial mixture timeline (s)');fig.suptitle('Same saved real AI decisions; digital controller comparison, not detection accuracy')
+    axes[0].axhline(0,color='gray',ls='--');axes[0].axhline(-3,color='gray',ls=':');axes[0].set_ylabel('Music - ANC residual (simulated dB)');axes[1].set_ylabel('Applied mean linear gain');axes[1].set_xlabel(a.source_caption);fig.suptitle('Same saved real AI decisions; digital controller comparison, not detection accuracy')
     fig.tight_layout();fig.savefig(a.output/'comparison.png',dpi=160);plt.close(fig)
-    result=dict(passed=True,checks=checks,new_inference_calls=0,actual_saved_windows=reports['adaptive']['actual_AI_windows'],metrics=metrics,eligibility='Complete 250ms bins fully within actual warning intervals, at least400ms after onset; fixed before comparison, not a detection metric',source_csv_sha256=sha(a.adaptive/'scores.csv'),fixed_report_sha256=sha(a.fixed/'hearing.json'),adaptive_report_sha256=sha(a.adaptive/'hearing.json'),scope='Uncalibrated simulated pressure components; one artificial mixture, no independent recordings, labels or listening tests')
+    result=dict(passed=True,checks=checks,new_inference_calls=0,actual_saved_windows=reports['adaptive']['actual_AI_windows'],metrics=metrics,eligibility='Complete 250ms bins fully within actual warning intervals, at least400ms after onset; fixed before comparison, not a detection metric',source_csv_sha256=sha(a.adaptive/'scores.csv'),fixed_report_sha256=sha(a.fixed/'hearing.json'),adaptive_report_sha256=sha(a.adaptive/'hearing.json'),scope=f'Uncalibrated simulated pressure components; one {a.source_kind}, conditions are not independent recordings; no reviewed labels or listening tests')
     (a.output/'publication.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result))
 if __name__=='__main__':main()

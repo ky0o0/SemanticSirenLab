@@ -1,0 +1,13 @@
+{
+  "microphone_opened": false,
+  "java_runtime": "17.0.21.1+2",
+  "passed": true,
+  "checks": [
+    "fixed Java gain/result and all five hearing WAVs remain byte-identical to saved actual baseline",
+    "fixed result uses actual saved scores and Java active mask, exact environment duration; no pointer overwrite",
+    "adaptive result uses actual saved scores and Java active mask, exact environment duration; no pointer overwrite"
+  ],
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "actual_saved_source_windows": 32
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "exact_source_gate": true,
+  "fixed_PCM_bit_identical_to_original": true,
+  "adaptive3_and6_WAV_gain_hashes_match_grid": true,
+  "all_three_common_PCM_reference_equal": true,
+  "five_modes_each_exact_environment_frames": 684032,
+  "actual_saved_windows": 32,
+  "new_inference_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "source_pages_rechecked": true,
+  "remaining_two_sources": "license/byte preparation gates complete, controller grid not executed; no results claimed"
+}

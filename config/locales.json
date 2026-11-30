@@ -1803,5 +1803,20 @@
     "自适应参数敏感性 · 同源12条件",
     "適応減衰の感度分析・同一音源12条件",
     "Adaptive sensitivity · 12 same-source settings"
+  ],
+  "hear.finished": [
+    "音频已结束",
+    "音声終了",
+    "Audio ended"
+  ],
+  "hear.replay.gain.ended": [
+    "音频已结束 · 最后区间的模拟增益 %.3f",
+    "音声終了・最終区間の模擬ゲイン %.3f",
+    "Audio ended · last-bin simulated gain %.3f"
+  ],
+  "research.japan.adaptive": [
+    "日本救护车自适应降音 · 来源已核验",
+    "日本の救急車・適応減衰／出典確認済み",
+    "Japanese ambulance adaptive ducking · verified source"
   ]
 }

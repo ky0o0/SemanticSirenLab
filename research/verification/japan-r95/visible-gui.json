@@ -1,0 +1,14 @@
+{
+  "actual_visible_CUA": true,
+  "passed": true,
+  "checks": [
+    "EOF footer labels ended and last-bin simulated gain, no invented restoration tail",
+    "R95 Japanese source/method visible",
+    "R95 real numeric sensitivity figure visible",
+    "R94 city sensitivity selected and figure/method visible"
+  ],
+  "new_inference_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "human_listening": false
+}

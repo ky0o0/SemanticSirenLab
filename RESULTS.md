@@ -1,3 +1,5 @@
+> R95京都真实场景扩展完成：来源SHA证明旧15.51s结果来自已许可公开预览，复用32实际窗且零新AI；同56控制区间固定1、自适应3dB50、6dB55不高于残余，后者仍+0.02267dB超出。12设置仅1条录音，非准确率。资料docs/JAPAN_ADAPTIVE_R95_ZH.md和research/data/japan-r95。
+
 > R94已实际完成12组同源参数敏感性，8种增益、仅1人工混合源，零新AI；默认增益与全部组件图点精确复现D92。加大余量仍不能消除全部过渡超目标，保留默认与失败，详见docs/ADAPTIVE_SENSITIVITY_R94_ZH.md及research/data/adaptive-r94。
 
 > D92新数字控制对照：同次93真实保存窗重放，37区间音乐不高于残余由0增至35，仍有2过渡超出；非准确率或耳内测量。见docs/ADAPTIVE_D92_ZH.md和research/data/adaptive-d92。

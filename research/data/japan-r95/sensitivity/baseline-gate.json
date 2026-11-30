@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "applied_gain_bit_identical": true,
+  "all_component_SPL_bins_identical": true,
+  "eligible_bins": 56,
+  "controller_wall_seconds": 0.04116280000016559,
+  "controller_process_cpu_seconds": 0.046875,
+  "new_inference_calls": 0
+}

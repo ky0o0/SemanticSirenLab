@@ -1,0 +1,26 @@
+{
+  "rechecked_date_JST": "2026-11-30",
+  "primary_pages": [
+    {
+      "source_url": "https://freesound.org/people/MrAuralization/sounds/168621/",
+      "author": "MrAuralization",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source_url": "https://freesound.org/people/RutgerMuller/sounds/613280/",
+      "author": "RutgerMuller",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "source_url": "https://freesound.org/people/Trinity101/sounds/70052/",
+      "author": "Trinity101",
+      "license": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/"
+    }
+  ],
+  "reading_only": true,
+  "new_audio_downloads": 0,
+  "notes": "Kyoto Zoom H1 stereo field preview; Chiba master96kHz StereoMS but existing preview48kHz, first siren truncated; Kyoto2 CC BY-NC3.0. Author descriptions not independent event ground truth."
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "original_bytes_unchanged": true,
+  "Git_LF_reconstructs_exact_original_SHA": true,
+  "modified_numeric_bytes_rejected": true,
+  "original_newline_pattern": "LF header followed by32CRLF rows",
+  "new_inference_calls": 0
+}
