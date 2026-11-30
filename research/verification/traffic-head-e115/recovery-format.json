@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "22761ccc91dd00b3b9d7ea0aa4b233946f977c0085241718369dbed177244f9c",
+  "original_script_sha256": "ec486e03170d9d3a03ad64ccfd9b61e0c024a05d228e5be4802f1bc697ceae77",
+  "recovery_script_sha256": "63436fc39f434305cc628e472cdb58a2faab9c54011ab27f523f29252097cd1e",
+  "legacy_checkpoint_sha256": "97ad6aa380be757bd26fcfadf78dfcfd97c2b64346efd219c0e7c779d4ca2ab0",
+  "safe_checkpoint_sha256": "e56ef57789a4aa63cc3a4a1577d5609842f8b8ac248cd67bebe4cf61134354a9",
+  "reason": "After original fit, recovery check exposed PyTorch1.13 restricted unpickler Unsupported operand71 for Python float metadata. Legacy file preserved. Lossless tensor-scalar storage migration; hyperparameters, selected weights and saved predictions unchanged; no re-fitting or new test evaluation.",
+  "restricted_load_passed": true,
+  "original_selected_weights_bit_identical": true,
+  "history_and_loss_identical": true,
+  "physical_audio_opened": false
+}

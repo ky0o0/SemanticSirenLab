@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "public_rows": 2850,
+  "matched_saved_original_rows": 2700,
+  "original_natural_contexts": 675,
+  "full527_vectors_verified": 2850,
+  "official_equivalence_controls": 32,
+  "official_full527_max_difference": 0.0,
+  "source_mutation_refused": true,
+  "all527_at_or_above_020": {
+    "mn10_as / native32": 675,
+    "mn10_as / band16": 675
+  },
+  "physical_audio_opened": false,
+  "verification_model_inferences": 0,
+  "scope": "Independent saved vectors/CSV and control-data validation; not human semantic labels or device acceptance"
+}

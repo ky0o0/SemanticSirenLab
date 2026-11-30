@@ -76,3 +76,13 @@ Java17实际运行和当前Windows的文件流程已经验证，ThinkPad从零�
 ## 新机先复核缓存研究
 
 完成项目Java/Python环境后运行ReproduceCachedResearch.cmd，可从源码附带公开CSV逐行复现4575行状态计算，不下载AI模型或原音频、不需要旧机私有521矩阵。它不替代新机器的真实推理和声学测试。TestAudioFaults.cmd仅内存代理/关闭设备的GUI回调；TestBackendFailure.cmd需默认YAMNet环境及已许可fixture，只终止经核实属于本测试的分类器，支持-Backend litert-float。三者共享开发租约，不抢其他作业。当前旧固定v054-safety包不包含之后新增研究命令，使用最新研究源码补充包获取，旧包不覆盖。
+
+
+## 当前0.9.0研究环境
+
+正常入口仍StartDetection.cmd／同一桌面快捷方式，原YAMNet默认。新增EfficientAT是独立本地研究，SetupEfficientATStudy.cmd只在项目目录准备已固定CPU依赖和官方源码／权重，不需要RTX，不复制venv。迁移源码包不含这些下载资产、新24原音频或训练检查点。E115检查点保存在原电脑.runtime，仅供继续本地研究；公开包不能假装携带可恢复训练状态。模型新准备仍不自动启mic或播放，硬件需本人验证。
+
+
+E118源码r1包使用scripts/package_research_source.py保护12个冻结研究文本的原始字节SHA；Git导出换行差异只按已保存哈希恢复LF/CRLF，不修改实验数值或标准。首次候选包已保留但不是最新验收包。新源码包不包含本机完整后验／训练检查点、音频和运行时，不能声称在干净电脑无需恢复材料即可复现所有研究；已有完整summary是历史结果，不表示新电脑已拥有原音源。
+
+源码包最新验收以E118-r2为准：r1还发现早期split.csv的CRCRLF双重换行保存格式，已按原SHA精确恢复，没有清洗历史数值或重新训练。原/r1失败包保留，不能作为最新交付。未来新CSV写入应显式控制newline，不能悄悄改历史协议哈希。

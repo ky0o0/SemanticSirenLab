@@ -153,3 +153,8 @@ KMP_BLOCKTIME=0仅作用于Python子进程，不改系统环境或FRC。对照�
 
 
 > 2026-11-29 v0.5.3更新：60min及750窗对照已完成；实际四页静音GUI与导出已验证。源码/CSV/截图见docs/DETECTION_RESULTS_V053.md、docs/WORKSPACE_V053.md。最终显示后继JAR9bf2180不冒充冻结1306dcb的60min构件；新迁移包使用v0.5.3-workspace独立命名，旧包不覆盖。
+
+
+## E113 CPU探索性能
+
+675个975ms native32上下文，单CPU线程／官方原网络，MN04平均7.860、P95 8.709、P99 10.940、最大13.487ms；MN10 13.557／14.368／15.678／17.376ms。含mel与网络，不含重采样／IPC，和过去Keras批次不是同一时刻的新性能对照。每候选仅一次初始化，不能下冷启动排名结论；不是声学响应。CSV／公平性限制详docs/EFFICIENTAT_E113_ZH.md。

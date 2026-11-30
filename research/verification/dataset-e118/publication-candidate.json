@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "git_candidate_files": 5527,
+  "committed_tree": null,
+  "public_upload_review": true,
+  "archives": [],
+  "issues": [],
+  "scope": "Current project Git candidate files and explicitly named ZIPs only; ignored runtime credentials are not read."
+}

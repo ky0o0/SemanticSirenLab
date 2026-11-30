@@ -1,0 +1,172 @@
+{
+  "complete": true,
+  "kind": "Exploratory frozen YAMNet posterior transfer head; clip metadata only",
+  "parameters": 3129,
+  "best_step": 110,
+  "training_steps": 190,
+  "best_validation_cross_entropy": 0.14664436876773834,
+  "this_invocation_training_wall_seconds": 0.1685968999954639,
+  "this_invocation_cpu_seconds": 0.171875,
+  "classes": [
+    "other_metadata",
+    "car_horn",
+    "siren"
+  ],
+  "metrics": {
+    "train": {
+      "recordings": 43,
+      "source_groups": 38,
+      "head_metadata_confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "original_rule_metadata_confusion": [
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          7,
+          8,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "head_metadata_agreement": 1.0,
+      "original_rule_metadata_agreement": 0.7441860465116279,
+      "category_counts": {
+        "car_horn": 18,
+        "engine": 3,
+        "rain": 2,
+        "siren": 15,
+        "wind": 5
+      }
+    },
+    "validation": {
+      "recordings": 19,
+      "source_groups": 17,
+      "head_metadata_confusion": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ],
+      "original_rule_metadata_confusion": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ],
+      "head_metadata_agreement": 0.9473684210526315,
+      "original_rule_metadata_agreement": 0.8947368421052632,
+      "category_counts": {
+        "car_horn": 8,
+        "engine": 1,
+        "rain": 2,
+        "siren": 8,
+        "wind": 0
+      }
+    },
+    "test": {
+      "recordings": 13,
+      "source_groups": 10,
+      "head_metadata_confusion": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "original_rule_metadata_confusion": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "head_metadata_agreement": 0.9230769230769231,
+      "original_rule_metadata_agreement": 1.0,
+      "category_counts": {
+        "car_horn": 6,
+        "engine": 1,
+        "rain": 1,
+        "siren": 5,
+        "wind": 0
+      }
+    }
+  },
+  "source_group_intersections": [],
+  "features": 1042,
+  "original_yamnet_weights_changed": false,
+  "new_yamnet_inferences": 0,
+  "physical_audio_opened": false,
+  "default_backend_changed": false,
+  "event_detection_accuracy": null,
+  "event_false_positive_rate": null,
+  "event_miss_rate": null,
+  "acoustic_response": null,
+  "limitations": "Single ESC clip category; other_metadata means engine/rain/wind metadata, not verified absence of siren/horn. No event recall/FPR/FNR or road accuracy. All75 clips already explored in prior research. Test is held out from THIS head fitting/validation only, not a pristine project-wide confirmatory holdout. Unknown original AudioSet pretraining overlap.",
+  "protocol_sha256": "22761ccc91dd00b3b9d7ea0aa4b233946f977c0085241718369dbed177244f9c",
+  "local_checkpoint_sha256": "97ad6aa380be757bd26fcfadf78dfcfd97c2b64346efd219c0e7c779d4ca2ab0",
+  "checkpoint_distributed": false
+}

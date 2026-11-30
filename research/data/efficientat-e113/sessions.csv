@@ -1,0 +1,3 @@
+model,init_ms,first_zero_inference_ms,post_warm_rss,parameters,versions,target_indices,protocol_sha256,physical_audio_opened
+mn04_as,2639.951799996197,15.243000001646578,217427968,983599,"{""torch"": ""1.13.1+cpu"", ""torchaudio"": ""0.13.1+cpu"", ""torchvision"": ""0.14.1+cpu""}","{""siren"": 396, ""car_horn"": 308}",b6e564c807d0ede488bdeb9c4b7506c28dceffbd6d0cfb3657ed0b56cdcd8539,False
+mn10_as,1739.3850999942515,18.795999989379197,234377216,4876831,"{""torch"": ""1.13.1+cpu"", ""torchaudio"": ""0.13.1+cpu"", ""torchvision"": ""0.14.1+cpu""}","{""siren"": 396, ""car_horn"": 308}",b6e564c807d0ede488bdeb9c4b7506c28dceffbd6d0cfb3657ed0b56cdcd8539,False

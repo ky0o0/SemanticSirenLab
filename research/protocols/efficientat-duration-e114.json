@@ -1,0 +1,45 @@
+{
+  "purpose": "Investigate E113 all-class short-window saturation before interpreting model quality",
+  "source_ids": [
+    "esc_v053_1_254507_A_43",
+    "esc_v053_3_141240_A_44"
+  ],
+  "selection": "First listed horn and first listed engine, not score-selected success cases",
+  "models": [
+    "mn04_as",
+    "mn10_as"
+  ],
+  "source_durations": [
+    0.975,
+    1.5,
+    2.0,
+    3.0,
+    5.0
+  ],
+  "synthetic_context_controls": [
+    "First975ms right-zero-pad to5s",
+    "Five seconds right-zero-pad to10s",
+    "Five seconds tile twice to10s"
+  ],
+  "synthetic_controls_are_not_independent_recordings": true,
+  "reference": "Official get_model(pretrained_name=...) loader using identical locally cached official weight; unmodified official mel/forward/sigmoid. Verify entire527 vector, CPU no autocast, same input.",
+  "measures": [
+    "all527 score min/max/mean and count>=0.2",
+    "target scores",
+    "logit and mel range",
+    "full-vector max difference adapter vs official-load path",
+    "forward time"
+  ],
+  "exclusions": [
+    "semantic accuracy",
+    "causal event latency",
+    "new model selection",
+    "threshold fit",
+    "physical mic/output"
+  ],
+  "hashes": {
+    "config": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+    "adapter": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "probe": "e82201e4bf86924eb0a0262911b3f7368b1fb27d4f4baa146feed6bfdb6cde56"
+  }
+}

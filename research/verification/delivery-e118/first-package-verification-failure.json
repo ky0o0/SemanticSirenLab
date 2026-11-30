@@ -1,0 +1,7 @@
+{
+  "stage": "Source package first candidate; privacy and ZIP CRC passed",
+  "failure": "An overstrict exact Git-blob assertion failed at .gitattributes because git archive honored Windows text attributes. A separate check also found old raw research CSV/JSON hashes require original CRLF serialization.",
+  "resolution": "Preserve first archive; new r1 source exporter accepts only Git-proven LF/CRLF equivalents and restores12 frozen text inputs/protocols to original recorded SHA. Five negative/positive serialization tests; no numerical or scientific input edits.",
+  "first_archive_name": "SemanticSirenLab-source-v0.9.0-E118-20261201.zip",
+  "first_archive_is_latest_accepted": false
+}

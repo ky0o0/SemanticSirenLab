@@ -1,0 +1,34 @@
+{
+  "stage": "Exploratory frozen source comparison; no training or model selection on a held-out test",
+  "models": [
+    "mn04_as",
+    "mn10_as"
+  ],
+  "control": "Previously saved original YAMNet Keras, exact reconstructed 15600-frame hashes",
+  "recordings": 75,
+  "independent_source_groups": 65,
+  "contexts_per_recording": 9,
+  "primary_context": "42998 input frames at 44100Hz; trim resampled YAMNet to15600, EfficientAT to31200. Both nominal975ms. Hop21168frames=480ms.",
+  "conditions": [
+    "native32: original PCM44.1k→32k, official EfficientAT frontend",
+    "band16: exact YAMNet input16k→32k (tests lost >8kHz band and frontend differences)",
+    "whole5s: full original five-second clip at32k; different context/aggregation, supplementary only"
+  ],
+  "baseline_preparation": "Exact prior global0.98 peak ceiling + stereo PCM16 roundtrip; no per-model loudness normalization. Log any post-resample range scale.",
+  "target_mapping": "AudioSet MIDs, not YAMNet index390/302 copied into527-class EfficientAT",
+  "score_semantics": "Independent sigmoid values, uncalibrated and not comparable as equal confidence.",
+  "labels": "ESC metadata categories only. No independently verified event boundaries or target-free backgrounds. Do not report FPR/FNR, event recall or acoustic latency.",
+  "summaries": "Category-stratified clip maximum/mean scores; fixed0.20 crossings and clip-relative first crossing as descriptive behavior. All failures retained. No threshold search.",
+  "timing": "Single-thread CPU float32, one process per model, init and first zero975ms forward separated; batch per-window preprocessing+network and RSS/CPU. One cold process per candidate is preliminary, no n3 cold claim.",
+  "fairness_limits": "Native rate/frontend differs by design. Whole5s vs maximum of nine YAMNet patches is not matched-context accuracy. Prior sources explored; not untouched confirmatory test. Unknown AudioSet pretraining overlap.",
+  "checkpoint_policy": "Per-model per-source atomic local JSON, full527 scores retained locally; refuse changed hashes; completed checkpoints never inferred again.",
+  "training": "None in E113. Before any later fit, source-level train/validation/test isolation including all takes/mixes, lock thresholds on validation, untouched new test preferred.",
+  "physical_audio_opened": false,
+  "default_backend_changed": false,
+  "hashes": {
+    "config/efficientat-research.json": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+    "scripts/efficientat_study.py": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "research/data/new-source-float-v053/windows.csv": "4d70362169818f8862ef1c75e1e050986f9bc3562efd9548e4e255a4d6b529c2",
+    "research/data/new-source-float-v053/sources.json": "f7a285c57735de5ce9e25c3ff9523de756c413dbacc1877c2787d171e8594637"
+  }
+}

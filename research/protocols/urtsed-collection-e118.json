@@ -1,0 +1,234 @@
+{
+  "purpose": "New-domain traffic/background review candidates after small-head failure; label/provenance preparation, not model evaluation",
+  "source_page": "https://zenodo.org/records/23993609",
+  "license": "CC BY-NC4.0, Li et al.2026 URTSEDv1.0, DOI10.5281/zenodo.23993609",
+  "selected_before_any_model_scores": true,
+  "selection": "4 train clips each HN/AL/NB/CN/SL/LV, deterministic SHA order; unique station/day across selection",
+  "sources": [
+    {
+      "clip_id": "URTSED_006040",
+      "station_id": "S3",
+      "date": "2025-07-21",
+      "LAeq_10s": "67.01",
+      "class_code": "HN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_009195",
+      "station_id": "S3",
+      "date": "2025-04-20",
+      "LAeq_10s": "71.44",
+      "class_code": "HN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_009176",
+      "station_id": "S2",
+      "date": "2025-03-27",
+      "LAeq_10s": "66.65",
+      "class_code": "HN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_008459",
+      "station_id": "S2",
+      "date": "2025-05-30",
+      "LAeq_10s": "61.59",
+      "class_code": "HN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_002503",
+      "station_id": "S2",
+      "date": "2025-03-19",
+      "LAeq_10s": "64.95",
+      "class_code": "AL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_007432",
+      "station_id": "S3",
+      "date": "2025-05-11",
+      "LAeq_10s": "57.56",
+      "class_code": "AL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_000241",
+      "station_id": "S3",
+      "date": "2025-05-06",
+      "LAeq_10s": "67.42",
+      "class_code": "AL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_002930",
+      "station_id": "S3",
+      "date": "2025-05-19",
+      "LAeq_10s": "68.66",
+      "class_code": "AL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_008013",
+      "station_id": "S3",
+      "date": "2025-03-23",
+      "LAeq_10s": "65.45",
+      "class_code": "NB",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_001572",
+      "station_id": "S2",
+      "date": "2025-04-08",
+      "LAeq_10s": "70.46",
+      "class_code": "NB",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_005000",
+      "station_id": "S2",
+      "date": "2025-03-25",
+      "LAeq_10s": "54.95",
+      "class_code": "NB",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_001010",
+      "station_id": "S3",
+      "date": "2025-04-10",
+      "LAeq_10s": "56.63",
+      "class_code": "NB",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_002823",
+      "station_id": "S3",
+      "date": "2025-02-13",
+      "LAeq_10s": "64.93",
+      "class_code": "CN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_001475",
+      "station_id": "S2",
+      "date": "2025-03-23",
+      "LAeq_10s": "75.43",
+      "class_code": "CN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_000964",
+      "station_id": "S2",
+      "date": "2025-03-10",
+      "LAeq_10s": "60.75",
+      "class_code": "CN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_003863",
+      "station_id": "S2",
+      "date": "2025-07-15",
+      "LAeq_10s": "63.80",
+      "class_code": "CN",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_003152",
+      "station_id": "S3",
+      "date": "2025-07-10",
+      "LAeq_10s": "64.17",
+      "class_code": "SL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_000264",
+      "station_id": "S2",
+      "date": "2025-04-15",
+      "LAeq_10s": "66.68",
+      "class_code": "SL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_004225",
+      "station_id": "S2",
+      "date": "2025-06-01",
+      "LAeq_10s": "75.05",
+      "class_code": "SL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_006277",
+      "station_id": "S3",
+      "date": "2025-05-24",
+      "LAeq_10s": "71.53",
+      "class_code": "SL",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_003192",
+      "station_id": "S2",
+      "date": "2025-04-27",
+      "LAeq_10s": "68.85",
+      "class_code": "LV",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_007492",
+      "station_id": "S2",
+      "date": "2025-02-27",
+      "LAeq_10s": "64.73",
+      "class_code": "LV",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_003103",
+      "station_id": "S2",
+      "date": "2025-06-09",
+      "LAeq_10s": "68.22",
+      "class_code": "LV",
+      "split": "train"
+    },
+    {
+      "clip_id": "URTSED_002623",
+      "station_id": "S3",
+      "date": "2025-07-29",
+      "LAeq_10s": "66.56",
+      "class_code": "LV",
+      "split": "train"
+    }
+  ],
+  "source_metadata_sha256": "2910f27078fa2b449bef6f6b7aeb8ee0e99f4460c29d36ebc1b0a10f62dbb8ad",
+  "script_sha256": "b1fc44078826b638e601aa7df6e5fe9fcef7b1b83122d7e86cd00816b9ad12e7",
+  "audio_url": "https://zenodo.org/records/23993609/files/audio.zip?download=1",
+  "archive_bytes": 3837610530,
+  "published_archive_md5": "8db16376767495da4d030c2cd7ed9015",
+  "retrieval": "Read-only HTTPS Range206, exact Content-Range and total size; ZIP central directory, per-entry CRC, record local SHA; max32MiB fetched/2MiB per read/2MiB uncompressed per clip/300seconds per invocation",
+  "integrity_limit": "Full archive MD5 cannot be verified without entire archive; never claim it was. Per-entry ZIP CRC and local SHA identify extracted files, not an upstream signed per-file digest.",
+  "label_limits": "HN broad horn/warning and AL alarm-like; no exact two-class event truth or independently verified negatives. Original10s dominant labels remain unchanged.",
+  "exclusions": [
+    "validation/test/holdout downloads",
+    "new model scores",
+    "training",
+    "physical microphone/output",
+    "audio publication"
+  ],
+  "collection_recovery_amendment": {
+    "original_protocol_commit": "99ef0fb",
+    "first_attempt_completed_clips": 2,
+    "failure": "A correctly declared byte range returned incomplete/oversized body; no CRC-bad file accepted. Preserve2 verified clips and resume pending sources.",
+    "change": "Read HTTP body in bounded chunks, record actual bytes even on failure, allow at most3 strict retries for body-length mismatch within same total32MiB/300s bounds; selection and labels unchanged.",
+    "original_script_sha256": "a2ef94b56fff76924ad8bcb9d383f6e3848d71e647add2a235bf0f3e1133a877"
+  },
+  "atomic_state_recovery_amendment": {
+    "previous_script_sha256": "f3b43abf7d3c1960cea60c9aec63bef239e8de76e62d786df9246ba51b83e805",
+    "failure": "A concurrent development status read briefly held Windows progress.json during atomic replace (WinError5); source manifest was already saved. No audio lost or fabricated.",
+    "change": "At most5 atomic replace attempts,50ms apart. Avoid concurrent progress reads while collector runs. Preserve all source selection, limits, prior failures."
+  },
+  "byte_continuation_amendment": {
+    "previous_script_sha256": "a25c6592d37878c8eb85ab760d81a154bf23f1a549c941ec18da10f1c93fd2ed",
+    "verified_sources_already": 22,
+    "failure": "Same declared350137-byte range repeatedly delivered340908..342088 bytes; recorded3 failed bounded requests, no incomplete file accepted.",
+    "change": "Retain ordered prefix and request only exact remaining byte suffix, at most3 continuation requests under same32MiB/300s limits. Exact Content-Range and final ZIP CRC still mandatory. Preserve22 valid sources and frozen selection."
+  }
+}

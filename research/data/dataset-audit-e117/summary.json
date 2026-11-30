@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "metadata_url": "https://zenodo.org/records/23993609/files/meta.csv?download=1",
+  "source": "Li et al.2026, URTSEDv1.0, DOI10.5281/zenodo.23993609",
+  "source_page": "https://zenodo.org/records/23993609",
+  "license": "CC BY-NC4.0 per official README/record; noncommercial research/education with attribution",
+  "metadata_md5": "fdd6a5bac65c88aac7bfec0aa57cea52",
+  "metadata_sha256": "2910f27078fa2b449bef6f6b7aeb8ee0e99f4460c29d36ebc1b0a10f62dbb8ad",
+  "recordings_in_metadata": 9310,
+  "downloaded_audio_recordings": 0,
+  "new_model_inferences": 0,
+  "split_counts": {
+    "train": 6400,
+    "holdout": 1310,
+    "test": 800,
+    "val": 800
+  },
+  "station_date_groups": 527,
+  "station_date_split_conflicts": {},
+  "station_ids_by_split": {
+    "train": [
+      "S2",
+      "S3"
+    ],
+    "val": [
+      "S2",
+      "S3"
+    ],
+    "test": [
+      "S2",
+      "S3"
+    ],
+    "holdout": [
+      "S1"
+    ]
+  },
+  "class_counts_by_split": {
+    "train": {
+      "AL": 640,
+      "BR": 640,
+      "CN": 640,
+      "HN": 640,
+      "HT": 640,
+      "LV": 640,
+      "MW": 640,
+      "NB": 640,
+      "PV": 640,
+      "SL": 640
+    },
+    "val": {
+      "AL": 80,
+      "BR": 80,
+      "CN": 80,
+      "HN": 80,
+      "HT": 80,
+      "LV": 80,
+      "MW": 80,
+      "NB": 80,
+      "PV": 80,
+      "SL": 80
+    },
+    "test": {
+      "AL": 80,
+      "BR": 80,
+      "CN": 80,
+      "HN": 80,
+      "HT": 80,
+      "LV": 80,
+      "MW": 80,
+      "NB": 80,
+      "PV": 80,
+      "SL": 80
+    },
+    "holdout": {
+      "AL": 75,
+      "BR": 80,
+      "CN": 75,
+      "HN": 80,
+      "HT": 110,
+      "LV": 300,
+      "MW": 130,
+      "NB": 210,
+      "PV": 130,
+      "SL": 120
+    }
+  },
+  "important_label_limits": [
+    "HN means horn AND warning signal, not verified CarHorn-only annotation.",
+    "AL means alarm-like sounds, not verified Siren annotation.",
+    "Single dominant10-second clip category; other sounds can overlap. No event onsets/offsets or verified target-free negatives.",
+    "Chinese roadside recordings, not Japanese ambulance recordings.",
+    "Published station LAeq is source measurement, not headphones/this computer calibration. No use to raise physical volume."
+  ],
+  "candidate_use": "New-domain descriptive evaluation/review candidates after audio provenance verification. Preserve official split/station-day groups; do not fit on holdout or map HN/AL automatically to two target labels.",
+  "physical_audio_opened": false,
+  "audio_downloaded": false
+}

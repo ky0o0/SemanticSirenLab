@@ -1,0 +1,8 @@
+{
+  "stage": "Before any model import or inference",
+  "error": "Nested venv --system-site-packages exposes base Python, not parent virtualenv; torch not found",
+  "resolution": "Project-local .pth reads existing CPU torch from project .venv; extra torchvision/torchaudio remain in research venv. Base venv unmodified.",
+  "ai_inferences": 0,
+  "physical_audio_opened": false,
+  "second_pre_inference_error": "TorchVision imports requests, which was absent; installed in research venv only before inference"
+}

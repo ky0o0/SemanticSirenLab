@@ -30,3 +30,10 @@ Live／Simulation共用默认警笛0.20、喇叭0.20、确认1、音乐保留增
 经审查的公开GitHub备份和同ID每小时恢复机制保留，截止2026-12-02 13:11 JST。实际执行受电脑状态、网络及额度影响；同步状态以BACKUP_STATUS.json为准。历史README与所有研究数据保留。
 
 当前上传范围和第三方许可见[PUBLICATION](PUBLICATION.md)。EfficientAT对照与条件性微调按本人最新任务推进，原版YAMNet为保留对照，未自动更换默认。
+
+
+## 新增研究（E113—E118）
+
+当前App仍为0.9.0-development，使用原YAMNet。EfficientAT短窗异常与小型分类头未改善的结果均保留，未接入默认Live。[官方模型对照](docs/EFFICIENTAT_E113_ZH.md)、[分类头与失败分析](docs/TRAFFIC_HEAD_E115_ZH.md)、[新24录音来源](docs/DATASET_E118_ZH.md)、[中文学习说明](docs/LEARNING_RESEARCH_E113_ZH.md)、[日文研究资料](docs/EFFICIENTAT_E113_JA.md)。
+
+可选研究环境通过SetupEfficientATStudy.cmd准备；不会更改App默认或打开设备。实验检查点／音源只本地；公开下载源码不包含权重及训练检查点。

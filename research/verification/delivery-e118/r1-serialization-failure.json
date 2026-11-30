@@ -1,0 +1,7 @@
+{
+  "failure": "Frozen E115 split CSV has historical CRCRLF endings from StringIO CRLF plus Windows write_text translation. Strict r1 refused instead of changing declared hash.",
+  "original_experiment_values_unchanged": true,
+  "fix": "Recognize checksum-exact historical CRCRLF serialization as well as LF/CRLF. Preserve raw split and protocol SHA; do not clean frozen data or rerun training.",
+  "r1_archive": "SemanticSirenLab-source-v0.9.0-E118-20261201-r1.zip",
+  "r1_is_accepted": false
+}

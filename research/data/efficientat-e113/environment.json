@@ -1,0 +1,16 @@
+{
+  "python": "3.10.11",
+  "packages": {
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "soundfile": "0.12.1",
+    "torch": "1.13.1+cpu",
+    "psutil": "5.9.8"
+  },
+  "extra_research_packages": {
+    "torchvision": "0.14.1+cpu",
+    "torchaudio": "0.13.1+cpu",
+    "requests": "2.32.5"
+  },
+  "scope": "Original numerical libraries read-only from project CPU environment; research additions local to .venv-efficientat; no global install"
+}

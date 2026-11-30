@@ -1,0 +1,65 @@
+{
+  "purpose": "Preserve exact predeclared research input/protocol serialization in portable source. No semantic values or hashes rewritten.",
+  "files": {
+    "research/protocols/efficientat-e113.json": {
+      "sha256": "b6e564c807d0ede488bdeb9c4b7506c28dceffbd6d0cfb3657ed0b56cdcd8539",
+      "normalized_lf_sha256": "d22f7bfa022d6ed162d0b4e386a2f7cf758b4ea952d222333413a34858750d1d",
+      "bytes": 2887
+    },
+    "research/protocols/efficientat-duration-e114.json": {
+      "sha256": "411c79cd3e4e5a394db6cfb4dfa9aa72ed715ec39c06c2f4a8a8c104f2be2491",
+      "normalized_lf_sha256": "316048533a34ec9851dae25a21a17bcd7ebdd0f364ea368e181a86a3d39929a0",
+      "bytes": 1485
+    },
+    "research/protocols/traffic-head-e115.json": {
+      "sha256": "22761ccc91dd00b3b9d7ea0aa4b233946f977c0085241718369dbed177244f9c",
+      "normalized_lf_sha256": "ec8dd3daf9865408d53753b2abf347e5c1173f69edcc2779ffb736356395ee86",
+      "bytes": 10501
+    },
+    "research/protocols/urtsed-collection-e118.json": {
+      "sha256": "fcb2d270390b41bf68848219ab79f67f83b16a6b3099c29bdacfae983628aa66",
+      "normalized_lf_sha256": "214b674535fe75d2741ec4df3b489725d7a56f9d474cbb6104747ec374998f27",
+      "bytes": 7736
+    },
+    "research/data/new-source-float-v053/sources.json": {
+      "sha256": "f7a285c57735de5ce9e25c3ff9523de756c413dbacc1877c2787d171e8594637",
+      "normalized_lf_sha256": "0b918cdb35d229373e37a410bfa925ce68ea44e86bca2e00c8cb48fcd139fb81",
+      "bytes": 119880
+    },
+    "research/data/new-source-float-v053/windows.csv": {
+      "sha256": "4d70362169818f8862ef1c75e1e050986f9bc3562efd9548e4e255a4d6b529c2",
+      "normalized_lf_sha256": "d894b3f166b7c4b27a1f4dee0e1e6964d3449f4470bf743dc57060960dd9cadf",
+      "bytes": 341094
+    },
+    "research/data/traffic-head-e115/split.csv": {
+      "sha256": "203cce259fce27461219ebe7f2a6ba7086c7ae8224af7f91a066afd87ef48c2c",
+      "normalized_lf_sha256": "dc58eb8fed2edb88b7da8abf9b28a76a0cec16586e2f441bf898b870aabb41a2",
+      "bytes": 14618
+    },
+    "config/efficientat-research.json": {
+      "sha256": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+      "normalized_lf_sha256": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+      "bytes": 1402
+    },
+    "scripts/efficientat_study.py": {
+      "sha256": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+      "normalized_lf_sha256": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+      "bytes": 19428
+    },
+    "scripts/efficientat_duration_probe.py": {
+      "sha256": "e82201e4bf86924eb0a0262911b3f7368b1fb27d4f4baa146feed6bfdb6cde56",
+      "normalized_lf_sha256": "e82201e4bf86924eb0a0262911b3f7368b1fb27d4f4baa146feed6bfdb6cde56",
+      "bytes": 5859
+    },
+    "scripts/train_traffic_posterior_head.py": {
+      "sha256": "63436fc39f434305cc628e472cdb58a2faab9c54011ab27f523f29252097cd1e",
+      "normalized_lf_sha256": "63436fc39f434305cc628e472cdb58a2faab9c54011ab27f523f29252097cd1e",
+      "bytes": 15536
+    },
+    "scripts/collect_urtsed_e118.py": {
+      "sha256": "b1fc44078826b638e601aa7df6e5fe9fcef7b1b83122d7e86cd00816b9ad12e7",
+      "normalized_lf_sha256": "b1fc44078826b638e601aa7df6e5fe9fcef7b1b83122d7e86cd00816b9ad12e7",
+      "bytes": 11068
+    }
+  }
+}

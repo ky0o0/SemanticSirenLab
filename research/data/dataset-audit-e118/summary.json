@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "real_recorded_clips": 24,
+  "station_day_groups": 24,
+  "total_seconds": 240.0,
+  "categories": {
+    "HN": 4,
+    "AL": 4,
+    "NB": 4,
+    "CN": 4,
+    "SL": 4,
+    "LV": 4
+  },
+  "split": "Official train only; validation/test/holdout untouched",
+  "local_audio_bytes": 10519612,
+  "new_model_inferences": 0,
+  "training_performed": false,
+  "audio_published": false,
+  "physical_audio_opened": false,
+  "all_entry_crc_passed": true,
+  "local_sha256_recorded": true,
+  "full_archive_md5_verified": false,
+  "notes": "HN broad horn/warning and AL alarm-like; no exact two-class event truth or independently verified negatives. Original10s dominant labels remain unchanged.",
+  "protocol_sha256": "fcb2d270390b41bf68848219ab79f67f83b16a6b3099c29bdacfae983628aa66"
+}

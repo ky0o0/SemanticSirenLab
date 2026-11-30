@@ -1,0 +1,324 @@
+{
+  "complete": true,
+  "recordings": 75,
+  "source_groups": 65,
+  "model_count": 2,
+  "scored_model_context_conditions": 2850,
+  "matched_original_contexts": 675,
+  "physical_audio_opened": false,
+  "default_backend_changed": false,
+  "training_performed": false,
+  "semantic_accuracy": null,
+  "event_false_positive_rate": null,
+  "event_miss_rate": null,
+  "acoustic_latency": null,
+  "limitations": "Native rate/frontend differs by design. Whole5s vs maximum of nine YAMNet patches is not matched-context accuracy. Prior sources explored; not untouched confirmatory test. Unknown AudioSet pretraining overlap.",
+  "timings": {
+    "mn04_as": {
+      "native32": {
+        "count": 675,
+        "mean_ms": 7.860065333208897,
+        "p50_ms": 7.73470000422094,
+        "p95_ms": 8.708980004303157,
+        "p99_ms": 10.940150002716107,
+        "max_ms": 13.487200005329214,
+        "mean_processing_rtf": 0.008061605469957843,
+        "peak_rss_bytes": 235606016
+      },
+      "band16": {
+        "count": 675,
+        "mean_ms": 7.77714251853198,
+        "p50_ms": 7.6763999968534335,
+        "p95_ms": 8.613650003098883,
+        "p99_ms": 10.081253993557766,
+        "max_ms": 15.042800005176105,
+        "mean_processing_rtf": 0.007976556429263568,
+        "peak_rss_bytes": 235601920
+      },
+      "whole5s": {
+        "count": 75,
+        "mean_ms": 24.77526000002399,
+        "p50_ms": 24.461799999698997,
+        "p95_ms": 27.235190002829768,
+        "p99_ms": 30.36122599325613,
+        "max_ms": 37.20629999588709,
+        "mean_processing_rtf": 0.004955052000004798,
+        "peak_rss_bytes": 235601920
+      }
+    },
+    "mn10_as": {
+      "native32": {
+        "count": 675,
+        "mean_ms": 13.557181629671335,
+        "p50_ms": 13.480499997967854,
+        "p95_ms": 14.367830002447588,
+        "p99_ms": 15.678108000429345,
+        "max_ms": 17.375799987348728,
+        "mean_processing_rtf": 0.01390480167145778,
+        "peak_rss_bytes": 257572864
+      },
+      "band16": {
+        "count": 675,
+        "mean_ms": 13.508143555394511,
+        "p50_ms": 13.389700005063787,
+        "p95_ms": 14.479120007308664,
+        "p99_ms": 15.689438000263179,
+        "max_ms": 19.499200003338046,
+        "mean_processing_rtf": 0.013854506210661038,
+        "peak_rss_bytes": 257572864
+      },
+      "whole5s": {
+        "count": 75,
+        "mean_ms": 49.28437466558535,
+        "p50_ms": 48.88010000286158,
+        "p95_ms": 52.20753999456065,
+        "p99_ms": 58.90818399289864,
+        "max_ms": 71.60540000768378,
+        "mean_processing_rtf": 0.00985687493311707,
+        "peak_rss_bytes": 257593344
+      }
+    }
+  },
+  "category_behavior": [
+    {
+      "model": "mn04_as",
+      "condition": "native32",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 3,
+      "car_horn_clips_ge020": 10
+    },
+    {
+      "model": "mn04_as",
+      "condition": "native32",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "native32",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "native32",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 26,
+      "car_horn_clips_ge020": 1
+    },
+    {
+      "model": "mn04_as",
+      "condition": "native32",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "band16",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 7
+    },
+    {
+      "model": "mn04_as",
+      "condition": "band16",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "band16",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "band16",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 25,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "band16",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "whole5s",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 2,
+      "car_horn_clips_ge020": 15
+    },
+    {
+      "model": "mn04_as",
+      "condition": "whole5s",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "whole5s",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "whole5s",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 27,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn04_as",
+      "condition": "whole5s",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn10_as",
+      "condition": "native32",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 32,
+      "car_horn_clips_ge020": 32
+    },
+    {
+      "model": "mn10_as",
+      "condition": "native32",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "native32",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "native32",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 28,
+      "car_horn_clips_ge020": 28
+    },
+    {
+      "model": "mn10_as",
+      "condition": "native32",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "band16",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 32,
+      "car_horn_clips_ge020": 32
+    },
+    {
+      "model": "mn10_as",
+      "condition": "band16",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "band16",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "band16",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 28,
+      "car_horn_clips_ge020": 28
+    },
+    {
+      "model": "mn10_as",
+      "condition": "band16",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 5,
+      "car_horn_clips_ge020": 5
+    },
+    {
+      "model": "mn10_as",
+      "condition": "whole5s",
+      "category_metadata": "car_horn",
+      "recordings": 32,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 11
+    },
+    {
+      "model": "mn10_as",
+      "condition": "whole5s",
+      "category_metadata": "engine",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn10_as",
+      "condition": "whole5s",
+      "category_metadata": "rain",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn10_as",
+      "condition": "whole5s",
+      "category_metadata": "siren",
+      "recordings": 28,
+      "siren_clips_ge020": 27,
+      "car_horn_clips_ge020": 0
+    },
+    {
+      "model": "mn10_as",
+      "condition": "whole5s",
+      "category_metadata": "wind",
+      "recordings": 5,
+      "siren_clips_ge020": 0,
+      "car_horn_clips_ge020": 0
+    }
+  ]
+}

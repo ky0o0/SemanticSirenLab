@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "git_candidate_files": 5534,
+  "committed_tree": "e5bae4b33f1568b31798a5252634eaeba550c5c9",
+  "public_upload_review": true,
+  "archives": [
+    {
+      "file": "SemanticSirenLab-source-v0.9.0-E118-20261201-r2.zip",
+      "entries": 6995,
+      "bytes": 71877567,
+      "sha256": "7e92d31d5a95af95de4f81ed414632de86d4c3e28a24335d778d63ede5ceacad"
+    }
+  ],
+  "issues": [],
+  "scope": "Current project Git candidate files and explicitly named ZIPs only; ignored runtime credentials are not read."
+}

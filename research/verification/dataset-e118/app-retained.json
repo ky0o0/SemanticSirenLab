@@ -1,0 +1,8 @@
+{
+  "version": "0.9.0-development",
+  "jar_sha256": "19868b0fd35b09a92161b869d1e295d47e0f15e071b514e9c2cc1e88c1df916c",
+  "research_only_since_d112": true,
+  "default_yamnet_changed": false,
+  "stable_v073_preserved": true,
+  "physical_audio_opened": false
+}

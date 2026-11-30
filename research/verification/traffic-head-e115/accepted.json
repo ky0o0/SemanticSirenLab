@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "recordings": 75,
+  "source_groups": 65,
+  "partitions": {
+    "train": {
+      "recordings": 43,
+      "groups": 38
+    },
+    "validation": {
+      "recordings": 19,
+      "groups": 17
+    },
+    "test": {
+      "recordings": 13,
+      "groups": 10
+    }
+  },
+  "source_group_intersections": {
+    "train/validation": [],
+    "train/test": [],
+    "validation/test": []
+  },
+  "confusions_independently_recomputed": {
+    "train": {
+      "head": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "original": [
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          7,
+          8,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ]
+    },
+    "validation": {
+      "head": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ],
+      "original": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ]
+    },
+    "test": {
+      "head": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "original": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ]
+    }
+  },
+  "finished_checkpoint_resume_without_forward": true,
+  "training_checkpoint_unchanged": true,
+  "cached_evaluation_unchanged": true,
+  "new_head_training_steps": 0,
+  "new_yamnet_inferences": 0,
+  "physical_audio_opened": false,
+  "limitation": "Metadata agreement only; tiny test, no wind test source and no temporal labels; not production acceptance",
+  "safe_checkpoint_unchanged_since_migration": true
+}
