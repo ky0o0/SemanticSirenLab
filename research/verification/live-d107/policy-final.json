@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "groups": [
+    "0.15 horn synthetic evidence activates0.10 only",
+    "continuous warning never repeats cue solely because cooldown expires",
+    "new siren inside horn cooldown remains active/ducks but cue is suppressed: shared-class limitation preserved",
+    "fresh activation outside8seconds can cue",
+    "context gaps break confirmation and do not fabricate quiet duration",
+    "microphone cue/tail gate state visible;350ms tail; no capture/backend created",
+    "after reset no score before42998 fresh frames: about975ms blind-context budget"
+  ],
+  "physical_microphone_opened": false,
+  "new_AI_calls": 0,
+  "scope": "Synthetic policy/echo status/window invariants, not acoustic echo cancellation or real event timing",
+  "physical_audio_opened": false
+}

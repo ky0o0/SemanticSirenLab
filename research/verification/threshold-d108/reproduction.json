@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "protocol_commit": "ff2bd95",
+  "actual_git_LF_inputs": [
+    "research/data/new-source-float-v053/windows.csv",
+    "research/data/defaults-d90/scores.csv",
+    "research/data/japan-r98/japan_chiba/saved-scores.csv",
+    "research/data/japan-r98/japan_kyoto2/saved-scores.csv",
+    "research/protocols/threshold-d108.json"
+  ],
+  "byte_identical_numeric_outputs": [
+    "conditions.csv",
+    "windows.csv",
+    "paired.csv"
+  ],
+  "one_score_mutation_refused_before_output": true,
+  "new_AI_calls": 0,
+  "physical_audio_opened": false,
+  "physical_microphone_opened": false
+}

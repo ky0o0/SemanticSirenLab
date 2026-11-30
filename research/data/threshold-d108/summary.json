@@ -1,0 +1,9 @@
+{
+  "scope": "Actual saved Keras scores / production WarningState policy replay; no new inference, labels, accuracy, acoustic response, physical audio or microphone",
+  "java_runtime": "17.0.21.1+2",
+  "natural_windows": 830,
+  "source_entries": 78,
+  "sources_with_extra_horn_windows": 20,
+  "protocol_sha256": "0b2256465b0130b2dd792d951f21d38f6a3941ec555b8ac5834eec3887e4afdb",
+  "excluded_padded_windows": 78
+}

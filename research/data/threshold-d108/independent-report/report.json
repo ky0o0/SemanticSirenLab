@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Independent CSV/score/window/policy-export consistency; metadata categories are not reviewed event labels",
+  "source_entries": 78,
+  "natural_windows": 830,
+  "excluded_padded_windows": 78,
+  "totals": {
+    "0.10": {
+      "horn_windows_at_threshold": 110,
+      "combined_high_windows": 362,
+      "policy_activations": 63,
+      "policy_cues": 63,
+      "activations_without_cue": 0,
+      "releases": 18
+    },
+    "0.20": {
+      "horn_windows_at_threshold": 78,
+      "combined_high_windows": 337,
+      "policy_activations": 59,
+      "policy_cues": 59,
+      "activations_without_cue": 0,
+      "releases": 16
+    }
+  },
+  "first_policy_input_advance_seconds_when_both": {
+    "entries": 56,
+    "earlier_entries": 8,
+    "max": 1.44
+  },
+  "new_AI_calls": 0,
+  "physical_audio_opened": false,
+  "physical_microphone_opened": false,
+  "classification_accuracy_available": false
+}

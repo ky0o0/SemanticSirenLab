@@ -1,0 +1,15 @@
+category_metadata,horn_threshold,source_entries,horn_windows_at_threshold,combined_high_windows,policy_activations,policy_cues,activations_without_cue,releases
+artificial_mixture,0.10,1,10,10,4,4,0,4
+artificial_mixture,0.20,1,9,9,4,4,0,4
+author_described_japanese_siren,0.10,2,2,52,2,2,0,0
+author_described_japanese_siren,0.20,2,0,52,2,2,0,0
+car_horn,0.10,32,88,95,28,28,0,13
+car_horn,0.20,32,64,74,24,24,0,11
+engine,0.10,5,0,0,0,0,0,0
+engine,0.20,5,0,0,0,0,0,0
+rain,0.10,5,0,0,0,0,0,0
+rain,0.20,5,0,0,0,0,0,0
+siren,0.10,28,10,204,28,28,0,0
+siren,0.20,28,5,201,28,28,0,0
+wind,0.10,5,0,1,1,1,0,1
+wind,0.20,5,0,1,1,1,0,1

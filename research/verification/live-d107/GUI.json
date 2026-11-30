@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "actual_visible_GUI": true,
+  "five_pages_observed": [
+    "Live",
+    "Simulation",
+    "Test",
+    "Experiment",
+    "Results"
+  ],
+  "default_page": "Live",
+  "final_jar_sha256": "2770647b89ed8f54ec7b3cb9a0a3a264af2f63e47031ca7db7aab3fd467d3059",
+  "final_Live_screenshot": "07-Live-final.jpg",
+  "initial_other_page_screenshots": "02-Simulation.jpg through05-Results.jpg: before final no-mic/status/filename display polish; do not claim same binary",
+  "observed": [
+    "No microphone devices found; truthful message, no capture",
+    "Manual start and output controls on Live",
+    "Simulation city45seconds and saved dual charts preserved",
+    "Test real waveform/spectrum/waterfall retained",
+    "Experiment and Results loaded actual93 saved windows",
+    "Live advanced thresholds/cooldown can be reached by scrolling",
+    "Final Live shows0 music frames /0 cues, blank actual score chart, output voluntarily muted",
+    "Test windows normally closed"
+  ],
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "new_AI_calls": 0,
+  "human_listening": false,
+  "scope": "Actual silent UI operation; software fixtures separately test music/controller; not a hardware acceptance"
+}

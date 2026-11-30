@@ -1,0 +1,50 @@
+{
+  "id": "D108",
+  "question": "Compare horn0.10 vs0.20 on existing actual Keras scores; no independent event labels",
+  "primary": "Natural complete contexts only; exclude padded EOF; actual WarningReplay/WarningState, reset per source",
+  "fixed": {
+    "siren": 0.2,
+    "confirm": 1,
+    "hold_seconds": 1.5,
+    "cooldown_seconds": 8,
+    "duck_ratio": 0.5,
+    "restore_seconds": 2
+  },
+  "thresholds": [
+    0.1,
+    0.2
+  ],
+  "outcomes": [
+    "horn threshold crossings",
+    "combined high windows",
+    "policy activations/cues/releases",
+    "cue-suppressed activations",
+    "first activation INPUT time difference when both"
+  ],
+  "exclusions": [
+    "accuracy",
+    "FPR",
+    "FNR",
+    "event response time",
+    "false claim of independent mixed conditions",
+    "new AI or audio playback"
+  ],
+  "input_sha256": {
+    "research/data/new-source-float-v053/windows.csv": "4d70362169818f8862ef1c75e1e050986f9bc3562efd9548e4e255a4d6b529c2",
+    "research/data/defaults-d90/scores.csv": "d2c9b560491855b9d77e768c950226e4258219177deec9081b4572fac16cc6b4",
+    "research/data/japan-r98/japan_chiba/saved-scores.csv": "2d63855ff3291e81e07676b14734985f464caea1b00e7088301e64cd5542f56c",
+    "research/data/japan-r98/japan_kyoto2/saved-scores.csv": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6"
+  },
+  "implementation_sha256": {
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningReplay.java": "113a0cd593f4b586f461a6cdc33ca302ddddbc699370428c38a71c89f23207c6",
+    "scripts/ThresholdStudyD108.java": "dc0743cb3c5015717eaaeebdade5fade23b1988d133e28f47a45a8d5b1f1aadd"
+  },
+  "input_canonical_lf_sha256": {
+    "research/data/new-source-float-v053/windows.csv": "d894b3f166b7c4b27a1f4dee0e1e6964d3449f4470bf743dc57060960dd9cadf",
+    "research/data/defaults-d90/scores.csv": "44236ee09b49f77747d11da149dc2ab32bacfda81f7b2434f99da6cb05663c0c",
+    "research/data/japan-r98/japan_chiba/saved-scores.csv": "503a960be29e72d454799c305d89391f4de02c3c33e8ecdd0d2fe0c3fa7f5b26",
+    "research/data/japan-r98/japan_kyoto2/saved-scores.csv": "81449884d6b8c579811a5d363ac0b444435dedeff899d6f419a9a5eee20c32c4"
+  },
+  "newline_policy": "Freeze raw bytes and exact CRLF-to-LF canonical bytes; no numeric rewriting. Output source identity uses canonical LF hash; all other content mutations refused."
+}

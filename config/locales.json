@@ -1,6 +1,14 @@
 {
-  "research.boundary.sensitivity": ["R101 · 离线滤波边界对照", "R101 · オフライン境界条件の比較", "R101 · Offline boundary sensitivity"],
-  "research.causal.ablation": ["R100 · 降音控制窗口与斜坡消融", "R100 · 制御窓と下降ランプの比較", "R100 · Control window and ramp ablation"],
+  "research.boundary.sensitivity": [
+    "R101 · 离线滤波边界对照",
+    "R101 · オフライン境界条件の比較",
+    "R101 · Offline boundary sensitivity"
+  ],
+  "research.causal.ablation": [
+    "R100 · 降音控制窗口与斜坡消融",
+    "R100 · 制御窓と下降ランプの比較",
+    "R100 · Control window and ramp ablation"
+  ],
   "app.title": [
     "Semantic Siren Lab · 室内研究",
     "Semantic Siren Lab · 室内研究",
@@ -1840,5 +1848,80 @@
     "日本录音扩展：3源36条件（R98）",
     "日本録音の拡張：3音源36条件（R98）",
     "Japanese extension:3 sources/36 settings (R98)"
+  ],
+  "tab.simulation": [
+    "Simulation · 听觉模拟",
+    "Simulation · 聴覚シミュレーション",
+    "Simulation"
+  ],
+  "live.intro": [
+    "实时入口：手动选择麦克风并开始。提示音在所选耳机输出，音乐使用固定比例降音。启动不会录音或播放；麦克风音频不保存。",
+    "マイクを選んで手動開始。通知は選択した出力へ、音楽は固定比率で低下。起動時の録音・再生なし。マイク音声は保存しません。",
+    "Choose a microphone and start manually. Cues use the selected output; music ducks by a fixed ratio. No startup capture or playback; microphone audio is not saved."
+  ],
+  "live.shared.settings": [
+    "检测参数／设备：前往 Live（模拟共用）",
+    "検出設定・機器：Liveへ（共通設定）",
+    "Detection settings / devices: Live (shared)"
+  ],
+  "live.idle": [
+    "麦克风停止 · 等待手动开始",
+    "マイク停止・手動開始待ち",
+    "Microphone stopped · awaiting manual start"
+  ],
+  "live.warming": [
+    "检测启动／上下文收集中；等待真实分数",
+    "検出準備・コンテキスト収集中",
+    "Starting / collecting context · awaiting actual scores"
+  ],
+  "live.monitoring": [
+    "正在检测 · 当前无警告",
+    "検出中・現在警告なし",
+    "Detecting · no current warning"
+  ],
+  "live.alert": [
+    "警告触发 · 音乐降低（冷却期间可能不重复提示）",
+    "警告中・音楽低下（クールダウン中は通知を抑制）",
+    "Warning active · music ducking (cooldown may suppress a repeat cue)"
+  ],
+  "live.restoring": [
+    "警告结束 · 音乐平滑恢复",
+    "警告終了・音楽を徐々に復元",
+    "Warning ended · restoring music smoothly"
+  ],
+  "live.echo.blocked": [
+    "提示音回声屏蔽中：此时有检测盲区，随后重新收集约975ms上下文",
+    "通知音の回り込み抑制中：検出の空白あり。その後約975msを再収集",
+    "Cue echo gate active: detection blind interval; then about975ms of fresh context"
+  ],
+  "live.echo.note": [
+    "回声措施为提示音期间暂停检测＋350ms尾部屏蔽，不是声学回声消除；音乐回声尚未硬件验证。",
+    "通知中＋350msは検出を止めます。音響エコー除去ではありません。音楽の回り込みは実機未検証。",
+    "Cue gating pauses detection during playback plus350ms; this is not acoustic echo cancellation. Music echo is not hardware-verified."
+  ],
+  "live.gain": [
+    "实时音乐目标增益 %.3f · 内置播放器已应用 %.3f",
+    "音楽の目標ゲイン %.3f・内蔵プレーヤー適用 %.3f",
+    "Live music target gain %.3f · built-in applied %.3f"
+  ],
+  "live.timing.note": [
+    "真实麦克风分数；图中横轴为输入时间。模型毫秒数不是总响应：首窗约975ms、步长480ms，另有设备／通信延迟。文件模拟请用 Simulation。",
+    "実マイクのスコア。横軸は入力時間。初期窓約975ms・刻み480msに機器／通信遅延が加わります。ファイルはSimulationへ。",
+    "Actual input scores, plotted on input time. Model milliseconds are not total response: about975ms initial context and480ms hops plus device / IPC delays. Use Simulation for files."
+  ],
+  "live.parameters": [
+    "检测阈值／冷却／降音参数",
+    "検出しきい値・通知間隔・音量設定",
+    "Thresholds / cooldown / music settings"
+  ],
+  "live.file.running": [
+    "当前为文件检测；实体麦克风未开启",
+    "ファイル検出中・実マイクは停止",
+    "File detection active · physical microphone is off"
+  ],
+  "live.no.mic": [
+    "未找到可用麦克风；连接设备后重新启动。尚未开始检测。",
+    "利用可能なマイクなし。接続後に再起動してください。検出は停止中。",
+    "No microphone available. Connect a device and restart. Detection has not started."
   ]
 }

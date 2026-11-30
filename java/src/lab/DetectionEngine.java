@@ -17,6 +17,7 @@ final class DetectionEngine implements AutoCloseable {
         thread=new Thread(()->run(file,mic),"warning-input");thread.setDaemon(true);thread.start();
     }
     boolean running(){return running.get();}boolean microphone(){return microphone;}
+    boolean echoSuppressed(){return microphone&&(cueActive||System.nanoTime()<suppressedUntil);}
     void cueStarted(){if(microphone){cueActive=true;WarningBackend b=backend;if(b!=null)b.enabled(false);}}
     void cueEnded(){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}
     private void run(Path file,AudioEngine.Device mic){String finish="检测结束；恢复音乐音量";boolean blocked=false;Path directory=null;
