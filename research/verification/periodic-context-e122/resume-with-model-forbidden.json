@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "models": 2,
+  "completed_outputs_retained": true,
+  "model_constructor_replaced_with_raising_sentinel": true,
+  "new_network_forward_calls": 0,
+  "physical_audio_opened": false
+}

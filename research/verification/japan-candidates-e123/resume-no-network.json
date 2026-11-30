@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "completed_manifest_retained": true,
+  "network_fetch_replaced_with_raising_sentinel": true,
+  "AI_models_loaded": 0,
+  "physical_audio_opened": false,
+  "completed_audio_validated_by_separate_verifier": true
+}

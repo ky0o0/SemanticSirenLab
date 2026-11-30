@@ -1,0 +1,34 @@
+{
+  "purpose": "Reserve previously unscored Japanese field-recording candidates, NOT verified event truth",
+  "timing": "After source-page description/license discovery, before public-preview collection, model scoring or listening",
+  "selection": [
+    {
+      "id": "679336",
+      "author": "takecha",
+      "title": "2023.03.19.03:55 Shinjuku",
+      "original_seconds": 25.719,
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "purpose": "Author-described Japanese siren with air-conditioner background; vehicle subtype unknown"
+    },
+    {
+      "id": "34952",
+      "author": "eyecandyuk",
+      "title": "Police_Siren_Tokyo.WAV",
+      "original_seconds": 20.61,
+      "license": "CC BY-NC4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "purpose": "Author-described distant Japanese siren; police/firetruck subtype disputed on page, keep unknown"
+    }
+  ],
+  "selection_method": "Two explicit primary-page Japanese siren scenes from different authors; no AI-score filtering. Not asserted ambulance or clean source.",
+  "role": "reserved_unscored_candidate only. No train/validation/confirmatory-test assignment yet; human event review and upstream alias grouping needed first.",
+  "group": "Conservatively group future takes by Freesound author, not just clip ID. Compare existing item IDs and exact audio hashes; unknown aliases/pretraining overlap remain.",
+  "bounds": "2 official pages<=1MiB each +2 advertised public previews<=2MiB each;25s/request; no retries/login/originalWAV/range bypass/bulk crawling. Complete files reused, originals never normalized.",
+  "licensing": "Explicit source-page link checked on fetched page: CC0 or CC BY-NC4.0. Noncommercial educational research, attribution saved; no audio/HTML redistributed on Git.",
+  "measurements": "Encoded preview SHA/bytes, decoded sample rate/channels/frames/duration only, no peaks/AI scores/subjective review used to select. All candidates retained or failure stated.",
+  "labels": "Author siren hint only, neither verified presence/absence nor exact vehicle subtype. Stereo is not proven binaural, compressed preview is not original PCM master.",
+  "physical_audio_opened": false,
+  "model_scoring_allowed_in_this_stage": false,
+  "script_sha256": "3f633cbd2088518638ddfdcb564042404082c765f96a581c871051d6afec5dde"
+}

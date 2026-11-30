@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "network_conditions": 24,
+  "source_recordings": 2,
+  "all527_logits_sigmoids_and_summaries_verified": true,
+  "weights_state_unchanged": true,
+  "extent_comparisons": [
+    {
+      "model": "mn04_as",
+      "source_id": "esc_v053_1_254507_A_43",
+      "category_metadata": "car_horn",
+      "short_mean_logit": -8.416836326556595,
+      "long_mean_logit": -8.249348487358619,
+      "short_minus_long_logit": -0.16748783919797638,
+      "short_all527_ge020": 2,
+      "long_all527_ge020": 1,
+      "pool_abs_mean_short_over_long": 1.069309248890527
+    },
+    {
+      "model": "mn04_as",
+      "source_id": "esc_v053_3_141240_A_44",
+      "category_metadata": "engine",
+      "short_mean_logit": -9.080490606559522,
+      "long_mean_logit": -8.840514140631262,
+      "short_minus_long_logit": -0.23997646592825994,
+      "short_all527_ge020": 2,
+      "long_all527_ge020": 2,
+      "pool_abs_mean_short_over_long": 0.9669616758646835
+    },
+    {
+      "model": "mn10_as",
+      "source_id": "esc_v053_1_254507_A_43",
+      "category_metadata": "car_horn",
+      "short_mean_logit": 89.60585169638357,
+      "long_mean_logit": -7.871845286417279,
+      "short_minus_long_logit": 97.47769698280085,
+      "short_all527_ge020": 527,
+      "long_all527_ge020": 1,
+      "pool_abs_mean_short_over_long": 11.11433692156651
+    },
+    {
+      "model": "mn10_as",
+      "source_id": "esc_v053_3_141240_A_44",
+      "category_metadata": "engine",
+      "short_mean_logit": 74.33868974616902,
+      "long_mean_logit": -7.522161578996358,
+      "short_minus_long_logit": 81.86085132516538,
+      "short_all527_ge020": 527,
+      "long_all527_ge020": 0,
+      "pool_abs_mean_short_over_long": 10.075399550277153
+    }
+  ],
+  "phase_comparisons": [
+    {
+      "model": "mn04_as",
+      "source_id": "esc_v053_1_254507_A_43",
+      "mean_logit_phase_range": 0.2788940925978167,
+      "horn_score_phase_range": 0.0006315663922578096,
+      "siren_score_phase_range": 0.18393974006175995
+    },
+    {
+      "model": "mn04_as",
+      "source_id": "esc_v053_3_141240_A_44",
+      "mean_logit_phase_range": 0.20172701965473117,
+      "horn_score_phase_range": 0.00040785723831504583,
+      "siren_score_phase_range": 0.00012382824206724763
+    },
+    {
+      "model": "mn10_as",
+      "source_id": "esc_v053_1_254507_A_43",
+      "mean_logit_phase_range": 0.16110686208536773,
+      "horn_score_phase_range": 0.003975057974457741,
+      "siren_score_phase_range": 0.025109436362981796
+    },
+    {
+      "model": "mn10_as",
+      "source_id": "esc_v053_3_141240_A_44",
+      "mean_logit_phase_range": 0.13212063710648803,
+      "horn_score_phase_range": 0.0023518323432654142,
+      "siren_score_phase_range": 0.0007829989772289991
+    }
+  ],
+  "models_loaded_by_verifier": false,
+  "scope": "Saved arithmetic and identical-control identities; not real-event or acoustic metrics"
+}

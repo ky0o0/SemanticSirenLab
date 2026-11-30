@@ -1,3 +1,5 @@
+> E122相同周期mel特征分布下改变时间范围，MN10短减5周期527类平均logit差97.477697／81.860851；24条件来自2旧录音，非24实录／准确率。详docs/PERIODIC_CONTEXT_E122_ZH.md。
+
 ## D111b实时恢复修复
 
 预声明虚拟读取跨完整提示及350ms尾部，旧版持续接收PCM却禁用后端（0窗），修复后3窗；实际Keras日本既有截段3自然窗相对D112两目标差0。数字标记不是AI分数／声学回声。完整原始数据、失败与限制见docs/CAPTURE_RECOVERY_D111_ZH.md及research/data/capture-d111。

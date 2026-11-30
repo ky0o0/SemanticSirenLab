@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/fschmid56/EfficientAT",
+  "commit": "a425fdce92572e602a1d5634799bd9f1f2efa806",
+  "source_url": "https://codeload.github.com/fschmid56/EfficientAT/zip/a425fdce92572e602a1d5634799bd9f1f2efa806",
+  "source_sha256": "5f7b85dc3a56dcd5e4b9436a7608033b6a4f590963081f38b82d738640a9f5f3",
+  "code_license": "MIT, copyright 2022 Florian Schmid",
+  "weight_license_scope": "Official author-published research checkpoints. No separate weight license found in release text; do not redistribute; repository MIT must not be represented as independently verified dataset rights.",
+  "models": {
+    "mn04_as": {"width": 0.4, "filename": "mn04_as_mAP_432.pt", "bytes": 4066513, "sha256": "899a8c6217063f6941793102a2780b3dd788ab11fce468d9cf5f0577c453321c"},
+    "mn10_as": {"width": 1.0, "filename": "mn10_as_mAP_471.pt", "bytes": 19708753, "sha256": "0bd7dc2443af498c289a2e739f02ebb515d6aa3fd3ab9db539c86123ae368a4e"}
+  },
+  "weight_url_prefix": "https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/",
+  "checksums": "Computed from downloaded official assets; not upstream signed/published checksums.",
+  "labels_by_audioset_mid": {"siren": "/m/03kmc9", "car_horn": "/m/0912c9"},
+  "runtime": {"torch": "1.13.1+cpu", "torchvision": "0.14.1+cpu", "torchaudio": "0.13.1+cpu", "threads": 1},
+  "default_application_backend_changed": false,
+  "publish_weights": false
+}

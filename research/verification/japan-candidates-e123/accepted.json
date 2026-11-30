@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "real_previews": 2,
+  "declared_author_groups": 2,
+  "files_sha256_verified": 2,
+  "independently_decoded": [
+    {
+      "source_id": "freesound:679336",
+      "decoded_frames": 1234560,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "source_id": "freesound:34952",
+      "decoded_frames": 908928,
+      "sample_rate": 44100,
+      "channels": 2
+    }
+  ],
+  "total_encoded_audio_bytes": 1056240,
+  "human_verified_labels": 0,
+  "AI_scores_generated": 0,
+  "network_requests_by_verifier": 0,
+  "physical_audio_opened": false,
+  "source_alias_independence_proven": false,
+  "scope": "Local preview identity/format/source-page license only; no event truth, vehicle subtype, acoustic calibration or confirmed pristine test set"
+}

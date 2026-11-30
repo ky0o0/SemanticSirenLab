@@ -1,0 +1,66 @@
+{
+  "purpose": "Separate temporal extent/boundary support from added acoustic content and foreground dilution",
+  "source_ids": [
+    "esc_v053_1_254507_A_43",
+    "esc_v053_3_141240_A_44"
+  ],
+  "source_selection": "Same fixed first horn/engine as E114/E120; exploratory only, not new independent examples",
+  "models": [
+    "mn04_as",
+    "mn10_as"
+  ],
+  "conditions": [
+    {
+      "repeats": 1,
+      "phase_frames": 0
+    },
+    {
+      "repeats": 3,
+      "phase_frames": 0
+    },
+    {
+      "repeats": 5,
+      "phase_frames": 0
+    },
+    {
+      "repeats": 9,
+      "phase_frames": 0
+    },
+    {
+      "repeats": 5,
+      "phase_frames": 32
+    },
+    {
+      "repeats": 5,
+      "phase_frames": 64
+    }
+  ],
+  "feature_input": "Use sameE114 offline5s32k preparation, crop first31200 samples, original official eval mel frontend; take frames1:97, exactly96. Then repeat tensor, never re-run frontend on a longer waveform.",
+  "controls": "96 is divisible by network total time stride32. Repeat1/3/5/9 keep normalized per-frequency multiset and periodic order;5 repeats with32/64-frame cyclic shift change phase at outer borders with identical value multiset and aligned stride. No added zeros, no added sound content, no duty dilution.",
+  "hypotheses": "If only temporal extent/period-boundary exposure changes all527 saturation with exact repeated-content distribution, extra acoustic events or foreground dilution are not necessary for that observation. Same-length cyclic phase sensitivity would support boundary dependence; absence would not prove its absence for all sources.",
+  "cautions": "Synthetic mel tiles are off-manifold feature interventions, not9x longer recordings, a valid causal real-time frontend, model accuracy, or a deployment fix. Seams repeat a spectral discontinuity. Global SE and pooling couple all positions; no unique faulty layer claim.",
+  "architecture": "Original eval/no_grad CPU model only; no edits/hooks that change values, padding implementation, weights, BatchNorm running state or production backend. State tensor hash before/after must match.",
+  "saved": [
+    "all527 logits and sigmoid scores",
+    "pooled/hidden arrays locally for future exact analysis, not public audio/features",
+    "per-time last-feature mean/abs mean",
+    "input tensor hashes/per-frequency-multiset assertions and mean drift",
+    "last-feature/pooled/hidden statistics"
+  ],
+  "timing": "Read-only hooks/statistics; no speed/cold-start ranking.24 forward calls total, no warmup or old batch replay.",
+  "recovery": "Atomic per-condition local checkpoints; verify input and protocol hashes, skip complete checkpoints. Finished public per-model result prevents model import on resume. CLI run externally bounded180s/model.",
+  "expected_forward_calls": 24,
+  "physical_audio_opened": false,
+  "training": false,
+  "default_changed": false,
+  "hashes": {
+    "scripts/periodic_context_e122.py": "6ac95b439e54768623c6bd072867b6543c63610e03644511dd96b4592e86d0e8",
+    "scripts/efficientat_study.py": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "config/efficientat-research.json": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+    "research/data/new-source-float-v053/sources.json": "f7a285c57735de5ce9e25c3ff9523de756c413dbacc1877c2787d171e8594637"
+  },
+  "source_hashes": {
+    "esc_v053_1_254507_A_43": "ebe976ccd285cb44e6585d889f2a8759c5de47e9940f638ecaa300def46e544a",
+    "esc_v053_3_141240_A_44": "135d63cb91ced3e627920812c1b416835dc4ab788fa5db36fe6addb52a8f08ea"
+  }
+}

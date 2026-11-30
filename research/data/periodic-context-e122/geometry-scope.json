@@ -1,0 +1,29 @@
+{
+  "main_convolution_path_frames": 595,
+  "stride": 32,
+  "conditions": [
+    {
+      "input_frames": 96,
+      "last_feature_time_bins": 3,
+      "conv_main_path_fully_supported_bins": 0
+    },
+    {
+      "input_frames": 288,
+      "last_feature_time_bins": 9,
+      "conv_main_path_fully_supported_bins": 0
+    },
+    {
+      "input_frames": 480,
+      "last_feature_time_bins": 15,
+      "conv_main_path_fully_supported_bins": 0
+    },
+    {
+      "input_frames": 864,
+      "last_feature_time_bins": 27,
+      "conv_main_path_fully_supported_bins": 8
+    }
+  ],
+  "full_network_finite_receptive_field_claimed": false,
+  "reason": "Channel-SE computes global frequency/time means; final classifier pooling also global. Main-path counting alone does not isolate a causal layer.",
+  "source": "Pinned a425fdc models/mn/model.py configuration lines251-267 and models/mn/block_types.py"
+}

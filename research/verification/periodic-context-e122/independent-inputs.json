@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "independently_rebuilt_input_tensors": 24,
+  "official_frontend_calls": 2,
+  "classifier_models_loaded": false,
+  "classifier_forward_calls": 0,
+  "physical_audio_opened": false
+}
