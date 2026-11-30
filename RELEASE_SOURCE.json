@@ -111,7 +111,7 @@
   "class_count": 132,
   "verification": "research/verification/japan-r98/visible-gui.json",
   "frozen_60min_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
-  "scope": "R98 two new Japanese-source original Keras/control studies plus10th read-only Results entry; no DSP/model changes; not repackaged",
+  "scope": "R98 two new Japanese-source original Keras/control studies plus10th read-only Results entry; no DSP/model changes; not repackaged; D99 project-local developer-test preparation and strict Java17 discovery, App JAR unchanged",
   "defaults": {
     "siren_threshold": 0.2,
     "horn_threshold": 0.2,
@@ -122,5 +122,13 @@
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
   "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
-  "release_stage": "R98 research entry increment; v072r1 delivery archives remain frozen"
+  "release_stage": "R98 research entry increment; v072r1 delivery archives remain frozen",
+  "developer_test_scripts_sha256": {
+    "scripts/developer-test-tools.ps1": "73bbe095941067068f5452aa4f33e4db6d28e778d06a3e756e5bac3808d585ae",
+    "scripts/prepare_developer_tests.ps1": "66a8edbb94e56e81f7ec1936fbc3dbe2ac2adb3f0cb5000e7e204cd53d0acda5",
+    "scripts/developer_checks.ps1": "7b0d9c5e82465036398987ac1188cda77ebbe670816de998545c6d3f87987201",
+    "scripts/test_saved_results.ps1": "be699bf12e023b1bcfb48a86bb474179cc2f1db06b53e9d5457caa1e44b36729",
+    "scripts/test_session_bridge.ps1": "b77a5d8691e23ac238e5080ecdfcbf84df717c8aa951704ad3f7cc9dd2feb4d1"
+  },
+  "developer_test_verification": "research/verification/developer-tools-d99/actual-current-host.json"
 }

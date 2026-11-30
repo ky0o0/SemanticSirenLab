@@ -2,6 +2,7 @@ param([string]$EnvironmentWav='',[string]$MusicWav='',[string]$ResultDirectory='
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/java-common.ps1"
 . "$PSScriptRoot/test-lease.ps1"
+. "$PSScriptRoot/developer-test-tools.ps1"
 $lease=Enter-LabTestLease $LeaseOwner $LeaseToken 'saved-results'
 try{
     if([bool]$EnvironmentWav -ne [bool]$MusicWav){throw 'Provide both prepared stereo 44100Hz WAV files, or neither for integrity-only tests'}
@@ -13,8 +14,8 @@ try{
     & (Join-Path $LabJdk 'bin/javac.exe') --release 17 -encoding UTF-8 -d $classes $sources
     if($LASTEXITCODE -ne 0){throw 'Saved result test compilation failed'}
     Update-LabTestLease $lease
-    $java=Join-Path $ProjectRoot '.runtime/jre17/jdk-17.0.21.1+2-jre/bin/java.exe'
-    if(!(Test-Path -LiteralPath $java)){throw 'Run scripts/setup_jre17.ps1 first'}
+    $java=Find-LabTestJava17 $ProjectRoot $LabJdk
+    if(!$java){throw 'Java17 test runtime missing. Run PrepareDeveloperTests.cmd first'}
     $testArgs=@('-Dfile.encoding=UTF-8','-cp',$classes,'lab.HearingIdentityTest',$ProjectRoot,(Join-Path $output 'fixtures'))
     if($EnvironmentWav){$testArgs+=@((Resolve-Path -LiteralPath $EnvironmentWav).Path,(Resolve-Path -LiteralPath $MusicWav).Path)}
     & $java @testArgs

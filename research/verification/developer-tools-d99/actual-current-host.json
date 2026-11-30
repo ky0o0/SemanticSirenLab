@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "time_utc": "2026-11-30T04:46:03.495097+00:00",
+  "actual_combined_command": "DeveloperChecks.cmd / scripts/developer_checks.ps1",
+  "preparation_checks": 28,
+  "integrity_checks": 38,
+  "virtual_bridge_assertions": 108,
+  "initial_check_only_detected_false_missing_Java17": true,
+  "corrected_native_stderr_probe_ready": true,
+  "current_tools_reused": true,
+  "actual_installed_tools": 0,
+  "actual_moved_tools": 0,
+  "network_downloads": 0,
+  "new_AI_calls": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "real_music_session_volume_changed": false,
+  "global_configuration_changed": false,
+  "compiler_major": 25,
+  "test_runtime_major": 17,
+  "installer_branch_scope": "Explicit mock states/tools and real owned PowerShell fixture processes; no claim of fresh network install or clean ThinkPad validation"
+}

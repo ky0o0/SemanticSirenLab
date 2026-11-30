@@ -21,6 +21,6 @@ function Find-LabJdk {
             }catch{}
         }
     }
-    throw 'No JDK found. Set LAB_JAVA_HOME in this PowerShell session to your JDK 17 or newer directory.'
+    throw 'No JDK17+ compiler found. After DetectionSetup/FirstSetup, run PrepareDeveloperTests.cmd. Existing JDK users may set LAB_JAVA_HOME for this session only.'
 }
 $script:LabJdk = Find-LabJdk

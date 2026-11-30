@@ -17,4 +17,4 @@ if(!$SkipJavaBuild){
     try{. "$PSScriptRoot\java-common.ps1"}catch{& "$PSScriptRoot\setup_jdk.ps1"}
     & "$PSScriptRoot\build.ps1"
 }
-Write-Host 'Detector ready. StartDetection.cmd starts silent. TestDetection.cmd verifies real inference without opening audio devices.'
+Write-Host 'Detector ready. StartDetection.cmd enables low-volume output but never autoplays; Mute remains optional. TestDetection.cmd verifies real inference without opening audio devices.'

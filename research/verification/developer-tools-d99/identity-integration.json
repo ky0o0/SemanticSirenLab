@@ -1,0 +1,9 @@
+{
+  "unit_fixture_is_real_inference": false,
+  "microphone_opened": false,
+  "new_model_inference": 0,
+  "passed": true,
+  "checks": 38,
+  "physical_audio_opened": false,
+  "runtime_capture_tested": false
+}
