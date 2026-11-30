@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "extracted_real_data_ZIP": true,
+  "studies": [
+    {
+      "study": "japan-r98",
+      "byte_equal_artifacts": 4
+    },
+    {
+      "study": "causal-r100",
+      "byte_equal_artifacts": 3
+    },
+    {
+      "study": "boundary-r101",
+      "byte_equal_artifacts": 2
+    }
+  ],
+  "total_byte_equal_artifacts": 9,
+  "raw_audio_or_model_or_JDK_required": false,
+  "physical_audio_opened": false,
+  "new_AI_calls": 0
+}

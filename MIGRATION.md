@@ -1,3 +1,5 @@
+> 0.7.3三包已通过CRC／隐私／5272源码对应及实际原生首启，完整SHA在父目录DELIVERY_CHECK-v0.7.3.json；本机缺依赖状态检查不等于干净ThinkPad验收。14音源包复用v070，音乐／模型／venv／私人试听材料不分发。
+
 > 0.7.3新包准备中，见docs/DELIVERY_V073_ZH.md及最终外部DELIVERY_CHECK-v0.7.3.json。新data包补齐当前方法／协议／只读数值复现器；匿名试听音频与映射仅本地，不迁入公共包，旧v072r1不变。
 
 > R98数值复现可直接用`ReproduceJapaneseControls.cmd`，只需既有检测Python／NumPy和Git中的数值资料，不必安装旧提取PyTorch环境或绘图库，也不需要Java开发工具；开发Java测试仍用PrepareDeveloperTests／DeveloperChecks。

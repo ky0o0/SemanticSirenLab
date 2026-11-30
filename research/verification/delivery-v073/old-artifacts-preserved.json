@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "old_v072r1_3_ZIP_hashes_unchanged": [
+    "SemanticSirenLab-source-v0.7.2-r1.zip",
+    "SemanticSirenLab-data-v0.7.2.zip",
+    "SemanticSirenLab-native-v0.7.2-r1.zip"
+  ],
+  "reused_14_scene_audio_package_hash_unchanged": true,
+  "old_artifact_bytes_modified": 0
+}

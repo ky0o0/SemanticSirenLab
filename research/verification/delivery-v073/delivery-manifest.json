@@ -1,0 +1,72 @@
+{
+  "version": "0.7.3",
+  "passed": true,
+  "verified_utc": "2026-11-30T09:36:30.375360+00:00",
+  "source_freeze_commit": "76e9bde204ded4b046593b017e1a0495b37bbb4f",
+  "artifacts": [
+    {
+      "file": "SemanticSirenLab-source-v0.7.3.zip",
+      "role": "source",
+      "bytes": 70885668,
+      "sha256": "f5d28573db8ff4eeb95ad2f97f894e81c66a573891eaa8b5121e5a63ba6f0870",
+      "CRC_verified": true,
+      "privacy_audit_passed": true
+    },
+    {
+      "file": "SemanticSirenLab-data-v0.7.3.zip",
+      "role": "data",
+      "bytes": 59608363,
+      "sha256": "8ba52cfd4e1c13974173612c0fa1cee73673ae838270279a0730ad335ef8f554",
+      "CRC_verified": true,
+      "privacy_audit_passed": true
+    },
+    {
+      "file": "SemanticSirenLab-native-v0.7.3.zip",
+      "role": "native",
+      "bytes": 101619025,
+      "sha256": "78731e9a61864cea97e6185cc41ffcf2f6fbd61d97ccf9585cc943c5c4a7fb9d",
+      "CRC_verified": true,
+      "privacy_audit_passed": true
+    }
+  ],
+  "source_native_matching_files": 5272,
+  "tested_jar_sha256": "c6712c0690da6d57b96ab9af17099f48a6c12306727429fc509703758baf23e2",
+  "class_count": 133,
+  "java_class_major": 61,
+  "native_runtime_java": 25,
+  "data_archive_current_methods_and_protocols_covered": true,
+  "native_first_start": {
+    "actual_visible_GUI": true,
+    "normal_close": true,
+    "no_autoplay": true,
+    "physical_output_default_allowed": true,
+    "mute_default_selected": false,
+    "physical_audio_opened": false,
+    "microphone_opened": false,
+    "new_AI_calls": 0,
+    "PCM_frames": 0,
+    "cues_played": 0,
+    "missing_preset_audio_prompt_observed": true,
+    "Python_environment_bundled": false,
+    "model_bundled": false,
+    "clean_ThinkPad_verified": false,
+    "live_test_experiment_results_visible": true,
+    "saved_R101_formatted_method_and_figure_loaded": true,
+    "original_7498_window_history_displayed_without_new_inference": true,
+    "privacy_reviewed_project_only_screenshots": 6,
+    "related_native_processes_after_normal_close": 0,
+    "inspection_correction": "Initial all-jobs loop counted its own parent Python inspection processes; native processes were already gone. Verified exact native-image EXE paths and no project windows instead."
+  },
+  "private_listening_audio_and_mapping_not_bundled": true,
+  "old_deliveries_preserved": true,
+  "reused_preset_audio": {
+    "file": "SemanticSirenLab-preset-audio-v0.7.0-14-scenes.zip",
+    "sha256": "cb03b6b503a2fafe1ee39dde3fb3d352738969f6e66a890e8c30c1ce9125076d"
+  },
+  "limits": [
+    "No clean ThinkPad test or new AI/long-soak repetition",
+    "No physical microphone/headphone/playback or human listening validation",
+    "First setup still must recreate Python/model; public Java runtime only is bundled",
+    "The artifact freeze precedes this external validation report; later Git documentation does not change old ZIP bytes"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "actual_visible_GUI": true,
+  "normal_close": true,
+  "no_autoplay": true,
+  "physical_output_default_allowed": true,
+  "mute_default_selected": false,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "new_AI_calls": 0,
+  "PCM_frames": 0,
+  "cues_played": 0,
+  "missing_preset_audio_prompt_observed": true,
+  "Python_environment_bundled": false,
+  "model_bundled": false,
+  "clean_ThinkPad_verified": false,
+  "live_test_experiment_results_visible": true,
+  "saved_R101_formatted_method_and_figure_loaded": true,
+  "original_7498_window_history_displayed_without_new_inference": true,
+  "privacy_reviewed_project_only_screenshots": 6,
+  "related_native_processes_after_normal_close": 0,
+  "inspection_correction": "Initial all-jobs loop counted its own parent Python inspection processes; native processes were already gone. Verified exact native-image EXE paths and no project windows instead."
+}

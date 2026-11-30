@@ -120,7 +120,7 @@
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
   "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
-  "release_stage": "D1040.7.3 source freeze before new immutable artifacts; actual package acceptance in external DELIVERY_CHECK-v0.7.3.json",
+  "release_stage": "D1040.7.3 artifacts verified; immutable source76e9bde, acceptance evidence follows in Git without rewriting ZIPs",
   "developer_test_scripts_sha256": {
     "scripts/developer-test-tools.ps1": "73bbe095941067068f5452aa4f33e4db6d28e778d06a3e756e5bac3808d585ae",
     "scripts/prepare_developer_tests.ps1": "66a8edbb94e56e81f7ec1936fbc3dbe2ac2adb3f0cb5000e7e204cd53d0acda5",
@@ -133,5 +133,6 @@
     "scripts/report_japan_control_r98.py": "c1b92c0a2aa07d5dadc6cde73823b53198b31614a3b6e2007c9ac6219f6df686",
     "scripts/reproduce_japan_controls.ps1": "e326fc8237e764e07e76e17f3ed0520497f8ffc16ac43b857be5b6a9c37e30db"
   },
-  "cached_reproduction_verification": "research/verification/japan-r98/default-detector-Python-reproduction.json"
+  "cached_reproduction_verification": "research/verification/japan-r98/default-detector-Python-reproduction.json",
+  "delivery_manifest": "research/verification/delivery-v073/delivery-manifest.json"
 }
