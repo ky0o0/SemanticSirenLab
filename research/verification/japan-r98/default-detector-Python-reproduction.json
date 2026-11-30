@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "default_detector_python_used": true,
+  "numpy_version": "1.26.4",
+  "CSV_files_byte_identical": 3,
+  "publication_JSON_equal": true,
+  "excluded_modules_not_loaded": [
+    "torch",
+    "tensorflow",
+    "matplotlib",
+    "soundfile",
+    "sounddevice",
+    "pyaudio"
+  ],
+  "JDK_required": false,
+  "model_required": false,
+  "raw_audio_required": false,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "all3_frozen_v072r1_artifact_hashes_unchanged": true
+}

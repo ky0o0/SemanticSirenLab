@@ -1,3 +1,5 @@
+> `ReproduceJapaneseControls.cmd`可在已有检测Python中只读复现R98数值，不需JDK／Matplotlib／模型／原始录音，明确本次推理0；本机39行／3CSV及完整JSON均已复现。
+
 > 新增开发测试入口：先完成检测环境后，`PrepareDeveloperTests.cmd`只补缺失的项目Java工具，`DeveloperChecks.cmd`合并准备／完整性／虚拟桥检查，默认不推理、不发声、不启mic。当前已有工具复用、实际安装0；[说明与验证边界](docs/DEVELOPER_TESTS_D99_ZH.md)。
 
 > 最新研究R98：新增两条已许可日本录音，65真实音频窗；连同R95为3源36控制条件，保留超出与无标签限制。[中文方法／结果](docs/JAPAN_ADAPTIVE_R98_ZH.md)、[日文资料](docs/JAPAN_ADAPTIVE_R98_JA.md)、[初学者说明](docs/LEARNING_R98_ZH.md)。Results新增只读条目及真实图。当前开发0.7.3不重打包，v072r1正式迁移包保持。

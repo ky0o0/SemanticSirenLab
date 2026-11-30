@@ -52,6 +52,6 @@ Kyoto70052的9.875秒区间，残余较上一bin下降10.24981dB，3dB条件仍�
 - 生成前保存并在推理后立即恢复用户的last-result指针；last-hearing不写。两个指针仍指向原D96城市结果，研究不替换打开App后的用户最近结果。
 - 原始Win字节SHA与Git的LF规范化SHA分别保存。使用实际Git索引blob构建独立小型复现目录，39行／3份CSV逐字节相同、完整JSON相同；2份真实score恢复原SHA，改变数字会拒绝。验证在`research/verification/japan-r98`。复现无需录音、AI模型或设备。
 
-缓存数值复现命令：`.venv/Scripts/python.exe -X utf8 scripts/report_japan_control_r98.py --output .runtime/新的复现目录`。同环境数字已验证；其他依赖版本需报告版本差异，不伪装逐字节保证。新的原始推理runner仅限预先冻结协议和持有租约的开发阶段，不用于反复重跑已完成音源。
+缓存数值复现入口：`ReproduceJapaneseControls.cmd`。它使用已有检测Python和NumPy，不需要JDK、Matplotlib、模型权重或原始音频；明确显示本次新增推理0，原研究65窗是历史元数据。也可运行`.venv-yamnet/Scripts/python.exe -X utf8 scripts/report_japan_control_r98.py --numeric-only --output .runtime/新的复现目录`。本机两个Python环境的数值已验证；其他依赖／硬件版本需报告差异，不伪装逐字节保证。新的原始推理runner仅限预先冻结协议和持有租约的开发阶段，不用于反复重跑已完成音源。
 
 该结果支持继续研究控制器在残余快速下降时的过渡边界，不证明真实XM6、人耳或道路安全效果。真实耳机、麦克风、蓝牙、ThinkPad及本人室内低音量试听仍待验证。

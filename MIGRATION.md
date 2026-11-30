@@ -1,3 +1,5 @@
+> R98数值复现可直接用`ReproduceJapaneseControls.cmd`，只需既有检测Python／NumPy和Git中的数值资料，不必安装旧提取PyTorch环境或绘图库，也不需要Java开发工具；开发Java测试仍用PrepareDeveloperTests／DeveloperChecks。
+
 > D99现在提供`PrepareDeveloperTests.cmd -CheckOnly`、`PrepareDeveloperTests.cmd`及`DeveloperChecks.cmd`。先完成DetectionSetup／FirstSetup以便用项目Python取得租约；已有JDK17+与实际Java17复用，只缺失部分在项目内安装。38完整性／108虚拟桥等检查默认无AI／无声音；不把便携JRE25当成javac或Java17实测。方法与未验证安装路径见docs/DEVELOPER_TESTS_D99_ZH.md。
 
 > 开发测试补充：TestSavedResults／TestSessionBridge需要含javac的JDK17+以及项目Java17测试运行时；原生包附的JRE25可运行App，但不含编译器。需要开发测试时，先按既有scripts/setup_jdk.ps1和scripts/setup_jre17.ps1准备项目内工具，不修改全局JAVA_HOME；原生DetectionTest.cmd基本模型验证与开发测试编译器不是一回事。v072r1包不改，新R98数值可在Git版本通过report_japan_control_r98.py缓存复现，不需模型或音频。

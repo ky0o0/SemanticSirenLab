@@ -5,9 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 from restore_saved_score_bytes import restore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +34,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, help='New private .runtime directory for cache-only reproduction')
+    parser.add_argument('--numeric-only', action='store_true', help='No plotting dependency; saved numeric evidence only')
     args = parser.parse_args()
     published = ROOT / 'research/data/japan-r98'
     target = args.output.resolve() if args.output else published
@@ -86,33 +84,37 @@ def main():
     table(target / 'cross-source.csv', rows, fields)
     table(target / 'retained-exceedance-bins.csv', failures, list(failures[0]))
     table(target / 'inference-resources.csv', timing, list(timing[0]))
-    fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
-    for (source, _, caption), color in zip(sources, ['#5c589d', '#137f91', '#ba651a']):
-        selected = [r for r in rows if r['source_id'] == source and r['controller'] == 'adaptive' and r['ceiling'] == .5 and r['restore_seconds'] == 2]
-        selected.sort(key=lambda r: r['margin_db'])
-        x = [r['margin_db'] for r in selected]
-        label = caption + f"; {selected[0]['eligible_bins']} eligible bins"
-        axes[0].plot(x, [r['P95_gap_db'] for r in selected], 'o-', color=color, label=label)
-        axes[1].plot(x, [r['max_gap_db'] for r in selected], 's-', color=color, label=caption)
-        axes[2].plot(x, [100 * r['warning_music_energy_ratio'] for r in selected], 'o-', color=color, label=caption)
-    for axis in axes:
-        axis.grid(alpha=.25)
-    for axis in axes[:2]:
-        axis.axhline(0, ls='--', color='gray')
-    axes[0].set_ylabel('P95 music - residual (simulated dB)')
-    axes[1].set_ylabel('Maximum music - residual (simulated dB)')
-    axes[2].set_ylabel('Warning music energy retained (%)')
-    axes[2].set_xlabel('Target margin (dB), warning ceiling0.5 / recovery2s unchanged')
-    axes[2].set_xticks([0, 3, 6])
-    axes[0].legend(loc='upper right', fontsize=8)
-    fig.suptitle('Three author-described Japanese field previews, not36 independent recordings\nSame frozen within-source criteria; no event labels, hearing tests or measured ear SPL')
-    fig.tight_layout()
-    fig.savefig(target / 'cross-source.png', dpi=170)
-    plt.close(fig)
+    if not args.numeric_only:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
+        for (source, _, caption), color in zip(sources, ['#5c589d', '#137f91', '#ba651a']):
+            selected = [r for r in rows if r['source_id'] == source and r['controller'] == 'adaptive' and r['ceiling'] == .5 and r['restore_seconds'] == 2]
+            selected.sort(key=lambda r: r['margin_db'])
+            x = [r['margin_db'] for r in selected]
+            label = caption + f"; {selected[0]['eligible_bins']} eligible bins"
+            axes[0].plot(x, [r['P95_gap_db'] for r in selected], 'o-', color=color, label=label)
+            axes[1].plot(x, [r['max_gap_db'] for r in selected], 's-', color=color, label=caption)
+            axes[2].plot(x, [100 * r['warning_music_energy_ratio'] for r in selected], 'o-', color=color, label=caption)
+        for axis in axes:
+            axis.grid(alpha=.25)
+        for axis in axes[:2]:
+            axis.axhline(0, ls='--', color='gray')
+        axes[0].set_ylabel('P95 music - residual (simulated dB)')
+        axes[1].set_ylabel('Maximum music - residual (simulated dB)')
+        axes[2].set_ylabel('Warning music energy retained (%)')
+        axes[2].set_xlabel('Target margin (dB), warning ceiling0.5 / recovery2s unchanged')
+        axes[2].set_xticks([0, 3, 6])
+        axes[0].legend(loc='upper right', fontsize=8)
+        fig.suptitle('Three author-described Japanese field previews, not36 independent recordings\nSame frozen within-source criteria; no event labels, hearing tests or measured ear SPL')
+        fig.tight_layout()
+        fig.savefig(target / 'cross-source.png', dpi=170)
+        plt.close(fig)
     selected_rows = [r for r in rows if r['controller'] == 'fixed' or r['ceiling'] == .5 and r['restore_seconds'] == 2]
     publication = dict(complete=True, source_recordings=3, new_source_recordings=2, prior_R95_recordings_reused=1, controller_conditions_per_source=12, controller_conditions_total=36, new_AI_audio_windows=65, prior_R95_saved_windows=32, new_model_processes=2, standard_unscored_model_warmup_not_counted_as_audio_windows=True, human_event_audit=False, clean_reference=False, human_listening=False, physical_audio_opened=False, microphone_opened=False, new_audio_downloads=0, default_controller_changed=False, user_saved_pointers_preserved=True, integrity=integrity, selected_results=selected_rows, timing=timing, retained_positive_exceedance_rows=len(failures), interpretation='Descriptive three-source analysis only, parameter conditions are dependent, bin counts are conditional controller behavior, not detector accuracy. Warning energy ratio for fixed is absent rather than invented. Unknown recording/training correlation; no general optimum or ear-calibrated acoustic claim.', parent_protocol_sha256=sha(ROOT / 'research/protocols/japan-adaptive-r98.json'))
     (target / 'publication.json').write_text(json.dumps(publication, allow_nan=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps({'sources': 3, 'new_sources': 2, 'new_audio_windows': 65, 'grid_conditions': 36, 'retained_exceedance_rows': len(failures)}))
+    print(json.dumps({'sources': 3, 'new_sources_in_original_study': 2, 'original_study_new_audio_windows': 65, 'new_inference_calls_this_execution': 0, 'grid_conditions': 36, 'retained_exceedance_rows': len(failures)}))
 
 
 if __name__ == '__main__':

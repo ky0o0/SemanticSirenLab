@@ -13,6 +13,8 @@
 
 `DeveloperChecks`不等于模型准确性验证。需要真实模型基本测试时，继续使用已有检测测试入口；需要真实耳机、麦克风或Spotify／浏览器实播时仍由本人在室内操作。
 
+仅复现R98保存数值时可运行`ReproduceJapaneseControls.cmd`，使用已有检测Python／NumPy，不需要编译器、Matplotlib、模型或录音，输出独立新目录，不覆盖研究原表；这个入口也不运行AI。
+
 ## 工具如何选择
 
 JDK提供javac编译器，17或更新版本都可用，编译目标仍为`--release17`。实际执行测试必须选主版本17：优先项目`.runtime/jre17`，也可复用选中的JDK17或已知LAB_JAVA_HOME／JAVA_HOME／PATH上的Java17。Java25即使能够运行App，也不冒充“已在Java17执行”。
