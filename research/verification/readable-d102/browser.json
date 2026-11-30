@@ -1,0 +1,25 @@
+{
+  "new_inference_calls": 0,
+  "checks": [
+    "research.boundary.sensitivity report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.causal.ablation report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.japan.extension report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.japan.adaptive report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.adaptive.sensitivity report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.adaptive report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.hearing.current report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.hearing.baseline report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.simulation report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.japan report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.hop report/JSON/CSV and available figure loaded from real saved artifacts",
+    "research.taxonomy report/JSON/CSV and available figure loaded from real saved artifacts",
+    "reject unpublished/traversal path: private-runtime-example",
+    "reject unpublished/traversal path: ../README.md",
+    "reject unpublished/traversal path: research/../README.md",
+    "reject unpublished/traversal path: README.md",
+    "enforces artifact byte cap"
+  ],
+  "physical_audio_opened": false,
+  "java_runtime": "17.0.21.1+2",
+  "passed": true
+}

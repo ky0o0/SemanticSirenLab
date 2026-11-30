@@ -1,3 +1,5 @@
+> Results研究报告现在可直接阅读排版后的标题、段落和数据表，保留JSON／CSV／真实图表；新增R101。[使用与验证](docs/READABLE_RESEARCH_D102_ZH.md)。
+
 > [R101边界敏感性](docs/BOUNDARY_SENSITIVITY_R101_ZH.md)／[日文](docs/BOUNDARY_SENSITIVITY_R101_JA.md)：实际对照不支持所测边界假设能解释京都完整点的骤降，保留原失败与默认。
 
 > 新研究[R100控制窗口／斜坡消融](docs/CAUSAL_ABLATION_R100_ZH.md)、[日文](docs/CAUSAL_ABLATION_R100_JA.md)、[初学者说明](docs/LEARNING_R100_ZH.md)已加入Results；保留失败和边界不确定性，生产默认不变。

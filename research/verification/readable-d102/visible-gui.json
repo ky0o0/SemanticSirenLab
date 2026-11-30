@@ -1,0 +1,24 @@
+{
+  "time_utc": "2026-11-30T08:24:37.415809+00:00",
+  "actual_visible_GUI": true,
+  "observed": [
+    "Original45s city and music retained, mute deliberately selected for GUI, no autoplay",
+    "R101 twelfth study real method, formatted headers/paragraphs, complete numeric table with all signed failures",
+    "R101 saved figure, not new AI",
+    "Dark report, normal dialog close, light theme/reopen report readable, original dark restored",
+    "Idle dialog then App normal close"
+  ],
+  "jar_sha256": "c6712c0690da6d57b96ab9af17099f48a6c12306727429fc509703758baf23e2",
+  "java_runtime": "17.0.21.1+2",
+  "class_count": 133,
+  "java_class_major": 61,
+  "critical_D96_classes_byte_equal": 26,
+  "user_pointers_preserved": {
+    "last-result.txt": "1de4b20d-c875-4744-ba9d-aa67f3b7ec99",
+    "last-hearing.txt": "1de4b20d-c875-4744-ba9d-aa67f3b7ec99"
+  },
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "new_AI_calls": 0,
+  "human_listening": false
+}

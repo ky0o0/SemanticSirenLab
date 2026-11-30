@@ -1,4 +1,5 @@
 {
+  "research.boundary.sensitivity": ["R101 · 离线滤波边界对照", "R101 · オフライン境界条件の比較", "R101 · Offline boundary sensitivity"],
   "research.causal.ablation": ["R100 · 降音控制窗口与斜坡消融", "R100 · 制御窓と下降ランプの比較", "R100 · Control window and ramp ablation"],
   "app.title": [
     "Semantic Siren Lab · 室内研究",

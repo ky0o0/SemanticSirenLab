@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 21,
-  "prompt_updated_utc": "2026-11-30T05:30:59.724795+00:00",
+  "priority_version": 22,
+  "prompt_updated_utc": "2026-11-30T08:25:53.482889+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "R100 and R101 completed; D102 safe bounded readable research report presentation from observed raw Markdown GUI issue; preserve all completed evidence and deadline"
+  "current_priority": "D102 safe readable reports and R101 twelfth Results entry complete; next D103 existing-WAV audit and necessary matched-reference anonymous audition preparation with no human outcomes; then combined0.7.3 delivery"
 }
