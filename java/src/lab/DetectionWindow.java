@@ -19,7 +19,7 @@ final class DetectionWindow extends JFrame {
     private volatile long simulationEndNanos;private volatile double previewLevel=.1;private volatile AudioEngine.Device previewDevice;
     private Path originalInput,originalMusic,resultFile;private final JButton simulate=new JButton(Ui.t("sim.start")),generate=new JButton(Ui.t("sim.generate")),cancelRender=new JButton(Ui.t("sim.cancel"));
     private final JLabel simulationStatus=new JLabel(Ui.t("sim.idle"));
-    private final HearingView hearing=new HearingView();private HearingRun.Bundle hearingBundle;private boolean hearingCurrent;private long hearingInputsRevision;private int hearingModeIndex=4,previousHearingMode=3;
+    private final HearingView hearing=new HearingView();private HearingRun.Bundle hearingBundle;private boolean hearingCurrent,hearingReused,hearingHistoryLoading;private long hearingInputsRevision;private int hearingModeIndex=4,previousHearingMode=3;
     private final JComboBox<String> hearingMode=new JComboBox<>(new String[]{Ui.t("hear.mode.0"),Ui.t("hear.mode.1"),Ui.t("hear.mode.2"),Ui.t("hear.mode.3"),Ui.t("hear.mode.4")});
     private HearingRun.Ducking ducking=HearingRun.Ducking.fixed();
     private final JComboBox<String> duckMode=new JComboBox<>(new String[]{Ui.t("hear.duck.fixed"),Ui.t("hear.duck.adaptive")});
@@ -94,7 +94,7 @@ final class DetectionWindow extends JFrame {
         if(!Boolean.getBoolean("lab.testMode")||Boolean.getBoolean("lab.defaultMusicAutoLoad"))SwingUtilities.invokeLater(()->{Path found=defaultMusic();if(found!=null)importFile(found,true);else musicLabel.setText(Ui.t("sim.default.missing"));});
         if((!Boolean.getBoolean("lab.testMode")||Boolean.getBoolean("lab.defaultPresetAutoLoad"))&&presetCatalog!=null)SwingUtilities.invokeLater(()->loadPreset(presetCatalog.defaultEntry()));
         if(!Boolean.getBoolean("lab.testMode")||Boolean.getBoolean("lab.lastSimulationAutoLoad"))try{Path previous=SimulationRender.latest(root);if(previous!=null){resultFile=previous;resultTrack.load(previous,previous);resultTrack.markPrevious();}}catch(Exception invalid){append(Ui.publicText(invalid.toString()));}
-        if(!Boolean.getBoolean("lab.testMode")||Boolean.getBoolean("lab.lastHearingAutoLoad"))new SwingWorker<HearingRun.Bundle,Void>(){protected HearingRun.Bundle doInBackground()throws Exception{Path folder=HearingRun.latest(root);return folder==null?null:HearingRun.read(folder);}protected void done(){if(closing)return;try{var bundle=get();if(bundle!=null){loadHearing(bundle);invalidateHearing();}}catch(Exception failure){append(Ui.publicText(failure.toString()));}}}.execute();
+        if(!Boolean.getBoolean("lab.testMode")||Boolean.getBoolean("lab.lastHearingAutoLoad")){hearingHistoryLoading=true;new SwingWorker<HearingRun.Bundle,Void>(){protected HearingRun.Bundle doInBackground()throws Exception{Path folder=HearingRun.latest(root);return folder==null?null:HearingRun.read(folder);}protected void done(){hearingHistoryLoading=false;if(closing)return;try{var bundle=get();if(bundle!=null){loadHearing(bundle);invalidateHearing();}}catch(Exception failure){append(Ui.publicText(failure.toString()));}}}.execute();}
     }
     private void loadControls(WarningPreferences.Values values){config=values.config();state.configure(config,now());siren.setValue(config.sirenThreshold());horn.setValue(config.hornThreshold());confirm.setValue((double)config.confirmWindows());hold.setValue(config.holdSeconds());cooldown.setValue(config.cooldownSeconds());ratio.setValue(config.duckRatio());restore.setValue(config.restoreSeconds());musicVolume.setValue(values.musicVolume());cueVolume.setValue(values.cueVolume());audio.volumes(values.musicVolume()/100.,values.cueVolume()/100.);}
     private boolean applyWarningControls(boolean announce){try{for(JSpinner field:new JSpinner[]{siren,horn,confirm,hold,cooldown,ratio,restore})field.commitEdit();if(value(confirm)!=Math.rint(value(confirm)))throw new IllegalArgumentException(Ui.t("d.settings.integral"));var next=new WarningState.Config(value(siren),value(horn),(int)value(confirm),value(hold),value(cooldown),value(ratio),value(restore));if(!next.equals(config)){config=next;invalidateHearing();state.configure(config,now());if(state.active())duckExternal();savePreferences();}if(announce)append(Ui.t("d.settings.applied"));return true;}catch(Exception invalid){String message=Ui.publicText(Objects.toString(invalid.getMessage(),invalid.toString()));status.setText(message);simulationStatus.setText(message);return false;}}
@@ -150,7 +150,7 @@ final class DetectionWindow extends JFrame {
     }
     private void stopTracks(){for(AudioTrackPanel track:new AudioTrackPanel[]{musicTrack,environmentTrack,resultTrack})if(track!=null)track.transport.pause();}
     private void beforeAudition(){stopDetection();audio.stopMusic();}
-    private void invalidateHearing(){hearingInputsRevision++;hearingCurrent=false;hearing.current(false);if(hearingBundle!=null){resultTrack.markPrevious();simulationStatus.setText(Ui.t("hear.previous"));}}
+    private void invalidateHearing(){hearingInputsRevision++;hearingCurrent=false;hearingReused=false;hearing.current(false);if(hearingBundle!=null){resultTrack.markPrevious();simulationStatus.setText(Ui.t("hear.previous"));}}
     private void setCue(byte[] next){if(!Arrays.equals(cue,next)){cue=next;invalidateHearing();}}
     private void selectHearingMode(){
         hearing.mode(hearingModeIndex);if(hearingBundle==null)return;
@@ -161,22 +161,33 @@ final class DetectionWindow extends JFrame {
     private void loadHearing(HearingRun.Bundle bundle)throws Exception{hearing.load(bundle);hearing.mode(hearingModeIndex);Path file=bundle.files().get(hearingModeIndex);resultTrack.load(file,file);hearingBundle=bundle;resultFile=file;}
     private void startSimulation(){
         if(input==null||music==null||!presetSelectionReady()){simulationStatus.setText(Ui.t("sim.need.files"));return;}
-        if(presetLoading||importer.busy()||musicImporter.busy()||renderBusy||(engine!=null&&engine.running())){simulationStatus.setText(Ui.t("d.stop.first"));return;}
+        if(hearingHistoryLoading||presetLoading||importer.busy()||musicImporter.busy()||renderBusy||(engine!=null&&engine.running())){simulationStatus.setText(Ui.t("d.stop.first"));return;}
         if(!applyWarningControls(false)||!applyDuckingControls())return;
-        if(hearingBundle!=null&&hearingCurrent){stopDetection();resultTrack.transport.stop();resultTrack.transport.play(false);simulationStatus.setText(Ui.t("hear.playing"));}
-        else generateComparison(true);
+        generateComparison(true);
     }
     private void generateResult(){generateComparison(false);}
     private void generateComparison(boolean playAfter){
         if(input==null||music==null||!presetSelectionReady()){simulationStatus.setText(Ui.t("sim.need.files"));return;}
-        if(presetLoading||renderBusy||importer.busy()||musicImporter.busy()||(engine!=null&&engine.running())){simulationStatus.setText(Ui.t("d.stop.first"));return;}
+        if(hearingHistoryLoading||presetLoading||renderBusy||importer.busy()||musicImporter.busy()||(engine!=null&&engine.running())){simulationStatus.setText(Ui.t("d.stop.first"));return;}
         if(!applyWarningControls(false)||!applyDuckingControls())return;
         try{environmentSpl.commitEdit();musicSpl.commitEdit();cueSpl.commitEdit();}catch(Exception invalid){simulationStatus.setText(invalid.getMessage());return;}
-        stopDetection();renderCancelled.set(false);renderBusy=true;simulationStatus.setText(Ui.t("sim.loading"));
+        stopDetection();renderCancelled.set(false);renderBusy=true;hearingReused=false;simulationStatus.setText(Ui.t("hear.identity.checking"));
         Path environment=input,track=music;var settings=config;var musicControl=ducking;byte[] selectedCue=cue.clone();var levels=new HearingRun.Levels(value(environmentSpl),value(musicSpl),value(cueSpl));long revision=hearingInputsRevision;
+        HearingRun.Bundle previous=hearingBundle;
         simulationWorker.execute(()->{try{
+            var identity=HearingIdentity.capture(root,environment,track,settings,selectedCue,levels,musicControl,renderCancelled::get);
+            if(playAfter&&previous!=null&&HearingIdentity.matches(previous,identity,renderCancelled::get)){
+                SwingUtilities.invokeLater(()->{if(closing||renderCancelled.get())return;try{
+                    if(revision!=hearingInputsRevision){simulationStatus.setText(Ui.t("hear.previous"));return;}
+                    loadHearing(previous);hearingCurrent=true;hearingReused=true;hearing.current(true);append(Ui.t("hear.identity.reused"));
+                    resultTrack.transport.stop();resultTrack.transport.play(false);simulationStatus.setText(Ui.t("hear.identity.reused"));
+                }catch(Exception failure){status.setText(Ui.publicText(failure.toString()));}});return;
+            }
             var result=SimulationRender.run(root,environment,track,settings,selectedCue,.1,.1,renderCancelled::get,text->SwingUtilities.invokeLater(()->{if(!closing&&!renderCancelled.get())simulationStatus.setText(text);}));
             var bundle=HearingRun.calculate(root,result,environment,track,levels,musicControl,renderCancelled::get,text->SwingUtilities.invokeLater(()->{if(!closing&&!renderCancelled.get())simulationStatus.setText(text);}));
+            var after=HearingIdentity.capture(root,environment,track,settings,selectedCue,levels,musicControl,renderCancelled::get);
+            if(!identity.equals(after))throw new IOException(Ui.t("hear.identity.changed"));
+            HearingIdentity.seal(bundle,identity,renderCancelled::get);
             SwingUtilities.invokeLater(()->{if(closing||renderCancelled.get())return;try{loadHearing(bundle);hearingCurrent=environment.equals(input)&&track.equals(music)&&settings==config&&revision==hearingInputsRevision;hearing.current(hearingCurrent);if(!hearingCurrent)resultTrack.markPrevious();simulationStatus.setText(Ui.t(hearingCurrent?"hear.generated":"hear.previous")+" · "+result.windows()+" windows / "+result.cues()+" cues");append(Ui.t("hear.generated")+" · "+result.wav().getParent().getFileName());if(playAfter&&hearingCurrent){resultTrack.transport.play(false);simulationStatus.setText(Ui.t("hear.playing"));}}catch(Exception failure){status.setText(Ui.publicText(failure.toString()));}});
         }catch(Exception failure){SwingUtilities.invokeLater(()->{if(!closing)simulationStatus.setText(renderCancelled.get()?Ui.t("sim.cancelled"):Ui.publicText(failure.toString()));});}
         finally{SwingUtilities.invokeLater(()->renderBusy=false);}});
@@ -191,19 +202,20 @@ final class DetectionWindow extends JFrame {
         }catch(Exception failure){status.setText(Ui.publicText(failure.toString()));}
     }
     private void renderSimulation(){
-        for(AudioTrackPanel track:new AudioTrackPanel[]{musicTrack,environmentTrack,resultTrack})track.refresh();boolean busy=presetLoading||renderBusy||importer.busy()||musicImporter.busy()||(engine!=null&&engine.running());presets.setEnabled(!presetLoading&&!renderBusy&&!importer.busy()&&!fullSimulation&&!(engine!=null&&engine.running()));simulate.setEnabled(input!=null&&music!=null&&presetSelectionReady()&&!busy&&!fullSimulation);generate.setEnabled(input!=null&&music!=null&&presetSelectionReady()&&!busy&&!fullSimulation);cancelRender.setEnabled(renderBusy);hearingMode.setEnabled(!busy&&!fullSimulation&&hearingBundle!=null);compareModes.setEnabled(hearingMode.isEnabled());hearingCsv.setEnabled(hearingBundle!=null&&!busy);for(JSpinner level:new JSpinner[]{environmentSpl,musicSpl,cueSpl})level.setEnabled(!busy);duckMode.setEnabled(!busy);for(JSpinner parameter:new JSpinner[]{adaptiveMargin,adaptiveFloor,adaptiveMinimum})parameter.setEnabled(!busy&&duckMode.getSelectedIndex()==1);
+        for(AudioTrackPanel track:new AudioTrackPanel[]{musicTrack,environmentTrack,resultTrack})track.refresh();boolean busy=hearingHistoryLoading||presetLoading||renderBusy||importer.busy()||musicImporter.busy()||(engine!=null&&engine.running());presets.setEnabled(!presetLoading&&!renderBusy&&!importer.busy()&&!fullSimulation&&!(engine!=null&&engine.running()));simulate.setEnabled(input!=null&&music!=null&&presetSelectionReady()&&!busy&&!fullSimulation);generate.setEnabled(input!=null&&music!=null&&presetSelectionReady()&&!busy&&!fullSimulation);cancelRender.setEnabled(renderBusy);hearingMode.setEnabled(!busy&&!fullSimulation&&hearingBundle!=null);compareModes.setEnabled(hearingMode.isEnabled());hearingCsv.setEnabled(hearingBundle!=null&&!busy);for(JSpinner level:new JSpinner[]{environmentSpl,musicSpl,cueSpl})level.setEnabled(!busy);duckMode.setEnabled(!busy);for(JSpinner parameter:new JSpinner[]{adaptiveMargin,adaptiveFloor,adaptiveMinimum})parameter.setEnabled(!busy&&duckMode.getSelectedIndex()==1);
         if(hearingBundle!=null){hearing.position(resultTrack.transport.position());if(engine==null||!engine.running())hearing.replayScores();if(hearingCurrent&&!renderBusy&&!resultTrack.transport.playing()&&resultTrack.transport.position()==resultTrack.transport.frames()&&simulationStatus.getText().equals(Ui.t("hear.playing")))simulationStatus.setText(Ui.t("sim.complete"));}
         refreshAuditionStatus();
         if(fullSimulation){double factor=state.factor(now());simulationStatus.setText(Ui.t(latest==null?"sim.loading":state.active()?(factor>config.duckRatio()+.01?"sim.ducking":"sim.alert"):factor<.999?"sim.restoring":engine!=null&&!engine.running()?"sim.music.tail":"sim.monitoring"));if(simulationEndNanos>0&&System.nanoTime()>=simulationEndNanos){fullSimulation=false;musicTrack.transport.pause();musicTrack.transport.seek(musicTrack.transport.frames());simulationStatus.setText(Ui.t("sim.complete"));stop.setEnabled(false);}}
     }
     private void refreshAuditionStatus(){
         if(renderBusy||fullSimulation||engine!=null&&engine.running())return;
-        for(AudioTrackPanel track:new AudioTrackPanel[]{resultTrack,environmentTrack,musicTrack})if(track.transport.playing()){lastAudition=track;auditionFile=track.transport.file();simulationStatus.setText(String.format(Ui.t("sim.audition.playing"),track.auditionLabel()));return;}
+        for(AudioTrackPanel track:new AudioTrackPanel[]{resultTrack,environmentTrack,musicTrack})if(track.transport.playing()){lastAudition=track;auditionFile=track.transport.file();simulationStatus.setText(reuseNote(track)+String.format(Ui.t("sim.audition.playing"),track.auditionLabel()));return;}
         if(lastAudition==null)return;
         if(!Objects.equals(auditionFile,lastAudition.transport.file())){lastAudition=null;auditionFile=null;return;}
         String key=lastAudition.transport.frames()>0&&lastAudition.transport.position()>=lastAudition.transport.frames()?"sim.audition.complete":"sim.audition.paused";
-        simulationStatus.setText(key.equals("sim.audition.complete")&&lastAudition==resultTrack&&hearingCurrent?Ui.t("sim.complete"):String.format(Ui.t(key),lastAudition.auditionLabel()));
+        simulationStatus.setText(reuseNote(lastAudition)+(key.equals("sim.audition.complete")&&lastAudition==resultTrack&&hearingCurrent?Ui.t("sim.complete"):String.format(Ui.t(key),lastAudition.auditionLabel())));
     }
+    private String reuseNote(AudioTrackPanel track){return hearingReused&&track==resultTrack?Ui.t("hear.identity.reused")+" · ":"";}
     private void render(){renderSimulation();testInputLabel.setText(inputLabel.getText());testStart.setEnabled(startFile.isEnabled());testStop.setEnabled(stop.isEnabled());long time=now();WarningBackend.Score s=latest;if(s!=null){scores.setText(String.format(Locale.ROOT,"YAMNet raw score · Siren %.5f / Horn %.5f · %s",s.siren(),s.horn(),state.active()?"ALERT":"IDLE"));resources.setText(String.format(Locale.ROOT,"Model %.2f ms · resample %.2f ms · software window %.2f ms · CPU %.1f%% (1 core) · RSS %.1f MiB · skipped %d",s.modelMs(),s.resampleMs(),s.softwareWindowMs(),s.cpuPercent(),s.rssBytes()/1048576,s.skippedWindows()));}gain.setText(String.format(Locale.ROOT,"Music factor %.3f · PCM applied %.3f · music frames %d · AI cues/run %d · requests/total %d / played %d · %s",state.factor(time),(!audio.musicPlaying()&&musicTrack.transport.processedFrames()>0?musicTrack.transport.appliedFactor():audio.appliedFactor()),(!audio.musicPlaying()&&musicTrack.transport.processedFrames()>0?musicTrack.transport.processedFrames():audio.musicFrames()),modelCues.get(),audio.cueRequests(),audio.cuePlayed(),audio.armed()?"OUTPUT ARMED":"SILENT / NO OUTPUT"));outputStatus.setText(Ui.publicText(audio.status()+" · "+sessions.status()));if(s!=null&&engine!=null&&engine.running())hearing.scores(s.siren(),s.horn());if(hearingBundle!=null&&(engine==null||!engine.running())){double factor=hearing.factor();gain.setText(hearing.atEnd()?String.format(Ui.t("hear.replay.gain.ended"),factor):String.format(Ui.t("hear.replay.gain"),factor,Ui.t(hearing.phaseKey())));}chart.repaint();}
     private void refreshSessions(){sessionStatus.setText(Ui.t("d.session.pending"));sessions.request(Map.of("cmd","list")).whenComplete((r,e)->SwingUtilities.invokeLater(()->{if(e!=null){sessionStatus.setText(Ui.t("d.session.fallback"));append(e.getMessage());return;}sessionModel.clear();if(r.get("sessions")instanceof java.util.List<?> list)for(Object item:list){Map<?,?> x=(Map<?,?>)item;sessionModel.addElement(new SessionRow(x.get("id").toString(),x.get("name").toString(),((Number)x.get("pid")).intValue(),((Number)x.get("volume")).doubleValue(),Boolean.TRUE.equals(x.get("muted")),((Number)x.get("state")).intValue()));}sessionStatus.setText(sessionModel.size()+" · "+Ui.t("d.session.scope"));}));}
     private void applyTheme(){Ui.apply(getContentPane());hearing.theme();fileView.theme();updatePresetDetails();presets.repaint();Font logFont=new Font("Microsoft YaHei UI",Font.PLAIN,12);events.setFont(logFont);status.setFont(logFont);}

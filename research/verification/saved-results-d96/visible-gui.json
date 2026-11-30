@@ -1,0 +1,54 @@
+{
+  "time_utc": "2026-11-30T03:17:52.180353+00:00",
+  "actual_visible_CUA": true,
+  "sequence": [
+    "real new generation",
+    "normal close",
+    "restart without autoplay",
+    "click start: saved result reused",
+    "pause",
+    "controller parameter invalidation",
+    "restore original adaptive setting",
+    "normal close"
+  ],
+  "fresh_result_id": "1de4b20d-c875-4744-ba9d-aa67f3b7ec99",
+  "identity_sha256": "c6fcc557bd756ed05d50f8444dc5bbe72714ba50312b739ae6f7e5b55a75885a",
+  "artifact_integrity": {
+    "01-open.wav": "35d2b476ec45d86bf007261d68d647e0000bc6e3fdc5b8b07d54d8e3377b361a",
+    "02-passive.wav": "19476052c2c507f643965eaaac2eaf498ba2b8684f2c25b14c7c262dab28bb68",
+    "03-anc.wav": "44ea16f9407b0e14a76d3f79b72fb314fe77484d389bffa0c2bbac1858aa3e28",
+    "04-anc_music.wav": "75048f62d7c0825f0a550ff0e89785c6b5aeb1a0d946def6900e0b2c09e638c3",
+    "05-anc_music_ai.wav": "50d18d38100e56ba74f0834f546943b4e74959915fca69c68546a09a94bab3a0",
+    "gain.f32be": "37648d3b69b600bc16a835f4113fa98afe85db6121332ebf84605843ac2636d7",
+    "hearing-levels.csv": "5f18bedbf9e537cb302078a3ed867640c0a45d58213123fe1a3c8b88fb886a9d",
+    "hearing-timeline.json": "74c2fda2d04dc2bc604f666a2508ac7a1d9d8f6aa1807318899cbb7c5592a502",
+    "hearing.json": "4974c1cd724487241a38e04074828ec481464b965873f24dd8ba70a3e3b97bf4",
+    "music-gain-applied.f32le": "7565165050f0a673aadfbe5fb65d2d1b2c9949ca4dee719d8557b0315808178a",
+    "render.json": "293492bf3816845019df21c4bc68d1ea3bdb7ed8a6fccac8277a8ef6e961f504",
+    "result.wav": "acb38124464b9cec5c735d158fc9098cccb470bd9d57d5dc5298f1e1b72c5fd2",
+    "scores.csv": "5adb880e1425b1219751fd6e95ece038b227393961a985fc2549441b008b7c05",
+    "selected-cue.wav": "51840dc521bf3056bd285cd55c8051fbfdb5ff638c20663cc844810c78703fe7",
+    "warning-active.u8": "4ce9191efdb9a40fb3f3187b4bb669513606cfdfd7d12de65b59a77eb915ce77"
+  },
+  "actual_new_model_windows": 93,
+  "reuse_new_model_windows": 0,
+  "cues": 4,
+  "frames": 1984500,
+  "rate": 44100,
+  "physical_microphone_opened": false,
+  "physical_output_opened": false,
+  "human_listening_performed": false,
+  "original_scientific_grids_repeated": false,
+  "screenshots": [
+    "01-generated-muted.png",
+    "02-restarted-no-autoplay.png",
+    "03-reused-no-new-inference.png",
+    "04-parameter-change-previous.png"
+  ],
+  "limitations": [
+    "No hardware or listening verification",
+    "Not a new independent street recording",
+    "Saved timings are historical, not reuse timings",
+    "No audio uploaded"
+  ]
+}

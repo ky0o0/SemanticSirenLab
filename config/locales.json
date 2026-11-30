@@ -1818,5 +1818,20 @@
     "日本救护车自适应降音 · 来源已核验",
     "日本の救急車・適応減衰／出典確認済み",
     "Japanese ambulance adaptive ducking · verified source"
+  ],
+  "hear.identity.checking": [
+    "正在核对保存结果…",
+    "保存結果を照合中…",
+    "Checking saved result…"
+  ],
+  "hear.identity.reused": [
+    "已复用保存结果 · 无新AI推理",
+    "保存結果を再使用・新規AI推論なし",
+    "Saved result reused · no new AI inference"
+  ],
+  "hear.identity.changed": [
+    "计算期间输入或运行版本改变，结果仅作为先前结果保留",
+    "処理中に入力または実行環境が変更されました。過去の結果として保存",
+    "Inputs or runtime changed during processing; result kept as previous evidence"
   ]
 }
