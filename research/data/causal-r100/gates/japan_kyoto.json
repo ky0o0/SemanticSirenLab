@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "source_id": "japan_kyoto",
+  "eligible_bins": 56,
+  "baseline_margin_conditions": 2,
+  "full_timeline_frames": 684032,
+  "warning_intervals": [
+    [
+      43526,
+      684032
+    ]
+  ],
+  "actual_policy_ends_before_EOF": 0
+}

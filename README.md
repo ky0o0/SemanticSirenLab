@@ -1,3 +1,5 @@
+> 新研究[R100控制窗口／斜坡消融](docs/CAUSAL_ABLATION_R100_ZH.md)、[日文](docs/CAUSAL_ABLATION_R100_JA.md)、[初学者说明](docs/LEARNING_R100_ZH.md)已加入Results；保留失败和边界不确定性，生产默认不变。
+
 > `ReproduceJapaneseControls.cmd`可在已有检测Python中只读复现R98数值，不需JDK／Matplotlib／模型／原始录音，明确本次推理0；本机39行／3CSV及完整JSON均已复现。
 
 > 新增开发测试入口：先完成检测环境后，`PrepareDeveloperTests.cmd`只补缺失的项目Java工具，`DeveloperChecks.cmd`合并准备／完整性／虚拟桥检查，默认不推理、不发声、不启mic。当前已有工具复用、实际安装0；[说明与验证边界](docs/DEVELOPER_TESTS_D99_ZH.md)。

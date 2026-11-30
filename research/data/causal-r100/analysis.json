@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "conditions_validated": 32,
+  "paired_comparisons": 24,
+  "retained_positive_bins": 33,
+  "recording_units": {
+    "author_described_field_previews": 3,
+    "artificial_mixtures": 1
+  },
+  "recovery": {
+    "setting_interval_observations": 32,
+    "unique_policy_off_intervals": 4,
+    "independent_source_mixtures": 1,
+    "min_seconds": 1.978390022675737,
+    "max_seconds": 1.9794104308390024,
+    "right_censored": 0,
+    "definition": "first sample >=0.99 that remains >=0.99 until next actual warning or EOF; no appended tail"
+  },
+  "kyoto70052_late_bin": [
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w250-a150",
+      "margin_db": "3",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "32.03291",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "5.47297",
+      "eligible": "True",
+      "mean_gain": "0.02109888382256031",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w100-a150",
+      "margin_db": "3",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "29.87518",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "3.3152399999999993",
+      "eligible": "True",
+      "mean_gain": "0.016200026497244835",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w250-a50",
+      "margin_db": "3",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "30.32359",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "3.7636499999999984",
+      "eligible": "True",
+      "mean_gain": "0.01636667549610138",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w100-a50",
+      "margin_db": "3",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "26.54913",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "-0.01080999999999932",
+      "eligible": "True",
+      "mean_gain": "0.011143957264721394",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w250-a150",
+      "margin_db": "6",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "29.03291",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "2.47297",
+      "eligible": "True",
+      "mean_gain": "0.01493686530739069",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w100-a150",
+      "margin_db": "6",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "26.87505",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "0.31511000000000067",
+      "eligible": "True",
+      "mean_gain": "0.011468324810266495",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w250-a50",
+      "margin_db": "6",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "27.32359",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "0.7636499999999984",
+      "eligible": "True",
+      "mean_gain": "0.011586719192564487",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "variant": "w100-a50",
+      "margin_db": "6",
+      "time_s": "9.875",
+      "music_simulated_db_SPL": "23.54793",
+      "residual_simulated_db_SPL": "26.55994",
+      "gap_db": "-3.01201",
+      "eligible": "True",
+      "mean_gain": "0.007886075414717197",
+      "offline_FIR_boundary_overlap_frames": "6822"
+    }
+  ],
+  "limitations": [
+    "Within fixed numerical simulation only; not physical ANC or human hearing causation",
+    "Maximum-gap contrasts can select different bins; not a same-time additive interaction",
+    "All eligible bins retained, including offline FIR boundary overlap",
+    "Faster gain ramps have larger sample steps; no listening or comfort validation",
+    "No event truth labels, accuracy, SI-SDR, acoustic latency, or ThinkPad measurements",
+    "Reused baseline controller cost is not fresh timing; no performance speedup claim"
+  ],
+  "new_AI_calls": 0,
+  "audio_devices_opened": false,
+  "production_defaults_changed": false
+}

@@ -1,0 +1,22 @@
+{
+  "time_utc": "2026-11-30T05:22:33.341720+00:00",
+  "actual_visible_GUI": true,
+  "observed": [
+    "Original city45s and local music retained; no autoplay; selectable Mute on for this test",
+    "Live adaptive selector, independent trigger-line and warning-shadow controls present",
+    "New eleventh Results study loaded actual R100 method and complete figure",
+    "Idle dialog then App normally closed; no remaining related jobs"
+  ],
+  "jar_sha256": "35ffb5b89a0a0672c65c9ffa3a65e8fa51e31906ebd83e002ba290045bb41908",
+  "class_count": 132,
+  "java_class_major": 61,
+  "critical_D96_class_bytes_identical": 26,
+  "original_city_user_pointers": {
+    "last-result.txt": "1de4b20d-c875-4744-ba9d-aa67f3b7ec99",
+    "last-hearing.txt": "1de4b20d-c875-4744-ba9d-aa67f3b7ec99"
+  },
+  "new_AI_calls": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "human_listening": false
+}

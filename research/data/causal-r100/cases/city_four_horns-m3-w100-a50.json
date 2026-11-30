@@ -1,0 +1,22 @@
+{
+  "source_id": "city_four_horns",
+  "source_kind": "one artificial mixture, not an independent field recording",
+  "variant": "w100-a50",
+  "margin_db": 3,
+  "reference_window_ms": 100,
+  "attack_ms": 50,
+  "eligible_bins": 37,
+  "median_gap_db": -4.439389999999996,
+  "P95_gap_db": -2.784660000000003,
+  "max_gap_db": -1.9504299999999972,
+  "bins_at_or_below_residual": 37,
+  "bins_at_least_3db_below": 33,
+  "warning_music_energy_ratio": 0.014215976560895434,
+  "gain_total_variation": 7.718028776347637,
+  "largest_sample_gain_change": 0.00041919946670532227,
+  "gain_sha256": "090da7a77961ee70e7ab5284a6d869001661ebafd36ed365fce9c234471dbe2a",
+  "controller_wall_seconds": 0.11682399999699555,
+  "controller_process_cpu_seconds": 0.125,
+  "controller_reused_baseline": false,
+  "process_rss_after_case": 215662592
+}

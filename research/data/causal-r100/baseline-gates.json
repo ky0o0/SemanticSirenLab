@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "gates": [
+    {
+      "source_id": "japan_kyoto",
+      "margin_db": 3,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": true,
+      "eligible_bins": 56
+    },
+    {
+      "source_id": "japan_kyoto",
+      "margin_db": 6,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": false,
+      "eligible_bins": 56
+    },
+    {
+      "source_id": "japan_chiba",
+      "margin_db": 3,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": true,
+      "eligible_bins": 82
+    },
+    {
+      "source_id": "japan_chiba",
+      "margin_db": 6,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": false,
+      "eligible_bins": 82
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "margin_db": 3,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": true,
+      "eligible_bins": 34
+    },
+    {
+      "source_id": "japan_kyoto2",
+      "margin_db": 6,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": false,
+      "eligible_bins": 34
+    },
+    {
+      "source_id": "city_four_horns",
+      "margin_db": 3,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": true,
+      "eligible_bins": 37
+    },
+    {
+      "source_id": "city_four_horns",
+      "margin_db": 6,
+      "production_copy_bit_equal": true,
+      "old_grid_gain_SHA_equal": true,
+      "default_saved_gain_and_SPL_equal": false,
+      "eligible_bins": 37
+    }
+  ],
+  "new_AI_calls": 0
+}

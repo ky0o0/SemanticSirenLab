@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    "default bit-identical for synthetic mask 0",
+    "default bit-identical for synthetic mask 1",
+    "default bit-identical for synthetic mask 2",
+    "w250/a150: finite bounds, no pre-warning gain, strict future independence and actual synthetic release",
+    "w100/a150: finite bounds, no pre-warning gain, strict future independence and actual synthetic release",
+    "w250/a50: finite bounds, no pre-warning gain, strict future independence and actual synthetic release",
+    "w100/a50: finite bounds, no pre-warning gain, strict future independence and actual synthetic release",
+    "silent residual/music finite bounded result",
+    "silent residual/music finite bounded result",
+    "invalid research parameter refused",
+    "invalid research parameter refused",
+    "invalid research parameter refused",
+    "invalid research parameter refused"
+  ],
+  "synthetic_pressure_fixtures": true,
+  "real_recordings_or_AI": false,
+  "production_DSP_changed": false,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false
+}

@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "4ea5b9bacbde36a131656a281fbbeb621f510c452f8379386c2b85378145e9f0",
+  "created_before_cohort_runs_utc": "2026-11-30T05:13:10.937878+00:00",
+  "execution_fingerprints": {
+    "scripts/research_adaptive_controller_r100.py": "5be07bd2b6b81554b0e8aac198b48064650a84df9b31bb3bd034322301455fc8",
+    "scripts/causal_ablation_r100.py": "8354d48ee5dea1a3eec96729b2aab1bb391048a2f37c1d6af42d258d67bd0534",
+    "tests/test_research_controller_r100.py": "11fcc2bd343c8f05595346a79a6a079f26c847880d48e9e78ceb9d0ff286fc77"
+  },
+  "synthetic_tests_passed": 13,
+  "new_AI_calls": 0
+}

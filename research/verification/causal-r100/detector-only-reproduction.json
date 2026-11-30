@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "original_numpy": "1.24",
+  "detector_numpy": "1.26",
+  "files_byte_equal": [
+    "analysis.json",
+    "paired-contrasts.csv",
+    "retained-positive-bins.csv"
+  ],
+  "new_AI_calls": 0,
+  "raw_audio_required": false
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "actual_Git_index_provenance_files": 9,
+  "copied_case_records": 32,
+  "original_raw_numeric_files_modified": 0,
+  "reproduced_files_byte_equal": [
+    "analysis.json",
+    "paired-contrasts.csv",
+    "retained-positive-bins.csv"
+  ],
+  "changed_numeric_value_refused": true,
+  "model_plot_audio_modules_not_loaded": [
+    "torch",
+    "tensorflow",
+    "matplotlib",
+    "soundfile",
+    "sounddevice",
+    "pyaudio"
+  ],
+  "new_AI_calls": 0,
+  "first_verifier_failure": "Test harness mistakenly normalized binary PNG; corrected to normalize CSV/JSON only. PNG and numeric originals unchanged."
+}

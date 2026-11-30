@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "source_id": "city_four_horns",
+  "eligible_bins": 37,
+  "baseline_margin_conditions": 2,
+  "full_timeline_frames": 1984500,
+  "warning_intervals": [
+    [
+      297462,
+      403327
+    ],
+    [
+      720862,
+      868978
+    ],
+    [
+      1250015,
+      1377076
+    ],
+    [
+      1736949,
+      1885039
+    ]
+  ],
+  "actual_policy_ends_before_EOF": 4
+}

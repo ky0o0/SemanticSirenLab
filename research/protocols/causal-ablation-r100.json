@@ -1,0 +1,146 @@
+{
+  "id": "causal-control-ablation-r100",
+  "created_before_execution_utc": "2026-11-30T05:10:01.879416+00:00",
+  "purpose": "Controlled software ablation of trailing-window and attack-time effects motivated by the retained Kyoto70052 transient exceedance",
+  "sources": [
+    {
+      "id": "japan_kyoto",
+      "kind": "author-described field preview",
+      "source_group": "freesound:168621",
+      "environment_file": ".runtime/japan-r95-inputs/japan_kyoto.wav",
+      "environment_sha256": "3f633c4fb01e35fae7e1a75373dbe85de4127b6b889918d4ca4aa06711d5a24f",
+      "frames": 684032,
+      "baseline_directory": ".runtime/japan-r95-render/adaptive",
+      "previous_grid_summary": "research/data/japan-r95/sensitivity/summary.json",
+      "score_csv_sha256": "d786d3c9c1c7abb103eaaa49b8d43102e816d6ff4f0f7fd9e7c5ee5d6434e561",
+      "warning_mask_sha256": "54f0138505a099c599b293b0344267769e94c08a346565020d196fef0514e669",
+      "default_gain_sha256": "e62b4a4d956a034081d405455b71ae81ad48fa8479b2b6b8b214b3cc701857f9"
+    },
+    {
+      "id": "japan_chiba",
+      "kind": "author-described field preview",
+      "source_group": "freesound:613280",
+      "environment_file": ".runtime/japan-r95-inputs/japan_chiba.wav",
+      "environment_sha256": "51837563a9ab2c4f7c0d0e50861d886f6f75dc19c9451978c94851ff73dbd0e5",
+      "frames": 971667,
+      "baseline_directory": ".runtime/japan-r98-render/japan_chiba/adaptive",
+      "previous_grid_summary": "research/data/japan-r98/japan_chiba/sensitivity/summary.json",
+      "score_csv_sha256": "2d63855ff3291e81e07676b14734985f464caea1b00e7088301e64cd5542f56c",
+      "warning_mask_sha256": "2c59216a125aa42c13126cd42dbee0e956f6332b2d250ffa62ebdf2a09c5e53d",
+      "default_gain_sha256": "cc05d3751727b92c7dd0c17be42bebba149b19884341b81ff6a37777bf9bc1d4"
+    },
+    {
+      "id": "japan_kyoto2",
+      "kind": "author-described field preview",
+      "source_group": "freesound:70052",
+      "environment_file": ".runtime/japan-r95-inputs/japan_kyoto2.wav",
+      "environment_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+      "frames": 442370,
+      "baseline_directory": ".runtime/japan-r98-render/japan_kyoto2/adaptive",
+      "previous_grid_summary": "research/data/japan-r98/japan_kyoto2/sensitivity/summary.json",
+      "score_csv_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+      "warning_mask_sha256": "ebf9990f6ea58687d1c874f84f00740ffe6e0f974487f9b3a8439447ab554abd",
+      "default_gain_sha256": "c6504cfa40739418ea1c3122ae5efd827931ad21c863d1c8411f032ba738b273"
+    },
+    {
+      "id": "city_four_horns",
+      "kind": "one artificial mixture, not an independent field recording",
+      "source_group": "artificial:city_four_horns",
+      "environment_file": "samples/city-warning-n80/city-four-horn-excerpts.wav",
+      "environment_sha256": "799e40f894659c4ed157280e735907f25c21e4b660365a65f7603dba59a812f4",
+      "frames": 1984500,
+      "baseline_directory": ".runtime/adaptive-d92-actual-v2/adaptive",
+      "previous_grid_summary": "research/data/adaptive-r94/summary.json",
+      "score_csv_sha256": "d2c9b560491855b9d77e768c950226e4258219177deec9081b4572fac16cc6b4",
+      "warning_mask_sha256": "4b53381caa315dd197d67de5a6968aaf507193eaabd29cdb808d4dc73874b3a0",
+      "default_gain_sha256": "f3ad08a854b1751748dae4266e48c615dc217b315167094f6e5a422fe51dd2d7"
+    }
+  ],
+  "field_recordings": 3,
+  "artificial_environment_mixtures": 1,
+  "cohorts_not_independent_conditions": true,
+  "variants": [
+    {
+      "id": "w250-a150",
+      "reference_window_ms": 250,
+      "attack_ms": 150,
+      "role": "unchanged production baseline"
+    },
+    {
+      "id": "w100-a150",
+      "reference_window_ms": 100,
+      "attack_ms": 150,
+      "role": "window-only intervention"
+    },
+    {
+      "id": "w250-a50",
+      "reference_window_ms": 250,
+      "attack_ms": 50,
+      "role": "attack-only intervention"
+    },
+    {
+      "id": "w100-a50",
+      "reference_window_ms": 100,
+      "attack_ms": 50,
+      "role": "joint intervention"
+    }
+  ],
+  "margin_db": [
+    3,
+    6
+  ],
+  "constant_controls": {
+    "hop_ms": 20,
+    "upward_ramp_seconds": 2,
+    "maximum_warning_target_gain": 0.5,
+    "minimum_gain": 0.005,
+    "residual_floor_simulated_db_SPL": 20,
+    "environment_assumed_db_SPL": 75,
+    "music_assumed_db_SPL": 65
+  },
+  "music_file": ".runtime/n80-fixture/music.wav",
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "gates": [
+    "Separate research implementation, production DSP/model/defaults unchanged",
+    "All4cohorts baseline250/150 gain bit-identical to production; default3dB also matches saved applied gain and every published component SPL bin",
+    "Both3/6dB unchanged-baseline gain hashes match their prior completed grid anchors; no re-inference or modified warning masks",
+    "Finite bounded gains and strictly past-sample causality/invalid-input tests before interpreting variants",
+    "Preserve every transition/positive exceedance, source, full timeline and failures; do not change criteria or source selection"
+  ],
+  "eligibility": "Unchanged complete250ms bins wholly active, at least400ms after each actual onset; per-source comparisons, not classification accuracy",
+  "metrics": [
+    "Same-bin median/P95/max music-minus-residual and counts<=0dB/<=-3dB",
+    "Warning music energy ratio, full-file gain total variation and largest per-sample gain change, with no listening-comfort claim",
+    "Paired changes relative to same-source/same-margin baseline; window-only, attack-only and joint numerical interventions, no population significance",
+    "Recovery only on actually observed mask ends before EOF: first gain>=.99 that stays>=.99 to next warning/EOF, right-censored when not observed; no synthetic appended tail",
+    "Retain all per-bin level/gain values and per-ending recovery rows; software controller cost scope only"
+  ],
+  "execution_limits": {
+    "max_conditions": 32,
+    "new_AI_calls": 0,
+    "new_audio_downloads": 0,
+    "physical_audio_opened": false,
+    "microphone_opened": false,
+    "maximum_total_minutes": 10,
+    "save_each_case_incrementally": true
+  },
+  "interpretation": [
+    "Only causal algorithm interventions within the saved hypothetical-pressure model, not physical ANC causality or perceived audibility",
+    "Residual remains original offline symmetric static XM6 approximation; controller causality does not make the entire ANC path real-time",
+    "Three Japanese recordings reach EOF while warning active; they cannot contribute postwarning recovery observations",
+    "City is an existing artificial mixture providing actual saved policy end intervals, not a fourth independent field recording",
+    "No labels/clean reference/human listening/ear calibration, no detector accuracy/SI-SDR/road safety claims",
+    "No production parameter or model change from these descriptive small-cohort results"
+  ],
+  "production_fingerprints": {
+    "backend/hearing_simulation.py": "ea679154a61f13f50486451dd45818e3821dfa511dca4517d387668bd9427394",
+    "config/xm6-isolation.json": "099fd2d4b6bed24a38065b6ef3b1f61a10b5e608485f0b477fa0c7834452a9c1",
+    "vendor/yamnet/yamnet.h5": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2"
+  },
+  "diagnostic_annotations": {
+    "offline_static_FIR_half_span_frames": 8192,
+    "boundary_flag": "Flag bins intersecting first/last8192frames of original zero-extended symmetric FIR; retain all bins and unchanged eligibility",
+    "reason": "Kyoto70052 late failure may overlap offline boundary treatment; controller interventions cannot establish why physical residual changes"
+  }
+}

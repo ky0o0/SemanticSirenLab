@@ -1,0 +1,22 @@
+{
+  "source_id": "japan_chiba",
+  "source_kind": "author-described field preview",
+  "variant": "w100-a50",
+  "margin_db": 6,
+  "reference_window_ms": 100,
+  "attack_ms": 50,
+  "eligible_bins": 82,
+  "median_gap_db": -8.118890000000002,
+  "P95_gap_db": -5.922683000000003,
+  "max_gap_db": -3.5667100000000005,
+  "bins_at_or_below_residual": 82,
+  "bins_at_least_3db_below": 82,
+  "warning_music_energy_ratio": 0.0038822806831743644,
+  "gain_total_variation": 1.2733397297561169,
+  "largest_sample_gain_change": 0.0003750920295715332,
+  "gain_sha256": "1b2fa5aef850bb5cf247cd4cd012b3f582040e803fb6289532708d8f42911b8d",
+  "controller_wall_seconds": 0.05738729999575298,
+  "controller_process_cpu_seconds": 0.046875,
+  "controller_reused_baseline": false,
+  "process_rss_after_case": 172994560
+}

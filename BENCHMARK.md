@@ -1,3 +1,5 @@
+> R100已完成32依赖条件、8精确基线及真实静音Results GUI。京都70052晚期点6dB从+2.47297，经只改窗+.31511／只改斜坡+.76365，到联合−3.01201dB；33正差点全保留。6822帧重叠离线FIR边界，更快增益步长上升，不能声称真实ANC／听觉改善，生产默认保持。城市仅4独特策略结束间隔，8设置32观察恢复至≥.99约1.9784～1.9794秒；日本无EOF后恢复观察。详docs/CAUSAL_ABLATION_R100_ZH.md及research/data/causal-r100。下一先协议化研究边界假设，不新AI或重跑已完成研究。
+
 > R98两新源：Keras模型窗平均7.659／8.111ms，模型计算RTF0.01564／0.01617；新65音频窗，未评分初始化预热另计。原始P50/P95/P99/最大、逐窗CPU采样及RSS在research/data/japan-r98/inference-resources.csv。不是ThinkPad或整段CPU均值，不含加载／IPC／DSP／声学延迟，不以不同源计时差宣称优化。
 
 > v0.7.2新增的是缓存／生命周期验证，不冒称模型推理加速。保存结果复用无新推理，旧model_ms不能计为复用实时性能；虚拟桥close后约21秒前后对照是观察时刻，不是精确退出延迟。见docs/SAVED_RESULT_REUSE_D96_ZH.md和SESSION_BRIDGE_D97_ZH.md。

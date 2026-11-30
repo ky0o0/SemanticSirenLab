@@ -1,0 +1,22 @@
+{
+  "source_id": "japan_kyoto",
+  "source_kind": "author-described field preview",
+  "variant": "w100-a50",
+  "margin_db": 6,
+  "reference_window_ms": 100,
+  "attack_ms": 50,
+  "eligible_bins": 56,
+  "median_gap_db": -10.061885000000002,
+  "P95_gap_db": -4.6586450000000035,
+  "max_gap_db": -2.989689999999996,
+  "bins_at_or_below_residual": 56,
+  "bins_at_least_3db_below": 55,
+  "warning_music_energy_ratio": 0.007052399364253035,
+  "gain_total_variation": 1.4909742753952742,
+  "largest_sample_gain_change": 0.00041872262954711914,
+  "gain_sha256": "ecd5782d517c35a6e0e45227166f78c957701eba65f310d8e8d7793c5196dba3",
+  "controller_wall_seconds": 0.04308649999438785,
+  "controller_process_cpu_seconds": 0.03125,
+  "controller_reused_baseline": false,
+  "process_rss_after_case": 159985664
+}

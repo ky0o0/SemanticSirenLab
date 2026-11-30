@@ -1,0 +1,61 @@
+{
+  "scope": "Original Windows publication bytes retained; canonical LF text digests allow comparison across Git checkouts without altering numeric files",
+  "text_canonicalization": "Only CRLF -> LF for CSV/JSON; binary PNG unchanged; original raw SHA values are not replaced",
+  "files": {
+    "ablation.png": {
+      "original_bytes_sha256": "3f0fe4bfe3b58bf7be2ab41b897fefd00fc7ddcacec0b8c5011490f0f41c3625",
+      "canonical_LF_sha256": "3f0fe4bfe3b58bf7be2ab41b897fefd00fc7ddcacec0b8c5011490f0f41c3625",
+      "original_bytes": 119560,
+      "canonical_bytes": 119560
+    },
+    "all-bins.csv": {
+      "original_bytes_sha256": "9fb4386512f13b21dbe9e2f6460c1d18c9119365af5305157d623fc56adc1c9e",
+      "canonical_LF_sha256": "218fcfdd3fe70599a56fedc2a72be2e11e935b5e598e52d1527e3f5a8dace015",
+      "original_bytes": 272436,
+      "canonical_bytes": 269451
+    },
+    "analysis.json": {
+      "original_bytes_sha256": "e6aa2687e901ba0453209e0c056b816b1e78372e68b6062cc26e4f01db403dbd",
+      "canonical_LF_sha256": "e6aa2687e901ba0453209e0c056b816b1e78372e68b6062cc26e4f01db403dbd",
+      "original_bytes": 4213,
+      "canonical_bytes": 4213
+    },
+    "baseline-gates.json": {
+      "original_bytes_sha256": "61b72e622d5e0c55cde50404a81ce1a13332649d38f9898c41e26a46aa4f4dc9",
+      "canonical_LF_sha256": "17e32ffb0344966d2cb7642e38315d910d5e7e826c5166f1e02fee81fe157b99",
+      "original_bytes": 1927,
+      "canonical_bytes": 1857
+    },
+    "paired-contrasts.csv": {
+      "original_bytes_sha256": "1f8a373a3f148c5437f824c6f9edb336e613bfa734b94f72f56793731303ca7d",
+      "canonical_LF_sha256": "a2e9303b620744df773a41575b6e29012fe75bf4b91ecbc122543aa53659ada7",
+      "original_bytes": 2734,
+      "canonical_bytes": 2709
+    },
+    "publication.json": {
+      "original_bytes_sha256": "035c7b28eeb61de9e0bd8b278d262b2e459ce255cd7063b9ca0ecf0b8ebb7a2e",
+      "canonical_LF_sha256": "b937f9be9c013c650a6a697c60cdb2b425f1f9a517afe91f9cc11f3c59fe3816",
+      "original_bytes": 30626,
+      "canonical_bytes": 29871
+    },
+    "recovery.csv": {
+      "original_bytes_sha256": "82a1cd8cc0ff90b1a0c8f7ec4ab9741157e464de1752742f824ea63138747090",
+      "canonical_LF_sha256": "f2c6db52fe78a20362ac61ec80ce9de9ce5a41b1ceb2f1ccbc1d54634895b787",
+      "original_bytes": 2931,
+      "canonical_bytes": 2898
+    },
+    "retained-positive-bins.csv": {
+      "original_bytes_sha256": "5e99d1e8c4a5f0b519a72978fc55de7df30f3e7e406ec1c25d5f7bb508b63b23",
+      "canonical_LF_sha256": "ab7fb725d53f4b74f7b9bf3dec11724256d73e5d8a4cb839c532cd39fcd081aa",
+      "original_bytes": 3320,
+      "canonical_bytes": 3286
+    },
+    "summary.csv": {
+      "original_bytes_sha256": "f342851d38fadbf2c3d167e0b5ce114e38efd870f22ac1d0322b27fb32ef3bb4",
+      "canonical_LF_sha256": "ea16d75adae10f8f2d7b552bba88066392d86b4f49d205a982f1c48db9d1b5ba",
+      "original_bytes": 10103,
+      "canonical_bytes": 10070
+    }
+  },
+  "new_inference_calls": 0
+}
