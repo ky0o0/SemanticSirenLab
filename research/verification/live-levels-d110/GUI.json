@@ -1,0 +1,22 @@
+{
+  "actual_visible_GUI": true,
+  "current_jar_sha256": "5999def03df6d0e516a46c455ffd4e7e80ec634bc831b5540483eaf81edda14d",
+  "accepted_current_build_screenshot": "07-accepted-current-build.jpg",
+  "recorded_file_integration": "actual-file-integration.json:1new real file analysis,101scalar blocks /4AI audio contexts",
+  "final_render_source": "Saved actual scalar levels and Keras scores from that same analysis; no additional inference",
+  "observed": [
+    "UpperRMS/peak dBFS and lowerYAMNet actual score plots",
+    "Shared cursor1.49s across both plots",
+    "Dragged divider from674px to561px",
+    "Follow latest returned both cursors to2.01s",
+    "Peak checkbox hides green curve independently",
+    "Natural file ends2.013s; padded context not drawn after EOF",
+    "Final current-JAR display confirmed and test windows normally closed"
+  ],
+  "initial_failure_preserved": "01-initial-EOF-display-defect.jpg showed padded context extending past natural EOF; corrected before final acceptance",
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "human_listening": false,
+  "actual_SPL_measured": false,
+  "scope": "Silent recorded-file pipeline / saved-data visible GUI; not microphone/headphone acceptance"
+}

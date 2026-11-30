@@ -17,7 +17,7 @@ Live／Simulation共用默认警笛0.20、喇叭0.20、确认1、音乐保留增
 
 最新已核验冻结交付 **0.7.3**：源码、数据、原生三ZIP在项目父目录，详[交付说明](docs/DELIVERY_V073_ZH.md)和DELIVERY_CHECK-v0.7.3.json。之后源码文案更新不回写ZIP；同一桌面快捷方式始终指向现有源项目。
 
-当前源码为 **0.8.0-development**，包含[D107实时优先／五页面及音乐控制修复](docs/LIVE_FIRST_D107_ZH.md)和D105语言修正，尚未重新打包；旧0.7.3 ZIP保持原字节。
+当前源码为 **0.8.1-development**，包含[D110实时音量双图](docs/LIVE_LEVELS_D110_ZH.md)、D107五页面及音乐控制、D105语言修正，尚未重新打包；旧0.7.3 ZIP保持原字节。
 
 - [迁移与安装](MIGRATION.md)：新机重建Python／下载校验模型，音源包另行恢复，不复制venv或分发私人音乐。干净ThinkPad仍待本人验收。
 - [真实结果](RESULTS.md)、[性能范围](BENCHMARK.md)、[来源许可](DATASET.md)、[先行研究](RESEARCH.md)、[开发状态](DEVELOPMENT_STATUS.md)、[任务队列](TASK_QUEUE.md)。

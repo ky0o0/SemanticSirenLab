@@ -1,0 +1,12 @@
+{
+  "actual_AI_score_rows": 4,
+  "scope": "One2.013s excerpt of existing local preset, actual App callbacks; not microphone/earphone/physical SPL acceptance",
+  "natural_input_frames": 88777,
+  "actual_recorded_file_inference": true,
+  "actual_PCM_level_blocks": 101,
+  "passed": true,
+  "physical_microphone_opened": false,
+  "all_level_points_match_independent_PCM": true,
+  "physical_audio_opened": false,
+  "artificial_tail_excluded_from_levels": true
+}

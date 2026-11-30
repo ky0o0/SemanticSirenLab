@@ -1923,5 +1923,60 @@
     "未找到可用麦克风；连接设备后重新启动。尚未开始检测。",
     "利用可能なマイクなし。接続後に再起動してください。検出は停止中。",
     "No microphone available. Connect a device and restart. Detection has not started."
+  ],
+  "live.level.rms": [
+    "输入RMS",
+    "入力RMS",
+    "Input RMS"
+  ],
+  "live.level.peak": [
+    "输入峰值",
+    "入力ピーク",
+    "Input peak"
+  ],
+  "live.level.markers": [
+    "警告触发线",
+    "警告の開始線",
+    "Warning markers"
+  ],
+  "live.level.shading": [
+    "警告区间",
+    "警告区間",
+    "Warning intervals"
+  ],
+  "live.level.follow": [
+    "跟随最新",
+    "最新を追従",
+    "Follow latest"
+  ],
+  "live.level.title": [
+    "麦克风／输入实时音量 · dBFS",
+    "マイク／入力のリアルタイム音量 · dBFS",
+    "Microphone / input level · dBFS"
+  ],
+  "live.level.note": [
+    "数字输入电平，未经声学校准；游标只查看，不暂停采集",
+    "未校正のデジタル入力値。カーソル操作は収録を止めません",
+    "Uncalibrated digital level. Cursor inspects; capture continues."
+  ],
+  "live.level.scores": [
+    "YAMNet · 警笛／喇叭真实分数（非概率）",
+    "YAMNet · サイレン／クラクション実スコア（確率ではありません）",
+    "YAMNet · Actual Siren / Car Horn scores (not probabilities)"
+  ],
+  "live.level.no.score": [
+    "此输入时刻暂无有效AI分数",
+    "この入力時刻に有効なAIスコアはありません",
+    "No valid AI score at this input time"
+  ],
+  "live.level.waiting": [
+    "暂无输入音量；麦克风需手动开启",
+    "入力音量なし。マイクは手動で開始",
+    "No input level yet. Start the microphone manually."
+  ],
+  "live.level.gated": [
+    "回声屏蔽中（音量仍测量）",
+    "回り込み抑制中（入力音量は測定継続）",
+    "Echo gate active (level measurement continues)"
   ]
 }

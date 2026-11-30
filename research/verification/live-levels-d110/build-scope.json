@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "jar_sha256": "5999def03df6d0e516a46c455ffd4e7e80ec634bc831b5540483eaf81edda14d",
+  "class_count": 141,
+  "java_class_major": 61,
+  "formula_groups": 8,
+  "related_workspace_groups": 7,
+  "actual_file_level_blocks": 101,
+  "actual_model_contexts": 4,
+  "natural_model_contexts_plotted_after_fix": 3,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "unchanged_model_DSP_policy_transport_sha256": {
+    "backend/hearing_simulation.py": "ea679154a61f13f50486451dd45818e3821dfa511dca4517d387668bd9427394",
+    "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
+    "backend/detection_worker.py": "2c3290b3e12642ba91c5466587c7782d33d7583a20e15d2b6b6d938b05bebc3c",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningBackend.java": "da58220a6ae9596cf225c52465a6d765f6fb15b955567b2d0afed3ea8817527b",
+    "java/src/lab/PcmTransport.java": "2e3a02a3676c9159b9931bbc953bde4c164c21d09f49962cb0ac43bca2b0468b"
+  },
+  "scope": "One short actual recorded-file App integration; final EOF/generation fixes use targeted tests and saved-data GUI, not a second AI run / hardware test"
+}

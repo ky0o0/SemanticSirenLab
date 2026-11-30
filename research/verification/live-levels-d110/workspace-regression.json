@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "java_runtime": "17.0.21.1+2",
+  "physical_microphone_opened": false,
+  "scope": "Synthetic controller fixtures and real muted PCM transport, not hardware or classification accuracy",
+  "physical_audio_opened": false,
+  "AI_calls": 0,
+  "checks": [
+    "five pages / default Live / microphone and output on Live / simulation and Test preserved",
+    "voluntary mute, no startup microphone / playback / cues",
+    "shared optional mute and low volume work from both pages without playback",
+    "manual music preserves an already-running microphone controller fixture",
+    "actual muted music transport applies warning factor0.5 outside simulation",
+    "warning release restores actual muted transport to1",
+    "three languages retained; immediate stop stops fixture/music and mutes"
+  ]
+}

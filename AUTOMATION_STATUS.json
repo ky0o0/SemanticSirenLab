@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 26,
-  "prompt_updated_utc": "2026-11-30T12:54:30.949831+00:00",
+  "priority_version": 27,
+  "prompt_updated_utc": "2026-11-30T13:20:30.860465+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "D107 five pages and real-time music control complete; D108 threshold0.10/0.20 saved-score analysis complete; next D109 shared cooldown / echo-blind intervals / detection latency; keep default0.20 and frozen0.7.3"
+  "current_priority": "D110 actual dBFS upper graph / YAMNet lower graph complete; D108 unchanged; next D109 cooldown / echo / latency, keep0.20 defaults and stable0.7.3"
 }

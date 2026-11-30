@@ -7,7 +7,7 @@ import java.util.*;
 import java.util.concurrent.atomic.*;
 /** Recorded-file or explicitly user-started microphone; YAMNet only, never extraction. */
 final class DetectionEngine implements AutoCloseable {
-    interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void prepared()throws Exception{}}
+    interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void inputLevel(InputLevel.Sample sample){}default void prepared()throws Exception{}}
     private final Path root;private final Listener listener;private final AtomicBoolean running=new AtomicBoolean();
     private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this.root=root;this.listener=listener;}
@@ -45,6 +45,7 @@ final class DetectionEngine implements AutoCloseable {
                     double readMs=(System.nanoTime()-readStart)/1e6;long planned=origin+(long)((total+valid)*1e9/44100);if(!microphone)PacedClock.await(planned,running::get);if(!running.get())break;long arrival=System.nanoTime();double late=Math.max(0,arrival-planned)/1e6;maxRead=Math.max(maxRead,readMs);maxLate=Math.max(maxLate,late);if(late>20)lateTicks++;ticks++;
                     if(!microphone&&late>WarningBackend.HOP*1000./44100){if(clock!=null)clock.write((total+valid)+","+((planned-origin)/1e6)+","+((arrival-origin)/1e6)+","+late+","+readMs+",0,0,"+previousClockWrite+"\n");throw new IOException("Recorded-file clock missed one480ms hop; stopped before offering stale input");}
                     boolean suppress=cueActive||System.nanoTime()<suppressedUntil;if(suppress!=blocked){created.enabled(!suppress);blocked=suppress;listener.status(suppress?"提示音回声屏蔽；此时存在检测盲区":"重新收集约975ms上下文");}
+                    listener.inputLevel(InputLevel.measure(stereo,valid,total+valid,suppress));
                     long offerStart=System.nanoTime();if(!suppress)created.offer(stereo,0,valid,total);total+=valid;double offerMs=(System.nanoTime()-offerStart)/1e6;
                     long dispatchStart=System.nanoTime();delivered+=deliver(created,csv,total,origin);double dispatchMs=(System.nanoTime()-dispatchStart)/1e6;maxDispatch=Math.max(maxDispatch,dispatchMs);
                     if(created.error()!=null)throw new IOException(created.error());
