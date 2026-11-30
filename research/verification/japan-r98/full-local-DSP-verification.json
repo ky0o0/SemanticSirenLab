@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "local_WAV_files_verified": 30,
+  "saved_real_audio_windows_verified": 65,
+  "cases": [
+    {
+      "source": "japan_chiba",
+      "condition": "fixed",
+      "frames": 971667,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    },
+    {
+      "source": "japan_chiba",
+      "condition": "adaptive",
+      "frames": 971667,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    },
+    {
+      "source": "japan_chiba",
+      "condition": "adaptive-margin6",
+      "frames": 971667,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    },
+    {
+      "source": "japan_kyoto2",
+      "condition": "fixed",
+      "frames": 442370,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    },
+    {
+      "source": "japan_kyoto2",
+      "condition": "adaptive",
+      "frames": 442370,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    },
+    {
+      "source": "japan_kyoto2",
+      "condition": "adaptive-margin6",
+      "frames": 442370,
+      "all5_WAV_SHA_and_chart_bins_verified": true
+    }
+  ],
+  "scope": "Original score context/decision frames, finite bounded gain and no prewarning attenuation, all5mode WAV hashes/frame counts/peak limits/every final dBFS chart bin; same PCM reference/mask/scores across fixed/3dB/6dB",
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false
+}

@@ -1,3 +1,5 @@
+> 最新研究R98：新增两条已许可日本录音，65真实音频窗；连同R95为3源36控制条件，保留超出与无标签限制。[中文方法／结果](docs/JAPAN_ADAPTIVE_R98_ZH.md)、[日文资料](docs/JAPAN_ADAPTIVE_R98_JA.md)、[初学者说明](docs/LEARNING_R98_ZH.md)。Results新增只读条目及真实图。当前开发0.7.3不重打包，v072r1正式迁移包保持。
+
 > v0.7.2-r1三包已通过CRC／隐私、5041源码对应和原生首启，完整SHA见父目录DELIVERY_CHECK-v0.7.2.json。日常继续同一个桌面快捷方式；[交付说明](docs/DELIVERY_V072_ZH.md)。
 
 > 当前v0.7.2源码已冻结：跨启动复用、会话桥退出保护及R94/R95研究合并。包的最终验证以父目录DELIVERY_CHECK-v0.7.2.json为准。见[交付说明](docs/DELIVERY_V072_ZH.md)、[保存结果复用](docs/SAVED_RESULT_REUSE_D96_ZH.md)、[会话桥说明](docs/SESSION_BRIDGE_D97_ZH.md)。

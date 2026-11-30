@@ -1,0 +1,154 @@
+{
+  "id": "japan-adaptive-r98-japan_kyoto2",
+  "created_utc": "2026-11-30T04:11:29.192325+00:00",
+  "status": "predeclared before new Keras inference and controller grids",
+  "purpose": "Extend unchanged R94/R95 control criteria to two additional existing licensed Japanese ambulance previews",
+  "source_recordings": 1,
+  "artificial_environment_mixtures": 0,
+  "sources": [
+    {
+      "id": "japan_chiba",
+      "source_url": "https://freesound.org/people/RutgerMuller/sounds/613280/",
+      "author": "RutgerMuller",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_group": "freesound:613280",
+      "raw_sha256": "cf41d9f45ad45c80517b2cadfd0a9c7e2cfdd5a913eed61854c8c94b199039fe",
+      "raw_rate": 48000,
+      "raw_channels": 2,
+      "raw_frames": 1057596,
+      "raw_seconds": 22.03325,
+      "prepared_sha256": "51837563a9ab2c4f7c0d0e50861d886f6f75dc19c9451978c94851ff73dbd0e5",
+      "prepared_rate": 44100,
+      "prepared_channels": 2,
+      "prepared_frames": 971667,
+      "prepared_seconds": 22.03326530612245,
+      "clean_reference": false,
+      "human_event_audit": false,
+      "raw_file": "samples/dataset/japan_chiba.mp3",
+      "prepared_file": ".runtime/japan-r95-inputs/japan_chiba.wav",
+      "expected_model_windows": 45
+    },
+    {
+      "id": "japan_kyoto2",
+      "source_url": "https://freesound.org/people/Trinity101/sounds/70052/",
+      "author": "Trinity101",
+      "license": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "license_url": "https://creativecommons.org/licenses/by-nc/3.0/",
+      "source_group": "freesound:70052",
+      "raw_sha256": "dcaf7984de4d0eea987696bfa6f0c9a5bdae11c7563df9d73433554e1eeaf47a",
+      "raw_rate": 44100,
+      "raw_channels": 2,
+      "raw_frames": 442370,
+      "raw_seconds": 10.031065759637189,
+      "prepared_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+      "prepared_rate": 44100,
+      "prepared_channels": 2,
+      "prepared_frames": 442370,
+      "prepared_seconds": 10.031065759637189,
+      "clean_reference": false,
+      "human_event_audit": false,
+      "raw_file": "samples/dataset/japan_kyoto2.mp3",
+      "prepared_file": ".runtime/japan-r95-inputs/japan_kyoto2.wav",
+      "expected_model_windows": 20
+    }
+  ],
+  "cache_gate": {
+    "simulation_render_headers_checked": 11,
+    "detection_summary_headers_checked": 47,
+    "matching_same_Keras_render_cache": 0,
+    "other_backend_excluded": "v055 full521 input audit is Float LiteRT; do not silently substitute its scores for original Keras plus measured Java window timing"
+  },
+  "backend": "YAMNet original Keras CPU unchanged official yamnet.h5",
+  "settings": {
+    "siren": 0.2,
+    "horn": 0.2,
+    "confirm": 1,
+    "hold": 1.5,
+    "cooldown": 8,
+    "duck": 0.5,
+    "restore": 2
+  },
+  "grid": {
+    "margin_db": [
+      0,
+      3,
+      6
+    ],
+    "maximum_warning_target_gain": [
+      0.25,
+      0.5
+    ],
+    "restore_seconds": [
+      1,
+      2
+    ]
+  },
+  "constants": {
+    "attack_seconds": 0.15,
+    "trailing_window_ms": 250,
+    "control_hop_ms": 20,
+    "minimum_gain": 0.005,
+    "residual_floor_simulated_db_SPL": 20,
+    "environment_assumed_db_SPL": 75,
+    "music_assumed_db_SPL": 65,
+    "cue_assumed_db_SPL": 65
+  },
+  "music_prepared_file": ".runtime/n80-fixture/music.wav",
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "cue_policy": "Pinned original WarningAudio.builtinCue; record actual PCM SHA, never play it",
+  "eligibility": "Complete 250ms bins wholly within the same actual Java warning intervals and >=400ms after each onset; no timing/cutoff changes",
+  "gates": [
+    "Exact source/frames/profile/software/model fingerprints before running; preserve all scores including padded last context beyond EOF",
+    "One genuine new Keras file inference per source at most; no repeated finished Kyoto168621 grid",
+    "Replayed fixed Java gain/result and all5WAV must match original fresh fixed baseline byte for byte",
+    "Default3dB/.5/2s adaptive anchor gain and all component SPL bins exactly match baseline before other conditions",
+    "Keep all transition/exceedance bins; never drop a source because detection/controller outcome is poor"
+  ],
+  "no_eligible_policy": "If actual policy produces no eligible warning bins, report count0 and null conditional metrics; retain full real score/timeline evidence; no lower threshold or fabricate accuracy; skip undefined grid comparisons",
+  "new_AI_window_upper_bound": 65,
+  "limits": {
+    "max_grid_conditions": 24,
+    "model_processes": 2,
+    "per_case_minutes": 5,
+    "sequential_model_sources": true,
+    "network_audio_downloads": 0,
+    "microphone_opened": false,
+    "physical_audio_opened": false
+  },
+  "metrics": [
+    "Per-source fixed/adaptive simulated music-minus-residual median/P95/max, same eligible bin counts <=0 and<=-3dB",
+    "Original warning music energy ratio and smoothness, full gain bounds/finite/no-prewarning checks",
+    "Actual model_ms/window software time/CPU1core/RSS with timing scope; startup separate and no acoustic claim"
+  ],
+  "interpretation": [
+    "Author descriptions are not independent human event labels; clean_reference=false and human_event_audit=false",
+    "No SI-SDR or detection accuracy/recall/false-alarm rates, no human listening or ear-calibrated SPL",
+    "Two source recordings, not24independent recordings; unknown training overlap/correlation and different dates/positions",
+    "R95 one-source result is kept immutable; cross-source descriptive comparison without population inference or universal optimum",
+    "Only numeric/figures/docs uploaded; source/music/generatedWAV local, especially BY-NC source used solely noncommercial research"
+  ],
+  "pointer_policy": "Capture bounded last-result/last-hearing pointer bytes before real file simulation; restore last-result immediately after SimulationRender.run under exclusive lease, never remember research hearing; preserve/abort on unexpected concurrent pointer change",
+  "fingerprints": {
+    "java/src/lab/SimulationRender.java": "007f5f74fadfb979fc172a34a84588d9e97eaab075252264b6fc2c1bdfd204fc",
+    "java/src/lab/WarningBackend.java": "da58220a6ae9596cf225c52465a6d765f6fb15b955567b2d0afed3ea8817527b",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2",
+    "java/src/lab/WarningAudio.java": "ad592394c9ff8569d9debd963c787f816b58bb6fa18f4f4d8cf9f23b0cbfea08",
+    "backend/detection_worker.py": "2c3290b3e12642ba91c5466587c7782d33d7583a20e15d2b6b6d938b05bebc3c",
+    "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
+    "backend/hearing_simulation.py": "ea679154a61f13f50486451dd45818e3821dfa511dca4517d387668bd9427394",
+    "scripts/adaptive_sensitivity.py": "e5c845b82315679eed74e1a0bbc36913dc226e5b547302e4b53610a747698a0f",
+    "scripts/publish_adaptive_evidence.py": "b88ba68504a627f4fd3b768dea808cd1493ae9f11e56fb189dae8fbaa3412eee",
+    "config/xm6-isolation.json": "099fd2d4b6bed24a38065b6ef3b1f61a10b5e608485f0b477fa0c7834452a9c1",
+    "vendor/yamnet/yamnet.h5": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744"
+  },
+  "parent_protocol_sha256": "4ab64fcebe049d89526f8f018ffb99d17f7ca97ab0a29e192d97d2de5c421d6d",
+  "primary_source": {
+    "environment_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+    "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+    "score_csv_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+    "frames": 442370,
+    "source_group": "freesound:70052"
+  },
+  "source_description": "one additional Japanese field preview (japan_kyoto2)"
+}

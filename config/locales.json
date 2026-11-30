@@ -1833,5 +1833,10 @@
     "计算期间输入或运行版本改变，结果仅作为先前结果保留",
     "処理中に入力または実行環境が変更されました。過去の結果として保存",
     "Inputs or runtime changed during processing; result kept as previous evidence"
+  ],
+  "research.japan.extension": [
+    "日本录音扩展：3源36条件（R98）",
+    "日本録音の拡張：3音源36条件（R98）",
+    "Japanese extension:3 sources/36 settings (R98)"
   ]
 }

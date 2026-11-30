@@ -1,0 +1,91 @@
+{
+  "same_dependency_identity_as_D96": true,
+  "runtime": {
+    "cffi": {
+      "metadata": {
+        "METADATA": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+        "RECORD": "71f5db657cfdd4c2dd4b81b5d110a106cb1c3714b47204cd79bdb5a21fe40828",
+        "WHEEL": "8d85730add27d22e609b781b728488ecf542c5fbd577e871c4cea75a00d189e0"
+      },
+      "version": "2.1.1"
+    },
+    "executable_sha256": "b2c836c52cdf063180b9ee76f67ac42946101b79ac457f3494035a67c090d961",
+    "h5py": {
+      "metadata": {
+        "METADATA": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "RECORD": "088f4413f64234546317d4da270fd70b800d12f44f2b687cc23f0deb44c85184",
+        "WHEEL": "3a6960cd40af7ae901bde06f7ebe62473b2c1777ab454995a1f976729482f31e"
+      },
+      "version": "3.16.0"
+    },
+    "keras": {
+      "metadata": {
+        "METADATA": "8e586fcbce8fb77ba718239129e9e80c960f2bd9caedd4fb5848ed460080d7c3",
+        "RECORD": "036ef184e393cc0a6a764994c1eeafc2326f128ede85c1a8bda6ad8adb7b4135",
+        "WHEEL": "5e8f7ed4fbe4ba29abc9dba360902317ba4292b8ae5c1a543c48e66b59d9c89d"
+      },
+      "version": "2.15.0"
+    },
+    "machine": "AMD64",
+    "native_environment": {
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "TF_ENABLE_ONEDNN_OPTS": null,
+      "TF_NUM_INTEROP_THREADS": null,
+      "TF_NUM_INTRAOP_THREADS": null
+    },
+    "numpy": {
+      "metadata": {
+        "METADATA": "5a27a0e272b1f6e597acbbf58e8da39ae350b2318db8df4cf49d72518e62eebc",
+        "RECORD": "49974a16664db93929ecc774bca5b650ac8a2d01aff5bc1741f397678d0b9a72",
+        "WHEEL": "d67213f1b394ddd044b4ed4e1cd530d4f07bb35ec91fdb4043ddd22ea53d24d3"
+      },
+      "version": "1.26.4"
+    },
+    "psutil": {
+      "metadata": {
+        "METADATA": "1526b4912f0f04a9c6523b41c128f4d1c6c666fbbdccb62c6705d7e5747c95cc",
+        "RECORD": "c4caa5735249cece511700b9f194c46a9957116a6892e1c87e2247e62f17d4a1",
+        "WHEEL": "f845f90d0ccd190128c8bf7d43ed0fd3e0fe0976dfa9a7de9da01e89243f51f9"
+      },
+      "version": "5.9.8"
+    },
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "scipy": {
+      "metadata": {
+        "METADATA": "a576cdeaff16b44da7fd2554dce765f865823bb0992a6ffca85450b64a6e5c45",
+        "RECORD": "fba8e444b073e4d262fd7e8c35743aea87d17397de67d72dee3705121fccd7bd",
+        "WHEEL": "d67213f1b394ddd044b4ed4e1cd530d4f07bb35ec91fdb4043ddd22ea53d24d3"
+      },
+      "version": "1.11.4"
+    },
+    "sndfile": "1.2.0",
+    "soundfile": {
+      "metadata": {
+        "METADATA": "d200e6f6a800b0a38f0c523d28952ad7af50278ab6877edad90101e56da626e3",
+        "RECORD": "5bd6e3899694030e1e500d949e130a4270f76a5548cb650fa85ae979d68b5653",
+        "WHEEL": "0fa33d20cae9846497b0bf3d3c39515407242034d7c1a9f25bbec4dc6e5cd0fd"
+      },
+      "version": "0.12.1"
+    },
+    "system": "Windows",
+    "tensorflow-cpu": {
+      "metadata": {
+        "METADATA": "144e13f67c6b15ed0e6e290e741069040a18b92702e591729c457ba87662805e",
+        "RECORD": "05ff72ebeb4fc79d5e101fa113b74fb5a5e24ea3932cfc8f3f5c6bb94ae4bfe1",
+        "WHEEL": "e7da4a21d5b94643cb6ad86ab84b7f1b24c4419c74b66b00fef23a83311116d6"
+      },
+      "version": "2.15.1"
+    },
+    "tensorflow-intel": {
+      "metadata": {
+        "METADATA": "f4da78eb04c300ea177e9c7932b23b1eff6a1532f8d05541ffae6601add3d6ff",
+        "RECORD": "0295ee7dc624ada4673364c0c09af30de9bf9b73b8d74c33c5f6e4abeb1d5397",
+        "WHEEL": "ae7792da3f1036603074d28737ceacebea8fec031c59982a884a07ddb75b87f6"
+      },
+      "version": "2.15.1"
+    }
+  },
+  "scope": "Original Keras worker environment; no model or device opened to inspect metadata"
+}

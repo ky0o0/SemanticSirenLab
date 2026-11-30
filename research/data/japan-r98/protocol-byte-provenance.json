@@ -1,0 +1,13 @@
+{
+  "files": {
+    "research/protocols/japan-adaptive-r98.json": {
+      "original_bytes_sha256": "4ab64fcebe049d89526f8f018ffb99d17f7ca97ab0a29e192d97d2de5c421d6d",
+      "canonical_LF_sha256": "14687e4f9dd2c52a302d9dd74a895a5652c0f466ed2bbf5a4fa0a925b6714afc"
+    },
+    "research/protocols/japan-r98-execution.json": {
+      "original_bytes_sha256": "47dce671c5d5dc7aa809450d354daa041e8ae5c12ac870dad2fd63bdacde7055",
+      "canonical_LF_sha256": "0a869573d9af3f064793f3e6da737859e42d595daf96256a5f67c436f530cb94"
+    }
+  },
+  "scope": "Raw Windows protocol identities retained, Git LF-equivalent content allowed for cache-only numeric reproduction; no changed numbers or model calls"
+}

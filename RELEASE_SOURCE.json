@@ -1,7 +1,7 @@
 {
-  "version": "0.7.2",
-  "development_in_progress": false,
-  "generated_utc": "2026-11-30T03:40:44.795513+00:00",
+  "version": "0.7.3-development",
+  "development_in_progress": true,
+  "generated_utc": "2026-11-30T04:31:11.148129+00:00",
   "runtime_source_sha256": {
     "backend/audio_tool.py": "ed572fa724cd6fb54ef6668973a4d4463e78de22b6cb046955f5b84f5c464390",
     "backend/boundary_audit.py": "89e0bfbfde4a41a3fc961d41c70e00830ac8964fe52e32195a785ee92fe9aa66",
@@ -39,7 +39,7 @@
     "backend/yamnet_backend.py": "a0c6c56db301c33c8fafbfcccb774ff00ed6a13ee65c4503c81b6a1874c836be",
     "backend/yamnet_live_worker.py": "e49eae24c70da593dc4f7152972948689343b114b544139186210a2d4675961c",
     "config/esc-targets-v053.json": "3960301290fc5b42429213b8e0f168eeae15ef564db021d3dfa078b9c587711c",
-    "config/locales.json": "85225baf3b2d66f886bc77871754b93394bb6ea548d9a569c356e5ee955f5810",
+    "config/locales.json": "20404c76b0f271234915c49875ed3201b3030cc2f190b7394f4bfab06657f149",
     "config/mobile-yamnet.json": "42a1b624210c420787fc73c955273cce9e327b88aee53b4edca6f9f69d847f4a",
     "config/ontology-source.json": "aea62a7846ee0e3db4ff62fa5c1bb75530d1d64113724eccd65659d5c7811d7b",
     "config/preset-audio.json": "6e616e185b9372b4e20d2f73ddc8a82c3cde36cfab92af8d2591f217aafb91fa",
@@ -80,7 +80,7 @@
     "java/src/lab/PresetAudio.java": "0ad53bbd18e444494e25833eda74b6c2161e6f37b1cdd6ab11efd9cf009148a5",
     "java/src/lab/ProcessTask.java": "fa2ef16b0c9cf050f7081ea0d93c880424e5626a1e645716f574c836ad21e764",
     "java/src/lab/RecordedAudioView.java": "0ba9cd7d6d5927bf3688fb3e217bc1a20c9eec4b9b2430dcce1f0dcdc197406a",
-    "java/src/lab/ResearchBrowser.java": "0ff09302f4cd37c93e0aff74fdf99a8b81f32467a7cc41b62bdd28cf0df6c269",
+    "java/src/lab/ResearchBrowser.java": "4487278b2904054e1770e33b5c8168d65c63e3ae4267a31d85faaf2ca5716e6c",
     "java/src/lab/ResultsPanel.java": "bcd38b971bb8727c650729268305864d7417fc6d8d3f1e29cf7e8008d34430a5",
     "java/src/lab/SafeFileExport.java": "8f147cc52e4ee829ba2937c56c7807fa11989bd0f92db7fe72b3a77f89082f24",
     "java/src/lab/SafePlayer.java": "64cd5c385199e76dd6ff35436a7836d8580f01ee6c2df72f9fd3c9027c677ef3",
@@ -104,14 +104,14 @@
     "java/src/lab/WarningWindowBuffer.java": "e789f7c3cb569211ba1bc8a4beeee3dfb3680cbdac896447606fe9810772b853",
     "java/src/lab/WrapPanel.java": "67c3738cfa000c6fc27f8849311c45acd3995348114e3960d421f42d01321be1"
   },
-  "runtime_fingerprint_sha256": "ab5239631505df68f4e680f80e4c6c4953e0afc0d6d169ca7d4e94abe8ddcc0d",
+  "runtime_fingerprint_sha256": "be485c40845f995033bab4d46eb3f68c6de09b7966b4402d513eecf9c5e967b0",
   "fingerprint_scheme": "SHA256 of newline-joined sorted relative-path + NUL + lowercase-SHA256",
-  "latest_jar_sha256": "15eabdda00971938aafffd32653540d7f05eff353e59d4897a25c6ec64ea66f0",
+  "latest_jar_sha256": "6e2118414ff0ea0fff1b6d9524c3d88ad6046e872577206eb1191a9c824c94e6",
   "java_class_major": 61,
   "class_count": 132,
-  "verification": "research/verification/delivery-v072/visible-gui.json",
+  "verification": "research/verification/japan-r98/visible-gui.json",
   "frozen_60min_jar_sha256": "1306dcb78fd254c6a8da60342daf6b0b1e3ca692ace13c53633365fe0b79f870",
-  "scope": "D93/D91b, R94/R95, D96 verified saved reuse, D97 bounded bridge and JVM exit; native archives pending separate manifest; native cold-start idle text corrected in three languages, JAR unchanged",
+  "scope": "R98 two new Japanese-source original Keras/control studies plus10th read-only Results entry; no DSP/model changes; not repackaged",
   "defaults": {
     "siren_threshold": 0.2,
     "horn_threshold": 0.2,
@@ -122,5 +122,5 @@
   "human_listening_performed": false,
   "acoustic_SPL_measured": false,
   "source_and_backup_commits": "Frozen source and sanitized private backup refs in the external delivery manifest; original history and old packages retained",
-  "release_stage": "tested source freeze; archive verification is recorded externally"
+  "release_stage": "R98 research entry increment; v072r1 delivery archives remain frozen"
 }

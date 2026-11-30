@@ -1,3 +1,5 @@
+> R98两新源：Keras模型窗平均7.659／8.111ms，模型计算RTF0.01564／0.01617；新65音频窗，未评分初始化预热另计。原始P50/P95/P99/最大、逐窗CPU采样及RSS在research/data/japan-r98/inference-resources.csv。不是ThinkPad或整段CPU均值，不含加载／IPC／DSP／声学延迟，不以不同源计时差宣称优化。
+
 > v0.7.2新增的是缓存／生命周期验证，不冒称模型推理加速。保存结果复用无新推理，旧model_ms不能计为复用实时性能；虚拟桥close后约21秒前后对照是观察时刻，不是精确退出延迟。见docs/SAVED_RESULT_REUSE_D96_ZH.md和SESSION_BRIDGE_D97_ZH.md。
 
 # v0.7 测量范围

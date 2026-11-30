@@ -1,0 +1,31 @@
+{
+  "original_csv_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+  "canonical_LF_sha256": "81449884d6b8c579811a5d363ac0b444435dedeff899d6f419a9a5eee20c32c4",
+  "line_endings": [
+    "LF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF",
+    "CRLF"
+  ],
+  "actual_saved_rows": 20,
+  "new_inference_calls": 0,
+  "source_group": "freesound:70052",
+  "scope": "Original actual Keras CSV; exact line-ending proof only, no changed scores"
+}

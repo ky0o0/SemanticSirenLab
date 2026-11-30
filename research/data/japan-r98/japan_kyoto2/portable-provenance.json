@@ -1,0 +1,55 @@
+{
+  "scope": "Original Windows publication bytes retained; canonical LF text digests allow comparison across Git checkouts without altering numeric files",
+  "text_canonicalization": "Only CRLF -> LF for CSV/JSON; binary PNG unchanged; original raw SHA values are not replaced",
+  "files": {
+    "protocol.json": {
+      "original_bytes_sha256": "2ac0bc3d7aa88279f4178934ebc7fa524983900a1b932a564d04ac95574971e2",
+      "canonical_LF_sha256": "1c0c493b2445f676da8f04771cd7290b276c760580b89c196f53c486ffb75a70",
+      "original_bytes": 8008,
+      "canonical_bytes": 7854
+    },
+    "saved-hearing-levels.csv": {
+      "original_bytes_sha256": "232c4a3232d2ad67a8b4b79f6ccdb2583cfd880efeecf2460a5c551f4bc1ffa6",
+      "canonical_LF_sha256": "e293dc24a60413e7fefa10343c729ebc7e99e5bfda437eee789eb646857fe135",
+      "original_bytes": 38077,
+      "canonical_bytes": 37338
+    },
+    "saved-hearing-timeline.json": {
+      "original_bytes_sha256": "a51aa0615657ccef07803c279df700bcd5562b58d23e497e8e3379fed0fd1aef",
+      "canonical_LF_sha256": "623b244e10aecb430ea78390c1b64145ad01f1b697c57650de6c6327fb0c356f",
+      "original_bytes": 23952,
+      "canonical_bytes": 23951
+    },
+    "saved-hearing.json": {
+      "original_bytes_sha256": "0fe62955ea0fdfd2ad5b7237ec38068e7d61da6c1aa75095e313030d39e8be40",
+      "canonical_LF_sha256": "a18ce5815fa69c24c9890f8176247ee313f4d139e88b0df163de170f1682c39d",
+      "original_bytes": 6404,
+      "canonical_bytes": 6235
+    },
+    "saved-render.json": {
+      "original_bytes_sha256": "f66e151921c61ce149a4776799bca2a6bee70b13d1d28980439711b89bd154df",
+      "canonical_LF_sha256": "f66e151921c61ce149a4776799bca2a6bee70b13d1d28980439711b89bd154df",
+      "original_bytes": 1367,
+      "canonical_bytes": 1367
+    },
+    "saved-score-provenance.json": {
+      "original_bytes_sha256": "4f30b2ec9224fbc1d5846cd29538d47324d1a49cf2c2c6e958bc82d555e7c393",
+      "canonical_LF_sha256": "0689769b56f5e805585548248fc3fa884b7354bc1459350cd6ee2e9c3aa048f6",
+      "original_bytes": 675,
+      "canonical_bytes": 644
+    },
+    "saved-scores.csv": {
+      "original_bytes_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+      "canonical_LF_sha256": "81449884d6b8c579811a5d363ac0b444435dedeff899d6f419a9a5eee20c32c4",
+      "original_bytes": 1683,
+      "canonical_bytes": 1663
+    },
+    "source-summary.json": {
+      "original_bytes_sha256": "96d163b9453d315ce556e5a7d442d9b8a1d58553c9e54c5155fb26d6dbdc7d62",
+      "canonical_LF_sha256": "5f3434c8e767b6c682068fa6199362e450094154c2baeee06054188694c703cf",
+      "original_bytes": 2190,
+      "canonical_bytes": 2134
+    }
+  },
+  "new_inference_calls": 0
+}

@@ -1,3 +1,5 @@
+> 开发测试补充：TestSavedResults／TestSessionBridge需要含javac的JDK17+以及项目Java17测试运行时；原生包附的JRE25可运行App，但不含编译器。需要开发测试时，先按既有scripts/setup_jdk.ps1和scripts/setup_jre17.ps1准备项目内工具，不修改全局JAVA_HOME；原生DetectionTest.cmd基本模型验证与开发测试编译器不是一回事。v072r1包不改，新R98数值可在Git版本通过report_japan_control_r98.py缓存复现，不需模型或音频。
+
 > v0.7.2迁移源码冻结及包目录见docs/DELIVERY_V072_ZH.md，最终SHA／CRC及启动证据以父目录DELIVERY_CHECK-v0.7.2.json为准。新增TestSavedResults.cmd与TestSessionBridge.cmd；旧14音源包复用v070，不复制私有缓存／音乐／venv／模型。
 
 # v0.7 当前迁移入口

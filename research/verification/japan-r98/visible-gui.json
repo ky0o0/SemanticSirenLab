@@ -1,0 +1,18 @@
+{
+  "time_utc": "2026-11-30T04:31:11.102644+00:00",
+  "actual_visible_GUI": true,
+  "observed": [
+    "Original45s city/default music and prior result retained, no auto playback",
+    "Results research browser new10th study loaded real source/method/limitations",
+    "R98 final three-source figure visible with all-warnings-EOF caption",
+    "Dialog then idle App normal close"
+  ],
+  "new_AI_inference_calls_during_GUI": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "human_listening": false,
+  "loaded_critical_D96_classes_unchanged": 26,
+  "jar_sha256": "6e2118414ff0ea0fff1b6d9524c3d88ad6046e872577206eb1191a9c824c94e6",
+  "class_count": 132,
+  "java_class_major": 61
+}

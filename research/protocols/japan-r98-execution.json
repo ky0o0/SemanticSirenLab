@@ -1,0 +1,16 @@
+{
+  "master_protocol_sha256": "4ab64fcebe049d89526f8f018ffb99d17f7ca97ab0a29e192d97d2de5c421d6d",
+  "created_before_inference_utc": "2026-11-30T04:13:45.982028+00:00",
+  "fingerprints": {
+    "scripts/run_japan_control_r98.py": "468f7d79f065f86e7edeb1a2e9453675dad7f756642acc660ee4c4e0a8c2eda4",
+    "tests/java/JapaneseControlRunner.java": "8ea95e2324b739f82a40f7d1257a8aebe76c53a3c2b5b326adca97ec300debe9",
+    "tests/java/AdaptiveRenderFixture.java": "4268795c5db59fd96792d894f9e13c403d5cd363ca0151d31e0b8984b481b0f3",
+    "build/SemanticSirenLab.jar": "15eabdda00971938aafffd32653540d7f05eff353e59d4897a25c6ec64ea66f0"
+  },
+  "application_classes_match_frozen_jar": true,
+  "app_class_count": 132,
+  "source_protocol_commit": "e41983a",
+  "warmup_scope": "65 upper bound is audio windows; standard per-model unscored zero-input initialization is separate",
+  "physical_audio_opened": false,
+  "microphone_opened": false
+}

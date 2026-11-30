@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "actual_Git_index_blobs_used": 27,
+  "all39_cross_source_rows_reproduced": true,
+  "CSV_files_byte_identical": 3,
+  "publication_JSON_equal": true,
+  "score_byte_roundtrips": [
+    {
+      "source": "japan_chiba",
+      "original_SHA_restored": true,
+      "changed_numeric_bytes_refused": true,
+      "rows": 45
+    },
+    {
+      "source": "japan_kyoto2",
+      "original_SHA_restored": true,
+      "changed_numeric_bytes_refused": true,
+      "rows": 20
+    }
+  ],
+  "new_AI_calls": 0,
+  "raw_audio_required": false
+}

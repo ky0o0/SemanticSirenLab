@@ -12,6 +12,7 @@ import java.util.*;
 final class ResearchBrowser extends JDialog {
     record Study(String key,String report,String summary,String csv,String figure){@Override public String toString(){return Ui.t(key);}}
     static final java.util.List<Study> STUDIES=java.util.List.of(
+        new Study("research.japan.extension","docs/JAPAN_ADAPTIVE_R98_ZH.md","research/data/japan-r98/publication.json","research/data/japan-r98/cross-source.csv","research/data/japan-r98/cross-source-final.png"),
         new Study("research.japan.adaptive","docs/JAPAN_ADAPTIVE_R95_ZH.md","research/data/japan-r95/publication.json","research/data/japan-r95/sensitivity/summary.csv","research/data/japan-r95/sensitivity/sensitivity.png"),
         new Study("research.adaptive.sensitivity","docs/ADAPTIVE_SENSITIVITY_R94_ZH.md","research/data/adaptive-r94/publication.json","research/data/adaptive-r94/summary.csv","research/data/adaptive-r94/sensitivity.png"),
         new Study("research.adaptive","docs/ADAPTIVE_D92_ZH.md","research/data/adaptive-d92/publication.json","research/data/adaptive-d92/comparison.csv","research/data/adaptive-d92/comparison.png"),

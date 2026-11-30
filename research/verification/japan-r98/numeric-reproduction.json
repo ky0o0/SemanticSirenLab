@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cross_source_rows": 39,
+  "CSV_files_byte_identical": 3,
+  "publication_JSON_equal": true,
+  "new_inference_calls": 0,
+  "physical_audio_opened": false,
+  "raw_sources_required": false
+}

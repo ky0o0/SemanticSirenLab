@@ -1,0 +1,9 @@
+{
+  "figure": "cross-source-final.png",
+  "figure_sha256": "9517271111472e8127da853cbb9e10d0ed2aa18fd2c3d552192db37892cfce44",
+  "plot_helper_sha256": "88a48c0fd43a090b0996ebd56198975d6222fb32c9aa66cc791c057b4d1a2f7a",
+  "input_csv_sha256": "0559747d9b4dca479e331daf1b66d5d8e1998ef67fc71520603c5311c295c2f8",
+  "scope": "Same immutable numbers; final caption clarifies upward-ramp setting and all warnings end at file EOF; earlier layout drafts retained",
+  "new_inference_calls": 0,
+  "numeric_records_modified": 0
+}
