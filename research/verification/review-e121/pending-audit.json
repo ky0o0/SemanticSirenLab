@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "clips": 27,
+  "source_groups": 27,
+  "review_rows": 54,
+  "pending_rows": 54,
+  "verified_declarations": 0,
+  "uncertain_rows": 0,
+  "confirmatory_sources": 0,
+  "accuracy": null,
+  "false_positive_rate": null,
+  "false_negative_rate": null,
+  "scope": "Declared clip review/source consistency only; no event timing or proof of human listening",
+  "input_sha256": {
+    "sources.json": "f0f4afb43a0e2e5811c84cbb56b813c10223206ddef16be12adddaced5451b57",
+    "reviews-PENDING.csv": "0c7df898b24303d4dc394cdb3c41581df321a866304b3b4adac1f9dc713901db"
+  }
+}

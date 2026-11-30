@@ -1,0 +1,17 @@
+{
+  "purpose": "Two-target pending review consistency and source exposure registry; no new accuracy or model selection",
+  "timing": "After public-source discovery and metadata-only lookup; before form generation and review audit. No human event labels created.",
+  "selection": "All existing24 URTSED E118 train clips plus exactly3 existing Japanese field recordings; no score-driven selection; all explored, no fresh confirmatory test",
+  "roles": "All exploratory_only. Different mixtures/windows do not count as independent recordings. Source group and identical-byte identities cannot cross roles.",
+  "truth": "Author category is hint only. pending/uncertain never maps to0. A verified declaration needs full-clip review of both targets, reviewer/time/protocol; absence requires complete review, cannot infer absence from background class.",
+  "event_limits": "This kit has clip presence declarations only, NOT onset/offset labels or verified prediction alignment. It computes no accuracy/FPR/FNR/response latency. Event metrics need separately frozen onset/offset uncertainty, matching/overlap/tolerance and censored-window rules before scoring.",
+  "review_method": "Siren includes emergency warning siren; car_horn includes motor-vehicle honk. Alarm/bicycle/rail signal or unclear event stays uncertain, not auto-target. Review raw existing source; no AI scores in review form. No audio played by unattended automation. Human listening remains pending.",
+  "exposure_limits": "Prior13 head test clips are spent for project-wide confirmation. New confirmation requires source/recording-session isolation, upstream-pretraining-overlap unknown disclosure and frozen split before model selection.",
+  "new_downloads": "No audio downloaded. Figshare19291472v2 metadata looked up only; CC0 declared but source-session grouping and Japan relevance unresolved. No bulk2.29GB download or source-license extrapolation.",
+  "hashes": {
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    "research/data/dataset-audit-e118/sources.json": "4e13031ccdd5eab6266e6629f7c63a78aee130b53eaeb0f3ebe2e709c0c34f42",
+    "scripts/prepare_review_e121.py": "e02b431711e377d5fd7bd5bb5e004488ce3dfbdafc916c03363462a6d6a1f990",
+    "scripts/review_gate_e121.py": "1e414bdbc446aad306f2ef9d57dcc8ff2e7b950fc972d68f71ba342e2f630152"
+  }
+}

@@ -1,3 +1,5 @@
+> Windows解压建议选择较短的可写ASCII路径，例如C:/SirenLab。当前深工作目录下普通解压遇到历史研究快照路径长度限制；本轮通过单次扩展路径完整解压并离线复核成功，没有修改系统长路径设置。最新0.9.1源码包位置及SHA见research/verification/capture-d111b/delivery-source.json；原E118-r2／0.7.3保留。
+
 ## 0.9.1的附加检查
 
 新源码包含门控恢复修复。环境准备后可运行TestVirtualCapture.cmd，用生成PCM检查10组与跨提示恢复；无需模型或实体麦克风，输出独立时间戳.runtime目录。原预注册D111研究入口故意固定旧源码哈希，请用新测试入口检查当前版本；已保存数据可用python scripts/verify_capture_d111.py离线复核。ThinkPad实体性能与耳机验收仍待。

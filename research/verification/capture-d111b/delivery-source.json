@@ -1,0 +1,23 @@
+{
+  "source_commit": "aeae9a569794359a457dd96c095de33c0a28f046",
+  "source_files": 5670,
+  "exact_git_blobs": 5586,
+  "git_eol_only_equivalents": 84,
+  "frozen_text_files": 12,
+  "frozen_text_all_exact": true,
+  "text_restored_from_export": [
+    "research/data/new-source-float-v053/sources.json",
+    "research/data/new-source-float-v053/windows.csv",
+    "research/data/traffic-head-e115/split.csv",
+    "research/protocols/efficientat-duration-e114.json",
+    "research/protocols/efficientat-e113.json",
+    "research/protocols/traffic-head-e115.json",
+    "research/protocols/urtsed-collection-e118.json"
+  ],
+  "zip_name": "SemanticSirenLab-source-v0.9.1-D111-20261201.zip",
+  "zip_bytes": 73410091,
+  "zip_sha256": "7401ce75f6fe54330057d0b2d087c8b3db1841590de1541573ae21a42f59562b",
+  "zip_crc_passed": true,
+  "weights_or_recordings_included": false,
+  "clean_thinkpad_hardware_verified": false
+}

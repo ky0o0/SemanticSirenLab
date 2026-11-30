@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "frozen_source_protocol_bytes_verified": true,
+  "source_form_files_byte_identical": 2,
+  "synthetic_schema_fault_tests": 10,
+  "actual_human_reviews": 0,
+  "physical_devices_opened": false,
+  "models_loaded": false
+}

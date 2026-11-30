@@ -1,0 +1,44 @@
+{
+  "id": 19291472,
+  "title": "Large-Scale Audio Dataset for Emergency Vehicle Sirens and Road Noises",
+  "doi": "10.6084/m9.figshare.19291472.v2",
+  "url_public_html": "https://figshare.com/articles/media/Large-Scale_Audio_Dataset_for_Emergency_Vehicle_Sirens_and_Road_Noises/19291472/2",
+  "license": {
+    "value": 2,
+    "name": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "version": 2,
+  "description": "In our research work, we have accumulated a dataset of eighteen hundred sound files from different resources and extracted the necessary features that could be further utilized in the deep learning problem of emergency sound classification. In addition, we have shared the link to our dataset for both WAV format files cropped at a specific time window and at a fixed frequency and CSV file of extracted features. Our dataset contains the ambulance sounds and other road noises data which is in the form of audio files",
+  "files": [
+    {
+      "id": 34272593,
+      "name": "Ambulance_final.csv",
+      "size": 447642,
+      "computed_md5": "edac158bc68eca36e16ee760d01bf540",
+      "download_url": "https://ndownloader.figshare.com/files/34272593"
+    },
+    {
+      "id": 34272596,
+      "name": "Road_final.csv",
+      "size": 458959,
+      "computed_md5": "203ec4d0f16b13a796316846feb12db2",
+      "download_url": "https://ndownloader.figshare.com/files/34272596"
+    },
+    {
+      "id": 34272599,
+      "name": "Emergency Vehicle Sirens.zip",
+      "size": 1086241971,
+      "computed_md5": "c1ecd379f4733a8cce25d989f8288699",
+      "download_url": "https://ndownloader.figshare.com/files/34272599"
+    },
+    {
+      "id": 34272605,
+      "name": "Road Noises.zip",
+      "size": 1208215622,
+      "computed_md5": "0a31a070604c32450a2a2c497c5f8d13",
+      "download_url": "https://ndownloader.figshare.com/files/34272605"
+    }
+  ],
+  "raw_metadata_sha256": "647b937b41e277a9154381c1ed139ca0c8b11f95cc152dafa9cc1e10d55eb42a"
+}

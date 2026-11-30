@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "all_archive_entries_extracted": true,
+  "extended_windows_path_used": true,
+  "initial_ordinary_extract_failed": true,
+  "failure_reason": "Historical source-snapshot path exceeds ordinary Windows path length at this deep workspace",
+  "saved_D111_verifier_exit_code": 0,
+  "models_or_devices_opened": false,
+  "zip_sha256": "7401ce75f6fe54330057d0b2d087c8b3db1841590de1541573ae21a42f59562b"
+}
