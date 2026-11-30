@@ -1,0 +1,15 @@
+{
+  "boundary": "hold_endpoint",
+  "controller": "production",
+  "margin_db": 3,
+  "eligible_bins": 34,
+  "median_gap_db": -3.2849949999999986,
+  "P95_gap_db": -0.5389475000000017,
+  "max_gap_db": 5.4729600000000005,
+  "bins_at_or_below_residual": 33,
+  "late_9875_gap_db": 5.4729600000000005,
+  "late_9875_residual_simulated_SPL": 26.55995,
+  "late_residual_change_from_previous_bin_db": -10.2498,
+  "gain_sha256": "d5ba125ee36314395a2f374c21274e03c96f600d6811c814fc627542561c1fac",
+  "largest_sample_gain_change": 0.00012099742889404297
+}

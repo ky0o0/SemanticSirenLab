@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "baseline_cases_exact": 4,
+  "same_eligible_bins": 34,
+  "calibration_and_mask_unchanged": true,
+  "correction_gates": [
+    {
+      "boundary": "zero_original",
+      "unaffected_prefix_bit_equal": true,
+      "complete_extended_convolution_max_error_Pa": 0.0
+    },
+    {
+      "boundary": "reflect_excluding_endpoint",
+      "unaffected_prefix_bit_equal": true,
+      "complete_extended_convolution_max_error_Pa": 4.656612873077393e-10
+    },
+    {
+      "boundary": "hold_endpoint",
+      "unaffected_prefix_bit_equal": true,
+      "complete_extended_convolution_max_error_Pa": 6.984919309616089e-10
+    }
+  ]
+}

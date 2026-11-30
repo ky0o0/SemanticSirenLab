@@ -1,0 +1,7 @@
+boundary,controller,margin_db,time_s,eligible,music_simulated_SPL,residual_simulated_SPL,gap_db,mean_gain,hypothetical_right_boundary_overlap_frames
+zero_original,production,3,9.875,True,32.03291,26.55994,5.47297,0.02109888382256031,6822
+zero_original,production,6,9.875,True,29.03291,26.55994,2.47297,0.01493686530739069,6822
+reflect_excluding_endpoint,production,3,9.875,True,32.03291,26.55997,5.472940000000001,0.02109888382256031,6822
+reflect_excluding_endpoint,production,6,9.875,True,29.03291,26.55997,2.4729400000000012,0.01493686530739069,6822
+hold_endpoint,production,3,9.875,True,32.03291,26.55995,5.4729600000000005,0.02109888382256031,6822
+hold_endpoint,production,6,9.875,True,29.03291,26.55995,2.4729600000000005,0.01493686530739069,6822

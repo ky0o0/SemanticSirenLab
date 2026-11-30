@@ -1,0 +1,15 @@
+{
+  "boundary": "reflect_excluding_endpoint",
+  "controller": "research_joint",
+  "margin_db": 6,
+  "eligible_bins": 34,
+  "median_gap_db": -7.028470000000002,
+  "P95_gap_db": -5.409428499999999,
+  "max_gap_db": -3.012039999999999,
+  "bins_at_or_below_residual": 34,
+  "late_9875_gap_db": -3.012039999999999,
+  "late_9875_residual_simulated_SPL": 26.55997,
+  "late_residual_change_from_previous_bin_db": -10.249780000000001,
+  "gain_sha256": "f03366672a725091c86af5ecf5ec238ec18e2023f088a09b5165cc0b5b745f70",
+  "largest_sample_gain_change": 0.00040090084075927734
+}

@@ -1,0 +1,15 @@
+{
+  "boundary": "reflect_excluding_endpoint",
+  "controller": "production",
+  "margin_db": 3,
+  "eligible_bins": 34,
+  "median_gap_db": -3.2849949999999986,
+  "P95_gap_db": -0.5389475000000017,
+  "max_gap_db": 5.472940000000001,
+  "bins_at_or_below_residual": 33,
+  "late_9875_gap_db": 5.472940000000001,
+  "late_9875_residual_simulated_SPL": 26.55997,
+  "late_residual_change_from_previous_bin_db": -10.249780000000001,
+  "gain_sha256": "6e0ac69aaf7d30019fd38d1ee17ac0553ab5a58bd07959f77364b7e780f1e097",
+  "largest_sample_gain_change": 0.00012099742889404297
+}

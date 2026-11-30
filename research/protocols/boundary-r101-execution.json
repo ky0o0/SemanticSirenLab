@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "331226e6f270c3817f1d3b7c476e26f78390b5d6b745d591202e5e386464af43",
+  "execution_fingerprints": {
+    "scripts/boundary_sensitivity_r101.py": "8f6bb8a33d4953f68b1495692056b738596ef636994e52aee7658f82af7ad53e"
+  },
+  "synthetic_fixture_checks_passed": 8,
+  "notes": "Freeze this manifest and source in Git before any boundary-condition outcomes; source itself never imports audio device or model modules."
+}

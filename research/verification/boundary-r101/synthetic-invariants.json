@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "zero_original: unaffected prefix bit equal",
+    "zero_original: agrees with direct small-kernel convolution within1e-7Pa",
+    "reflect_excluding_endpoint: unaffected prefix bit equal",
+    "reflect_excluding_endpoint: agrees with direct small-kernel convolution within1e-7Pa",
+    "hold_endpoint: unaffected prefix bit equal",
+    "hold_endpoint: agrees with direct small-kernel convolution within1e-7Pa",
+    "unknown future rejected",
+    "reflection excludes duplicated endpoint"
+  ],
+  "fixture": "Seeded synthetic hypothetical pressure, not recording, AI, or hearing experiment",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

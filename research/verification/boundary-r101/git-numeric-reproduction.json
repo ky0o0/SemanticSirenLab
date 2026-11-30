@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "actual_Git_index_files_verified": 21,
+  "files_byte_equal": [
+    "analysis.json",
+    "paired-contrasts.csv"
+  ],
+  "changed_number_refused": true,
+  "models_audio_plot_modules_loaded": false,
+  "new_AI_calls": 0,
+  "raw_audio_required": false
+}

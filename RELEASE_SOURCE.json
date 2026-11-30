@@ -135,5 +135,7 @@
     "scripts/report_japan_control_r98.py": "c1b92c0a2aa07d5dadc6cde73823b53198b31614a3b6e2007c9ac6219f6df686",
     "scripts/reproduce_japan_controls.ps1": "e326fc8237e764e07e76e17f3ed0520497f8ffc16ac43b857be5b6a9c37e30db"
   },
-  "cached_reproduction_verification": "research/verification/japan-r98/default-detector-Python-reproduction.json"
+  "cached_reproduction_verification": "research/verification/japan-r98/default-detector-Python-reproduction.json",
+  "research_followup": "R101 boundary sensitivity12conditions; no App/model/default/DSP change, no additional GUI or package run needed",
+  "research_followup_verification": "research/verification/boundary-r101/git-numeric-reproduction.json"
 }

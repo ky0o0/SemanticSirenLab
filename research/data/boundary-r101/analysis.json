@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "validated_conditions": 12,
+  "original_recordings": 1,
+  "artificial_future_assumptions": 2,
+  "same_eligible_bins_per_condition": 34,
+  "retained_positive_bins": 6,
+  "source_AI_calls": 0,
+  "late9875_max_absolute_residual_difference_db": 2.999999999886427e-05,
+  "last_partial_bin_difference_vs_zero_db": {
+    "zero_original": 0.0,
+    "reflect_excluding_endpoint": 0.009470000000000312,
+    "hold_endpoint": 0.03925000000000001
+  },
+  "numerical_resolution": "SPL bin values originally rounded to5decimal places; tiny differences are not physical measurement precision",
+  "interpretation": "Two tested artificial future assumptions barely change the evaluated failing bin; they do not explain the roughly10.25dB fall. Other unobserved futures remain unknown.",
+  "production_changed": false,
+  "audio_devices_opened": false,
+  "human_listening": false,
+  "restrictions": "No accuracy, SI-SDR, true missing-future recovery, physical ANC, ear SPL, or safety conclusions"
+}

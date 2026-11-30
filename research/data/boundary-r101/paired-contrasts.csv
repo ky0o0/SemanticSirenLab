@@ -1,0 +1,13 @@
+boundary,controller,margin_db,late_residual_change_vs_zero_db,late_gap_change_vs_zero_db,max_gap_change_vs_zero_db
+zero_original,production,3,0.0,0.0,0.0
+zero_original,research_joint,3,0.0,0.0,0.0
+zero_original,production,6,0.0,0.0,0.0
+zero_original,research_joint,6,0.0,0.0,0.0
+reflect_excluding_endpoint,production,3,2.999999999886427e-05,-2.999999999886427e-05,-2.999999999886427e-05
+reflect_excluding_endpoint,research_joint,3,2.999999999886427e-05,-2.999999999886427e-05,-2.999999999886427e-05
+reflect_excluding_endpoint,production,6,2.999999999886427e-05,-2.999999999886427e-05,-2.999999999886427e-05
+reflect_excluding_endpoint,research_joint,6,2.999999999886427e-05,-2.999999999886427e-05,-2.999999999886427e-05
+hold_endpoint,production,3,9.999999999621423e-06,-9.999999999621423e-06,-9.999999999621423e-06
+hold_endpoint,research_joint,3,9.999999999621423e-06,-9.999999999621423e-06,-9.999999999621423e-06
+hold_endpoint,production,6,9.999999999621423e-06,-9.999999999621423e-06,-9.999999999621423e-06
+hold_endpoint,research_joint,6,9.999999999621423e-06,-9.999999999621423e-06,-9.999999999621423e-06

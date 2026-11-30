@@ -1,0 +1,88 @@
+{
+  "id": "offline-boundary-sensitivity-r101",
+  "created_before_execution_utc": "2026-11-30T05:26:24.149676+00:00",
+  "purpose": "Quantify sensitivity of retained Kyoto70052 EOF failure to missing-future boundary assumptions; not recover the true unrecorded future",
+  "source": {
+    "id": "japan_kyoto2",
+    "kind": "author-described field preview",
+    "source_group": "freesound:70052",
+    "environment_file": ".runtime/japan-r95-inputs/japan_kyoto2.wav",
+    "environment_sha256": "aa58c364d8912dc05cb2dd7c2da2559dbfeff202e2b6c3f926778afb26c7b3ff",
+    "frames": 442370,
+    "baseline_directory": ".runtime/japan-r98-render/japan_kyoto2/adaptive",
+    "previous_grid_summary": "research/data/japan-r98/japan_kyoto2/sensitivity/summary.json",
+    "score_csv_sha256": "dfe6e5226dc7cc2b2e310d0d247f9f0dc04ac2163b276413b9d37a69a8654bc6",
+    "warning_mask_sha256": "ebf9990f6ea58687d1c874f84f00740ffe6e0f974487f9b3a8439447ab554abd",
+    "default_gain_sha256": "c6504cfa40739418ea1c3122ae5efd827931ad21c863d1c8411f032ba738b273"
+  },
+  "music_file": ".runtime/n80-fixture/music.wav",
+  "music_sha256": "64034ae798d58e669e49bcf3a2f9a26d52f6b9b9672cee63dcdaebfe84c5253c",
+  "production_fingerprints": {
+    "backend/hearing_simulation.py": "ea679154a61f13f50486451dd45818e3821dfa511dca4517d387668bd9427394",
+    "config/xm6-isolation.json": "099fd2d4b6bed24a38065b6ef3b1f61a10b5e608485f0b477fa0c7834452a9c1",
+    "vendor/yamnet/yamnet.h5": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+    "java/src/lab/WarningState.java": "224642f5475fc918945f10eddeb0528e4de73b4d4861b375ed6670e31af35fa2"
+  },
+  "research_controller_sha256": "5be07bd2b6b81554b0e8aac198b48064650a84df9b31bb3bd034322301455fc8",
+  "boundary_modes": [
+    "zero_original",
+    "reflect_excluding_endpoint",
+    "hold_endpoint"
+  ],
+  "half_span_frames": 8192,
+  "side": "Right only; original left zero extension unchanged",
+  "pressure_reference": "Compute assumed75 SPL once on original environment; music65 same original truncated frames; never renormalize extensions or per condition",
+  "calculation": "Reuse exact production zero-boundary residual, add double-precision linear-convolution contribution of hypothetical8192-frame future only to original last8192frames, cast float32; unchanged original output length",
+  "precision_gate": "Unaffected prefix bit-identical; correction versus direct full extended production convolution max absolute error<=5e-7Pa; synthetic small-kernel direct convolution invariant before source run",
+  "controls": [
+    {
+      "id": "production",
+      "reference_window_ms": 250,
+      "attack_ms": 150
+    },
+    {
+      "id": "research_joint",
+      "reference_window_ms": 100,
+      "attack_ms": 50
+    }
+  ],
+  "margin_db": [
+    3,
+    6
+  ],
+  "fixed_controls": {
+    "hop_ms": 20,
+    "restore_seconds": 2,
+    "maximum_warning_target": 0.5,
+    "minimum_warning_target": 0.005,
+    "residual_floor_simulated_SPL": 20
+  },
+  "eligibility": "Unchanged complete250ms bins wholly active, at least400ms after each actual onset; per-source comparisons, not classification accuracy",
+  "gates": [
+    "zero original3/6 and both controls exactly match4 R100 gain hashes and every original eligible gap",
+    "same original saved mask and original file length for all conditions",
+    "same34 eligible bins, including9.875s boundary bin; no exclusion or new criteria",
+    "all gains finite bounded; no prewarning attenuation; production/model/defaults and user pointers unchanged"
+  ],
+  "outputs": [
+    "12 setting cases with all-bin gap/residual/music/gain",
+    "late9.875s residual and previous-bin change; paired zero-boundary contrasts",
+    "all positive eligible bins retained; no physical causal or hearing claim"
+  ],
+  "limits": {
+    "max_conditions": 12,
+    "max_wall_seconds": 300,
+    "new_AI_calls": 0,
+    "new_audio_downloads": 0,
+    "microphone_opened": false,
+    "physical_audio_opened": false
+  },
+  "limitations": [
+    "One selected already-failing existing source, no independent validation cohort",
+    "Reflection and held future are invented boundary assumptions, not recordings or real future",
+    "Symmetric filter is offline noncausal and not a real XM6 hardware simulation",
+    "Same AI mask intentionally isolates rendering, not alternative future detector behavior",
+    "Any smaller gap may result from higher modeled residual rather than better physical audibility",
+    "No calibrated ears, listening, accuracy, SI-SDR, acoustic response or ThinkPad proof"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "id": "semanticsirenlab",
-  "name": "SemanticSirenLab 四天研究开发",
+  "name": "SemanticSirenLab \u56db\u5929\u7814\u7a76\u5f00\u53d1",
   "kind": "heartbeat",
   "status": "ACTIVE",
   "interval_hours": 1,
@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous recorded-file research and project-local developer preparation; normal low-output/no-autoplay policy; scripted experiments choose mute and microphone remains manual",
-  "priority_version": 20,
-  "prompt_updated_utc": "2026-11-30T04:54:08.603898+00:00",
+  "priority_version": 21,
+  "prompt_updated_utc": "2026-11-30T05:30:59.724795+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "R98 three-source controller comparison and D99 developer tool bootstrap completed; next R100 preregistered independent causal window/attack ablation with exact baseline and no new AI/production DSP changes"
+  "current_priority": "R100 and R101 completed; D102 safe bounded readable research report presentation from observed raw Markdown GUI issue; preserve all completed evidence and deadline"
 }
