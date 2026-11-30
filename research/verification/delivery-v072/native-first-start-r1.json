@@ -1,0 +1,18 @@
+{
+  "actual_visible_first_start": true,
+  "normal_close": true,
+  "no_autoplay": true,
+  "physical_output_default_allowed": true,
+  "mute_default_selected": false,
+  "stale_idle_text_corrected_in_3_languages": true,
+  "PCM_frames": 0,
+  "cues_played": 0,
+  "physical_audio_opened": false,
+  "microphone_opened": false,
+  "Python_environment_bundled": false,
+  "model_bundled": false,
+  "missing_assets_prompt_observed": true,
+  "clean_ThinkPad_verified": false,
+  "artifact_entries": 5209,
+  "screenshot": "06-native-r1-first-start.png"
+}

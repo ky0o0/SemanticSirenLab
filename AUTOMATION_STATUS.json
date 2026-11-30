@@ -10,8 +10,8 @@
   "guard": "scripts/development_guard.py",
   "project_relative_directory": ".",
   "scope": "Autonomous evidence-led detector research, alternative official CPU/mobile candidates, licensed datasets and conditional Android; preserve all prior results, no unattended physical audio",
-  "priority_version": 16,
-  "prompt_updated_utc": "2026-11-29T08:12:01.099502+00:00",
+  "priority_version": 18,
+  "prompt_updated_utc": "2026-11-30T03:45:22.581893+00:00",
   "actual_api_update_confirmed": true,
-  "current_priority": "P72/S73/D74/D75 complete; D76a native first-start checked, D77 native process lease coverage and packaging entry next; all silent"
+  "current_priority": "v072r1 source/data/native delivery verified; next R98 two additional licensed Japanese-source control studies with preregistered protocol and cache gates"
 }

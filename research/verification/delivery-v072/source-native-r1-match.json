@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source_freeze_commit": "c8ab18a",
+  "matching_files": 5041,
+  "jar_sha256": "15eabdda00971938aafffd32653540d7f05eff353e59d4897a25c6ec64ea66f0",
+  "absolute_resolved_paths_used": true,
+  "all_source_files_compared": true
+}

@@ -1210,9 +1210,9 @@
     "Cancel render"
   ],
   "sim.idle": [
-    "导入环境音后开始；默认静音",
-    "環境音を読み込み開始（初期状態は無音）",
-    "Import environment audio to begin; silent by default"
+    "导入环境音和音乐后，点击开始完整模拟",
+    "環境音と音楽を読み込み、完全シミュレーションを開始",
+    "Import environment and music, then click Start full simulation"
   ],
   "sim.music": [
     "原始音乐",
