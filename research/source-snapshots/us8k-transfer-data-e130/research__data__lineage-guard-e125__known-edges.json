@@ -1,0 +1,104 @@
+[
+  {
+    "child": "freesound:679331",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679332",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679333",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679334",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679335",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679336",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679337",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679338",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679339",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679340",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:679336",
+    "parent": "freesound-pack:37936",
+    "relation": "conservative_pack_group",
+    "evidence": "https://freesound.org/people/takecha/sounds/679336/"
+  },
+  {
+    "child": "freesound-pack:37936",
+    "parent": "freesound-author:takecha",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/takecha/packs/37936/"
+  },
+  {
+    "child": "freesound:34952",
+    "parent": "freesound-author:eyecandyuk",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/eyecandyuk/packs/2209/"
+  },
+  {
+    "child": "freesound:34953",
+    "parent": "freesound-author:eyecandyuk",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/eyecandyuk/packs/2209/"
+  },
+  {
+    "child": "freesound:34954",
+    "parent": "freesound-author:eyecandyuk",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/eyecandyuk/packs/2209/"
+  },
+  {
+    "child": "freesound:34952",
+    "parent": "freesound-pack:2209",
+    "relation": "conservative_pack_group",
+    "evidence": "https://freesound.org/people/eyecandyuk/sounds/34952/"
+  },
+  {
+    "child": "freesound-pack:2209",
+    "parent": "freesound-author:eyecandyuk",
+    "relation": "conservative_author_group",
+    "evidence": "https://freesound.org/people/eyecandyuk/packs/2209/"
+  }
+]

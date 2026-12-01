@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "total_targeted_groups": 60,
+  "new_groups": 40,
+  "related_prior_groups": 20,
+  "failed": 0,
+  "skipped": 0,
+  "groups": {
+    "us8k": 42,
+    "embedding_synthetic": 7,
+    "pacing": 11
+  },
+  "full_app_retested": false,
+  "reason": "Research/data/optimizer tools only, no Java/default/backend production changes",
+  "physical_audio_opened": false
+}

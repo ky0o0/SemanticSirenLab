@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "stage": "Transport feasibility, not recognition experiment",
+  "protocol_sha256": "e348e32ff1a6d14317f5a51e84940d2414f6ff3ed410f1c3c741356446096487",
+  "selected_candidates": 16,
+  "observed": [
+    {
+      "filename": "83465-1-0-0.wav",
+      "source_id": "freesound:83465",
+      "original_fold": 8,
+      "author_slice_class": "car_horn",
+      "expected_original_md5": "155071d26ae06f95194a6737d5b4ef89",
+      "status": "bounded_transport_failure",
+      "failure_type": "HTTPError",
+      "http_status": 503
+    }
+  ],
+  "unattempted_candidates": 15,
+  "exact_original_assets_accepted": 0,
+  "stop_reason": "Transport failure retained; no retries or replacement candidates",
+  "network_requests": 1,
+  "bounded_response_bytes": 0,
+  "raw_asset_or_signed_response_exported": false,
+  "models_run": 0,
+  "human_reviews": 0,
+  "physical_audio_opened": false
+}

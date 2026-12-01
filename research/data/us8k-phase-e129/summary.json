@@ -1,0 +1,43 @@
+{
+  "complete": true,
+  "original_source_ids": 16,
+  "derived_placements": 48,
+  "referenced_windows": 1440,
+  "total_unique_model_inputs": 610,
+  "timing": {
+    "yamnet": {
+      "unique_inputs": 305,
+      "referenced_windows": 720,
+      "mean_ms": 8.697689836558535,
+      "p50_ms": 8.624600013718009,
+      "p95_ms": 9.460319980280474,
+      "p99_ms": 9.829507981194181,
+      "max_ms": 11.687599995639175,
+      "max_observed_rss": 435732480,
+      "mean_rtf_975ms": 0.008920707524675421,
+      "over480ms_calls": 0
+    },
+    "mn04": {
+      "unique_inputs": 305,
+      "referenced_windows": 720,
+      "mean_ms": 8.312908853652322,
+      "p50_ms": 8.015100000193343,
+      "p95_ms": 10.129800019785762,
+      "p99_ms": 11.697755997302,
+      "max_ms": 18.725500005530193,
+      "max_observed_rss": 185610240,
+      "mean_rtf_975ms": 0.008526060362720331,
+      "over480ms_calls": 0
+    }
+  },
+  "source_seconds": 33.45644763321995,
+  "protocol_sha256": "e3c98e3b95125f589b1bc5e5f8b949745bedcc4bc185d60e634088be33709bca",
+  "field_accuracy": null,
+  "event_fpr": null,
+  "event_fnr": null,
+  "acoustic_latency": null,
+  "physical_audio_opened": false,
+  "training_performed": false,
+  "default_backend_changed": false,
+  "scope": "Published-positive-slice response under digital silence placements; no independently annotated actual event boundaries or real negative environment. Explored originalfold1-8 only; originalfold9/10 untouched."
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "exact_native_sources_checked": 16,
+  "canonical_context_arrays_reconstructed": 1440,
+  "full_score_vectors_checked": 1440,
+  "behavior_rows_independently_recomputed": 384,
+  "unique_model_inputs": {
+    "yamnet": 305,
+    "mn04": 305
+  },
+  "forbidden_constructor_resume_passed": true,
+  "changed_fingerprint_rejected": true,
+  "models_run": 0,
+  "physical_audio_opened": false,
+  "independent_actual_event_annotation": false
+}

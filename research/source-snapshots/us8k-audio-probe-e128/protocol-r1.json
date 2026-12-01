@@ -1,0 +1,193 @@
+{
+  "reason": "One actual /filter request returned503 before metadata/audio. Preserve original; bounded alternative documented /rows, not a retry loop.",
+  "method": "Same16 preselected sources, order, labels, folds1-8, full originalMD5 acceptance, no model/quality selection. Direct /rows at originalCSVoffset, strict8 metadata fields. If row order differs or first assetMD5 differs, stop this route. No filename/path guessing or re-encoding.",
+  "supervision_and_licensing": "All original E128 restrictions remain: no fitting or accuracy/FPR/FNR claims; no audio/raw signed responses uploaded; NC noncommercial research. Original folds9/10 untouched.",
+  "bounds": "At most16 metadata512KiB +16 assets2MiB,25sec/request,180sec cumulative request-start budget,external220sec timeout; no request retries; stop on first failure/mismatch.",
+  "docs": "https://huggingface.co/docs/dataset-viewer/en/rows",
+  "selection_rows": [
+    {
+      "slice_file_name": "83465-1-0-0.wav",
+      "fsID": "83465",
+      "start": "1.334117",
+      "end": "1.859058",
+      "salience": "1",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "155071d26ae06f95194a6737d5b4ef89"
+    },
+    {
+      "slice_file_name": "162540-1-2-0.wav",
+      "fsID": "162540",
+      "start": "10.207327",
+      "end": "10.672773",
+      "salience": "1",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "3596e8066fd2b1874efb61021484135a"
+    },
+    {
+      "slice_file_name": "52102-1-0-0.wav",
+      "fsID": "52102",
+      "start": "32.140691",
+      "end": "32.564609",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "43f6bd03bb9f24a7a4e993fd7f868d2b"
+    },
+    {
+      "slice_file_name": "87275-1-3-0.wav",
+      "fsID": "87275",
+      "start": "2.202508",
+      "end": "2.264294",
+      "salience": "2",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "7a66abf395c79e5e82c022b21331605b"
+    },
+    {
+      "slice_file_name": "132073-1-5-0.wav",
+      "fsID": "132073",
+      "start": "10.871261",
+      "end": "12.230169",
+      "salience": "2",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "ae0830b8a7f174fff3eaabe970c06211"
+    },
+    {
+      "slice_file_name": "72259-1-10-1.wav",
+      "fsID": "72259",
+      "start": "268.749294",
+      "end": "272.749294",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "b11f71084beff4b199d7a3784bed6ad4"
+    },
+    {
+      "slice_file_name": "185436-1-4-0.wav",
+      "fsID": "185436",
+      "start": "191.391867",
+      "end": "195.214042",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "17806691aedab92513b78e0d09c01663"
+    },
+    {
+      "slice_file_name": "71309-1-0-2.wav",
+      "fsID": "71309",
+      "start": "1.406025",
+      "end": "5.406025",
+      "salience": "2",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "eb446175d104ce182c510b8f56748bf8"
+    },
+    {
+      "slice_file_name": "156868-8-1-0.wav",
+      "fsID": "156868",
+      "start": "2.094109",
+      "end": "3.022564",
+      "salience": "1",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "b81a69b8f0c669b5630e26ab85a9cba3"
+    },
+    {
+      "slice_file_name": "159754-8-2-0.wav",
+      "fsID": "159754",
+      "start": "9.989627",
+      "end": "10.552889",
+      "salience": "1",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "3a4bb756d9012abe62c0e9179a6ab366"
+    },
+    {
+      "slice_file_name": "43805-8-3-0.wav",
+      "fsID": "43805",
+      "start": "79.179405",
+      "end": "79.537549",
+      "salience": "2",
+      "fold": "7",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "a83bb04ce8084f3d6a4444c190debf13"
+    },
+    {
+      "slice_file_name": "159752-8-1-0.wav",
+      "fsID": "159752",
+      "start": "29.505959",
+      "end": "30.471468",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "349c8905e76bed202130cae8808948c8"
+    },
+    {
+      "slice_file_name": "159747-8-0-15.wav",
+      "fsID": "159747",
+      "start": "9.783771999999999",
+      "end": "13.783771999999999",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "557836cfedb269a207e2bc68be47e00f"
+    },
+    {
+      "slice_file_name": "22601-8-0-5.wav",
+      "fsID": "22601",
+      "start": "2.5",
+      "end": "6.5",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "11ec1478e026e0d6a677a978f5d94a05"
+    },
+    {
+      "slice_file_name": "24347-8-0-6.wav",
+      "fsID": "24347",
+      "start": "7.120371",
+      "end": "11.120370999999999",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "24bf18764d007f86eb289f78dc1e54f5"
+    },
+    {
+      "slice_file_name": "156869-8-0-9.wav",
+      "fsID": "156869",
+      "start": "9.150289",
+      "end": "13.150289",
+      "salience": "1",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "11980224378b50765157e5093d027a24"
+    }
+  ],
+  "csv_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "index_sha256": "eb1773e82eb574fb4bf839e6ddae1c40025045bf14598791d2ead16e51350c23",
+  "hashes": {
+    "scripts/us8k_audio_probe_e128_r1.py": "3d333e1c24e3a46f4b66efeda3070f25555339616c6a9c4aaf94635e8f20448c",
+    "scripts/us8k_audio_probe_e128.py": "06c9d0b17dbc4a8810418a8b9f278bf12ea96dba2a3a27ab52906e4b519c526e",
+    "research/protocols/us8k-audio-probe-e128.json": "e348e32ff1a6d14317f5a51e84940d2414f6ff3ed410f1c3c741356446096487",
+    "research/data/us8k-audio-probe-e128/attempt.json": "c441660342dc2879ddca8a3ee94f38db0e7d6ca477d70870f5f5cceaa7eaa1d0"
+  }
+}

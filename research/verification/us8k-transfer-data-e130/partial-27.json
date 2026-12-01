@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "independently_full_decoded_originals": 27,
+  "source_ids": 27,
+  "bytes": 15878106,
+  "original_md5_and_retained_metadata_verified": true,
+  "training_dataset_complete": false,
+  "validation_audio_accessed": false,
+  "test_audio_accessed": false,
+  "cooldown_not_before_epoch": 1796098089.8622406,
+  "forbidden_network_resume_passed": true,
+  "reused_verified_existing_assets": 27,
+  "zero_requests_during_cooldown": true,
+  "pacing_state_unchanged": true,
+  "models_run": 0,
+  "training_performed": false,
+  "physical_audio_opened": false
+}

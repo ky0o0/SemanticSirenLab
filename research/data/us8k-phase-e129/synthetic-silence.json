@@ -1,0 +1,38 @@
+[
+  {
+    "model": "yamnet",
+    "target": "siren",
+    "referenced_silent_windows": 416,
+    "unique_silent_pcm_hashes": 1,
+    "maximum_score": 0.0,
+    "references_ge_10": 0,
+    "references_ge_20": 0
+  },
+  {
+    "model": "yamnet",
+    "target": "car_horn",
+    "referenced_silent_windows": 416,
+    "unique_silent_pcm_hashes": 1,
+    "maximum_score": 0.0,
+    "references_ge_10": 0,
+    "references_ge_20": 0
+  },
+  {
+    "model": "mn04",
+    "target": "siren",
+    "referenced_silent_windows": 416,
+    "unique_silent_pcm_hashes": 1,
+    "maximum_score": 0.0006845470052212477,
+    "references_ge_10": 0,
+    "references_ge_20": 0
+  },
+  {
+    "model": "mn04",
+    "target": "car_horn",
+    "referenced_silent_windows": 416,
+    "unique_silent_pcm_hashes": 1,
+    "maximum_score": 0.0046631149016320705,
+    "references_ge_10": 0,
+    "references_ge_20": 0
+  }
+]

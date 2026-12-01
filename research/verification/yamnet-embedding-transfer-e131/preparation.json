@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "actual_incomplete_data_refusals": [
+    "train_feature_extraction",
+    "embedding_head_fit",
+    "posterior_head_fit"
+  ],
+  "gradient_math_groups": 6,
+  "synthetic_checkpoint_interrupt_resume_completed_skip_and_changed_feature_rejection_groups": 1,
+  "synthetic_math_and_checkpoint_checks_are_not_real_research_training": true,
+  "models_run": 0,
+  "real_head_training_performed": false,
+  "real_validation_or_test_metrics": null,
+  "physical_audio_opened": false,
+  "network_requests": 0,
+  "default_backend_changed": false
+}

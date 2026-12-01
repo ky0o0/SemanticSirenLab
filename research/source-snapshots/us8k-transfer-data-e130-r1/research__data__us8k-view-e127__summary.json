@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "protocol_sha256": "35746fdd81fae950f8ac49816a0b514b8786f0ee80339e30ceefd50ace3291ae",
+  "original_metadata_rows": 8732,
+  "retained_rows": 8377,
+  "retained_source_ids": 1251,
+  "excluded_rows": 355,
+  "excluded_source_ids": 46,
+  "target_metadata_summary": [
+    {
+      "category": "car_horn",
+      "slices": 343,
+      "source_ids": 94,
+      "shorter_than975ms": 101,
+      "shorter_than480ms": 62
+    },
+    {
+      "category": "siren",
+      "slices": 867,
+      "source_ids": 67,
+      "shorter_than975ms": 13,
+      "shorter_than480ms": 4
+    }
+  ],
+  "local_view_sha256": "3fca02640a34983ab476eda9395ebc20c344ade7eaa8a28fa148f47f7d51fe5f",
+  "original_fold_values_retained": true,
+  "original_labels_retained": true,
+  "retained_same_id_fold_conflicts": 0,
+  "actual_split_or_training": false,
+  "official_full_dataset_benchmark": false,
+  "unknown_alias_or_pretraining_independence_proven": false,
+  "negative_labels_exhaustive": false,
+  "source_audio_downloaded": false,
+  "model_calls": 0,
+  "physical_audio_opened": false
+}

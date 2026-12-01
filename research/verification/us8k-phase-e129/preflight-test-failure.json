@@ -1,0 +1,8 @@
+{
+  "stage": "before any model loading or scores",
+  "case": "test_future_mutation_preserves_previous_windows",
+  "failure": "Incorrect test expected the final window to differ; final window is after the entire source and correctly pure silence in both versions",
+  "correction": "Require at least one changed future window, while separately retaining exact equality for every window ending before the mutation",
+  "production_or_study_code_changed_to_fit_test": false,
+  "model_scores_seen_before_correction": 0
+}

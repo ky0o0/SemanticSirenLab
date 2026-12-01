@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "files_fully_decoded": 16,
+  "source_ids": 16,
+  "exact_original_md5_matches": 16,
+  "bytes": 6782334,
+  "actual_slice_seconds_sum": 33.45644763321995,
+  "actual_duration_range": [
+    0.06,
+    4.0
+  ],
+  "native_sample_rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "native_channels": [
+    1,
+    2
+  ],
+  "max_absolute_metadata_duration_difference": 0.004941000000000084,
+  "source_and_original_fold_fields_identical": true,
+  "folds9_10_audio_accessed": false,
+  "independent_target_presence_or_absence_verified": false,
+  "models_run": 0,
+  "physical_audio_opened": false
+}

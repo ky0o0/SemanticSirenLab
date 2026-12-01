@@ -1,0 +1,18 @@
+{
+  "scripts/yamnet_embedding_transfer_e131.py": {
+    "snapshot": "scripts__yamnet_embedding_transfer_e131.py",
+    "sha256": "68e0f779e95b32e6eb99b65453167d52f072469b83f2b8f086ad2cb041cb8d5d"
+  },
+  "backend/yamnet_backend.py": {
+    "snapshot": "backend__yamnet_backend.py",
+    "sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded"
+  },
+  "research/protocols/us8k-transfer-data-e130-r1.json": {
+    "snapshot": "research__protocols__us8k-transfer-data-e130-r1.json",
+    "sha256": "521c4e37ba0d2ca6e198bbd370be43a3cd268f71246ed4820bd4e574e23ebda9"
+  },
+  "vendor/yamnet-manifest.json": {
+    "snapshot": "vendor__yamnet-manifest.json",
+    "sha256": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c"
+  }
+}

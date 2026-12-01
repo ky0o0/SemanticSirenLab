@@ -1,0 +1,6 @@
+{
+  "failure": "Initial command selected main PyTorch environment rather than existing isolated YAMNet environment; TensorFlow import raised ModuleNotFoundError",
+  "source_checkpoints_or_predictions_created": 0,
+  "recovery": "Use existing .venv-yamnet for YAMNet and existing .venv-efficientat for MN04; no install or model download",
+  "study_protocol_or_model_code_changed": false
+}

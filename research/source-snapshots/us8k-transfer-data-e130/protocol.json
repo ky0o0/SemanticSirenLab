@@ -1,0 +1,4804 @@
+{
+  "purpose": "Prepare a NEW source-filtered published ten-class clip classification study for YAMNet embedding transfer. No fitting or scoring in E130.",
+  "label_task": "Retain all10 original dominant class IDs/labels; never collapse other8 into verified target-absent. Future ten-class label agreement/AUC is conditional on published labels, not field/event FPR/FNR or actual traffic safety. This is a task definition for weak/exclusive clip labels, not independent human annotation.",
+  "split": "Originalfold1-6 train,7-8 validation,9-10 test. One clip perfsID, global distinct source IDs; remove all16 explored E129fsIDs plus prior whole-source E127 exclusions. Preserve original fold/classes; no random window split. Known E125 relations audited; unknown author/alias/pretraining overlap not proven.",
+  "selection": "Per class within role, SHA256(E130-v1+NUL+fsID) order, choose one SHA256(filename)-minimum clip per source. Target classes train30,val6,test6 each; other8 train15,val3,test3 each. Shortages retained, no score/loudness/length selection or replacement after scoring.",
+  "future": "E131 must freeze actual embedding-vs-posterior head training/hyperparameters, validation selection, baseline and held-out test metrics before new model extraction/fitting. These are new clip-label experiments, not E115 reruns. Preserve original official models/default App. No test audio before model/threshold selection lock; this E130 tool only accepts train/validation.",
+  "transport": "Reuse documented HF/rows at exact originalCSVoffset with8-field identity; provided HTTPS HF audio asset only, <=2MiB each, exact originalindexMD5 before acceptance, local raw signed responses, no re-encode or repair. Retain first failure and stop invocation, no in-run retry. Existing verified local assets skipped on resume.",
+  "bounds": "At most216 train+validation assets (540MiB responses worstcase),2requests per not-yet-verified file,512KiB metadata+2MiB asset,15s/request,600sec pre-request budget per invocation; no wholearchive/install/modeldownload. Test max36 selected rows reserved only.",
+  "licensing": "Original dataset noncommercial conditions retained from E126; public only methods, source locators and own derived metadata. No audio/raw signed URLs/model/checkpoints/credentials/private data uploaded.",
+  "counts": [
+    {
+      "role": "train",
+      "published_class": "air_conditioner",
+      "requested": 15,
+      "available_source_ids": 40,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "car_horn",
+      "requested": 30,
+      "available_source_ids": 54,
+      "selected": 30
+    },
+    {
+      "role": "train",
+      "published_class": "children_playing",
+      "requested": 15,
+      "available_source_ids": 96,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "dog_bark",
+      "requested": 15,
+      "available_source_ids": 204,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "drilling",
+      "requested": 15,
+      "available_source_ids": 71,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "engine_idling",
+      "requested": 15,
+      "available_source_ids": 57,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "gun_shot",
+      "requested": 15,
+      "available_source_ids": 72,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "jackhammer",
+      "requested": 15,
+      "available_source_ids": 27,
+      "selected": 15
+    },
+    {
+      "role": "train",
+      "published_class": "siren",
+      "requested": 30,
+      "available_source_ids": 33,
+      "selected": 30
+    },
+    {
+      "role": "train",
+      "published_class": "street_music",
+      "requested": 15,
+      "available_source_ids": 101,
+      "selected": 15
+    },
+    {
+      "role": "validation",
+      "published_class": "air_conditioner",
+      "requested": 3,
+      "available_source_ids": 12,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "car_horn",
+      "requested": 6,
+      "available_source_ids": 17,
+      "selected": 6
+    },
+    {
+      "role": "validation",
+      "published_class": "children_playing",
+      "requested": 3,
+      "available_source_ids": 32,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "dog_bark",
+      "requested": 3,
+      "available_source_ids": 67,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "drilling",
+      "requested": 3,
+      "available_source_ids": 24,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "engine_idling",
+      "requested": 3,
+      "available_source_ids": 17,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "gun_shot",
+      "requested": 3,
+      "available_source_ids": 23,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "jackhammer",
+      "requested": 3,
+      "available_source_ids": 7,
+      "selected": 3
+    },
+    {
+      "role": "validation",
+      "published_class": "siren",
+      "requested": 6,
+      "available_source_ids": 12,
+      "selected": 6
+    },
+    {
+      "role": "validation",
+      "published_class": "street_music",
+      "requested": 3,
+      "available_source_ids": 32,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "air_conditioner",
+      "requested": 3,
+      "available_source_ids": 12,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "car_horn",
+      "requested": 6,
+      "available_source_ids": 15,
+      "selected": 6
+    },
+    {
+      "role": "test",
+      "published_class": "children_playing",
+      "requested": 3,
+      "available_source_ids": 30,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "dog_bark",
+      "requested": 3,
+      "available_source_ids": 66,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "drilling",
+      "requested": 3,
+      "available_source_ids": 22,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "engine_idling",
+      "requested": 3,
+      "available_source_ids": 16,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "gun_shot",
+      "requested": 3,
+      "available_source_ids": 22,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "jackhammer",
+      "requested": 3,
+      "available_source_ids": 8,
+      "selected": 3
+    },
+    {
+      "role": "test",
+      "published_class": "siren",
+      "requested": 6,
+      "available_source_ids": 14,
+      "selected": 6
+    },
+    {
+      "role": "test",
+      "published_class": "street_music",
+      "requested": 3,
+      "available_source_ids": 32,
+      "selected": 3
+    }
+  ],
+  "selection_rows": [
+    {
+      "slice_file_name": "178686-0-0-57.wav",
+      "fsID": "178686",
+      "start": "28.5",
+      "end": "32.5",
+      "salience": "2",
+      "fold": "5",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "e76198b89bdbdbe07a758e945b43c253"
+    },
+    {
+      "slice_file_name": "100852-0-0-28.wav",
+      "fsID": "100852",
+      "start": "14.0",
+      "end": "18.0",
+      "salience": "1",
+      "fold": "5",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "5a87d169ce781ba4667345a4168582d5"
+    },
+    {
+      "slice_file_name": "58806-0-0-0.wav",
+      "fsID": "58806",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "3",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "fb0e27990bb5c7ebf6b6f61369446a89"
+    },
+    {
+      "slice_file_name": "147926-0-0-2.wav",
+      "fsID": "147926",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "2",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "2a2f417572246a347b214e332a3e92bc"
+    },
+    {
+      "slice_file_name": "151977-0-0-13.wav",
+      "fsID": "151977",
+      "start": "6.966587",
+      "end": "10.966587",
+      "salience": "1",
+      "fold": "1",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "440a7cb62efa673459d937f28ccdcade"
+    },
+    {
+      "slice_file_name": "189986-0-0-0.wav",
+      "fsID": "189986",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "6",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "2069c477cae3ac4739575961c480e330"
+    },
+    {
+      "slice_file_name": "127872-0-0-0.wav",
+      "fsID": "127872",
+      "start": "0.0",
+      "end": "2.498417",
+      "salience": "1",
+      "fold": "2",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "45c8cf46de740fbf8364e6b84fb7636f"
+    },
+    {
+      "slice_file_name": "146709-0-0-20.wav",
+      "fsID": "146709",
+      "start": "10.0",
+      "end": "14.0",
+      "salience": "1",
+      "fold": "4",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "22396bdf873f44ade788d214186cbcca"
+    },
+    {
+      "slice_file_name": "127873-0-0-0.wav",
+      "fsID": "127873",
+      "start": "0.0",
+      "end": "2.04075",
+      "salience": "1",
+      "fold": "1",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "91ca4d6deb1b7c1f8f1146e9f34d68b1"
+    },
+    {
+      "slice_file_name": "55018-0-0-106.wav",
+      "fsID": "55018",
+      "start": "57.041583",
+      "end": "61.041583",
+      "salience": "1",
+      "fold": "4",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "e22b4a03b5918c0d6619295cfbbabce8"
+    },
+    {
+      "slice_file_name": "189023-0-0-4.wav",
+      "fsID": "189023",
+      "start": "2.0",
+      "end": "6.0",
+      "salience": "1",
+      "fold": "2",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "0162a0f3e8994fae8959707a9d96a1bd"
+    },
+    {
+      "slice_file_name": "146690-0-0-8.wav",
+      "fsID": "146690",
+      "start": "4.0",
+      "end": "8.0",
+      "salience": "1",
+      "fold": "2",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "c70c2f15ed48ed51febcd1aec0cb4477"
+    },
+    {
+      "slice_file_name": "59277-0-0-0.wav",
+      "fsID": "59277",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "1",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "1a31dcfde68d929222f627f9cb1dea5c"
+    },
+    {
+      "slice_file_name": "62461-0-0-2.wav",
+      "fsID": "62461",
+      "start": "11.039159",
+      "end": "15.039159",
+      "salience": "1",
+      "fold": "4",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "b66a8929b452523088106cc4f085e954"
+    },
+    {
+      "slice_file_name": "170245-0-0-0.wav",
+      "fsID": "170245",
+      "start": "0.0",
+      "end": "2.389546",
+      "salience": "1",
+      "fold": "5",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "train",
+      "expected_original_md5": "90c321db7121ad304f368affb1767fca"
+    },
+    {
+      "slice_file_name": "18933-1-0-0.wav",
+      "fsID": "18933",
+      "start": "25.639242",
+      "end": "25.944262",
+      "salience": "2",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "af82dda690ff0276defff068dcd72325"
+    },
+    {
+      "slice_file_name": "7389-1-4-7.wav",
+      "fsID": "7389",
+      "start": "164.261242",
+      "end": "168.261242",
+      "salience": "2",
+      "fold": "4",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "6977784543d5c5822efcfd96b8987fde"
+    },
+    {
+      "slice_file_name": "179867-1-0-0.wav",
+      "fsID": "179867",
+      "start": "0.025482",
+      "end": "0.566271",
+      "salience": "1",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "9fc20aec938b0f03b71998dbfc373d1c"
+    },
+    {
+      "slice_file_name": "176003-1-0-0.wav",
+      "fsID": "176003",
+      "start": "0.031344",
+      "end": "1.1523",
+      "salience": "1",
+      "fold": "4",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "66e3f75805e8817753fbfdd6876ab175"
+    },
+    {
+      "slice_file_name": "187356-1-6-0.wav",
+      "fsID": "187356",
+      "start": "79.720127",
+      "end": "81.419231",
+      "salience": "2",
+      "fold": "4",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "d2ff78f69814d94d1156c969e4c945b0"
+    },
+    {
+      "slice_file_name": "45256-1-0-0.wav",
+      "fsID": "45256",
+      "start": "0.0",
+      "end": "0.275708",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "781656a4da98e8f9272263e248fdf4c9"
+    },
+    {
+      "slice_file_name": "179864-1-0-0.wav",
+      "fsID": "179864",
+      "start": "0.362889",
+      "end": "1.166566",
+      "salience": "1",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "6bfe1d143d554646e8313ab2c0a0cb53"
+    },
+    {
+      "slice_file_name": "44278-1-0-0.wav",
+      "fsID": "44278",
+      "start": "6.453018",
+      "end": "7.489104",
+      "salience": "2",
+      "fold": "4",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "876276a9d914054a98fee303625a781f"
+    },
+    {
+      "slice_file_name": "203956-1-0-0.wav",
+      "fsID": "203956",
+      "start": "14.903579",
+      "end": "16.239277",
+      "salience": "1",
+      "fold": "4",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "26bd554e3d9a910058efed0860ac3039"
+    },
+    {
+      "slice_file_name": "94401-1-0-0.wav",
+      "fsID": "94401",
+      "start": "106.737529",
+      "end": "107.836173",
+      "salience": "1",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "68dc5e259264a3cdc94be67bcbe2db3f"
+    },
+    {
+      "slice_file_name": "199769-1-0-8.wav",
+      "fsID": "199769",
+      "start": "4.848273",
+      "end": "8.848272999999999",
+      "salience": "1",
+      "fold": "3",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "4742060e8ed38be794ed3cfb6177f57d"
+    },
+    {
+      "slice_file_name": "184355-1-0-0.wav",
+      "fsID": "184355",
+      "start": "4.08756",
+      "end": "4.750408",
+      "salience": "2",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "81f654ae900d681186baf0208bf88f52"
+    },
+    {
+      "slice_file_name": "82317-1-0-0.wav",
+      "fsID": "82317",
+      "start": "10.968053",
+      "end": "14.968053",
+      "salience": "2",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "95d1fb42d818a106c338fb164e90c773"
+    },
+    {
+      "slice_file_name": "162703-1-0-0.wav",
+      "fsID": "162703",
+      "start": "0.432845",
+      "end": "1.592012",
+      "salience": "2",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "b7ef6b788c7f499475da1e41b4975ec1"
+    },
+    {
+      "slice_file_name": "68657-1-0-0.wav",
+      "fsID": "68657",
+      "start": "0.104608",
+      "end": "0.853333",
+      "salience": "2",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "c41a9de15a5633c8d105b6936ff50dd7"
+    },
+    {
+      "slice_file_name": "77509-1-0-0.wav",
+      "fsID": "77509",
+      "start": "2.967344",
+      "end": "3.557308",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "356ba8f27f3ba52d50705c7d612a84f1"
+    },
+    {
+      "slice_file_name": "179858-1-0-0.wav",
+      "fsID": "179858",
+      "start": "0.627537",
+      "end": "0.973626",
+      "salience": "1",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "eecf94275a77477decec27574eb1fbdd"
+    },
+    {
+      "slice_file_name": "175844-1-0-0.wav",
+      "fsID": "175844",
+      "start": "0.400001",
+      "end": "1.293813",
+      "salience": "1",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "e68772c6e6c45f609c7ea82c0250ed50"
+    },
+    {
+      "slice_file_name": "179861-1-0-0.wav",
+      "fsID": "179861",
+      "start": "0.160016",
+      "end": "0.691407",
+      "salience": "1",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "f19c8332bafa7c638164db4778a6b5e6"
+    },
+    {
+      "slice_file_name": "57607-1-0-0.wav",
+      "fsID": "57607",
+      "start": "9.765042",
+      "end": "10.262624",
+      "salience": "2",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "7857b7c54b8829e5430aace02aea985f"
+    },
+    {
+      "slice_file_name": "72567-1-1-0.wav",
+      "fsID": "72567",
+      "start": "12.731619",
+      "end": "15.941728",
+      "salience": "2",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "bbfef667d48bf0d772d9bd6e566fec5d"
+    },
+    {
+      "slice_file_name": "156194-1-0-0.wav",
+      "fsID": "156194",
+      "start": "0.0",
+      "end": "0.252086",
+      "salience": "2",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "90fa8e883ba3c87b166668e84a29ba3d"
+    },
+    {
+      "slice_file_name": "143115-1-0-0.wav",
+      "fsID": "143115",
+      "start": "26.862734",
+      "end": "27.466391",
+      "salience": "2",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "aa6d376c904fa453df35defcf2360547"
+    },
+    {
+      "slice_file_name": "175849-1-0-0.wav",
+      "fsID": "175849",
+      "start": "0.035708",
+      "end": "0.554668",
+      "salience": "1",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "72b88329a01a88c9d624e2c2b12a1d57"
+    },
+    {
+      "slice_file_name": "182474-1-0-0.wav",
+      "fsID": "182474",
+      "start": "1.26501",
+      "end": "2.605597",
+      "salience": "1",
+      "fold": "6",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "da545a06624442250f43718555b471f4"
+    },
+    {
+      "slice_file_name": "118070-1-0-0.wav",
+      "fsID": "118070",
+      "start": "0.392887",
+      "end": "0.617964",
+      "salience": "1",
+      "fold": "3",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "8ea09af3024e9b5fa2a62eb55b04815c"
+    },
+    {
+      "slice_file_name": "176634-1-0-0.wav",
+      "fsID": "176634",
+      "start": "2.441912",
+      "end": "2.70793",
+      "salience": "1",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "6f7856a5eecf733de873b0502fbaf960"
+    },
+    {
+      "slice_file_name": "175847-1-0-0.wav",
+      "fsID": "175847",
+      "start": "0.065415",
+      "end": "0.881925",
+      "salience": "1",
+      "fold": "3",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "b8dca41c4631f86a8d2192aba86fa2b8"
+    },
+    {
+      "slice_file_name": "71439-1-2-0.wav",
+      "fsID": "71439",
+      "start": "55.904472",
+      "end": "56.837942",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "17855ba4bee06b364bbc551e701947fd"
+    },
+    {
+      "slice_file_name": "151359-1-0-0.wav",
+      "fsID": "151359",
+      "start": "5.038068",
+      "end": "5.180168",
+      "salience": "1",
+      "fold": "3",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "train",
+      "expected_original_md5": "6078344e022b8b62343d832c2e83a6df"
+    },
+    {
+      "slice_file_name": "174906-2-0-14.wav",
+      "fsID": "174906",
+      "start": "7.0",
+      "end": "11.0",
+      "salience": "2",
+      "fold": "2",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "885d932fa9674f9dfb30a82578b45427"
+    },
+    {
+      "slice_file_name": "196080-2-0-0.wav",
+      "fsID": "196080",
+      "start": "0.0",
+      "end": "1.254739",
+      "salience": "1",
+      "fold": "4",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "d4b15b8b431bc9717dbc789c91b4a9c4"
+    },
+    {
+      "slice_file_name": "88569-2-0-21.wav",
+      "fsID": "88569",
+      "start": "10.5",
+      "end": "14.5",
+      "salience": "2",
+      "fold": "3",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "d39748589ba0f093de4d1447d7857f7c"
+    },
+    {
+      "slice_file_name": "192124-2-0-11.wav",
+      "fsID": "192124",
+      "start": "5.5",
+      "end": "9.5",
+      "salience": "1",
+      "fold": "1",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "ef9be05537de4f26b1d2ebac0601f46e"
+    },
+    {
+      "slice_file_name": "206037-2-0-38.wav",
+      "fsID": "206037",
+      "start": "19.0",
+      "end": "23.0",
+      "salience": "2",
+      "fold": "4",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "3cac079223ef6a5f3bccb471a61b2aa8"
+    },
+    {
+      "slice_file_name": "196078-2-0-0.wav",
+      "fsID": "196078",
+      "start": "0.0",
+      "end": "2.459478",
+      "salience": "1",
+      "fold": "2",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "e3f692f1fa0faaf33079780fc3dc0311"
+    },
+    {
+      "slice_file_name": "109703-2-0-14.wav",
+      "fsID": "109703",
+      "start": "7.0",
+      "end": "11.0",
+      "salience": "2",
+      "fold": "2",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "ca15a615defba06c87b2a8d2b3e23b30"
+    },
+    {
+      "slice_file_name": "133494-2-0-18.wav",
+      "fsID": "133494",
+      "start": "9.0",
+      "end": "13.0",
+      "salience": "1",
+      "fold": "6",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "7f460987959168b8e3a7499ac34fbeb4"
+    },
+    {
+      "slice_file_name": "196073-2-0-0.wav",
+      "fsID": "196073",
+      "start": "0.0",
+      "end": "3.788776",
+      "salience": "1",
+      "fold": "3",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "51b34d7a1f60d241e7fcc5effb2853b3"
+    },
+    {
+      "slice_file_name": "196065-2-0-0.wav",
+      "fsID": "196065",
+      "start": "0.0",
+      "end": "2.712381",
+      "salience": "1",
+      "fold": "1",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "8973e40dbad4c053000ff5e709501561"
+    },
+    {
+      "slice_file_name": "85249-2-0-61.wav",
+      "fsID": "85249",
+      "start": "30.5",
+      "end": "34.5",
+      "salience": "1",
+      "fold": "6",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "d5d23fa0f3bc649e89201d1bdff2b5ad"
+    },
+    {
+      "slice_file_name": "17973-2-0-21.wav",
+      "fsID": "17973",
+      "start": "10.5",
+      "end": "14.5",
+      "salience": "1",
+      "fold": "3",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "45855a61ba34c00f1744c1697cd79a10"
+    },
+    {
+      "slice_file_name": "80806-2-0-2.wav",
+      "fsID": "80806",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "2",
+      "fold": "5",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "7a46215242d11c2bf10147b90c4cab8a"
+    },
+    {
+      "slice_file_name": "196060-2-0-0.wav",
+      "fsID": "196060",
+      "start": "0.0",
+      "end": "1.501723",
+      "salience": "1",
+      "fold": "3",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "2101a5b010a16550c5760c12e985106c"
+    },
+    {
+      "slice_file_name": "192269-2-0-54.wav",
+      "fsID": "192269",
+      "start": "27.0",
+      "end": "31.0",
+      "salience": "1",
+      "fold": "2",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "train",
+      "expected_original_md5": "af5389ff025b521f60f5cc1175697f30"
+    },
+    {
+      "slice_file_name": "160092-3-0-0.wav",
+      "fsID": "160092",
+      "start": "0.013784",
+      "end": "0.142207",
+      "salience": "1",
+      "fold": "2",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "08f3c6ec1539efdf3a068b5fcb59107f"
+    },
+    {
+      "slice_file_name": "125554-3-0-0.wav",
+      "fsID": "125554",
+      "start": "0.572068",
+      "end": "2.220842",
+      "salience": "1",
+      "fold": "6",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "44b2f1c6bb1d07ef0364d46efbdd87dd"
+    },
+    {
+      "slice_file_name": "164311-3-1-0.wav",
+      "fsID": "164311",
+      "start": "7.174174",
+      "end": "10.683181",
+      "salience": "1",
+      "fold": "6",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "78e5f8d050d462c18d8844b28a9f1c3b"
+    },
+    {
+      "slice_file_name": "138015-3-0-5.wav",
+      "fsID": "138015",
+      "start": "2.5",
+      "end": "6.5",
+      "salience": "1",
+      "fold": "1",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "970afd0237ffe0c1252f08b1afb901eb"
+    },
+    {
+      "slice_file_name": "34872-3-0-1.wav",
+      "fsID": "34872",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "1",
+      "fold": "5",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "007fc2a1a9a471b07bc86e45adea6bf6"
+    },
+    {
+      "slice_file_name": "181725-3-0-16.wav",
+      "fsID": "181725",
+      "start": "8.0",
+      "end": "12.0",
+      "salience": "1",
+      "fold": "5",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "7c2d64084c09e54637592f21648451df"
+    },
+    {
+      "slice_file_name": "144885-3-0-0.wav",
+      "fsID": "144885",
+      "start": "0.0",
+      "end": "0.261224",
+      "salience": "1",
+      "fold": "3",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "9d0d77657d8b006dfc5b3c3cd8f50ceb"
+    },
+    {
+      "slice_file_name": "200161-3-6-0.wav",
+      "fsID": "200161",
+      "start": "37.617328",
+      "end": "41.617328",
+      "salience": "1",
+      "fold": "3",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "03650b59ca9221770274cf8564c6a7af"
+    },
+    {
+      "slice_file_name": "20015-3-0-12.wav",
+      "fsID": "20015",
+      "start": "29.26305",
+      "end": "33.26305",
+      "salience": "2",
+      "fold": "5",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "c9adc0e1aa07c3863fa26758d3960479"
+    },
+    {
+      "slice_file_name": "203440-3-0-0.wav",
+      "fsID": "203440",
+      "start": "23.509202",
+      "end": "27.509202",
+      "salience": "2",
+      "fold": "1",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "00f16263c2468e13ad9a81e396649d3a"
+    },
+    {
+      "slice_file_name": "193394-3-0-4.wav",
+      "fsID": "193394",
+      "start": "2.0",
+      "end": "6.0",
+      "salience": "1",
+      "fold": "1",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "6aa1cd8bb98b6fc861e3ac52ad7c24f6"
+    },
+    {
+      "slice_file_name": "65381-3-0-6.wav",
+      "fsID": "65381",
+      "start": "3.856686",
+      "end": "7.856686",
+      "salience": "1",
+      "fold": "5",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "b4b0d12e0335845c7e16667acb6183cc"
+    },
+    {
+      "slice_file_name": "69883-3-0-5.wav",
+      "fsID": "69883",
+      "start": "4.179208",
+      "end": "8.179208",
+      "salience": "2",
+      "fold": "2",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "18f3ac8a37e1f3865d5d49add68509f0"
+    },
+    {
+      "slice_file_name": "117048-3-0-25.wav",
+      "fsID": "117048",
+      "start": "12.5",
+      "end": "16.5",
+      "salience": "1",
+      "fold": "3",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "f5f91b148f6c0062ad8e40cfcfaa5255"
+    },
+    {
+      "slice_file_name": "54545-3-0-2.wav",
+      "fsID": "54545",
+      "start": "1.826371",
+      "end": "5.826371",
+      "salience": "1",
+      "fold": "2",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "train",
+      "expected_original_md5": "63dea052496e7396470856816ab5f291"
+    },
+    {
+      "slice_file_name": "103199-4-0-3.wav",
+      "fsID": "103199",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "1",
+      "fold": "3",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "9f962a00c73f044fba6076a8da3c19d2"
+    },
+    {
+      "slice_file_name": "76086-4-0-36.wav",
+      "fsID": "76086",
+      "start": "18.0",
+      "end": "22.0",
+      "salience": "1",
+      "fold": "2",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "a4cfbffe5ae87e3eb066208222e22381"
+    },
+    {
+      "slice_file_name": "77774-4-0-2.wav",
+      "fsID": "77774",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "5",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "d2ed2a3362caf2684ed15a2ef3dcae47"
+    },
+    {
+      "slice_file_name": "180125-4-2-15.wav",
+      "fsID": "180125",
+      "start": "80.47305",
+      "end": "84.47305",
+      "salience": "1",
+      "fold": "5",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "7de5eb48df8ecff0f65614e615d86f96"
+    },
+    {
+      "slice_file_name": "50413-4-0-3.wav",
+      "fsID": "50413",
+      "start": "1.536027",
+      "end": "5.536027",
+      "salience": "1",
+      "fold": "5",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "f9a32d4fedc9f41e0177691383bd84e3"
+    },
+    {
+      "slice_file_name": "71088-4-0-0.wav",
+      "fsID": "71088",
+      "start": "0.426973",
+      "end": "4.426973",
+      "salience": "1",
+      "fold": "6",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "9ffeb63032f76e834b4b959385bf83d1"
+    },
+    {
+      "slice_file_name": "66623-4-0-1.wav",
+      "fsID": "66623",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "1",
+      "fold": "6",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "3bdad931583aea09fac6e671d1e704e3"
+    },
+    {
+      "slice_file_name": "118723-4-0-0.wav",
+      "fsID": "118723",
+      "start": "0.0",
+      "end": "2.653802",
+      "salience": "1",
+      "fold": "2",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "9e58d530e77ecce61be1ca6211b7ddc5"
+    },
+    {
+      "slice_file_name": "14110-4-0-2.wav",
+      "fsID": "14110",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "4",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "3b50f50a36de5486a0530f360c282293"
+    },
+    {
+      "slice_file_name": "205874-4-5-0.wav",
+      "fsID": "205874",
+      "start": "9.234115",
+      "end": "9.95428",
+      "salience": "1",
+      "fold": "5",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "81f5a1064108a512d4d6c4dfc2936cc2"
+    },
+    {
+      "slice_file_name": "66622-4-0-2.wav",
+      "fsID": "66622",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "3",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "f4d53b37b1948a3836ebef5aa29031b4"
+    },
+    {
+      "slice_file_name": "59594-4-0-3.wav",
+      "fsID": "59594",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "2",
+      "fold": "2",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "3be6e0580f6ac0ab7c018ffaa1bb932e"
+    },
+    {
+      "slice_file_name": "95562-4-0-0.wav",
+      "fsID": "95562",
+      "start": "0.0",
+      "end": "1.527946",
+      "salience": "1",
+      "fold": "3",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "307e43515a7624efebec5c7d484e59a1"
+    },
+    {
+      "slice_file_name": "165642-4-0-0.wav",
+      "fsID": "165642",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "1",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "c8adbc0514645024e499821e0a6780fe"
+    },
+    {
+      "slice_file_name": "46668-4-0-1.wav",
+      "fsID": "46668",
+      "start": "0.806953",
+      "end": "4.806953",
+      "salience": "1",
+      "fold": "2",
+      "classID": "4",
+      "class": "drilling",
+      "role": "train",
+      "expected_original_md5": "1645ec1331ff17cda696deb4eff3f429"
+    },
+    {
+      "slice_file_name": "119455-5-0-5.wav",
+      "fsID": "119455",
+      "start": "2.9466010000000002",
+      "end": "6.946601",
+      "salience": "1",
+      "fold": "1",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "240fed398e334cd982da125630f5963f"
+    },
+    {
+      "slice_file_name": "143604-5-0-0.wav",
+      "fsID": "143604",
+      "start": "3.311464",
+      "end": "5.678107",
+      "salience": "1",
+      "fold": "1",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "d46610972b857afb31f20273d26197ae"
+    },
+    {
+      "slice_file_name": "50455-5-0-0.wav",
+      "fsID": "50455",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "6",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "1c8b6eb7b9fd02171aa9bf93596964d2"
+    },
+    {
+      "slice_file_name": "146186-5-0-1.wav",
+      "fsID": "146186",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "1",
+      "fold": "1",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "b644886e37507b7ce97a4758752fcf32"
+    },
+    {
+      "slice_file_name": "144007-5-0-5.wav",
+      "fsID": "144007",
+      "start": "4.988552",
+      "end": "8.988552",
+      "salience": "1",
+      "fold": "4",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "3659ef865e0e6b2c6badc344623322ca"
+    },
+    {
+      "slice_file_name": "166101-5-0-2.wav",
+      "fsID": "166101",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "3",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "db1973671aac9d3c2f0f4fbcdc6ff426"
+    },
+    {
+      "slice_file_name": "91533-5-0-1.wav",
+      "fsID": "91533",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "1",
+      "fold": "5",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "114fde8b14484b962f6a703e6c9626f0"
+    },
+    {
+      "slice_file_name": "143970-5-0-0.wav",
+      "fsID": "143970",
+      "start": "4.430266",
+      "end": "8.430266",
+      "salience": "1",
+      "fold": "2",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "1c8e58fb22a3537fcb134de9a6018542"
+    },
+    {
+      "slice_file_name": "154758-5-0-11.wav",
+      "fsID": "154758",
+      "start": "5.5",
+      "end": "9.5",
+      "salience": "1",
+      "fold": "4",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "a66bc1ace5a49cb845c7bec72b5574bb"
+    },
+    {
+      "slice_file_name": "151877-5-1-0.wav",
+      "fsID": "151877",
+      "start": "19.423205",
+      "end": "23.423205",
+      "salience": "1",
+      "fold": "4",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "7a60f4b2656bea61de1f2a9558747847"
+    },
+    {
+      "slice_file_name": "95077-5-0-0.wav",
+      "fsID": "95077",
+      "start": "0.0",
+      "end": "3.137255",
+      "salience": "1",
+      "fold": "3",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "84b84c12da89937dfaca7e9986794e28"
+    },
+    {
+      "slice_file_name": "177592-5-0-5.wav",
+      "fsID": "177592",
+      "start": "2.5",
+      "end": "6.5",
+      "salience": "2",
+      "fold": "2",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "79e7bca5fa2b1143ec1f86e60909d3fa"
+    },
+    {
+      "slice_file_name": "195451-5-0-4.wav",
+      "fsID": "195451",
+      "start": "4.249062",
+      "end": "8.249062",
+      "salience": "1",
+      "fold": "3",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "b24eaec1d59093231c0dbdf5d9c56164"
+    },
+    {
+      "slice_file_name": "17853-5-0-11.wav",
+      "fsID": "17853",
+      "start": "20.823532999999998",
+      "end": "24.823532999999998",
+      "salience": "1",
+      "fold": "3",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "a91be5c833c520edad0abc8b509eb5db"
+    },
+    {
+      "slice_file_name": "89948-5-0-0.wav",
+      "fsID": "89948",
+      "start": "6.675761",
+      "end": "10.675761",
+      "salience": "1",
+      "fold": "1",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "train",
+      "expected_original_md5": "a063e3c2cec122b8ebe8eb4ba73c362f"
+    },
+    {
+      "slice_file_name": "159704-6-0-0.wav",
+      "fsID": "159704",
+      "start": "0.125348",
+      "end": "2.096345",
+      "salience": "1",
+      "fold": "6",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "0a43085e68772db759344b162f36f567"
+    },
+    {
+      "slice_file_name": "158979-6-0-0.wav",
+      "fsID": "158979",
+      "start": "0.155453",
+      "end": "2.512917",
+      "salience": "1",
+      "fold": "6",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "37e1cfd6c7c983370df8815ed6649ecd"
+    },
+    {
+      "slice_file_name": "84254-6-0-0.wav",
+      "fsID": "84254",
+      "start": "0.314041",
+      "end": "1.369388",
+      "salience": "1",
+      "fold": "5",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "86fc89dcf28fc35db356f410eee409e1"
+    },
+    {
+      "slice_file_name": "174290-6-0-0.wav",
+      "fsID": "174290",
+      "start": "0.273102",
+      "end": "2.366884",
+      "salience": "1",
+      "fold": "1",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "0d539b6d1e3aa467cff2788344278493"
+    },
+    {
+      "slice_file_name": "35800-6-0-0.wav",
+      "fsID": "35800",
+      "start": "0.297187",
+      "end": "4.297187",
+      "salience": "1",
+      "fold": "2",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "d93ebcd571e9d3578971439ed2d9a78b"
+    },
+    {
+      "slice_file_name": "36403-6-0-0.wav",
+      "fsID": "36403",
+      "start": "26.137402",
+      "end": "26.89012",
+      "salience": "2",
+      "fold": "6",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "b367120dfd4e7b9dbb8823bdfc7f06c3"
+    },
+    {
+      "slice_file_name": "122690-6-0-0.wav",
+      "fsID": "122690",
+      "start": "12.231953",
+      "end": "15.37784",
+      "salience": "1",
+      "fold": "1",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "974b56876f2c32781b63212d8dc07827"
+    },
+    {
+      "slice_file_name": "196400-6-0-0.wav",
+      "fsID": "196400",
+      "start": "0.0",
+      "end": "3.139605",
+      "salience": "1",
+      "fold": "1",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "5ce5eb9a3e6d4059430ffc78e3d24469"
+    },
+    {
+      "slice_file_name": "23161-6-0-0.wav",
+      "fsID": "23161",
+      "start": "58.366645",
+      "end": "58.635605",
+      "salience": "2",
+      "fold": "4",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "59ec0b54272718534aa848d7e88b7b85"
+    },
+    {
+      "slice_file_name": "135526-6-1-0.wav",
+      "fsID": "135526",
+      "start": "5.006647",
+      "end": "6.457848",
+      "salience": "1",
+      "fold": "3",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "cc12275ba54d96e2907df7b2170cb3dc"
+    },
+    {
+      "slice_file_name": "159702-6-4-0.wav",
+      "fsID": "159702",
+      "start": "2.405267",
+      "end": "3.003087",
+      "salience": "1",
+      "fold": "6",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "08ff551c1b5b6441148f3553f85b6f3f"
+    },
+    {
+      "slice_file_name": "157799-6-0-0.wav",
+      "fsID": "157799",
+      "start": "0.0",
+      "end": "2.272653",
+      "salience": "1",
+      "fold": "4",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "ca20e829bb69c605a969b2e61e3f5b89"
+    },
+    {
+      "slice_file_name": "77247-6-0-0.wav",
+      "fsID": "77247",
+      "start": "2.802008",
+      "end": "3.454014",
+      "salience": "1",
+      "fold": "5",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "1b7bea8e76086e825104567da859466a"
+    },
+    {
+      "slice_file_name": "64346-6-0-0.wav",
+      "fsID": "64346",
+      "start": "0.076806",
+      "end": "1.581198",
+      "salience": "1",
+      "fold": "6",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "296fe5cd3e95c0bb0a8d745174d83b97"
+    },
+    {
+      "slice_file_name": "145608-6-2-0.wav",
+      "fsID": "145608",
+      "start": "5.875533",
+      "end": "6.833593",
+      "salience": "2",
+      "fold": "2",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "train",
+      "expected_original_md5": "28bf1d937fd84fb5a1e07a75eda39382"
+    },
+    {
+      "slice_file_name": "203929-7-3-2.wav",
+      "fsID": "203929",
+      "start": "111.263963",
+      "end": "115.263963",
+      "salience": "2",
+      "fold": "2",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "17a09003f254dcf39a59cac79125ca12"
+    },
+    {
+      "slice_file_name": "171305-7-28-0.wav",
+      "fsID": "171305",
+      "start": "112.32173",
+      "end": "114.543054",
+      "salience": "1",
+      "fold": "4",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "f1e5d172c0a9ecb437d08dfc97d56489"
+    },
+    {
+      "slice_file_name": "174276-7-4-0.wav",
+      "fsID": "174276",
+      "start": "20.007403",
+      "end": "24.007403",
+      "salience": "1",
+      "fold": "1",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "44013e73407c985bb1e064051ea1ea5d"
+    },
+    {
+      "slice_file_name": "110621-7-0-2.wav",
+      "fsID": "110621",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "4",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "44b173e0e5a7e35328fe54193a60e486"
+    },
+    {
+      "slice_file_name": "178260-7-6-0.wav",
+      "fsID": "178260",
+      "start": "86.426758",
+      "end": "89.351522",
+      "salience": "1",
+      "fold": "5",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "a026abb818346b75620e3f6329dbd42e"
+    },
+    {
+      "slice_file_name": "90013-7-0-6.wav",
+      "fsID": "90013",
+      "start": "35.852372",
+      "end": "39.852372",
+      "salience": "1",
+      "fold": "5",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "a540402e13855a0b987883e378685678"
+    },
+    {
+      "slice_file_name": "148463-7-3-7.wav",
+      "fsID": "148463",
+      "start": "295.984445",
+      "end": "299.984445",
+      "salience": "2",
+      "fold": "4",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "5c92a3ea7a01aa1a9048be42ea04a2a1"
+    },
+    {
+      "slice_file_name": "169098-7-0-2.wav",
+      "fsID": "169098",
+      "start": "1.9559090000000001",
+      "end": "5.955909",
+      "salience": "2",
+      "fold": "2",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "5c57ae66a3c5fe1b89e8de3b0162142e"
+    },
+    {
+      "slice_file_name": "165774-7-8-0.wav",
+      "fsID": "165774",
+      "start": "37.388081",
+      "end": "38.826084",
+      "salience": "1",
+      "fold": "5",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "bb79498d51f9bbaf3c8fa04521169aac"
+    },
+    {
+      "slice_file_name": "31884-7-1-1.wav",
+      "fsID": "31884",
+      "start": "13.454032",
+      "end": "17.454031999999998",
+      "salience": "1",
+      "fold": "3",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "2819cc1e326e659e9db58e75e0640dd5"
+    },
+    {
+      "slice_file_name": "98223-7-7-0.wav",
+      "fsID": "98223",
+      "start": "45.939253",
+      "end": "48.165112",
+      "salience": "1",
+      "fold": "1",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "5fe5ecea23df8dfa6b57afb37bcaf6f9"
+    },
+    {
+      "slice_file_name": "22883-7-74-0.wav",
+      "fsID": "22883",
+      "start": "428.286739",
+      "end": "430.110763",
+      "salience": "1",
+      "fold": "4",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "352e96cfe13fa9da42a897b2e796d09a"
+    },
+    {
+      "slice_file_name": "103074-7-1-2.wav",
+      "fsID": "103074",
+      "start": "23.517317",
+      "end": "27.517317",
+      "salience": "1",
+      "fold": "1",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "e247c433f8acb79f8caced38b2f1ccb8"
+    },
+    {
+      "slice_file_name": "165775-7-1-0.wav",
+      "fsID": "165775",
+      "start": "9.258278",
+      "end": "9.650104",
+      "salience": "2",
+      "fold": "2",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "447cb2e7fb69d2129b106d012843f596"
+    },
+    {
+      "slice_file_name": "165039-7-4-1.wav",
+      "fsID": "165039",
+      "start": "55.754579",
+      "end": "59.754579",
+      "salience": "1",
+      "fold": "3",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "train",
+      "expected_original_md5": "6fd734065fa109de7cefe94af4c22914"
+    },
+    {
+      "slice_file_name": "158608-8-0-10.wav",
+      "fsID": "158608",
+      "start": "12.309707",
+      "end": "16.309707",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "a0695f17840d1773082c516edbf6fba9"
+    },
+    {
+      "slice_file_name": "118279-8-0-4.wav",
+      "fsID": "118279",
+      "start": "2.0",
+      "end": "6.0",
+      "salience": "2",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "77f81599282a59cadaf5643bbb9530a9"
+    },
+    {
+      "slice_file_name": "54898-8-0-9.wav",
+      "fsID": "54898",
+      "start": "51.492301",
+      "end": "55.492301",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "8c3f094d2a492d9ed03652a8af0ba20f"
+    },
+    {
+      "slice_file_name": "70740-8-0-0.wav",
+      "fsID": "70740",
+      "start": "0.902461",
+      "end": "1.879328",
+      "salience": "2",
+      "fold": "6",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "229ffaf22f7d6ac4f05ff6905f1735ea"
+    },
+    {
+      "slice_file_name": "159751-8-0-4.wav",
+      "fsID": "159751",
+      "start": "3.1504950000000003",
+      "end": "7.150495",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "d59d01b3eacbfa7b67c21edb0eb845e8"
+    },
+    {
+      "slice_file_name": "91396-8-0-2.wav",
+      "fsID": "91396",
+      "start": "122.591247",
+      "end": "126.591247",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "90fbf68b04052468499cad87eadcb5c4"
+    },
+    {
+      "slice_file_name": "30823-8-0-0.wav",
+      "fsID": "30823",
+      "start": "7.167619",
+      "end": "11.167619",
+      "salience": "2",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "b74998b608a3db2a061873f1afea654f"
+    },
+    {
+      "slice_file_name": "157648-8-0-0.wav",
+      "fsID": "157648",
+      "start": "18.799126",
+      "end": "22.799126",
+      "salience": "2",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "8d1e61f66403337e33a80de4e956a11d"
+    },
+    {
+      "slice_file_name": "188004-8-0-1.wav",
+      "fsID": "188004",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "2",
+      "fold": "6",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "a483e94ea421b6352985a06faea351ef"
+    },
+    {
+      "slice_file_name": "94636-8-0-4.wav",
+      "fsID": "94636",
+      "start": "2.0",
+      "end": "6.0",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "c84722b6e973c24a4632a28d33ce520b"
+    },
+    {
+      "slice_file_name": "159753-8-0-3.wav",
+      "fsID": "159753",
+      "start": "2.079589",
+      "end": "6.079589",
+      "salience": "1",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "aa88b4ada98bc488c723a405d4e2260d"
+    },
+    {
+      "slice_file_name": "159738-8-0-9.wav",
+      "fsID": "159738",
+      "start": "5.246987",
+      "end": "9.246987",
+      "salience": "2",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "b77b7b9bb87f494c7fe126a88835b9a7"
+    },
+    {
+      "slice_file_name": "40722-8-0-7.wav",
+      "fsID": "40722",
+      "start": "3.5",
+      "end": "7.5",
+      "salience": "2",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "cf97eb6fb0840c28a94fa1860460b676"
+    },
+    {
+      "slice_file_name": "164782-8-0-6.wav",
+      "fsID": "164782",
+      "start": "55.812932",
+      "end": "59.812932",
+      "salience": "2",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "8cf1bba38259518a9212c25847d55417"
+    },
+    {
+      "slice_file_name": "123688-8-0-13.wav",
+      "fsID": "123688",
+      "start": "20.675572000000003",
+      "end": "24.675572000000003",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "bef93eae48b48e8a5996c9043e627dce"
+    },
+    {
+      "slice_file_name": "121528-8-1-0.wav",
+      "fsID": "121528",
+      "start": "24.030115",
+      "end": "28.030115",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "864cbd1fc61e2dcd44d709ccf251ab73"
+    },
+    {
+      "slice_file_name": "74726-8-2-0.wav",
+      "fsID": "74726",
+      "start": "46.858683",
+      "end": "50.858683",
+      "salience": "2",
+      "fold": "6",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "fbd937900d3db21ba48a8741db14fa27"
+    },
+    {
+      "slice_file_name": "75490-8-1-0.wav",
+      "fsID": "75490",
+      "start": "9.204014",
+      "end": "13.204014",
+      "salience": "2",
+      "fold": "6",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "807d498d5f46010cf439207852b8c1d1"
+    },
+    {
+      "slice_file_name": "203913-8-1-4.wav",
+      "fsID": "203913",
+      "start": "44.137646",
+      "end": "48.137646",
+      "salience": "2",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "fff9966b74a486a333d8cabcab76857b"
+    },
+    {
+      "slice_file_name": "159743-8-0-0.wav",
+      "fsID": "159743",
+      "start": "1.313835",
+      "end": "5.313835",
+      "salience": "1",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "0114977a489ef1ec248fc59f12f9a70d"
+    },
+    {
+      "slice_file_name": "159750-8-0-5.wav",
+      "fsID": "159750",
+      "start": "3.249887",
+      "end": "7.249887",
+      "salience": "1",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "6cab6ac6412b6fe49ae142602dce22c2"
+    },
+    {
+      "slice_file_name": "40717-8-0-3.wav",
+      "fsID": "40717",
+      "start": "1.8513549999999999",
+      "end": "5.851355",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "0887d1b9f031498e94a75918ce1a9a01"
+    },
+    {
+      "slice_file_name": "66996-8-1-0.wav",
+      "fsID": "66996",
+      "start": "26.12152",
+      "end": "30.12152",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "679d66ddced55272abece95312bc0b36"
+    },
+    {
+      "slice_file_name": "42117-8-0-9.wav",
+      "fsID": "42117",
+      "start": "93.160252",
+      "end": "97.160252",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "2682e8c744a53d389caa110c6961eb01"
+    },
+    {
+      "slice_file_name": "135160-8-0-7.wav",
+      "fsID": "135160",
+      "start": "126.807227",
+      "end": "130.807227",
+      "salience": "2",
+      "fold": "6",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "c3aa08fcffb44f3b1f009b82737dc27d"
+    },
+    {
+      "slice_file_name": "28426-8-0-0.wav",
+      "fsID": "28426",
+      "start": "1.227678",
+      "end": "4.249656",
+      "salience": "2",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "be2b6b8afaecd36df2097c3f9963431c"
+    },
+    {
+      "slice_file_name": "164053-8-3-0.wav",
+      "fsID": "164053",
+      "start": "49.276156",
+      "end": "53.276156",
+      "salience": "2",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "89b7d94f373091ad3abe6a0ec254dca6"
+    },
+    {
+      "slice_file_name": "90846-8-0-0.wav",
+      "fsID": "90846",
+      "start": "0.38257",
+      "end": "1.702854",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "bb3e25c2d0439b0c709321c67e79adf3"
+    },
+    {
+      "slice_file_name": "157867-8-0-2.wav",
+      "fsID": "157867",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "1",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "0eb0bccfb73618f9335e031ec57f699e"
+    },
+    {
+      "slice_file_name": "94020-8-1-0.wav",
+      "fsID": "94020",
+      "start": "74.890983",
+      "end": "78.890983",
+      "salience": "1",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "role": "train",
+      "expected_original_md5": "9edcb7535a0d007147670b487d96cb98"
+    },
+    {
+      "slice_file_name": "98680-9-0-3.wav",
+      "fsID": "98680",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "2",
+      "fold": "6",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "c144fa3c25bb2ef62f5600a78dd66ed3"
+    },
+    {
+      "slice_file_name": "42954-9-0-5.wav",
+      "fsID": "42954",
+      "start": "2.5",
+      "end": "6.5",
+      "salience": "1",
+      "fold": "4",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "eb2ae2eb343e885af50a31c5a216da49"
+    },
+    {
+      "slice_file_name": "93065-9-0-17.wav",
+      "fsID": "93065",
+      "start": "8.5",
+      "end": "12.5",
+      "salience": "2",
+      "fold": "3",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "f67a615ae98bef59f113b12debf63a96"
+    },
+    {
+      "slice_file_name": "196384-9-0-15.wav",
+      "fsID": "196384",
+      "start": "7.5",
+      "end": "11.5",
+      "salience": "1",
+      "fold": "2",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "be2c1f312461edd21c3c4aad22fbcf7b"
+    },
+    {
+      "slice_file_name": "194458-9-1-75.wav",
+      "fsID": "194458",
+      "start": "139.761507",
+      "end": "143.761507",
+      "salience": "2",
+      "fold": "4",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "c22510faf45d133924010be52d46715b"
+    },
+    {
+      "slice_file_name": "26270-9-0-3.wav",
+      "fsID": "26270",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "1",
+      "fold": "1",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "726fe5aa6c35a45dd435b4a4ec5e8324"
+    },
+    {
+      "slice_file_name": "99157-9-0-22.wav",
+      "fsID": "99157",
+      "start": "15.928661",
+      "end": "19.928660999999998",
+      "salience": "2",
+      "fold": "4",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "c5d4b2431c98d3955bb3282dc4fdc0d4"
+    },
+    {
+      "slice_file_name": "172460-9-0-100.wav",
+      "fsID": "172460",
+      "start": "50.0",
+      "end": "54.0",
+      "salience": "1",
+      "fold": "5",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "cfde6422a5644b4d25f475dfd8f70c08"
+    },
+    {
+      "slice_file_name": "139951-9-0-33.wav",
+      "fsID": "139951",
+      "start": "16.5",
+      "end": "20.5",
+      "salience": "1",
+      "fold": "1",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "990c321d505690aaa961aa2cce855d3d"
+    },
+    {
+      "slice_file_name": "6508-9-0-1.wav",
+      "fsID": "6508",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "2",
+      "fold": "5",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "ebebdfe4b786ac6d2c29443d01117267"
+    },
+    {
+      "slice_file_name": "89442-9-0-34.wav",
+      "fsID": "89442",
+      "start": "17.0",
+      "end": "21.0",
+      "salience": "1",
+      "fold": "6",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "e9e687c61553192cc8eca99732bf6ac0"
+    },
+    {
+      "slice_file_name": "98202-9-1-27.wav",
+      "fsID": "98202",
+      "start": "44.712374",
+      "end": "48.712374",
+      "salience": "1",
+      "fold": "2",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "27921fd9047c8d52b3aa3caa0c41df76"
+    },
+    {
+      "slice_file_name": "73277-9-0-0.wav",
+      "fsID": "73277",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "1",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "94edf3b7ce700431f859d0abf6281f71"
+    },
+    {
+      "slice_file_name": "94631-9-1-16.wav",
+      "fsID": "94631",
+      "start": "109.755803",
+      "end": "113.755803",
+      "salience": "1",
+      "fold": "3",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "34336f5e9e533ee4fca76e0f91c4f6fc"
+    },
+    {
+      "slice_file_name": "93193-9-1-22.wav",
+      "fsID": "93193",
+      "start": "170.575575",
+      "end": "174.575575",
+      "salience": "2",
+      "fold": "2",
+      "classID": "9",
+      "class": "street_music",
+      "role": "train",
+      "expected_original_md5": "eebb25a7bfdd97b40787e14a61345b78"
+    },
+    {
+      "slice_file_name": "35382-0-0-1.wav",
+      "fsID": "35382",
+      "start": "1.497525",
+      "end": "5.4975249999999996",
+      "salience": "1",
+      "fold": "7",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "validation",
+      "expected_original_md5": "465289f0ec58a868ce4cb6510a59ab62"
+    },
+    {
+      "slice_file_name": "189981-0-0-3.wav",
+      "fsID": "189981",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "1",
+      "fold": "7",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "validation",
+      "expected_original_md5": "b01f0697b674cb11420bdbbf2bdaedfd"
+    },
+    {
+      "slice_file_name": "54383-0-0-2.wav",
+      "fsID": "54383",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "8",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "validation",
+      "expected_original_md5": "f2aed0f96ed86f04fe19f5657efbe1a0"
+    },
+    {
+      "slice_file_name": "162728-1-0-0.wav",
+      "fsID": "162728",
+      "start": "2.778806",
+      "end": "3.200719",
+      "salience": "1",
+      "fold": "7",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "9181f804cbeab52fa4d3bb842e2b50ba"
+    },
+    {
+      "slice_file_name": "107090-1-0-0.wav",
+      "fsID": "107090",
+      "start": "25.500254",
+      "end": "26.099176",
+      "salience": "2",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "eca13b42dc64a49eee4cb5fc78b7d409"
+    },
+    {
+      "slice_file_name": "34241-1-1-0.wav",
+      "fsID": "34241",
+      "start": "3.653441",
+      "end": "5.08707",
+      "salience": "2",
+      "fold": "7",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "0a1f198d383de8c6b4ed83e15290ab34"
+    },
+    {
+      "slice_file_name": "83488-1-0-0.wav",
+      "fsID": "83488",
+      "start": "2.859771",
+      "end": "3.44077",
+      "salience": "1",
+      "fold": "7",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "d946b5f932be6d11564ab0e030a669cd"
+    },
+    {
+      "slice_file_name": "164627-1-0-0.wav",
+      "fsID": "164627",
+      "start": "0.306819",
+      "end": "1.804998",
+      "salience": "1",
+      "fold": "7",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "a6d108988aa424a7bc2e5c094064b848"
+    },
+    {
+      "slice_file_name": "155283-1-1-0.wav",
+      "fsID": "155283",
+      "start": "401.371559",
+      "end": "402.010695",
+      "salience": "2",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "validation",
+      "expected_original_md5": "0ebf3b774b54c2d2e10b8c230d2daa37"
+    },
+    {
+      "slice_file_name": "160016-2-0-13.wav",
+      "fsID": "160016",
+      "start": "6.5",
+      "end": "10.5",
+      "salience": "2",
+      "fold": "8",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "validation",
+      "expected_original_md5": "33be08443e8aa78f53ebb92984846883"
+    },
+    {
+      "slice_file_name": "175296-2-0-128.wav",
+      "fsID": "175296",
+      "start": "64.0",
+      "end": "68.0",
+      "salience": "1",
+      "fold": "7",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "validation",
+      "expected_original_md5": "66bf1c9a4b24aff919bb49fd69d452bb"
+    },
+    {
+      "slice_file_name": "54914-2-0-26.wav",
+      "fsID": "54914",
+      "start": "13.0",
+      "end": "17.0",
+      "salience": "2",
+      "fold": "8",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "validation",
+      "expected_original_md5": "435ec539db9d46314e97f7af373c4d9c"
+    },
+    {
+      "slice_file_name": "44110-3-3-0.wav",
+      "fsID": "44110",
+      "start": "11.31232",
+      "end": "14.500842",
+      "salience": "1",
+      "fold": "8",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "validation",
+      "expected_original_md5": "d52c3436e7b4ef10b023257042145df6"
+    },
+    {
+      "slice_file_name": "155299-3-1-0.wav",
+      "fsID": "155299",
+      "start": "8.526258",
+      "end": "12.526258",
+      "salience": "2",
+      "fold": "7",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "validation",
+      "expected_original_md5": "3f8c50f3c7a5422d21fe45802cee62ea"
+    },
+    {
+      "slice_file_name": "103076-3-2-0.wav",
+      "fsID": "103076",
+      "start": "10.265534",
+      "end": "10.717475",
+      "salience": "1",
+      "fold": "8",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "validation",
+      "expected_original_md5": "02cfd618f081424332cdea303bd3f849"
+    },
+    {
+      "slice_file_name": "57696-4-0-4.wav",
+      "fsID": "57696",
+      "start": "2.0",
+      "end": "6.0",
+      "salience": "1",
+      "fold": "7",
+      "classID": "4",
+      "class": "drilling",
+      "role": "validation",
+      "expected_original_md5": "6e2784b631fcd8e8d297550e4ff21dd6"
+    },
+    {
+      "slice_file_name": "96159-4-1-0.wav",
+      "fsID": "96159",
+      "start": "4.534405",
+      "end": "5.107616",
+      "salience": "1",
+      "fold": "8",
+      "classID": "4",
+      "class": "drilling",
+      "role": "validation",
+      "expected_original_md5": "3fa21e23a4e9757ec295e28db7ebfd82"
+    },
+    {
+      "slice_file_name": "104625-4-0-66.wav",
+      "fsID": "104625",
+      "start": "39.251409",
+      "end": "43.251409",
+      "salience": "1",
+      "fold": "7",
+      "classID": "4",
+      "class": "drilling",
+      "role": "validation",
+      "expected_original_md5": "ef2b2e20f3d2f4f222ec13361227baf5"
+    },
+    {
+      "slice_file_name": "113202-5-0-2.wav",
+      "fsID": "113202",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "8",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "validation",
+      "expected_original_md5": "d8de511b095f4231dc6c37ae24b8e460"
+    },
+    {
+      "slice_file_name": "113216-5-0-3.wav",
+      "fsID": "113216",
+      "start": "4.193333",
+      "end": "8.193332999999999",
+      "salience": "1",
+      "fold": "8",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "validation",
+      "expected_original_md5": "e9248bf894779edc1d2e1d88792ec9f6"
+    },
+    {
+      "slice_file_name": "186940-5-0-0.wav",
+      "fsID": "186940",
+      "start": "0.0",
+      "end": "3.836599",
+      "salience": "1",
+      "fold": "8",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "validation",
+      "expected_original_md5": "5d9bd52b4c689a92a8c257b768a740c8"
+    },
+    {
+      "slice_file_name": "7065-6-0-0.wav",
+      "fsID": "7065",
+      "start": "0.976582",
+      "end": "3.999932",
+      "salience": "1",
+      "fold": "8",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "validation",
+      "expected_original_md5": "1b6a2aef38b1a44eb4723802e702597f"
+    },
+    {
+      "slice_file_name": "7068-6-0-0.wav",
+      "fsID": "7068",
+      "start": "0.971344",
+      "end": "3.160567",
+      "salience": "1",
+      "fold": "8",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "validation",
+      "expected_original_md5": "85078683bf35d1f6dcbe59b5b6bd625e"
+    },
+    {
+      "slice_file_name": "7067-6-0-0.wav",
+      "fsID": "7067",
+      "start": "0.969265",
+      "end": "3.698209",
+      "salience": "1",
+      "fold": "7",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "validation",
+      "expected_original_md5": "458b13767b77e2d68ce41864b21084a3"
+    },
+    {
+      "slice_file_name": "97606-7-2-0.wav",
+      "fsID": "97606",
+      "start": "14.62086",
+      "end": "17.440598",
+      "salience": "1",
+      "fold": "7",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "validation",
+      "expected_original_md5": "0301cf45aac9e89d80cfc14a5058bc94"
+    },
+    {
+      "slice_file_name": "68080-7-0-1.wav",
+      "fsID": "68080",
+      "start": "0.5",
+      "end": "4.5",
+      "salience": "1",
+      "fold": "8",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "validation",
+      "expected_original_md5": "a25785d3cd0b1d3b38a7cba41e83d778"
+    },
+    {
+      "slice_file_name": "14772-7-7-0.wav",
+      "fsID": "14772",
+      "start": "26.006199",
+      "end": "28.023921",
+      "salience": "1",
+      "fold": "7",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "validation",
+      "expected_original_md5": "fbfbf21277a32e09838b181445ad3f5e"
+    },
+    {
+      "slice_file_name": "107357-8-1-16.wav",
+      "fsID": "107357",
+      "start": "167.017232",
+      "end": "171.017232",
+      "salience": "2",
+      "fold": "7",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "3a05fac99334b5e977fc3f8827032e5f"
+    },
+    {
+      "slice_file_name": "105289-8-1-3.wav",
+      "fsID": "105289",
+      "start": "41.926771",
+      "end": "45.926771",
+      "salience": "1",
+      "fold": "7",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "3d43dc1ccd1e5cbe5d5df46111bff545"
+    },
+    {
+      "slice_file_name": "96657-8-0-3.wav",
+      "fsID": "96657",
+      "start": "123.837051",
+      "end": "127.837051",
+      "salience": "2",
+      "fold": "8",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "ff7dbe3a71c28d72ca4ea019315ca5c7"
+    },
+    {
+      "slice_file_name": "71177-8-2-0.wav",
+      "fsID": "71177",
+      "start": "24.471943",
+      "end": "28.471943",
+      "salience": "2",
+      "fold": "8",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "3ae6e1a87faa178b6dd26ca8ffd21f50"
+    },
+    {
+      "slice_file_name": "57323-8-0-10.wav",
+      "fsID": "57323",
+      "start": "16.964873",
+      "end": "20.964873",
+      "salience": "2",
+      "fold": "7",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "33e9e491957d3f902f692145390ac5f3"
+    },
+    {
+      "slice_file_name": "133473-8-0-2.wav",
+      "fsID": "133473",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "2",
+      "fold": "8",
+      "classID": "8",
+      "class": "siren",
+      "role": "validation",
+      "expected_original_md5": "abe6ef9fa9b68f2ee901bacd28ef78ca"
+    },
+    {
+      "slice_file_name": "189825-9-0-2.wav",
+      "fsID": "189825",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "8",
+      "classID": "9",
+      "class": "street_music",
+      "role": "validation",
+      "expected_original_md5": "01972dae0404b0f3ed3eec92e47ac479"
+    },
+    {
+      "slice_file_name": "99179-9-0-53.wav",
+      "fsID": "99179",
+      "start": "26.5",
+      "end": "30.5",
+      "salience": "1",
+      "fold": "8",
+      "classID": "9",
+      "class": "street_music",
+      "role": "validation",
+      "expected_original_md5": "a6ca52e5ba500f7e2b435505e0a748f2"
+    },
+    {
+      "slice_file_name": "165192-9-0-160.wav",
+      "fsID": "165192",
+      "start": "80.0",
+      "end": "84.0",
+      "salience": "1",
+      "fold": "7",
+      "classID": "9",
+      "class": "street_music",
+      "role": "validation",
+      "expected_original_md5": "fa5f6824c3331193f1944fabc5ef43b1"
+    },
+    {
+      "slice_file_name": "167464-0-0-21.wav",
+      "fsID": "167464",
+      "start": "10.5",
+      "end": "14.5",
+      "salience": "2",
+      "fold": "10",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "test",
+      "expected_original_md5": "db1aed9db048f812297729531ad3be70"
+    },
+    {
+      "slice_file_name": "189989-0-0-0.wav",
+      "fsID": "189989",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "9",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "test",
+      "expected_original_md5": "4a51a5e8a1742055ec0920a61021dbe8"
+    },
+    {
+      "slice_file_name": "189985-0-0-3.wav",
+      "fsID": "189985",
+      "start": "1.5",
+      "end": "5.5",
+      "salience": "1",
+      "fold": "10",
+      "classID": "0",
+      "class": "air_conditioner",
+      "role": "test",
+      "expected_original_md5": "45000bcbdfaffaee69150f7bed600ea4"
+    },
+    {
+      "slice_file_name": "138468-1-0-0.wav",
+      "fsID": "138468",
+      "start": "0.289342",
+      "end": "3.890508",
+      "salience": "2",
+      "fold": "9",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "030187a333f8fe151cfddd20f0fc06b3"
+    },
+    {
+      "slice_file_name": "27068-1-0-0.wav",
+      "fsID": "27068",
+      "start": "26.451322",
+      "end": "26.667696",
+      "salience": "2",
+      "fold": "9",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "ec5d5875ee480c227b03adbeede08f5b"
+    },
+    {
+      "slice_file_name": "26185-1-0-0.wav",
+      "fsID": "26185",
+      "start": "0.007625",
+      "end": "0.340057",
+      "salience": "1",
+      "fold": "9",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "56cc59bf858e35c5e05b9a611e763d01"
+    },
+    {
+      "slice_file_name": "2937-1-0-0.wav",
+      "fsID": "2937",
+      "start": "0.0",
+      "end": "0.474663",
+      "salience": "1",
+      "fold": "10",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "46cf1d2dc4afe3d6f97fb4733ef9ea88"
+    },
+    {
+      "slice_file_name": "66115-1-0-0.wav",
+      "fsID": "66115",
+      "start": "16.711448",
+      "end": "20.711448",
+      "salience": "2",
+      "fold": "10",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "79bc710062aec2c5294885da9ff86542"
+    },
+    {
+      "slice_file_name": "17074-1-0-0.wav",
+      "fsID": "17074",
+      "start": "3.540527",
+      "end": "4.403714",
+      "salience": "2",
+      "fold": "10",
+      "classID": "1",
+      "class": "car_horn",
+      "role": "test",
+      "expected_original_md5": "839c77299d45c3aba43a7883333ff13b"
+    },
+    {
+      "slice_file_name": "161005-2-0-27.wav",
+      "fsID": "161005",
+      "start": "13.5",
+      "end": "17.5",
+      "salience": "2",
+      "fold": "9",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "test",
+      "expected_original_md5": "5955d9f27ccfd5223d8b2386b87bad57"
+    },
+    {
+      "slice_file_name": "164194-2-0-11.wav",
+      "fsID": "164194",
+      "start": "65.364282",
+      "end": "69.364282",
+      "salience": "1",
+      "fold": "10",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "test",
+      "expected_original_md5": "fe6b807eb7faf70c53219166e7846df0"
+    },
+    {
+      "slice_file_name": "184449-2-0-33.wav",
+      "fsID": "184449",
+      "start": "16.5",
+      "end": "20.5",
+      "salience": "1",
+      "fold": "9",
+      "classID": "2",
+      "class": "children_playing",
+      "role": "test",
+      "expected_original_md5": "e9d30a5dfb1b9af0bc0259f464d2665c"
+    },
+    {
+      "slice_file_name": "128470-3-0-0.wav",
+      "fsID": "128470",
+      "start": "1.711988",
+      "end": "5.711988",
+      "salience": "1",
+      "fold": "10",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "test",
+      "expected_original_md5": "2384f96f4ed91fd2e842f3964fa13def"
+    },
+    {
+      "slice_file_name": "17486-3-0-0.wav",
+      "fsID": "17486",
+      "start": "0.288611",
+      "end": "0.942797",
+      "salience": "1",
+      "fold": "10",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "test",
+      "expected_original_md5": "6dc88397dcf04b5e1fc38e8918d188fe"
+    },
+    {
+      "slice_file_name": "184575-3-0-2.wav",
+      "fsID": "184575",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "1",
+      "fold": "9",
+      "classID": "3",
+      "class": "dog_bark",
+      "role": "test",
+      "expected_original_md5": "ae4abd38e328e02688ed098ff0695302"
+    },
+    {
+      "slice_file_name": "71082-4-1-0.wav",
+      "fsID": "71082",
+      "start": "2.551296",
+      "end": "4.351435",
+      "salience": "1",
+      "fold": "9",
+      "classID": "4",
+      "class": "drilling",
+      "role": "test",
+      "expected_original_md5": "129f036a956e01346f11f1ba0a3a55e8"
+    },
+    {
+      "slice_file_name": "137815-4-0-0.wav",
+      "fsID": "137815",
+      "start": "0.206472",
+      "end": "4.206472",
+      "salience": "1",
+      "fold": "9",
+      "classID": "4",
+      "class": "drilling",
+      "role": "test",
+      "expected_original_md5": "fb0b4996ed3a534feeaa011288792010"
+    },
+    {
+      "slice_file_name": "127538-4-2-0.wav",
+      "fsID": "127538",
+      "start": "10.711639",
+      "end": "14.711639",
+      "salience": "1",
+      "fold": "9",
+      "classID": "4",
+      "class": "drilling",
+      "role": "test",
+      "expected_original_md5": "4611358ab9f7703ecb4748f292106518"
+    },
+    {
+      "slice_file_name": "187075-5-0-5.wav",
+      "fsID": "187075",
+      "start": "5.946778999999999",
+      "end": "9.946779",
+      "salience": "2",
+      "fold": "9",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "test",
+      "expected_original_md5": "6e5b2c7b3acbc92408786097bdf9545c"
+    },
+    {
+      "slice_file_name": "62567-5-0-0.wav",
+      "fsID": "62567",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "1",
+      "fold": "9",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "test",
+      "expected_original_md5": "489a2579e4234a809a0c8999a7858f30"
+    },
+    {
+      "slice_file_name": "103438-5-0-0.wav",
+      "fsID": "103438",
+      "start": "0.0",
+      "end": "4.0",
+      "salience": "2",
+      "fold": "10",
+      "classID": "5",
+      "class": "engine_idling",
+      "role": "test",
+      "expected_original_md5": "e2eeb9ab1d3e7964e96f5275cdc18a6b"
+    },
+    {
+      "slice_file_name": "25038-6-0-0.wav",
+      "fsID": "25038",
+      "start": "0.073727",
+      "end": "1.754709",
+      "salience": "1",
+      "fold": "9",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "test",
+      "expected_original_md5": "61c13f99c798aa0070c1786a10a26387"
+    },
+    {
+      "slice_file_name": "136399-6-8-0.wav",
+      "fsID": "136399",
+      "start": "28.938274",
+      "end": "30.488085",
+      "salience": "1",
+      "fold": "9",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "test",
+      "expected_original_md5": "67b4d09955890d688eec8db32095bbe4"
+    },
+    {
+      "slice_file_name": "174287-6-0-0.wav",
+      "fsID": "174287",
+      "start": "0.169635",
+      "end": "1.958517",
+      "salience": "1",
+      "fold": "9",
+      "classID": "6",
+      "class": "gun_shot",
+      "role": "test",
+      "expected_original_md5": "e8efeb99c5f2f78a5617a456cd2ada16"
+    },
+    {
+      "slice_file_name": "105029-7-0-4.wav",
+      "fsID": "105029",
+      "start": "13.426527",
+      "end": "17.426527",
+      "salience": "1",
+      "fold": "9",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "test",
+      "expected_original_md5": "b6ee18b0dd748c8e9dab49cfedba00b8"
+    },
+    {
+      "slice_file_name": "178261-7-2-0.wav",
+      "fsID": "178261",
+      "start": "10.908996",
+      "end": "14.908996",
+      "salience": "1",
+      "fold": "10",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "test",
+      "expected_original_md5": "386c819c95babbfe1836af809c8ce101"
+    },
+    {
+      "slice_file_name": "188813-7-0-0.wav",
+      "fsID": "188813",
+      "start": "1.356941",
+      "end": "2.196952",
+      "salience": "1",
+      "fold": "10",
+      "classID": "7",
+      "class": "jackhammer",
+      "role": "test",
+      "expected_original_md5": "ce5340d6a77d67ad385004db40d9332c"
+    },
+    {
+      "slice_file_name": "88121-8-0-2.wav",
+      "fsID": "88121",
+      "start": "1.0",
+      "end": "5.0",
+      "salience": "2",
+      "fold": "10",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "6efb6638d66fdaa2be4d47e34b0a60fb"
+    },
+    {
+      "slice_file_name": "16772-8-0-0.wav",
+      "fsID": "16772",
+      "start": "0.154754",
+      "end": "2.130091",
+      "salience": "1",
+      "fold": "9",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "b3ab0d6c2005393eb56dc22278f6b1a2"
+    },
+    {
+      "slice_file_name": "159742-8-0-1.wav",
+      "fsID": "159742",
+      "start": "0.629945",
+      "end": "4.629945",
+      "salience": "2",
+      "fold": "10",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "f89e982a7089f371e660b5a62889e161"
+    },
+    {
+      "slice_file_name": "208652-8-2-0.wav",
+      "fsID": "208652",
+      "start": "10.163433",
+      "end": "11.651236",
+      "salience": "2",
+      "fold": "10",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "b424323568e5d899bbb674bddaa0c84a"
+    },
+    {
+      "slice_file_name": "165166-8-0-6.wav",
+      "fsID": "165166",
+      "start": "3.833454",
+      "end": "7.833454",
+      "salience": "1",
+      "fold": "10",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "f0fc2f99fa6165794a7e9024ac31c013"
+    },
+    {
+      "slice_file_name": "66601-8-0-3.wav",
+      "fsID": "66601",
+      "start": "72.560543",
+      "end": "76.560543",
+      "salience": "2",
+      "fold": "9",
+      "classID": "8",
+      "class": "siren",
+      "role": "test",
+      "expected_original_md5": "aa27c928cae73bf00588272850f1d6fa"
+    },
+    {
+      "slice_file_name": "115418-9-0-11.wav",
+      "fsID": "115418",
+      "start": "5.5",
+      "end": "9.5",
+      "salience": "1",
+      "fold": "10",
+      "classID": "9",
+      "class": "street_music",
+      "role": "test",
+      "expected_original_md5": "dcb5411ab91e28915083d2ad36ad0834"
+    },
+    {
+      "slice_file_name": "203424-9-0-18.wav",
+      "fsID": "203424",
+      "start": "9.0",
+      "end": "13.0",
+      "salience": "1",
+      "fold": "10",
+      "classID": "9",
+      "class": "street_music",
+      "role": "test",
+      "expected_original_md5": "5d7d7bc1df93174b262fed43f5a95034"
+    },
+    {
+      "slice_file_name": "152570-9-1-63.wav",
+      "fsID": "152570",
+      "start": "98.553778",
+      "end": "102.553778",
+      "salience": "1",
+      "fold": "9",
+      "classID": "9",
+      "class": "street_music",
+      "role": "test",
+      "expected_original_md5": "c70992be9f2b47bb0ddaa29814bc0d75"
+    }
+  ],
+  "exposed_source_ids_excluded": [
+    "freesound:132073",
+    "freesound:156868",
+    "freesound:156869",
+    "freesound:159747",
+    "freesound:159752",
+    "freesound:159754",
+    "freesound:162540",
+    "freesound:185436",
+    "freesound:22601",
+    "freesound:24347",
+    "freesound:43805",
+    "freesound:52102",
+    "freesound:71309",
+    "freesound:72259",
+    "freesound:83465",
+    "freesound:87275"
+  ],
+  "known_lineage_check": {
+    "passed": true,
+    "assignments": 252,
+    "declared_relations": 17,
+    "known_components": 254,
+    "conflicts": [],
+    "assignment_components": [
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:178686",
+        "role": "train",
+        "component_sha256": "08150516088f942c74abdf6c3ec730183628e7650dec3c5ebec58878012edc19"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:100852",
+        "role": "train",
+        "component_sha256": "c30b572a6f898250f3b72223e05304edfce38dca31696db980b7355a0d0af97e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:58806",
+        "role": "train",
+        "component_sha256": "89eb37661f50e3cb732d8d95a6fcbc524b27dce8054d79d7e6dc0603fb957b3c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:147926",
+        "role": "train",
+        "component_sha256": "d80d003c161912b5cffbf4a086a683f233f996d17517f22b9fcc39b8afeb3b4d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:151977",
+        "role": "train",
+        "component_sha256": "4ce5efaf9e0b539d8bedb70937c48e4b8698f07cab6a9fa3d9998184714a21b4"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189986",
+        "role": "train",
+        "component_sha256": "d73ee3701c5f8d5c9ac688c183fbb61dd05a1fcc7317844091ef0f7d9805a0af"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:127872",
+        "role": "train",
+        "component_sha256": "5fc9b31e5ddf5430e538fabf89b524518ca1052f7218938e64814f1b3a8b032f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:146709",
+        "role": "train",
+        "component_sha256": "96bc65ec0f174bf6a9bbcc0114fe368c65df81fe48e0b2af42c83c5914fd6cff"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:127873",
+        "role": "train",
+        "component_sha256": "9245782761d47c1108b146d1d20d9ff5c3da7e9f50da03c0415fc87c1722b8f1"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:55018",
+        "role": "train",
+        "component_sha256": "85abefe06892277b731b70ba6fbf4e901a779f1d5976873059124219bda8a125"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189023",
+        "role": "train",
+        "component_sha256": "a355db2644b176a2080baf272a198e8c914b48753018a571720c26113641e2d5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:146690",
+        "role": "train",
+        "component_sha256": "ea6f8854223f12fef8900b09cc831aef93209ec4a93c3eea0f69a338e5c8e0ec"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:59277",
+        "role": "train",
+        "component_sha256": "593ed2b4907b610a7c1301846df1c17287efa094d0f327f0a482275553eb18a9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:62461",
+        "role": "train",
+        "component_sha256": "7324af1e0c269d89eb7a3acdd67a0cc65f7a2e631603757f8fbab82718a16c42"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:170245",
+        "role": "train",
+        "component_sha256": "8311af740c2389aa4dd456611be5b005ee93d74f6c47c3d6c5ff8cb5f63c9d77"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:18933",
+        "role": "train",
+        "component_sha256": "863c03877a2025e398d921ef3c9bfb6f493afa64a6105feb114c5b051f6420a2"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:7389",
+        "role": "train",
+        "component_sha256": "9d51be9847009129d2be60c630c2aece5f7110b3ff2df9b627b082e8b782a3ca"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:179867",
+        "role": "train",
+        "component_sha256": "589896cb0493e74364d403cf79e0113428e7679d8356a504350003011231742e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:176003",
+        "role": "train",
+        "component_sha256": "5ee435929f774b72d44352250f37b271942f554050c92164d96e75aaad941c46"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:187356",
+        "role": "train",
+        "component_sha256": "8eb721147263c50f58ea1e6a83e5e3fabeddf7d88bbb2dc8b09479ddde44cb51"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:45256",
+        "role": "train",
+        "component_sha256": "2f46bdce30b7895a002b5b76ba171370bea78ae6856ac331857a5636c6131287"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:179864",
+        "role": "train",
+        "component_sha256": "c9b00885e09767914221199e007f610ca10ee357a2627cd82417682979996d9c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:44278",
+        "role": "train",
+        "component_sha256": "604bde18b4daaa3e498d478a5f9e723fc39d4fa8be5edadeb654093e6ca99e0c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:203956",
+        "role": "train",
+        "component_sha256": "a203d49e66e9c54bcaaf3a6262f4b68d0b7e11770bd18e4ff7a49f732e4d539f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:94401",
+        "role": "train",
+        "component_sha256": "ec5a9b1ff6bf444caaf1c9b9e1f353659857be9b79ecb49653c8ba497172edb9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:199769",
+        "role": "train",
+        "component_sha256": "f85f0961fbdcb95f15b993a215d57febf4b3cb26e1ddd07c8017762d04769c04"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:184355",
+        "role": "train",
+        "component_sha256": "1dd421dfce17ac174bad2b87365df32debbdf1312946750dc034d09359ede5a5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:82317",
+        "role": "train",
+        "component_sha256": "7a0df71fbd245ab44c1acfcc0c9f40cfe001cbcbb9714a545590b8eda76e3ca7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:162703",
+        "role": "train",
+        "component_sha256": "24dc4c79fd1758c3e6da3e18b5052dde38a5193fbd05eb6e799dfc9b91fc249d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:68657",
+        "role": "train",
+        "component_sha256": "48bd29d99af0d00ccad198bd4f76e3e3e3173f45211df367909ba3e01619f036"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:77509",
+        "role": "train",
+        "component_sha256": "4f7d92b6a6730f4e5c4f40be064f5010b3599b39408380403fca502db86f5c65"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:179858",
+        "role": "train",
+        "component_sha256": "e28c20181b47676dc0d6f2469c933b90f9070ca59cde259d53d79e3f7124f93a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:175844",
+        "role": "train",
+        "component_sha256": "2c4d5ddde5ba1778496802ae99382f11177b1103337c1bd04292a3777735b6e9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:179861",
+        "role": "train",
+        "component_sha256": "e9b690cdc1b0aeda6d3b484034c45587642d10ab8eaa8d8b486d520e65ffb28e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:57607",
+        "role": "train",
+        "component_sha256": "9f574bc38b146eef2d605eb2d113bfbdba16141e81e78650195cbc906389e181"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:72567",
+        "role": "train",
+        "component_sha256": "f3ec60bed60dd4644892f6306ca4b3bc1e0564d1b51eddb3e2af07e121ff9771"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:156194",
+        "role": "train",
+        "component_sha256": "0c153bc121f2687a117cae8197d7e94193b594995616338234245764bed30a71"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:143115",
+        "role": "train",
+        "component_sha256": "6c63c042df718ac713dd643b2703e78c5bf810610e304bf5bbe459d9be7fcc8a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:175849",
+        "role": "train",
+        "component_sha256": "891a06775b8f52fa9c41065eae9b9559732f2eb6780b8d9d806ce529c4a57a19"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:182474",
+        "role": "train",
+        "component_sha256": "c540df3f3673d470cb3d9df672e93186e9ac991ff3043928f72473f3554573e5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:118070",
+        "role": "train",
+        "component_sha256": "14511e17aeea1589625258aef0db17427688e29e9b5b84a00fff1a4068534d0f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:176634",
+        "role": "train",
+        "component_sha256": "a4710b7bfb89d0f40f5a0ade484dd834ce82be166b4630a9a633638cfe9d2924"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:175847",
+        "role": "train",
+        "component_sha256": "d57f03cd43df34c3017fde2be482d88d60da55b8626d30fbca03ad9bca48b6e7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:71439",
+        "role": "train",
+        "component_sha256": "08cf5d12a52ebaedc3bbdc3ea962d069735a3ca9f22215d324a29ff5d74c2905"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:151359",
+        "role": "train",
+        "component_sha256": "0f7b9b653910610eb8a7dc0828c4809356f3462147e9a9984ef561381e4714af"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:174906",
+        "role": "train",
+        "component_sha256": "6a3c6d81a0c717f3168dbc8922d711b11c4611fb447097db9fc50122c08dbd9f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196080",
+        "role": "train",
+        "component_sha256": "b0a1aed7397c4549216f66d1f7b5002ff9fefb9e1950de90710d8d40843febf0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:88569",
+        "role": "train",
+        "component_sha256": "90ebaa12735dcd74885d43b357a81e7dff085dd3138027964f223bb8dd8e79f2"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:192124",
+        "role": "train",
+        "component_sha256": "68b541342fa2a346b48ee73f33ee31c08fecd900bc17cce7e2b29f73b780b673"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:206037",
+        "role": "train",
+        "component_sha256": "ff16baf7dcaa9fa08f28a5cd9c7248b2bbdce099393e66a8ffd583d3c17774d7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196078",
+        "role": "train",
+        "component_sha256": "8c0cb5fc60a1e5aecad864adb2e43f826eeaf94058741956ff6f59b7380df360"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:109703",
+        "role": "train",
+        "component_sha256": "299017f4fdd7a2dfe2862f8e7bc6e81380623ddf4e0b9d875b3cb452022f4135"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:133494",
+        "role": "train",
+        "component_sha256": "00894dcaafe2312987b1a2d6fbd0867c7260facf3c5af3d66797223b50770131"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196073",
+        "role": "train",
+        "component_sha256": "e063ab5d059d5e2c888f621181e1a540c920bf11013ee7ce8f2cc457bf4d7e81"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196065",
+        "role": "train",
+        "component_sha256": "efb2ae0d5dce4681ed8629e5778b524b5fa3f6ddf0a2e6fb325865b1b15bb851"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:85249",
+        "role": "train",
+        "component_sha256": "007c323e6c613650457cba89773944ff1c2a1826eedb6a24b767c529a6faffbd"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:17973",
+        "role": "train",
+        "component_sha256": "c9e2c9e2afcb30ec6d5b19a01d4aafef65c2e2b09442221454527dfed6600a9d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:80806",
+        "role": "train",
+        "component_sha256": "0b0c204cc95bb8394c5db5db3eb5cf9ba1af46052cc061ccffd916dbf8188aea"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196060",
+        "role": "train",
+        "component_sha256": "cc40f17ca17a1d026733bf28819e5f79c3d8305c9d74addc217011ad50d7f44e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:192269",
+        "role": "train",
+        "component_sha256": "93fb447860aa44fb7787ea6127153e801d8dd55fd0046d240890805654b3dd6e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:160092",
+        "role": "train",
+        "component_sha256": "d17826bc623e32448e5169ffadf6906eaa0910311ce9def4812997cd82cd85bc"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:125554",
+        "role": "train",
+        "component_sha256": "d32b920526d1583de1035d70f333dbee59a389c367b250e8fdd96dfa227a0200"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:164311",
+        "role": "train",
+        "component_sha256": "309899466b5ed39e6fd6a2faeb185b2e3600a5d2ed843794e4f9442fa22d1451"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:138015",
+        "role": "train",
+        "component_sha256": "52beee52f6480dbdc32bd2beddf88112b56673da2eff3f7968945545639029a2"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:34872",
+        "role": "train",
+        "component_sha256": "9d3a8ab7f26b3941f96f4e704d46df2c2c9d182b0d2462e2e13d5f7fd4aeb204"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:181725",
+        "role": "train",
+        "component_sha256": "bf55e7440541b20f65113b9a1d0e3573a966606eef66c23b62029cced88cded0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:144885",
+        "role": "train",
+        "component_sha256": "17392548dc9ad3658872d0bc06dd08f4f4bf800539a5d8c6d18a1548bb42375c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:200161",
+        "role": "train",
+        "component_sha256": "dc57dbc5341be4b82b18f5ca7949fc8b3931460fa896b066ead39e3fc3ef323c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:20015",
+        "role": "train",
+        "component_sha256": "0acc99c622e21811859099c08e5321b15254bf3f31e54d9728cd93b452f05784"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:203440",
+        "role": "train",
+        "component_sha256": "2ecb999c2719279e176e58e6cbf12760e74b6cf13fe90c4dd8db6a838f54ea7c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:193394",
+        "role": "train",
+        "component_sha256": "aca1bbedfd2e1327cf87d7c5e4ed59c90d3dcdc3ba2d06f847298d5315fa625f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:65381",
+        "role": "train",
+        "component_sha256": "3a0cf89c473002d351dba7cb035ee376b35e2711ff071420b082cb20f26264a1"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:69883",
+        "role": "train",
+        "component_sha256": "159bcc430727160f1abae06a7796b103a17c86496e839347c6bb448a4b4e9d59"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:117048",
+        "role": "train",
+        "component_sha256": "4a608f08f8d48d03d939e46b056fef8b81533b5336c0cee1341354f1e4b0386d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:54545",
+        "role": "train",
+        "component_sha256": "a25462a35ddcb8c4887f6e83648d5d52559217a3701b704c409a638a440838bc"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:103199",
+        "role": "train",
+        "component_sha256": "3259cac2ce272e738b2172d642dd7fac492902d27c79ca7e64dd8fdd73027139"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:76086",
+        "role": "train",
+        "component_sha256": "5621f6cf719f5b4ca973eee062dfb75e272143f4dfcac145d78f51300008643c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:77774",
+        "role": "train",
+        "component_sha256": "c871dc3908b15a017ac5563cb8a9f43fc41f9c37977640d677d82988cdbaff0e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:180125",
+        "role": "train",
+        "component_sha256": "37724468c996f78664131b635e56fb28ee7d98feb2e54cef9b8605965e1d614f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:50413",
+        "role": "train",
+        "component_sha256": "949e4d28f7504622b4f8330367dd03b58666bd820b7e1e51a67249075ca4d31f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:71088",
+        "role": "train",
+        "component_sha256": "bcec5b103712fc90f08b130a196e7bb3e286436a0758b4f5b55952a6d577fc0d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:66623",
+        "role": "train",
+        "component_sha256": "b60d381812a211c0ed1957db8d2b9d5b1cde112cf6533e857408e3765b9f21e1"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:118723",
+        "role": "train",
+        "component_sha256": "040f2cf49efdfc5163bbb9505fcde770997b68e992eba9df9cb1b3e350d5907e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:14110",
+        "role": "train",
+        "component_sha256": "12ba5bffb9760700253023a62accf80d1adc9c339d75df5ca261d9e6101af700"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:205874",
+        "role": "train",
+        "component_sha256": "2710f86698bf89541a423bb49f8e202d24f9b97efee618135f8007bf92eb3574"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:66622",
+        "role": "train",
+        "component_sha256": "57310333c6083f6cf74f0ee4e64722d61347b4f49c1c62dcb6c29fb2ecc42e5d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:59594",
+        "role": "train",
+        "component_sha256": "433c13381ff0fd692a0b3b6317cba5d06f6776aadf43108336d6f476ec82e185"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:95562",
+        "role": "train",
+        "component_sha256": "89337af9660639e4eb1ba4354f2a384a8304e59fa2fcbdb58daf126dac190a27"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165642",
+        "role": "train",
+        "component_sha256": "33e1187c8de379fd50f104cf7fa7baecbbfa7f7d2c0af5e6d913a273898da036"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:46668",
+        "role": "train",
+        "component_sha256": "f458fb4553634850ce1648bf67e1f92fd2c61f8deb3506aaa2bf227f85bc4539"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:119455",
+        "role": "train",
+        "component_sha256": "1795547bd627bdeff4507de0a721c5ebbfa1ee8db47c8ead0056d879b949004a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:143604",
+        "role": "train",
+        "component_sha256": "6fecea758725e61903cb6c6e11bfee843604188938532ded3a3cd0f68e521a1a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:50455",
+        "role": "train",
+        "component_sha256": "f9628c10c9aedc844c722e29cb21f2e6777bb17c631cb6e34ae5ad8574863eaa"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:146186",
+        "role": "train",
+        "component_sha256": "a4c489c77781cad36fc1c2904f13abad32dcaa597ae2440a475c4dc8a38d251d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:144007",
+        "role": "train",
+        "component_sha256": "1f329c398673af0f4a3d732f3bdb6f01201595ac0f03a845c051d92b41652a44"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:166101",
+        "role": "train",
+        "component_sha256": "2d61eb7098a1a24a043de7b448aeb70d64b250eb5692813b9ccb4d47789982fd"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:91533",
+        "role": "train",
+        "component_sha256": "e8f77add200124777791c5c638b9c789a5ec4d6da2974f59fa8ee6c399fdbe5f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:143970",
+        "role": "train",
+        "component_sha256": "a0b40c1b7377854efb32331ca88da4700ec69e6a321e421dd35f0d8427bdfc7c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:154758",
+        "role": "train",
+        "component_sha256": "d25707c6c156c89721e8ac108148060ea20ea1de98d2006b62f001af75dc86b0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:151877",
+        "role": "train",
+        "component_sha256": "f39b2a5b0b8cd6b1be83f85512d653d329a2e58f440646112c650e751efcefe0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:95077",
+        "role": "train",
+        "component_sha256": "3bd76bacbcfb0728c8212d1ce798bc7fc887a3e3a55c0b39b885bd077073e6dd"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:177592",
+        "role": "train",
+        "component_sha256": "fb8a762534edbc87cadafa880d38fdfac626fc0eaea509bfbeed3b67c61dd195"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:195451",
+        "role": "train",
+        "component_sha256": "2ba6cd95b37b99d6ebb43308b33800fc551621ded6544e6e10f682df1093f950"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:17853",
+        "role": "train",
+        "component_sha256": "d68e88e585f6f716560dfaf194d8d16b1a13bbeb0430150a6eda125afeea14a1"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:89948",
+        "role": "train",
+        "component_sha256": "0d1515ae940dc8527ce58da8cb94a4fe6d54526b032abed443d72f978f47c83d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159704",
+        "role": "train",
+        "component_sha256": "22af73cfaf81c1a72d9821cd43e9f1ee743d73a38fdc688693d39a245a9ad163"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:158979",
+        "role": "train",
+        "component_sha256": "b5ed735089202595d98fac2c85bb1d872a5aee1185c8a87e63f2adec00335f5e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:84254",
+        "role": "train",
+        "component_sha256": "c7b8a159d40aadcdafcd8ac8dc389c3a3cee97ae32be937405a33fa90e8e4d6f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:174290",
+        "role": "train",
+        "component_sha256": "8109b67db1909680bab7912d7867a4d092d7e36df6f0a0b6d50baf2c648c56b5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:35800",
+        "role": "train",
+        "component_sha256": "a74167f31f00c49b073162e6f69aef95dcc5594cebcafc3264dbb80452cdfc14"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:36403",
+        "role": "train",
+        "component_sha256": "2d03a493a8c591f6539823b9a404643525f98599fe3926a52171c39071e97a2a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:122690",
+        "role": "train",
+        "component_sha256": "8a06c43a8dd8c04b0a90ae8224f0e5c5f9547e0c13bb9646d3b56d5402264673"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196400",
+        "role": "train",
+        "component_sha256": "41a193f4b557835d5f364bf2aec9c8c4ce2cc360ec59982bf3398cdeee8e5cf9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:23161",
+        "role": "train",
+        "component_sha256": "97809385118020413f58d11772ce51c229723b8d1fbd05838e2cf2a6ce51c3bd"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:135526",
+        "role": "train",
+        "component_sha256": "0af40163fad41d9c3d46e4ae9469fdb4e6e3071722065fdfb51ea57d67f5db12"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159702",
+        "role": "train",
+        "component_sha256": "c9fc81045263c85e963ad7f80d47756cc56bcc5d13585bbc039a02098d8193b8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:157799",
+        "role": "train",
+        "component_sha256": "30c4666f9b91a8dd16d193042fc5eecd47fdc04b52348d1b8ab11a3ee6ee6bcf"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:77247",
+        "role": "train",
+        "component_sha256": "7ac3f485db8b8f8eba45b555d3824bffcfb058bd8fcb38b53c7524e93fc806c6"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:64346",
+        "role": "train",
+        "component_sha256": "2f314d49a62069e623ca3a43687712b819754e99a2767aada971bf20f1e1d755"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:145608",
+        "role": "train",
+        "component_sha256": "6acb818bfd09476e747323ade2883425339b9b6b8f6b5c8333cfe771d9c9d9e7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:203929",
+        "role": "train",
+        "component_sha256": "d0e994971e85e7bc1baa58da4d2f4b376f4b6fc326bc142025861e5b23ba8d4b"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:171305",
+        "role": "train",
+        "component_sha256": "676e23068c31462a9091f23266d96b2ae225b11d012f635907eacf867c7fd975"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:174276",
+        "role": "train",
+        "component_sha256": "135d80fe0844152394aee3ebe3f5b35fd06415da279f097c5627ebdf732f3f98"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:110621",
+        "role": "train",
+        "component_sha256": "4b288b3d6de433c24fa3535c73f97ccc6b484a4826114c3ca93ff460e9b5d9a5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:178260",
+        "role": "train",
+        "component_sha256": "88676fc4a8905800779bfa2a1d7bcbf306643bb9c72a00be18269ad3e1e723ed"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:90013",
+        "role": "train",
+        "component_sha256": "649999e98bf9954384533e866f1d49435fb4fad09549956b5c8c459545de3e2a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:148463",
+        "role": "train",
+        "component_sha256": "89c33c7b81f31fa5e8d67f3f2fd6f0cb5e934a3d7d1b52a78fe480be0229a3bb"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:169098",
+        "role": "train",
+        "component_sha256": "7f626786cb67a767c4a11b2b92a874f0d54418db2f40566196cceed9a149d9f7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165774",
+        "role": "train",
+        "component_sha256": "a88167ecb550a89441604a133418d3d04c394e83f4675bce632cc3c6c0082d2a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:31884",
+        "role": "train",
+        "component_sha256": "de162a3a9bc97238a2a4965e9f1e9a066f55b7a38d7b7e344e26846c9c669d79"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:98223",
+        "role": "train",
+        "component_sha256": "4fdec5826cda1144998b46d93787099f9fe6f044eb0ce4c5e79c32da56ad8add"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:22883",
+        "role": "train",
+        "component_sha256": "b447b60fd279b0292f7677bc60dc4ee0435bd922331c721a206f84033826aa13"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:103074",
+        "role": "train",
+        "component_sha256": "1ebf3093d7b2d825f632669f3274d21576b761aa7f4cab5f83f694ef3a0ff570"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165775",
+        "role": "train",
+        "component_sha256": "2220e71d83e11f5adbbea4af6232ce8553757c69bd80350d90d14c2df8e6aaec"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165039",
+        "role": "train",
+        "component_sha256": "49b66245df30de9891365554d9b945760f0b4f395e007ab44b9e32e466bffed3"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:158608",
+        "role": "train",
+        "component_sha256": "41f5ebf8f4bb3ca485e9c1afa749b9ac6c6a522cda6920e085dffbcbb9100ad6"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:118279",
+        "role": "train",
+        "component_sha256": "f44fb35335ca3288cefc03cfa08b8849787414f5350c5570254c4508090fad20"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:54898",
+        "role": "train",
+        "component_sha256": "ce5091702567aec1685bbb53c5d8aac5bffa024178788d408f23a6354c38caf8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:70740",
+        "role": "train",
+        "component_sha256": "d6c5a177abd2feb5d684a18d53e5f1bb0d0f0f86731cad08c409ab345bcef440"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159751",
+        "role": "train",
+        "component_sha256": "01b130aa4121e355f8f098ad8e37dea4745e704b94342c1a7e5fa663163fe777"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:91396",
+        "role": "train",
+        "component_sha256": "fbdaf4d9e6eeb419f5c0089b0f5f4e58e84173ec06bd51fb10f6048658ab13fb"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:30823",
+        "role": "train",
+        "component_sha256": "4a295b3ae1b47a06aa0c997f4026aa49e4306adda81adae2360eb9fcf0671686"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:157648",
+        "role": "train",
+        "component_sha256": "b6375c6a67441aca17342085c2e9edd090523df40299cd28ad6abacb56cef73f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:188004",
+        "role": "train",
+        "component_sha256": "3f680482638635a916e44008c92826b2c5ec929fdd04ebe613f416c1af746b57"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:94636",
+        "role": "train",
+        "component_sha256": "92a6d9fe64baae16fc2b08ffdf6e9c19992fdb3b3968d973c33fbead65690a9a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159753",
+        "role": "train",
+        "component_sha256": "7f30706c6fcb8a11ab3c2af0a00810953d32ebe09badbb6224a00670e4053b50"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159738",
+        "role": "train",
+        "component_sha256": "89206b9b2d40a099ec6bb600962492e1bc07ee8508fb2a54c7af1783dbbf2b07"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:40722",
+        "role": "train",
+        "component_sha256": "bde919e5ddeeefbd2d29ccfb85a4e068483eae286c7ebab484163cbdddab502c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:164782",
+        "role": "train",
+        "component_sha256": "8f2e0ad3babfe78eed732b97cb0dba27114221c6e0402821b22d48e25aa970c9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:123688",
+        "role": "train",
+        "component_sha256": "d1bde69af5699dcd103bda38b647ed13149d6846ba69f72e29d8ff085ae984a8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:121528",
+        "role": "train",
+        "component_sha256": "d8996fbaf11e5f32399c1b86b49fd08aa26d62df2dcde7ec55f4b59925d6cd32"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:74726",
+        "role": "train",
+        "component_sha256": "420ae2afe011d6206a597e3d51d2d837a557dcc08c296169b3e742a2cbf6774a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:75490",
+        "role": "train",
+        "component_sha256": "36ca18404ab5269e22b4ef45735cf36aaeb75ec68786fdd8dc9c03328d0ad71c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:203913",
+        "role": "train",
+        "component_sha256": "3aaacf9be5cc03980323c7116aedd958beea2ce4e388307c3fe9b345ef98707e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159743",
+        "role": "train",
+        "component_sha256": "0458cde2fff9dd55aa79079b1ee769764ffea0d538c94c0a36ace0a233435013"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159750",
+        "role": "train",
+        "component_sha256": "379c577d4d4b1c3ec37d34fe867021245e05d57f03cd2451dfca7ca053875c09"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:40717",
+        "role": "train",
+        "component_sha256": "2293c467c443c31882ffa7daa3fec1829bbcf55425c2bcce8fdfd7d6ca2422e8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:66996",
+        "role": "train",
+        "component_sha256": "eb8ee03b2e38ec24dada7fb31b21886b87b0917b729c5e4091ccff3e451dffa9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:42117",
+        "role": "train",
+        "component_sha256": "b8f363485208b3d8dde24fb58ddd59bf0ca3c1256e44d03b491041e959d797da"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:135160",
+        "role": "train",
+        "component_sha256": "1e857681974faa7b7d098902892757e0c7abb08bbd673babdac14bc9e54c3af7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:28426",
+        "role": "train",
+        "component_sha256": "b95a4c6e883434a7dba5cecd363bcba7848afca4db4db7edc222762c2dce5603"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:164053",
+        "role": "train",
+        "component_sha256": "3dce32f48c60cd955cad7be96b323d9f3ce0bba9c8c74d31e3f1f632dc8e6e7a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:90846",
+        "role": "train",
+        "component_sha256": "c882404981cabfed4480bc72d4f7a5b711f9a5fbc60c8eeb27b5b8f30319900f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:157867",
+        "role": "train",
+        "component_sha256": "ba5b8eb7f412edfe3f2b547530cbed2561ae15f8b8ea83050d31b3609d7434b9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:94020",
+        "role": "train",
+        "component_sha256": "09bbe08902d0735c018b7cb234ce2fef818e8c3df454e9a71498b61018276ff4"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:98680",
+        "role": "train",
+        "component_sha256": "99ca5ce08aaa837e6b22e4ed5668f427581aea33dd037d2eddef5386c4193f84"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:42954",
+        "role": "train",
+        "component_sha256": "79021a5e9e179262deb06839d072a8ce86955cdb6a7f3318fea1ddd33ac4e5ed"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:93065",
+        "role": "train",
+        "component_sha256": "cbec1ffd872bd9cfafaf729bde7ab047d0c239d5225212608da172734ea718b8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:196384",
+        "role": "train",
+        "component_sha256": "2101e84c9a2f6c6ec9a3c3ff087066c79aeccdde876968d536105c3f2e01ea7b"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:194458",
+        "role": "train",
+        "component_sha256": "e525c346aee85dc5d96c2c1bdaedeb847169725061ebd4fcd492f3fe43a480fb"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:26270",
+        "role": "train",
+        "component_sha256": "019481fe76df846fe9a7844f813872da3dd63f6923d983c89cf334e19e1074ce"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:99157",
+        "role": "train",
+        "component_sha256": "4232f953f5456976fe8ea951974c9f4d3902ed2d4626990ebb19a3df6e6f2421"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:172460",
+        "role": "train",
+        "component_sha256": "ebc037138c825001328be481c1aaa76afda1a47024cb930d9d619657f97cfe39"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:139951",
+        "role": "train",
+        "component_sha256": "f2daa6778e3e21c4bf86d050ffcf1a2a4545d6eb1da8075999e36a4fc0f04b7d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:6508",
+        "role": "train",
+        "component_sha256": "907db5db3f6ca8099d26b436e1c6b8560a74de90740d5582a9daac42e9a03d25"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:89442",
+        "role": "train",
+        "component_sha256": "afbcbddb2ea6eb8d102be0f6761acd85e6de6f4ceeb5f55fd74e4538b8eb7052"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:98202",
+        "role": "train",
+        "component_sha256": "262449580e0f2fa374fe44310a763f417170396dad2787986e2dd29cf192a362"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:73277",
+        "role": "train",
+        "component_sha256": "0b889f0a7423dc0d86163c54b0c59841a355222e73bacfbf3057e213c8f3cc77"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:94631",
+        "role": "train",
+        "component_sha256": "4745867526e3b2cb4b7dbb8c1cf4317b27153385dd427be0ecf7bde0fc65b90a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:93193",
+        "role": "train",
+        "component_sha256": "56cc4468ea0265c7268b8ef38703bf0a7e3efed3f0a6f669a199fdf478fa3596"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:35382",
+        "role": "validation",
+        "component_sha256": "76e959a2ea57f17e88b50f0ea861ed5b967f588ff0fab886cad03b4b890013e0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189981",
+        "role": "validation",
+        "component_sha256": "a55dce0f0daf3efa816bba48b42b2bb209f418cb9fb5eacf00008ec883de79fc"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:54383",
+        "role": "validation",
+        "component_sha256": "0764c75664b90f7d4524bfd83a0cd4faec0feb2490cfa1f5371e01d53a3f3c73"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:162728",
+        "role": "validation",
+        "component_sha256": "568346926a645de2345658dd0904993c9bad41f75db12771f32d85c1b6e06e16"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:107090",
+        "role": "validation",
+        "component_sha256": "a8e3dfff2ad58686fcb59072984f24201f5989f43358c0795be3c90bd7cf4304"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:34241",
+        "role": "validation",
+        "component_sha256": "97122e96cf5310a8d14ec0cb2b17fcec2774e298a6d0270434a50530361fe509"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:83488",
+        "role": "validation",
+        "component_sha256": "c29a24950341b78837d3b4d377c60dafccfe0dc79563ee89fe5d260707d21103"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:164627",
+        "role": "validation",
+        "component_sha256": "8ea9eaee6cf50399c266fba3c28d3071e047138e7d825dbbeea2e2e7d0070d11"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:155283",
+        "role": "validation",
+        "component_sha256": "50d7f98c460f5b3dee69e4c1a27a99b88fa0b17ca124a681578ca138774b11ca"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:160016",
+        "role": "validation",
+        "component_sha256": "4c1328ca624e27ab405d7345ee0836e94cff949ae3987e09bc813ebf1acd83ce"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:175296",
+        "role": "validation",
+        "component_sha256": "4fd78c2741dd3b13fc08f6682e0168224b8c307dc579b19ec5a47707b3891976"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:54914",
+        "role": "validation",
+        "component_sha256": "3cbdce7ed0bd5eb740ee9f578195dc49777ef02da675f4d0ed6107a3cb1e4cfb"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:44110",
+        "role": "validation",
+        "component_sha256": "1ee20bbd0f9dbed74e07c62ca30a08dd76e6bcdc22125752c916bb23a610c03c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:155299",
+        "role": "validation",
+        "component_sha256": "3701b7bad457efebe7bec625596fea508a6cd6222ac579c829b30ebebe5c3eda"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:103076",
+        "role": "validation",
+        "component_sha256": "6dead0fb21df05ef6094d61d46cb47316849f9be49a203b33643f25e2a48f25d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:57696",
+        "role": "validation",
+        "component_sha256": "163372f02ad9d84827dd23da2174dfadf940f9e5117a2341fe3d37317596fa56"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:96159",
+        "role": "validation",
+        "component_sha256": "38f83d3dff71d9513ad7d094e04ef056fd00711b1db37c463daecdcbc816508f"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:104625",
+        "role": "validation",
+        "component_sha256": "dd558bd2e245762126a929a12622f5fe21f14627bf8ef8b4390fb3be628cb6b8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:113202",
+        "role": "validation",
+        "component_sha256": "96dfa491cefcd38a9313cda374eb5a0fc926aeecbe609e08fd4b338eef626eb0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:113216",
+        "role": "validation",
+        "component_sha256": "44745d933911dd9fce71bca6a30b1c792de0ec927655d4fff39fd4343a1e8281"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:186940",
+        "role": "validation",
+        "component_sha256": "0d76e260281fe452ed860e6f9e42f593a8d8ec14b37870973826a617f9fad23c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:7065",
+        "role": "validation",
+        "component_sha256": "8f868dfa0de29417208bc18e09b68842718226cc0a5dbd5ee959af6902163ed9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:7068",
+        "role": "validation",
+        "component_sha256": "ed103b5d78a2f173d9f0088243f3066b5346ea03e64b9e94383e4e9e53dbb00d"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:7067",
+        "role": "validation",
+        "component_sha256": "9f2caf4cc50c1561cf4ccacdd2e38d5fdf6d94a41fb37c7428e8dc03443140d5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:97606",
+        "role": "validation",
+        "component_sha256": "4d17b398a0ef475d337e5ecb0e4161663b086883df6b0e3a1cba7043dfc8039c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:68080",
+        "role": "validation",
+        "component_sha256": "798c3abdf36a69731da5b9bd46d33966a634bbd646702c921a031a1ff6df7b13"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:14772",
+        "role": "validation",
+        "component_sha256": "5191dbf0e8fa4c42f63895f1f18e43d37629fd0b9aafffe7ab6f6fe5f9459a06"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:107357",
+        "role": "validation",
+        "component_sha256": "0cc0fce088c1aac5905122dc5d160a5044190b1647a91caf127ef001939df56c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:105289",
+        "role": "validation",
+        "component_sha256": "70a6da066a11913d4c65af4893815a1bcf1da8598c949e68d58cb99fc30de21b"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:96657",
+        "role": "validation",
+        "component_sha256": "15158c2165cf642d7f837012e654c1718baa915a4eedcb87f0960852971ccf7a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:71177",
+        "role": "validation",
+        "component_sha256": "c6fb2e4b9ede1c7c8a0c34ec98cb41c6c4a6621402498a88036ad2cd67b4a5d9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:57323",
+        "role": "validation",
+        "component_sha256": "79cbf3b5b201d14b725072d19d22db8e82a27217c89c7b8d0db2320881115c73"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:133473",
+        "role": "validation",
+        "component_sha256": "d8a2a3b7e6b229c79d9326e6d3c54468d58f03d9a745d48c4a53addbc7554660"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189825",
+        "role": "validation",
+        "component_sha256": "49d51ff28bb0fff808935370f25a060c1a483779e8e3fc4f809f8ed83c197598"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:99179",
+        "role": "validation",
+        "component_sha256": "60de392542f8762942fc2b960a048f8a31228db684ce16d4407d7437268a42d7"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165192",
+        "role": "validation",
+        "component_sha256": "23b2c95dc0cbb40778a0c032dce8d406d27f206f4c93e0594a8304136cc7a115"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:167464",
+        "role": "test",
+        "component_sha256": "b972c3a3b5393769cf5faff971eddbad40d7e764a9baf21baae25c40ac665403"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189989",
+        "role": "test",
+        "component_sha256": "f9bd8c71e8bfd74109d30898a803d3b0aea441d591d0c3c5af31f9dbeb6acfa3"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:189985",
+        "role": "test",
+        "component_sha256": "8812f1226a3cb4a9dc6983587d20d26517bf7fe85b8f209ea40112151c2571f3"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:138468",
+        "role": "test",
+        "component_sha256": "e62f490c47560cdc08229f8df4430a0a4b7dc7d173e7a2186fca83009966555a"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:27068",
+        "role": "test",
+        "component_sha256": "842ed0800f424c2dfa92e8f6f843c24b814c96d7406cbdf7f058a7d0b9e08fd9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:26185",
+        "role": "test",
+        "component_sha256": "ca4876bffd8c4778d79e8d63daa57df44d8e0c91ea905ad9c65dbef4dca75aff"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:2937",
+        "role": "test",
+        "component_sha256": "3487dbe4adc92cd924a58e21d71facb3867ae63a22a52ec0f0444f13afeda06e"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:66115",
+        "role": "test",
+        "component_sha256": "aad921409a87393f0271986953f456d6c23ce95c483a55e205f16f455fa01cf9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:17074",
+        "role": "test",
+        "component_sha256": "778dd6c6010fb2c6a3527c95a2049644177366baf358818e859d24fbf692e071"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:161005",
+        "role": "test",
+        "component_sha256": "bb62346a6ff4c4f8246a7661dbb9645adea59976d7fc976f16370bd84c840ba9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:164194",
+        "role": "test",
+        "component_sha256": "1dce93f2616d7f0a4e85593bd0d0e47df53329043ac40334138ae5d61702f212"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:184449",
+        "role": "test",
+        "component_sha256": "a23c4b86cb123daa4fc9ef624da1f4a43e497b0c9c82b4e75f156cde0d5641d3"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:128470",
+        "role": "test",
+        "component_sha256": "c2fcb232d4d4a3d060941614cb8ec647705e9017d556d7c6d85b89dbef0db6ed"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:17486",
+        "role": "test",
+        "component_sha256": "84f8547a7486516a1ca94c2e3403306e5515fde45254276ca4331b90907ae093"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:184575",
+        "role": "test",
+        "component_sha256": "c81172b96ffeee1332f81f24c8055ca84094af3e76b79b2556ca9b9233448f6b"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:71082",
+        "role": "test",
+        "component_sha256": "aa891002b4f7081efccc7383f0766a6d340a356e08dad7982ce9fb11ac4b73e2"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:137815",
+        "role": "test",
+        "component_sha256": "112d27bcbb03945d3ac4d5d24aa64c40bd2fd5984d3062312815c4a0b15c08d8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:127538",
+        "role": "test",
+        "component_sha256": "eb77116fdf26c665c63bf743c9ae1c0493f757fa5b5c7ec87d0f9ed223d37280"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:187075",
+        "role": "test",
+        "component_sha256": "d24867166ed1578fdcc049f382c6a498bcb5c6f25f1ad63dbc7643a6f9d5a9e9"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:62567",
+        "role": "test",
+        "component_sha256": "4bb9f6a2d6c549f07d78db86ad000081c6a6170f31c4c4e8d72db7f4901720a0"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:103438",
+        "role": "test",
+        "component_sha256": "a89a701f966ed4613afe27ae68e9766b6460cb6cacfa9d973044b08b223befd3"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:25038",
+        "role": "test",
+        "component_sha256": "76c69f6cbd48ade1b60a6d616842d5c3c0c6d3d3a57cd80d23132a61fc194cb8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:136399",
+        "role": "test",
+        "component_sha256": "aadb203c905fec920192dce37c68d9efb78b909b6966136447069dda1fcc2fb8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:174287",
+        "role": "test",
+        "component_sha256": "21527e6ad477e46ef8ecb048d67d573affb5c426e460410c1af6c3bc98eece91"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:105029",
+        "role": "test",
+        "component_sha256": "7aa2cde25419edf35b6aac83b49d36819b70b54681295ae572c4784d96a6b4c5"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:178261",
+        "role": "test",
+        "component_sha256": "16ebe858701344417794c89286cc382e10ac7856bef23a6bc194e991931094b6"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:188813",
+        "role": "test",
+        "component_sha256": "281a1829e974d304838d6ef7afebdb9f3470989f1610ff6727a7ce0b70aad82b"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:88121",
+        "role": "test",
+        "component_sha256": "7518ca0b728871036953f07c6323edb6095778f0299cbc213be0865cd5dbf358"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:16772",
+        "role": "test",
+        "component_sha256": "c3e5a25fcc9aa6ad852cb94144473d89300c7390da5a7c14f9b4ec383c7c8051"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:159742",
+        "role": "test",
+        "component_sha256": "f0ede0b2d577a43448a615c834459c362af1efcd89bd20e4ed163d8b1676382c"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:208652",
+        "role": "test",
+        "component_sha256": "d5e0df86028f590b4e4097a4acc5ceda2c865eeb059c54a86e647b9e8ea75802"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:165166",
+        "role": "test",
+        "component_sha256": "791e3d3077c34198ad52da7aaa964224054cfd48299206a4431cc34e8c39e614"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:66601",
+        "role": "test",
+        "component_sha256": "2909cc10029279c86af86fdfa65843545121e622a9be3f01c8fefc8aa26d60c8"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:115418",
+        "role": "test",
+        "component_sha256": "81433241eb1d68d5a40898704721faec4ca47c384c038776f405e82a7b8075be"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:203424",
+        "role": "test",
+        "component_sha256": "326ab520c59c185b1105fba97932bb9131882df01a5ff17104687df857454d56"
+      },
+      {
+        "study": "E130-ten-class-transfer",
+        "item": "freesound:152570",
+        "role": "test",
+        "component_sha256": "7c95abbb94fccaba185210c7bca5f9098fe3f4f4187500efe67c495466541d8d"
+      }
+    ],
+    "unknown_aliases_or_pretraining_independence_proven": false,
+    "actual_training_or_model_execution_performed": false,
+    "scope": "Declared roles and known/conservative provenance only; separate event-label and project-exposure gates remain required"
+  },
+  "view_sha256": "3fca02640a34983ab476eda9395ebc20c344ade7eaa8a28fa148f47f7d51fe5f",
+  "csv_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "index_sha256": "eb1773e82eb574fb4bf839e6ddae1c40025045bf14598791d2ead16e51350c23",
+  "hashes": {
+    "scripts/us8k_transfer_data_e130.py": "436da4e16c3d09ee6af34ef7de56c0224772cce29d827ec8d2065ebe17534ead",
+    "scripts/us8k_audio_probe_e128.py": "06c9d0b17dbc4a8810418a8b9f278bf12ea96dba2a3a27ab52906e4b519c526e",
+    "scripts/lineage_guard_e125.py": "21aa5ead071bb4c840b6e832db2ccc9e994f6ab37c878b82e51a62fe82f78526",
+    "research/data/lineage-guard-e125/known-edges.json": "38a694f52d6601c1dc6d051afd2d0cda2c602720cfcd92f39c8f99bf90b9a821",
+    "research/data/us8k-view-e127/summary.json": "b178f8cd1ea94e7c5d8c861a68c9d7257f448c50d08b56c1b616bd4b452840fe",
+    "research/data/us8k-phase-e129/summary.json": "d8bb819bf493c4a0716188ac190ed676e4cee56e402adce6a398aff84b5416e8"
+  },
+  "models_run": 0,
+  "physical_audio_opened": false,
+  "training_performed": false
+}

@@ -1,0 +1,231 @@
+{
+  "purpose": "Feasibility of checksum-exact small original-audio retrieval, no model/quality selection",
+  "supervision_scope": "Possible future published-slice-label classification/positive-score study only. Original single label is not exhaustive target absence or internal onset; no FPR/FNR/field safety interpretation. No fitting in this stage.",
+  "selection": "4 per Horn/Siren x duration<975ms/or>=975ms, original folds1-8 only; SHA256 sourceID+NUL+filename order; one selected slice per originalfsID, short stratum first. Shortages retained, no score-driven replacements.",
+  "holdout": "Original folds9/10 audio not retrieved/scored. This does not create a final new train/validation/test split or claim the official full10fold benchmark; unknown aliases/pretraining overlap remain.",
+  "licensing": "Original recordCC BY-NC4.0 vs loader conditions3.0 discrepancy retained. Both constrain current noncommercial research/attribution. Mirror card does not relicense source. No audio/raw responses/signed URLs in public Git.",
+  "transport": "Official documented HF /filter exact filename, fallback /rows only at original CSV offset if no exact row. Check all8 row fields before audio. Partial filter coverage is recorded, never treated as missing original sound or reason to choose another source.",
+  "acceptance": "Full downloaded bytesMD5 must equal exact author-recommended Soundata index entry. No resampling/re-encoding/header repair to match. First mismatch stops viewer-asset route; rejected bytes stay local and cannot be used as original.",
+  "bounds": "At most16 selected assets,2MiB per asset,512KiB per metadata response; max2 metadata requests/selection plus1 asset; <=48MiB bounded response bytes,25s/request,180s probe budget, external220s timeout. No retries/login/whole6GB archive/software install.",
+  "sources": {
+    "viewer_api_docs": "https://huggingface.co/docs/dataset-viewer/en/filter",
+    "dataset": "danavery/urbansound8K",
+    "config": "default",
+    "split_name": "train",
+    "original_folds_restricted_to": "1-8 despite mirror split called train"
+  },
+  "selection_rows": [
+    {
+      "slice_file_name": "83465-1-0-0.wav",
+      "fsID": "83465",
+      "start": "1.334117",
+      "end": "1.859058",
+      "salience": "1",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "155071d26ae06f95194a6737d5b4ef89"
+    },
+    {
+      "slice_file_name": "162540-1-2-0.wav",
+      "fsID": "162540",
+      "start": "10.207327",
+      "end": "10.672773",
+      "salience": "1",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "3596e8066fd2b1874efb61021484135a"
+    },
+    {
+      "slice_file_name": "52102-1-0-0.wav",
+      "fsID": "52102",
+      "start": "32.140691",
+      "end": "32.564609",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "43f6bd03bb9f24a7a4e993fd7f868d2b"
+    },
+    {
+      "slice_file_name": "87275-1-3-0.wav",
+      "fsID": "87275",
+      "start": "2.202508",
+      "end": "2.264294",
+      "salience": "2",
+      "fold": "1",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "7a66abf395c79e5e82c022b21331605b"
+    },
+    {
+      "slice_file_name": "132073-1-5-0.wav",
+      "fsID": "132073",
+      "start": "10.871261",
+      "end": "12.230169",
+      "salience": "2",
+      "fold": "2",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "ae0830b8a7f174fff3eaabe970c06211"
+    },
+    {
+      "slice_file_name": "72259-1-10-1.wav",
+      "fsID": "72259",
+      "start": "268.749294",
+      "end": "272.749294",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "b11f71084beff4b199d7a3784bed6ad4"
+    },
+    {
+      "slice_file_name": "185436-1-4-0.wav",
+      "fsID": "185436",
+      "start": "191.391867",
+      "end": "195.214042",
+      "salience": "2",
+      "fold": "5",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "17806691aedab92513b78e0d09c01663"
+    },
+    {
+      "slice_file_name": "71309-1-0-2.wav",
+      "fsID": "71309",
+      "start": "1.406025",
+      "end": "5.406025",
+      "salience": "2",
+      "fold": "8",
+      "classID": "1",
+      "class": "car_horn",
+      "expected_original_md5": "eb446175d104ce182c510b8f56748bf8"
+    },
+    {
+      "slice_file_name": "156868-8-1-0.wav",
+      "fsID": "156868",
+      "start": "2.094109",
+      "end": "3.022564",
+      "salience": "1",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "b81a69b8f0c669b5630e26ab85a9cba3"
+    },
+    {
+      "slice_file_name": "159754-8-2-0.wav",
+      "fsID": "159754",
+      "start": "9.989627",
+      "end": "10.552889",
+      "salience": "1",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "3a4bb756d9012abe62c0e9179a6ab366"
+    },
+    {
+      "slice_file_name": "43805-8-3-0.wav",
+      "fsID": "43805",
+      "start": "79.179405",
+      "end": "79.537549",
+      "salience": "2",
+      "fold": "7",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "a83bb04ce8084f3d6a4444c190debf13"
+    },
+    {
+      "slice_file_name": "159752-8-1-0.wav",
+      "fsID": "159752",
+      "start": "29.505959",
+      "end": "30.471468",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "349c8905e76bed202130cae8808948c8"
+    },
+    {
+      "slice_file_name": "159747-8-0-15.wav",
+      "fsID": "159747",
+      "start": "9.783771999999999",
+      "end": "13.783771999999999",
+      "salience": "2",
+      "fold": "2",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "557836cfedb269a207e2bc68be47e00f"
+    },
+    {
+      "slice_file_name": "22601-8-0-5.wav",
+      "fsID": "22601",
+      "start": "2.5",
+      "end": "6.5",
+      "salience": "2",
+      "fold": "3",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "11ec1478e026e0d6a677a978f5d94a05"
+    },
+    {
+      "slice_file_name": "24347-8-0-6.wav",
+      "fsID": "24347",
+      "start": "7.120371",
+      "end": "11.120370999999999",
+      "salience": "2",
+      "fold": "4",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "24bf18764d007f86eb289f78dc1e54f5"
+    },
+    {
+      "slice_file_name": "156869-8-0-9.wav",
+      "fsID": "156869",
+      "start": "9.150289",
+      "end": "13.150289",
+      "salience": "1",
+      "fold": "5",
+      "classID": "8",
+      "class": "siren",
+      "expected_original_md5": "11980224378b50765157e5093d027a24"
+    }
+  ],
+  "strata": [
+    {
+      "category": "car_horn",
+      "shorter_than975ms": true,
+      "requested": 4,
+      "selected": 4
+    },
+    {
+      "category": "car_horn",
+      "shorter_than975ms": false,
+      "requested": 4,
+      "selected": 4
+    },
+    {
+      "category": "siren",
+      "shorter_than975ms": true,
+      "requested": 4,
+      "selected": 4
+    },
+    {
+      "category": "siren",
+      "shorter_than975ms": false,
+      "requested": 4,
+      "selected": 4
+    }
+  ],
+  "view_sha256": "3fca02640a34983ab476eda9395ebc20c344ade7eaa8a28fa148f47f7d51fe5f",
+  "index_sha256": "eb1773e82eb574fb4bf839e6ddae1c40025045bf14598791d2ead16e51350c23",
+  "csv_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "hashes": {
+    "scripts/us8k_audio_probe_e128.py": "06c9d0b17dbc4a8810418a8b9f278bf12ea96dba2a3a27ab52906e4b519c526e",
+    "research/data/us8k-view-e127/summary.json": "b178f8cd1ea94e7c5d8c861a68c9d7257f448c50d08b56c1b616bd4b452840fe",
+    "research/data/us8k-metadata-e126/license-source.json": "b3315bb5938c8c7d9b903f75abd5d6c43240289d205b1e9273ecafeedb719fc2"
+  },
+  "models_run": 0,
+  "physical_audio_opened": false
+}

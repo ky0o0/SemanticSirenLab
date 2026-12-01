@@ -1,0 +1,30 @@
+{
+  "scripts/study_us8k_phase_e129.py": {
+    "snapshot": "scripts__study_us8k_phase_e129.py",
+    "sha256": "9fc8b145e25d756244894316d7f06327947504fe7c667c7b6580cb3743e8e4e2"
+  },
+  "scripts/efficientat_study.py": {
+    "snapshot": "scripts__efficientat_study.py",
+    "sha256": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e"
+  },
+  "backend/yamnet_backend.py": {
+    "snapshot": "backend__yamnet_backend.py",
+    "sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded"
+  },
+  "research/verification/us8k-audio-e128/assets.csv": {
+    "snapshot": "research__verification__us8k-audio-e128__assets.csv",
+    "sha256": "33f58d15f7f88b7962c286d8eb94e948773c72a08bb180a5785fa7448819688d"
+  },
+  "research/data/us8k-audio-probe-e128/r1-attempt.json": {
+    "snapshot": "research__data__us8k-audio-probe-e128__r1-attempt.json",
+    "sha256": "ab6dfc0ae41003d27d3f5dc24b9a5c167951425113f326dbc4d8195e8292e0b9"
+  },
+  "config/efficientat-research.json": {
+    "snapshot": "config__efficientat-research.json",
+    "sha256": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c"
+  },
+  "vendor/yamnet-manifest.json": {
+    "snapshot": "vendor__yamnet-manifest.json",
+    "sha256": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c"
+  }
+}

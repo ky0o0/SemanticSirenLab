@@ -1,3 +1,5 @@
+> 新研究进度：16个新来源原WAV校验与相位对照已完成；原默认YAMNet保留。迁移头代码已准备但数据受服务端限流，尚未真实训练。详[新音源实验](docs/US8K_PHASE_E129_ZH.md)、[迁移准备与恢复](docs/TRANSFER_DATA_E130_E131_ZH.md)、[入门学习](docs/LEARNING_EMBEDDINGS_E131_ZH.md)。App版本与现有启动方式不变。
+
 > 当前0.9.1-development已修复实时读取跨提示门控后不再产生检测窗口的问题。[方法、真实对照及限制](docs/CAPTURE_RECOVERY_D111_ZH.md)。正常仍从StartDetection.cmd／现有桌面快捷方式启动；启动不打开麦克风或自动播放。
 
 # SemanticSirenLab · 警笛与汽车喇叭研究

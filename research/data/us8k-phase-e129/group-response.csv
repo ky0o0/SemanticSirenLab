@@ -1,0 +1,17 @@
+model,published_slice_class,metadata_shorter_than975ms,threshold,original_source_ids,derived_placements,placements_with_tag_score_ge_threshold,sources_any_placement_ge_threshold,sources_every_placement_ge_threshold,sources_phase_sensitive_crossing,maximum_tag_score
+yamnet,car_horn,True,0.1,4,12,8,3,2,1,0.9797846674919128
+yamnet,car_horn,True,0.2,4,12,6,2,2,0,0.9797846674919128
+yamnet,car_horn,False,0.1,4,12,5,2,1,1,0.9641743898391724
+yamnet,car_horn,False,0.2,4,12,4,2,1,1,0.9641743898391724
+yamnet,siren,True,0.1,4,12,11,4,3,1,0.7444316148757935
+yamnet,siren,True,0.2,4,12,10,4,2,2,0.7444316148757935
+yamnet,siren,False,0.1,4,12,12,4,4,0,0.792044997215271
+yamnet,siren,False,0.2,4,12,12,4,4,0,0.792044997215271
+mn04,car_horn,True,0.1,4,12,3,1,1,0,0.5456741452217102
+mn04,car_horn,True,0.2,4,12,3,1,1,0,0.5456741452217102
+mn04,car_horn,False,0.1,4,12,5,2,1,1,0.7831647992134094
+mn04,car_horn,False,0.2,4,12,3,1,1,0,0.7831647992134094
+mn04,siren,True,0.1,4,12,6,3,1,2,0.3536912798881531
+mn04,siren,True,0.2,4,12,4,2,0,2,0.3536912798881531
+mn04,siren,False,0.1,4,12,12,4,4,0,0.48042237758636475
+mn04,siren,False,0.2,4,12,10,4,3,1,0.48042237758636475

@@ -1,0 +1,212 @@
+[
+  {
+    "role": "train",
+    "published_class": "air_conditioner",
+    "requested": 15,
+    "available_source_ids": 40,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "car_horn",
+    "requested": 30,
+    "available_source_ids": 54,
+    "selected": 30
+  },
+  {
+    "role": "train",
+    "published_class": "children_playing",
+    "requested": 15,
+    "available_source_ids": 96,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "dog_bark",
+    "requested": 15,
+    "available_source_ids": 204,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "drilling",
+    "requested": 15,
+    "available_source_ids": 71,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "engine_idling",
+    "requested": 15,
+    "available_source_ids": 57,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "gun_shot",
+    "requested": 15,
+    "available_source_ids": 72,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "jackhammer",
+    "requested": 15,
+    "available_source_ids": 27,
+    "selected": 15
+  },
+  {
+    "role": "train",
+    "published_class": "siren",
+    "requested": 30,
+    "available_source_ids": 33,
+    "selected": 30
+  },
+  {
+    "role": "train",
+    "published_class": "street_music",
+    "requested": 15,
+    "available_source_ids": 101,
+    "selected": 15
+  },
+  {
+    "role": "validation",
+    "published_class": "air_conditioner",
+    "requested": 3,
+    "available_source_ids": 12,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "car_horn",
+    "requested": 6,
+    "available_source_ids": 17,
+    "selected": 6
+  },
+  {
+    "role": "validation",
+    "published_class": "children_playing",
+    "requested": 3,
+    "available_source_ids": 32,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "dog_bark",
+    "requested": 3,
+    "available_source_ids": 67,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "drilling",
+    "requested": 3,
+    "available_source_ids": 24,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "engine_idling",
+    "requested": 3,
+    "available_source_ids": 17,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "gun_shot",
+    "requested": 3,
+    "available_source_ids": 23,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "jackhammer",
+    "requested": 3,
+    "available_source_ids": 7,
+    "selected": 3
+  },
+  {
+    "role": "validation",
+    "published_class": "siren",
+    "requested": 6,
+    "available_source_ids": 12,
+    "selected": 6
+  },
+  {
+    "role": "validation",
+    "published_class": "street_music",
+    "requested": 3,
+    "available_source_ids": 32,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "air_conditioner",
+    "requested": 3,
+    "available_source_ids": 12,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "car_horn",
+    "requested": 6,
+    "available_source_ids": 15,
+    "selected": 6
+  },
+  {
+    "role": "test",
+    "published_class": "children_playing",
+    "requested": 3,
+    "available_source_ids": 30,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "dog_bark",
+    "requested": 3,
+    "available_source_ids": 66,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "drilling",
+    "requested": 3,
+    "available_source_ids": 22,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "engine_idling",
+    "requested": 3,
+    "available_source_ids": 16,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "gun_shot",
+    "requested": 3,
+    "available_source_ids": 22,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "jackhammer",
+    "requested": 3,
+    "available_source_ids": 8,
+    "selected": 3
+  },
+  {
+    "role": "test",
+    "published_class": "siren",
+    "requested": 6,
+    "available_source_ids": 14,
+    "selected": 6
+  },
+  {
+    "role": "test",
+    "published_class": "street_music",
+    "requested": 3,
+    "available_source_ids": 32,
+    "selected": 3
+  }
+]
