@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "synthetic_unit_tests": 13,
+  "known_policy_edges": 17,
+  "known_item_ids": 13,
+  "CLI_fixtures": [
+    {
+      "fixture": "reserved",
+      "expected_exit": 0,
+      "actual_exit": 0
+    },
+    {
+      "fixture": "HYPOTHETICAL",
+      "expected_exit": 2,
+      "actual_exit": 2
+    }
+  ],
+  "actual_split_or_training_performed": false,
+  "model_calls": 0,
+  "physical_audio_opened": false,
+  "unknown_aliases_not_proven": true
+}

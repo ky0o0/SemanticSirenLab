@@ -1,0 +1,45 @@
+{
+  "purpose": "Resolve what public metadata can and cannot establish about recording groups before any new model use",
+  "timing": "After initial web discovery of paper and pack links, before structured group audit/CSV fetch. No model/label experiment.",
+  "questions": [
+    "Do cached Japanese item pages link to an author pack, and what parent scope is actually observable?",
+    "Do the two official LSSiren feature CSV headers expose original source/session/location/URL mapping?",
+    "Does the paper describe mixed source acquisition, segmentation and group-isolated evaluation?"
+  ],
+  "japanese_packs": {
+    "679336": [
+      "takecha",
+      "37936"
+    ],
+    "34952": [
+      "eyecandyuk",
+      "2209"
+    ]
+  },
+  "source_pages": "Reuse exact E123 local HTML and verify original recorded SHA; no item pages or audio re-downloaded",
+  "allowed_network": "Two discovered pack HTML pages<=1MiB each and two official Figshare feature CSV files<=512KiB each, <=25s/request, no retries. Paper via available primary web index; no CAPTCHA/login interaction.",
+  "forbidden": "No audio/ZIP/weights, model/embedding inference, feature-value modeling, listening, geotag lookup, private author contact or split assignment",
+  "csv_scope": "Verify expected byte length and Figshare publishedMD5, extract headers/filename identities/counts only; raw numeric features stay ignored local",
+  "decision": "A pack is a conservative grouping hint, not proof of identical session. No group mapping means no confirmed source-isolated split; it does not prove actual leakage. Existing2 Japanese sources remain unscored reserved candidates.",
+  "privacy": "Public report contains pack names/IDs, headers/counts and own analysis only; no raw HTML/feature CSV, private paths or audio.",
+  "hashes": {
+    "scripts/source_groups_e124.py": "766a3a94fc5d1d13619b4754799fcba5c65e80746508c686fdfe266f00259b60",
+    "scripts/collect_japan_e123.py": "3f633cbd2088518638ddfdcb564042404082c765f96a581c871051d6afec5dde",
+    "research/data/japan-candidates-e123/sources.json": "bdb2115bf9e1205a94b7ee8b5c65c2f8d23914de379409182617f621befdeba3",
+    "research/data/review-e121/figshare-candidate-metadata.json": "7644eae5e91dee043a48b4ad8fcdd2460258556a9a80d5115122091cff38219a"
+  },
+  "continuation_amendment": {
+    "original_commit": "bb67c2b",
+    "original_protocol_sha256": "837921c02a11b4435f4fdb5379519ecb7dc9b057ea99ef05d3f4df10afbcc221",
+    "observed_failure": "First MD5-verified official Ambulance_final.csv repeats mfcc15 header; original strict parser rejected it, no public complete result produced",
+    "change": "Retain all header names/column positions with csv.reader; report repeated feature headers, reject duplicate filename identity columns and all ragged rows. No values/selection changed, no model or split",
+    "timing": "After retained first parser failure, before resumed structured audit"
+  },
+  "second_continuation_amendment": {
+    "prior_commit": "0abb293",
+    "prior_protocol_sha256": "66dd7da6804e1f25e76dd71ca9a9838270fbacc47315c3130bdd93f353b8a917",
+    "observed_failure": "r1 summary mistook Road_final first data record for a header and dropped it. Original raw r1 report retained ignored locally; no audio/models or split touched.",
+    "change": "Detect headerless Road CSV only when every first field matches road[number].wav; retain every physical record, no inferred numeric feature names. Report declared vs inferred filename positions explicitly.",
+    "timing": "After inspecting r1 metadata, before no-network corrected audit"
+  }
+}

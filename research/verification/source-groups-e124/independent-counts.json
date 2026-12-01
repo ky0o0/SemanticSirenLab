@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "independent_csv_checks": [
+    {
+      "filename": "Ambulance_final.csv",
+      "physical_records": 933,
+      "data_records": 932,
+      "header_present": true,
+      "published_md5_verified": true
+    },
+    {
+      "filename": "Road_final.csv",
+      "physical_records": 902,
+      "data_records": 902,
+      "header_present": false,
+      "published_md5_verified": true
+    }
+  ],
+  "pack_page_sha_checks": 2,
+  "synthetic_parser_tests": 12,
+  "raw_feature_values_exported": false,
+  "new_network_requests": 0,
+  "models_run": 0,
+  "physical_audio_opened": false,
+  "source_isolation_or_actual_leakage_proven": false
+}

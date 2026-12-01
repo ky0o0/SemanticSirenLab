@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "cached_raw_files_reused": 4,
+  "network_fetch_replaced_with_raising_sentinel": true,
+  "source_csv_bytes_unchanged": true,
+  "models_run": 0,
+  "physical_audio_opened": false
+}

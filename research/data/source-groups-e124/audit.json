@@ -1,0 +1,133 @@
+{
+  "complete": true,
+  "protocol_sha256": "fb1e103c41cec267644a9a01b2b2f23d34f0da70aeabed95db538d5bc37180c2",
+  "japanese_pack_observations": [
+    {
+      "source_id": "freesound:679336",
+      "pack_id": "37936",
+      "author": "takecha",
+      "url": "https://freesound.org/people/takecha/packs/37936/",
+      "page_sha256": "6254c355908a89016f2232849125fcaecfbd31acc2f8772032e32772a3024029",
+      "retained_group": "freesound-author:takecha",
+      "page_title": "Freesound - 2023.03.16-19 Shinjuku by takecha",
+      "observed_same_author_member_ids": [
+        "679331",
+        "679332",
+        "679333",
+        "679334",
+        "679335",
+        "679336",
+        "679337",
+        "679338",
+        "679339",
+        "679340"
+      ],
+      "selected_id_observed": true,
+      "complete_membership_asserted": false,
+      "limit": "One pack page only; pagination, reuploads and actual recording-session identity not inferred"
+    },
+    {
+      "source_id": "freesound:34952",
+      "pack_id": "2209",
+      "author": "eyecandyuk",
+      "url": "https://freesound.org/people/eyecandyuk/packs/2209/",
+      "page_sha256": "9fb0d312411f4182b36059043067b21124f8eda40e9f528da36829f39b8fdbdd",
+      "retained_group": "freesound-author:eyecandyuk",
+      "page_title": "Freesound - Tokyo by eyecandyuk",
+      "observed_same_author_member_ids": [
+        "34952",
+        "34953",
+        "34954"
+      ],
+      "selected_id_observed": true,
+      "complete_membership_asserted": false,
+      "limit": "One pack page only; pagination, reuploads and actual recording-session identity not inferred"
+    }
+  ],
+  "official_csv_observations": [
+    {
+      "filename": "Ambulance_final.csv",
+      "bytes": 447642,
+      "sha256": "63af8a9470eb6b8fc170931bfa8e03729f35d81f9cd30115ec16136b4e6bd70d",
+      "published_md5_verified": true,
+      "source_url": "https://ndownloader.figshare.com/files/34272593",
+      "rows": 932,
+      "physical_records": 933,
+      "header_present": true,
+      "headers": [
+        "filename",
+        "chroma_stft",
+        "spectral_centroid",
+        "spectral_bandwidth",
+        "rolloff",
+        "zero_crossing_rate",
+        "mfcc1",
+        "mfcc2",
+        "mfcc3",
+        "mfcc4",
+        "mfcc5",
+        "mfcc6",
+        "mfcc7",
+        "mfcc8",
+        "mfcc9",
+        "mfcc10",
+        "mfcc11",
+        "mfcc12",
+        "mfcc13",
+        "mfcc14",
+        "mfcc15",
+        "mfcc15",
+        "mfcc16",
+        "mfcc17",
+        "mfcc18",
+        "mfcc19",
+        "mfcc20",
+        "label"
+      ],
+      "duplicate_header_names": {
+        "mfcc15": 2
+      },
+      "explicit_filename_column": "filename",
+      "filename_column_index": 0,
+      "filename_column_origin": "declared header",
+      "unique_filenames": 932,
+      "missing_filenames": 0,
+      "filename_patterns": {
+        "ambulance[number].wav": 932
+      },
+      "explicit_parent_group_columns": [],
+      "session_mapping_established": false,
+      "limits": "No waveform/feature similarity or source identity inferred from unique numbered filenames"
+    },
+    {
+      "filename": "Road_final.csv",
+      "bytes": 458959,
+      "sha256": "ca9fce181773bc30f8e2540c970f20df3cd8ce0efbd518a0a6b8a21f46219ec1",
+      "published_md5_verified": true,
+      "source_url": "https://ndownloader.figshare.com/files/34272596",
+      "rows": 902,
+      "physical_records": 902,
+      "header_present": false,
+      "headers": [],
+      "duplicate_header_names": {},
+      "explicit_filename_column": null,
+      "filename_column_index": 0,
+      "filename_column_origin": "inferred first position: all records match road[number].wav, no feature-column names inferred",
+      "unique_filenames": 902,
+      "missing_filenames": 0,
+      "filename_patterns": {
+        "road[number].wav": 902
+      },
+      "explicit_parent_group_columns": [],
+      "session_mapping_established": false,
+      "limits": "No waveform/feature similarity or source identity inferred from unique numbered filenames"
+    }
+  ],
+  "network_file_download_limit": 4,
+  "raw_files_publicly_exported": false,
+  "audio_downloaded": false,
+  "models_run": 0,
+  "human_reviews": 0,
+  "source_isolation_proven": false,
+  "actual_leakage_proven": false
+}

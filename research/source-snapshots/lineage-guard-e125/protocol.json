@@ -1,0 +1,12 @@
+{
+  "purpose": "Technical consistency gate for known lineage/author/pack relationships, NOT training or pristine-test certification",
+  "timing": "After E124 metadata discovery, before applying gate to saved real provenance",
+  "source": "Only13 same-author IDs observed on2 bounded pack pages,2 selected source-pack links,2 pack-author policy links",
+  "decisions": "Reserved E123-only declarations should pass as2 known components; a hypothetical within-author train/test assignment must be rejected. No real source is assigned train/test by these fixtures.",
+  "limits": "Conservative grouping is not a claim of identical physical recording. Unknown aliases/source sessions and upstream pretraining remain unproven. Scope is per-study role consistency; E121 project-exposure and actual verified-label gates remain separate.",
+  "training_integration": "Standalone research CLI only; historical E115 fit code is not rewritten or rerun, App unaffected.",
+  "hashes": {
+    "scripts/lineage_guard_e125.py": "21aa5ead071bb4c840b6e832db2ccc9e994f6ab37c878b82e51a62fe82f78526",
+    "research/data/source-groups-e124/audit.json": "c7fc765e96ee405b9a5ec6b3c52943f09c2fed112c618dce64ff5f5653d62c8d"
+  }
+}

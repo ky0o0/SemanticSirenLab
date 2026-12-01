@@ -1,0 +1,12 @@
+[
+  {
+    "study": "HYPOTHETICAL-POLICY-FIXTURE-NOT-TRAINING",
+    "item": "freesound:679336",
+    "role": "train"
+  },
+  {
+    "study": "HYPOTHETICAL-POLICY-FIXTURE-NOT-TRAINING",
+    "item": "freesound:679331",
+    "role": "test"
+  }
+]

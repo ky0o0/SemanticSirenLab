@@ -1,0 +1,14 @@
+{
+  "original_commit": "bb67c2b",
+  "first_failure": "Strict duplicate-header guard rejected MD5-verified Ambulance CSV. mfcc15 is repeated; no CSV values changed.",
+  "amended_commit": "0abb293",
+  "second_failure": "r1 treated Road first data record as headers, reporting901 data rows. This is not the accepted count; raw r1 report retained locally.",
+  "corrected_commit": "54fed29",
+  "accepted_data_rows": {
+    "Ambulance": 932,
+    "Road": 902
+  },
+  "raw_r1_report_sha256": "8f428b2f542775558b09b43152b8e32fe9a644afc899bd40bd4f1ef0bbe6a5ba",
+  "scope": "Research metadata parser failures/corrections, not App failures or audio/model results",
+  "model_calls": 0
+}

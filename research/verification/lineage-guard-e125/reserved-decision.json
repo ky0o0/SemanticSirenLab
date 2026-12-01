@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "assignments": 2,
+  "declared_relations": 17,
+  "known_components": 2,
+  "conflicts": [],
+  "assignment_components": [
+    {
+      "study": "E123-reservation-no-training",
+      "item": "freesound:679336",
+      "role": "reserved",
+      "component_sha256": "3ef275c1b66e5177f30034dd3d30f60c0ed0feb61b44b348cea194e9c2727191"
+    },
+    {
+      "study": "E123-reservation-no-training",
+      "item": "freesound:34952",
+      "role": "reserved",
+      "component_sha256": "53926fbeb1cfee660ca5101ad6c72921446bf9b6348597d577b1ef040933cbcb"
+    }
+  ],
+  "unknown_aliases_or_pretraining_independence_proven": false,
+  "actual_training_or_model_execution_performed": false,
+  "scope": "Declared roles and known/conservative provenance only; separate event-label and project-exposure gates remain required"
+}
