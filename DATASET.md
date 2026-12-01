@@ -1,3 +1,5 @@
+> E130 r2 Dec1 15:53JST进度：86/180训练原片，本轮新增20，验证/测试未取、真实训练0。50416614B/229.477427s，6+14增量全解码/原MD5核对，旧66不重解码；类别配额尚不完整，不提前拟合，不是新模型准确率或86次独立录制的证明。只公开元数据/自制验证报告，原片留本地。详research/verification/us8k-transfer-data-e130/train-progress-86.json；72等历史阶段保留。
+
 > E130 r2 Dec1 15:45JST进度：72/180训练原片，验证/测试未取、真实训练0。新增6全PCM/原MD5核对，合计40850456B/178.107427s，既有66不重解码。当前类别配额尚不完整，这不是模型准确率或现场样本独立性证明；不提前拟合。原片仅本地，公开元数据/自制验证报告，详research/verification/us8k-transfer-data-e130/train-progress-72.json，历史数字不覆盖。
 
 > 2026-12-01 E130 r2：E130 r2累计66fsID/训练原WAV，15air_conditioner/30car_horn/15children_playing/6dog_bark。96kHz/2ch/PCM24/WAVEX的4s原片超过旧2MiB上限，未删候选，先修订8MiB后严格原MD5恢复；252源/角色/许可不变，原片/签名响应只本地，测试未取。
