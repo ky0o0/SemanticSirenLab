@@ -1,0 +1,18 @@
+{
+  "attempt": "research/data/us8k-transfer-data-e130/train-attempt-1796103720249930600.json",
+  "attempt_sha256": "74fbd5455a7121e2b046b58a6a25436e5df928fb2f4f09b4025bac244701d128",
+  "failed_filename": "133494-2-0-18.wav",
+  "failure_type": "ValueError",
+  "network_requests": 12,
+  "new_successes": 5,
+  "successful_audio_bytes": 3318872,
+  "metadata_response_bytes": 9186,
+  "all_response_bytes": 5425211,
+  "last_asset_response_bytes": 2097153,
+  "old_asset_cap": 2097152,
+  "cap_plus_one_observed": true,
+  "failed_wav_exists": false,
+  "rejected_md5_file_exists": false,
+  "diagnostic_network_requests": 0,
+  "actual_native_format_of_failed_asset_known": false
+}

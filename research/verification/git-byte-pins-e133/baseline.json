@@ -1,0 +1,35 @@
+{
+  "reference": "HEAD",
+  "git_head": "d73531c52625efb5817ac0f27f265da5586a69b8",
+  "selected_public_inputs": 13,
+  "raw_byte_differences": [
+    {
+      "path": "backend/yamnet_backend.py",
+      "current_sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+      "git_sha256": "57f59324fc46a5e4a91ad309600c3e706689134b6a3690f24591cbbf07e447a6",
+      "only_line_endings": true
+    },
+    {
+      "path": "vendor/yamnet-manifest.json",
+      "current_sha256": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+      "git_sha256": "59e54d62383c26b9dee2fb3ff5b7648e75691225320671502c28c533dcbed05f",
+      "only_line_endings": true
+    }
+  ],
+  "e130_fingerprints_match": true,
+  "e131_fingerprint_mismatch_keys": [
+    "backend/yamnet_backend.py"
+  ],
+  "e131_actual_protocol_guard_passes": false,
+  "expected_backend_sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+  "working_backend_sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+  "git_backend_sha256": "57f59324fc46a5e4a91ad309600c3e706689134b6a3690f24591cbbf07e447a6",
+  "working_backend_still_matches_original_pin": true,
+  "vendor_manifest_canonical_json_matches": true,
+  "sandbox_relative": ".runtime/git-byte-e133-1796105450141983300",
+  "new_AI_calls": 0,
+  "network_requests": 0,
+  "private_runtime_or_model_exported": false,
+  "physical_audio_opened": false,
+  "scope": "Only pinned source/protocol Git export; no full App/ThinkPad/environment/model/data migration acceptance"
+}

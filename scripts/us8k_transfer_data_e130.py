@@ -11,9 +11,15 @@ from research_http_pacing import Pacer,DeferredUntil
 
 PROTOCOL=ROOT/'research/protocols/us8k-transfer-data-e130.json'
 AMENDMENT=ROOT/'research/protocols/us8k-transfer-data-e130-r1.json'
+SIZE_AMENDMENT=ROOT/'research/protocols/us8k-transfer-data-e130-r2.json'
 OUT=ROOT/'research/data/us8k-transfer-data-e130'
 LOCAL=ROOT/'.runtime/us8k-e130'
 ROLES={'train':range(1,7),'validation':range(7,9),'test':range(9,11)}
+
+
+class BoundedResponseError(ValueError):
+    def __init__(self,size,limit):
+        self.size=size;self.limit=limit;super().__init__('Bounded response size')
 
 
 def select(rows,exposed):
@@ -89,10 +95,34 @@ def amend():
     write(AMENDMENT,updated);print('Recorded mandatory pacing amendment; no network requests')
 
 
+def amend_size():
+    if SIZE_AMENDMENT.exists():raise FileExistsError('Preserve explicit native-file-size amendment')
+    original=read(AMENDMENT);proof_path=ROOT/'research/verification/us8k-transfer-data-e130/asset-size-failure.json';proof=read(proof_path)
+    old_script=ROOT/'research/source-snapshots/us8k-transfer-data-e130-r2/producer-before.py'
+    assert sha(old_script)==original['hashes']['scripts/us8k_transfer_data_e130.py']
+    assert proof['last_asset_response_bytes']==proof['old_asset_cap']+1==2*1024*1024+1 and not proof['rejected_md5_file_exists']
+    state=LOCAL/'http-state.json';state_before=sha(state)
+    updated=dict(original);updated['hashes']=fingerprints();updated['asset_byte_limit']=8*1024*1024
+    updated['size_amendment']=dict(parent_r1_sha256=sha(AMENDMENT),failure_proof_sha256=sha(proof_path),
+        reason='52 original training files accepted; selected133494-2-0-18.wav response read exactly old2MiBcap+1 and stopped before MD5 acceptance. Not an HTTP429, metadata/class failure or model-score decision.',
+        change='Raise only the full native original-WAV response ceiling2MiB->8MiB; no resampling/re-encoding/header repair or source replacement. Actual failed-file native format not yet known.8MiB accommodates e.g4seconds192kHz stereo32bit nativePCM plus headers; exceeding it stops again, no unbounded growth.',
+        unchanged='All252 source rows/order/originalfold roles/exposures/license/supervision/full originalMD5 remain identical to r1. Metadata512KiB,15sec/request,600sec invocation and mandatory shared40requests/hour>=4sec pacing/429 waits unchanged; test audio still unavailable. E131 task/hyperparameters/model/weights untouched.',
+        request_accounting='Retain initial failed request/chunk and5 new accepted originals. Re-fetch same selected row/actual provided WAV only after this explicit amendment; count ALL requests in existing persistent state, never reset it or change identity/endpoint.',
+        pacing_state_sha256_before=state_before)
+    updated['bounds']='At most216 training+validation assets,512KiB metadata plus8MiB native asset response each (1836MiB worst-case full selected-cohort response bound),15s/request,600sec pre-request invocation budget. Shared40requests/rollinghour and>=4sec gap/longer server waiting mandatory. No source addition, bulkarchive, install, originaltest audio or model calls.'
+    write(SIZE_AMENDMENT,updated);assert sha(state)==state_before
+    print('Native-file-size amendment frozen; pacing state unchanged, no network requests')
+
+
 def acquire(role):
     if role not in ('train','validation'):raise ValueError('Held-out test audio prohibited before E131 selection lock')
     if not AMENDMENT.exists():raise ValueError('E130429 requires explicit pacing amendment before further requests')
-    p=read(AMENDMENT)
+    method=SIZE_AMENDMENT if SIZE_AMENDMENT.exists() else AMENDMENT;p=read(method)
+    if method==SIZE_AMENDMENT:
+        parent=read(AMENDMENT)
+        assert sha(AMENDMENT)==p['size_amendment']['parent_r1_sha256']
+        for key in ('selection_rows','counts','exposed_source_ids_excluded','known_lineage_check','view_sha256','csv_sha256','index_sha256'):
+            assert p[key]==parent[key]
     if p['hashes']!=fingerprints():raise ValueError('Frozen data preparation changed')
     assert sha(ROOT/'.runtime/us8k-e126/UrbanSound8K.csv')==p['csv_sha256']
     assert sha(ROOT/'.runtime/us8k-e126/urbansound8k_index_1.0.json')==p['index_sha256']
@@ -113,7 +143,7 @@ def acquire(role):
             if e.code==429:pacer.honor_429(e.headers)
             raise
         bytecount+=len(raw)
-        if not raw or len(raw)>cap:raise ValueError('Bounded response size')
+        if not raw or len(raw)>cap:raise BoundedResponseError(len(raw),cap)
         return raw
     for expected in selected:
         name=expected['slice_file_name'];path=folder/name;entry=dict(filename=name,source_id='freesound:'+expected['fsID'],role=role)
@@ -124,7 +154,7 @@ def acquire(role):
                 query='https://datasets-server.huggingface.co/rows?'+urlencode(dict(dataset='danavery/urbansound8K',config='default',split='train',offset=offsets[name],length=1))
                 metadata=get(query,512*1024);(responses/(name+'.json')).write_bytes(metadata)
                 row=checked_row(json.loads(metadata),expected);url,mime=asset_url(row['audio'])
-                raw=get(url,2*1024*1024);entry['declared_asset_type']=mime
+                raw=get(url,p.get('asset_byte_limit',2*1024*1024));entry['declared_asset_type']=mime
             if hashlib.md5(raw).hexdigest()!=expected['expected_original_md5']:
                 if not existed:(folder/(name+'.REJECTED')).write_bytes(raw)
                 raise ValueError('Full originalMD5 mismatch; no use or repair')
@@ -138,10 +168,11 @@ def acquire(role):
         except Exception as e:
             entry.update(status='deferred' if isinstance(e,DeferredUntil) else 'failure_retained',failure_type=type(e).__name__,http_status=getattr(e,'code',None))
             if isinstance(e,DeferredUntil):entry['not_before_epoch']=e.epoch
+            if isinstance(e,BoundedResponseError):entry.update(response_bytes_read=e.size,response_byte_limit=e.limit)
             observations.append(entry);complete=False;break
         finally:
             write(folder/'progress.json',dict(observations=observations,network_requests=requests,response_bytes=bytecount))
-    result=dict(complete=complete,role=role,protocol_sha256=sha(AMENDMENT),selected=len(selected),observed=observations,
+    result=dict(complete=complete,role=role,protocol_sha256=sha(method),selected=len(selected),observed=observations,
         invocation_requests=requests,invocation_response_bytes=bytecount,models_run=0,training_performed=False,physical_audio_opened=False,test_audio_requested=False)
     stamp=time.time_ns();write(OUT/(role+'-attempt-'+str(stamp)+'.json'),result)
     if complete:write(OUT/(role+'-assets.json'),observations)
@@ -149,8 +180,9 @@ def acquire(role):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','amend','acquire']);p.add_argument('--role',choices=['train','validation']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','amend','amend-size','acquire']);p.add_argument('--role',choices=['train','validation']);a=p.parse_args()
     if a.action=='prepare':prepare()
     elif a.action=='amend':amend()
+    elif a.action=='amend-size':amend_size()
     elif a.role:acquire(a.role)
     else:p.error('--role required; test deliberately unavailable')

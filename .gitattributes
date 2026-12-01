@@ -11,3 +11,6 @@
 research/verification/**/test-log-redacted.txt text eol=lf whitespace=-blank-at-eol
 # Frozen research sources preserve the original measured bytes, including CRLF.
 research/source-snapshots/** -text whitespace=-blank-at-eol,cr-at-eol
+# E131 pins the measured wrapper bytes. Preserve its recorded CRLF in Git so
+# source exports retain the same digest without changing code or old protocols.
+backend/yamnet_backend.py -text -eol whitespace=cr-at-eol

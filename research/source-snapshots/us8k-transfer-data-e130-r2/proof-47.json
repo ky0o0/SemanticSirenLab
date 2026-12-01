@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "original_files_fully_decoded": 47,
+  "source_ids": 47,
+  "bytes": 20303652,
+  "source_seconds": 94.10296393140588,
+  "published_class_counts": {
+    "air_conditioner": 15,
+    "car_horn": 30,
+    "children_playing": 2
+  },
+  "newly_acquired_original_files": 20,
+  "requests_this_invocation": 40,
+  "stop": "persistent rolling-hour client budget, not new HTTP failure",
+  "next_request_not_before_epoch": 1796101725.071947,
+  "source_classes_folds_and_full_md5_match_original": true,
+  "validation_audio_accessed": false,
+  "test_audio_accessed": false,
+  "models_run": 0,
+  "training_performed": false,
+  "physical_audio_opened": false
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "selected_public_inputs": 13,
+  "baseline_actual_e131_guard": false,
+  "staged_actual_e131_guard": true,
+  "committed_actual_e131_guard": true,
+  "actual_functional_pin_defects": 1,
+  "working_wrapper_and_old_pin_unchanged": true,
+  "wrapper_sha256": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+  "manifest_canonical_json_originally_correct": true,
+  "model_code_or_weights_changed": false,
+  "old_protocol_hashes_rewritten": false,
+  "global_git_or_system_settings_changed": false,
+  "new_AI_calls": 0,
+  "network_requests": 0,
+  "physical_audio_opened": false,
+  "full_migration_or_hardware_acceptance": false
+}

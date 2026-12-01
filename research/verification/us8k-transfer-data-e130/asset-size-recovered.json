@@ -1,0 +1,16 @@
+{
+  "filename": "133494-2-0-18.wav",
+  "actual_original_file_bytes": 2304080,
+  "sample_rate": 96000,
+  "channels": 2,
+  "frames": 384000,
+  "seconds": 4.0,
+  "subtype": "PCM_24",
+  "format": "WAVEX",
+  "original_md5": "7f460987959168b8e3a7499ac34fbeb4",
+  "sha256": "902f6ba02b2e3c10c38af9bb89b931929d3c9f2570089d488256e1b07f9aa2e8",
+  "accepted_after_same_cohort_transport_size_amendment": true,
+  "old_cap": 2097152,
+  "new_cap": 8388608,
+  "actual_model_or_training_calls": 0
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "related_groups": 24,
+  "source_role_groups": 6,
+  "persistent_pacing_groups": 11,
+  "transport_lineage_groups": 7,
+  "new_originals_fully_decoded": 19,
+  "previous_originals_not_redecoded": 47,
+  "default_app_changed": false,
+  "new_AI_calls": 0,
+  "training_performed": false,
+  "physical_audio_opened": false
+}

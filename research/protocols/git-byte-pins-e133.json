@@ -1,0 +1,9 @@
+{
+  "purpose": "Resolve a concrete migration byte-pin issue while E130 waits for its recorded request window; no repeated AI/GUI/stability tests",
+  "hypothesis": "Working E131 backend wrapper matches frozen raw source digest, but ordinary Git LF export differs only in line endings and may fail the actual E131 protocol guard. Vendor manifest raw formatting differs too but its canonical JSON fingerprint should still pass.",
+  "baseline": "Materialize only13 public pinned source/protocol inputs from Git HEAD into a private project-local sandbox. Call actual E130 fingerprint and E131 protocol functions with that root, without model/data loading or any network. Preserve every observation.",
+  "conditional_fix": "If the E131 backend pin alone fails and bytes differ only byCRLF/LF, preserve existing working backend file bytes in Git via a file-specific.gitattributes override. Never rewrite wrapper/model code, old hashes, source roles, hyperparameters or runtime quota. No global Git/system settings.",
+  "after": "Repeat selected export from the staged index then committed HEAD; require the actual E131 guard to pass and original working/backend/JAR/transport byte digests to remain unchanged. No full migration or hardware claim. If other content differs stop instead of rehashing to force a pass.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}
