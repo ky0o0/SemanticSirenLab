@@ -1,0 +1,6 @@
+{
+  "stage": "first final Java17 lifecycle run after pending retry fix",
+  "failure": "Existing slow-preload/cancelled-acquire case did not report ready within its6second wait; terminal state was not captured before finally closed it",
+  "not_claimed": "No cause or production regression established yet. Do not increase timeout or report lifecycle suite passed.",
+  "investigation": "Run isolated identical800ms-handshake cancellation probe against baseline and candidate with bounded6second trace of state/failure and actual service cancellation supplier, no AI/audio"
+}

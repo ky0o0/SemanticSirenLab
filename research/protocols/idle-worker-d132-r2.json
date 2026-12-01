@@ -1,0 +1,7 @@
+{
+  "reason": "New idle-client fix passes two cases; existing launcher regression failed at an immediate state assertion, before release acceptance",
+  "investigation": "Five sequential own FakeModelLauncher processes per baseline/candidate jar, warm synthetic protocol once, capture exact owned Process from runtime, kill only that object, bounded2sec compare ProcessHandle.isAlive and Process.isAlive. Retain all observations and release captured descendants. No arbitrary external process selection.",
+  "conditional_test_change": "Only if differing exit publication is observed, replace immediate launcher state assertion with existing bounded eventual-state wait. Preserve old source and original failure, no production DetectorService modification or claim of instant OS notification.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

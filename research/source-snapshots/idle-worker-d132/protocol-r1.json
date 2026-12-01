@@ -1,0 +1,8 @@
+{
+  "reason": "Initial ownership guard refused before fault injection; individual optional OS metadata predicates were not logged. Preserve failure, no production/model change.",
+  "amendment": "Capture exact Process object directly from this test factory-created WarningRuntime; require expected servicePID and live object. Never select arbitrary external PIDs. All captured process objects explicitly checked released. Optional OS metadata recorded only as booleans, not used as ownership proof.",
+  "original_protocol_sha256": "b87dcf9ea20f8c45567993464af5dd9d365da9b159d419f252c7ea0b19d915fa",
+  "probe_sha256": "403a17d60c426a882097c045a943e9f9e378c54a4d80c0e7d87eae717202796c",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

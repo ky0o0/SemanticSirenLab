@@ -1,0 +1,12 @@
+{
+  "physical_audio_opened": false,
+  "cleanup_released": false,
+  "factory_builds": 1,
+  "physical_microphone_opened": false,
+  "passed": false,
+  "pending_explicit_retry_observed": false,
+  "owned_protocol_children_released": true,
+  "scope": "Actual Live UI button and status, manually held virtual protocol lease; not hardware/model acceptance",
+  "actual_live_prepare_button_actions": 0,
+  "new_AI_calls": 0
+}

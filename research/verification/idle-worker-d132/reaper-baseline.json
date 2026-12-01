@@ -1,0 +1,48 @@
+{
+  "observations": [
+    {
+      "handle_alive_at_first_observation": false,
+      "repeat": 1,
+      "both_dead_observed_ms": 8.0408,
+      "process_alive_at_same_observation": true,
+      "first_observation_ms": 0.0759,
+      "handle_dead_process_alive_mismatch": true
+    },
+    {
+      "handle_alive_at_first_observation": false,
+      "repeat": 2,
+      "both_dead_observed_ms": 7.4716,
+      "process_alive_at_same_observation": true,
+      "first_observation_ms": 0.0169,
+      "handle_dead_process_alive_mismatch": true
+    },
+    {
+      "handle_alive_at_first_observation": false,
+      "repeat": 3,
+      "both_dead_observed_ms": 7.4336,
+      "process_alive_at_same_observation": true,
+      "first_observation_ms": 0.0169,
+      "handle_dead_process_alive_mismatch": true
+    },
+    {
+      "handle_alive_at_first_observation": false,
+      "repeat": 4,
+      "both_dead_observed_ms": 6.7564,
+      "process_alive_at_same_observation": true,
+      "first_observation_ms": 0.0339,
+      "handle_dead_process_alive_mismatch": true
+    },
+    {
+      "handle_alive_at_first_observation": false,
+      "repeat": 5,
+      "both_dead_observed_ms": 6.2328,
+      "process_alive_at_same_observation": true,
+      "first_observation_ms": 0.0166,
+      "handle_dead_process_alive_mismatch": true
+    }
+  ],
+  "physical_audio_opened": false,
+  "scope": "Separate OS handle and JVM Process exit visibility; own protocol fixtures, not App crash statistics or worker detection latency",
+  "new_AI_calls": 0,
+  "passed": true
+}

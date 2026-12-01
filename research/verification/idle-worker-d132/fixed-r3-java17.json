@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "optional_os_parent_metadata_matches": true,
+      "optional_os_command_metadata_available": false,
+      "idle_client_enabled": true,
+      "queued_or_offered_windows_before_exit": 0,
+      "service_polled_state_after_exit": "failed",
+      "client_detected_failure_without_new_input": true,
+      "software_exit_observation_ms": 94.8453,
+      "explicit_retry_started_new_fixture": true,
+      "recovered_fixture_payload_verified": true,
+      "error": "java.io.IOException: Classifier process exited while waiting for audio",
+      "owned_protocol_children_released": true
+    },
+    {
+      "optional_os_parent_metadata_matches": true,
+      "optional_os_command_metadata_available": false,
+      "idle_client_enabled": false,
+      "queued_or_offered_windows_before_exit": 0,
+      "service_polled_state_after_exit": "failed",
+      "client_detected_failure_without_new_input": true,
+      "software_exit_observation_ms": 98.1076,
+      "explicit_retry_started_new_fixture": true,
+      "recovered_fixture_payload_verified": true,
+      "error": "java.io.IOException: Classifier process exited while waiting for audio",
+      "owned_protocol_children_released": true
+    }
+  ],
+  "scope": "Own synthetic protocol child exit with active lease but empty queue; software lifecycle only, not physical device failure or warning accuracy",
+  "physical_audio_opened": false,
+  "baseline_issue_reproduced": false,
+  "passed": true,
+  "new_AI_calls": 0,
+  "physical_microphone_opened": false
+}

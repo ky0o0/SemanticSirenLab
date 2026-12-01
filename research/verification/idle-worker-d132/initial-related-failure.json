@@ -1,0 +1,9 @@
+{
+  "stage": "first related lifecycle regression against D132 candidate",
+  "failure": "DetectorServiceTest launcher case raised Launcher death not surfaced; remaining renderer case and cleanup test were not executed in that command",
+  "production_change": "Only WarningBackend.class differs from baseline; launcher subcase has no active WarningBackend client",
+  "hypothesis_not_yet_proven_at_recording": "The old test waits for ProcessHandle.isAlive false then immediately asserts state based on Process.isAlive; the two exit publications may race",
+  "response": "Preserve failure and investigate a bounded own-launcher OS-handle versus JVM-Process timing probe against both baseline and candidate before changing assertions",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

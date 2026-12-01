@@ -1,0 +1,36 @@
+{
+  "baseline_issue_reproduced": true,
+  "physical_audio_opened": false,
+  "scope": "Own synthetic protocol child exit with active lease but empty queue; software lifecycle only, not physical device failure or warning accuracy",
+  "cases": [
+    {
+      "optional_os_parent_metadata_matches": true,
+      "optional_os_command_metadata_available": false,
+      "idle_client_enabled": true,
+      "queued_or_offered_windows_before_exit": 0,
+      "service_polled_state_after_exit": "failed",
+      "client_detected_failure_without_new_input": false,
+      "software_exit_observation_ms": 1231.4031,
+      "explicit_retry_started_new_fixture": false,
+      "recovered_fixture_payload_verified": false,
+      "error": "",
+      "owned_protocol_children_released": true
+    },
+    {
+      "optional_os_parent_metadata_matches": true,
+      "optional_os_command_metadata_available": false,
+      "idle_client_enabled": false,
+      "queued_or_offered_windows_before_exit": 0,
+      "service_polled_state_after_exit": "failed",
+      "client_detected_failure_without_new_input": false,
+      "software_exit_observation_ms": 1223.9684,
+      "explicit_retry_started_new_fixture": false,
+      "recovered_fixture_payload_verified": false,
+      "error": "",
+      "owned_protocol_children_released": true
+    }
+  ],
+  "physical_microphone_opened": false,
+  "new_AI_calls": 0,
+  "passed": false
+}

@@ -1,0 +1,12 @@
+{
+  "interactive_verification_passed": false,
+  "runtimes_attempted": ["Java17", "Java25"],
+  "observed": "Both actual fixture windows were opened and selected uniquely, but desktop capture showed only blank client area and system chrome accessibility. No application control click was verified.",
+  "tool_failures_retained": ["Initial node session idle reset before initialization, successfully initialized on second call", "After Java17 timed normal close: foreground window did not report a process id", "Java25 system Close UIA action: computed point (1282,-10) outside window bounds; no confirmed action"],
+  "cleanup": "Both own120second GUI fixtures closed normally via their bounded timers, both reports confirm all owned protocol processes released; subsequent inventory found no fixture window",
+  "not_claimed": ["Actual application GUI acceptance", "Desktop lock diagnosis", "Java graphics bug diagnosis", "Hardware microphone/headphone acceptance"],
+  "no_graphics_or_security_setting_changed": true,
+  "new_AI_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false
+}

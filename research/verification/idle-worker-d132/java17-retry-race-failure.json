@@ -1,0 +1,8 @@
+{
+  "stage": "first Java17 run of fixed idle-client boundary",
+  "failure": "Timed out waiting for service ready after the first explicit retry; no fixed-java17.json completed",
+  "analysis": "Client publishes error before its finally block releases the reserved lease. A retry between those two events is currently ignored by DetectorService.retry. The initial Java25 run happened to release first; do not weaken the test by hiding this user-request race.",
+  "next_method": "Queue and coalesce an explicit retry only for a known failed/dead reserved model; execute once after release. Never queue a healthy in-use or normally loading model retry, and never resurrect after close. Add held-lease deterministic protocol checks.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

@@ -1,0 +1,21 @@
+{
+  "physical_microphone_opened": false,
+  "new_AI_calls": 0,
+  "java_runtime": "17.0.21.1+2",
+  "passed": true,
+  "checks": [
+    "background preparation/warmup uses one protocol child, no capture",
+    "normal stop retains worker",
+    "in-flight stop drains before reuse; contexts/counters/results reset",
+    "cancelled concurrent waiter cannot steal or reset active model",
+    "unexpected worker exit visible and next explicit start recreates once",
+    "service/App close releases persistent child",
+    "stop during loading cancels capture request, background model still prepares",
+    "bad sequence fails warmup; explicit retry recovers without infinite loop",
+    "closing during preparation cancels child and cannot resurrect model",
+    "launcher exit still cleans previously owned interpreter child",
+    "file simulation shares retained model and returns an idle session; virtual scores only"
+  ],
+  "real_protocol_children_only": true,
+  "physical_audio_opened": false
+}

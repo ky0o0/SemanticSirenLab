@@ -1,0 +1,14 @@
+{
+  "purpose": "Check previously uncovered own worker death with active lease but no queued PCM, enabled and disabled clients",
+  "existing_coverage": "D112 already covers idle service exit with no leased client, in-flight stop, cancellation and bad sequence. Do not repeat cold/model/GUI tests.",
+  "method": "Owned FakeModelWorker protocol child only; verify parent PID and exact fixture command marker before termination. 1.2sec bounded observation without offering new input; poll service.state then explicit retry. Preserve baseline failure before bounded source fix. Confirm next session quarter-scale PCM payload and complete child cleanup.",
+  "limits": "No AI, physical microphone/playback, external session control, default/weight change or hardware claims",
+  "hashes": {
+    "build/SemanticSirenLab.jar": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
+    "java/src/lab/WarningBackend.java": "020fa558188067bf873ce97717047e8a5e7c66e69d0e4a4c356cd00fd8b8393a",
+    "java/src/lab/DetectorService.java": "954a0797161f93f99bdbd77fe62d5293fda46181383ed482298ea5d3a828231d",
+    "java/src/lab/WarningRuntime.java": "0f33c9d4b7c7a9f59029761b2e7083c1a4498fe781960ade8fc0bc24a79afaa6",
+    "tests/java/DetectorServiceTest.java": "969b32cabe4dad62ed9301c93f6d8484f1c8bd41cd299ebe94df4069d3b4a45a",
+    "tests/java/DetectorIdleWorkerExitTest.java": "6bc79331c17b4223e9aeb2b5ed79cff3fce8fcf46c885f4624da93d4a706093d"
+  }
+}

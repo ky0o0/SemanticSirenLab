@@ -1,0 +1,10 @@
+{
+  "factory_builds": 1,
+  "java_runtime": "17.0.21.1+2",
+  "physical_audio_opened": false,
+  "new_AI_calls": 0,
+  "initial_failure": "java.io.IOException: Classifier sequence mismatch",
+  "passed": false,
+  "scope": "Deterministic failed startup owner held across explicit retry; no actual model/device",
+  "failed_acquire_type": "ExecutionException"
+}

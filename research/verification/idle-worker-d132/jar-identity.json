@@ -1,0 +1,9 @@
+{
+  "before_sha256": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
+  "candidate_sha256": "e4c5433d0e1d7782d0e11cef8abc984a122e2b142c65942fb995bc887283a277",
+  "class_count": 146,
+  "java_class_major": 61,
+  "changed_entries": [
+    "lab/WarningBackend.class"
+  ]
+}

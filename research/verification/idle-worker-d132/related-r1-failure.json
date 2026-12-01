@@ -1,0 +1,8 @@
+{
+  "stage": "related regression after correcting launcher assertion only",
+  "failure": "Earlier idle service exit case has the same immediate ProcessHandle-dead then Process-based state assertion; it raised Idle exit not visible in UI state before reaching launcher/renderer cases",
+  "evidence": "The separately preregistered OS/JVM exit ordering probe observed a handle-dead/process-alive gap in5of5 baseline and5of5 candidate observations",
+  "correction": "Apply the same bounded eventual failed-state requirement to BOTH existing direct exit assertions, preserving the original test and both failures. No production DetectorService change and no reduced cleanup requirement.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

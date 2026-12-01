@@ -1,0 +1,7 @@
+{
+  "reason": "Code audit found pending explicit retry is consumed by lease release but not by acquire's exception cleanup when initial model future fails",
+  "method": "Hold the startup owner inside its cancellation supplier using bounded latches, fail the first protocol warmup via bad sequence, issue two explicit retries while owner still reserved, then let acquire unwind. Observe r3 candidate before changing production source; require exactly one successful second factory after cleanup.",
+  "conditional_fix": "If reproduced, share a reservation-finished helper between release and failed-acquire cleanup. Preserve healthy/loading cancellation behavior and close-cancels-pending guarantee, never automatically retry without explicit request.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}

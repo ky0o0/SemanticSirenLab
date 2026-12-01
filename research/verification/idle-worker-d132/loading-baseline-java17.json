@@ -1,0 +1,302 @@
+{
+  "trace": [
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 91.7176,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 198.9097,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 307.2465,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 414.7492,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 521.9439,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 630.0728,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 737.3513,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 845.2138,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 952.5014,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1059.5275,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1166.49,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1275.0169,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1382.8166,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1491.1241,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1598.2746,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1705.0378,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1812.859,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 1919.963,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2026.9705,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2134.3106,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2244.1181,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2351.5712,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2458.5162,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2565.2311,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2672.0705,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2779.4774,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2886.9114,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 2994.9273,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3103.3978,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3209.7816,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3317.0098,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3424.4449,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3532.4939,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3640.8405,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3748.0333,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3855.1473,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 3961.8374,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 4069.2857,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 4176.9995,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 4283.8942,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": false,
+      "elapsed_ms": 4391.3278,
+      "state": "loading"
+    },
+    {
+      "worker_observed_true_cancellation": 0,
+      "failure": "",
+      "ready": true,
+      "elapsed_ms": 4499.5065,
+      "state": "ready"
+    }
+  ],
+  "physical_audio_opened": false,
+  "ready": true,
+  "java_runtime": "17.0.21.1+2",
+  "new_AI_calls": 0
+}

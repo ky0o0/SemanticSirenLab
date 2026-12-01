@@ -33,6 +33,9 @@ final class WarningBackend implements AutoCloseable {
     }
     private void run(){
         try{while(!closed.get()&&!cancelled.getAsBoolean()){
+            // Worker exit must release the session even while no PCM is queued
+            // (initial context collection or cue gating), so explicit retry works.
+            if(!runtime.alive())throw new IOException("Classifier process exited while waiting for audio");
             Window window=queue.poll(100,TimeUnit.MILLISECONDS);if(window==null)continue;
             synchronized(this){if(closed.get()||window.generation()!=generation||!enabled){skipped++;continue;}processing=true;}
             WarningRuntime.Prediction p;try{p=runtime.predict(window.mono());}finally{synchronized(this){processing=false;}}long now=System.nanoTime();

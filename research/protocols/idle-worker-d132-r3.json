@@ -1,0 +1,6 @@
+{
+  "reason": "Java17 revealed explicit retry can arrive after client error publication but before reserved lease cleanup; old retry silently ignored it",
+  "bounded_fix": "Coalesce an explicitly requested retry during a known-failed/dead reserved runtime, execute once after release. Healthy in-use/loading retry remains non-disruptive; close cancels queued retry. No automatic failure retry loop or physical audio/model change.",
+  "tests": "Deterministic manually held protocol leases: healthy busy retry ignored, failed busy repeated requests coalesced then recovered after release, close cancels pending request. Recheck empty-queue enabled/disabled child loss under Java17 and25, existing lifecycle and cleanup groups, preserved original baseline/failures.",
+  "scope": "Controlled software lifecycle only; no AI, microphone, playback, external-session control or spontaneous crash statistics"
+}

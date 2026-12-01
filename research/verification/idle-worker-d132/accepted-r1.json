@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "baseline_sha256": "81ddb6fe9d65aba9dca2a5f3a6c6511d03ac7d6fa814b81ada7437b270464191",
+  "current_jar_sha256": "e96d7681a66bbbc300a9e3840a5b80bacf805b5d3f59f23685ce1e096ae5710f",
+  "changed_class_entries": [
+    "lab/DetectorService.class",
+    "lab/WarningBackend.class"
+  ],
+  "java_class_major": 61,
+  "class_count": 146,
+  "functional_groups_per_runtime": 20,
+  "java_runtimes": [
+    "17.0.21.1+2",
+    "25.0.5.1+2-LTS"
+  ],
+  "total_final_functional_groups": 40,
+  "GUI_interactive_verification": false,
+  "GUI_attempts": 2,
+  "GUI_capture_observation": "Only blank client image plus system chrome accessibility on both runtimes; no app control click could be verified, timed fixture windows closed normally and owned children released",
+  "initial_loading_cancellation_6sec_miss_retained": true,
+  "isolated_baseline_and_candidate_ready": true,
+  "unresolved_cause": "One Java17 slow-preload6sec timeout; isolated unchanged baseline/candidate approximately4.5sec and final full suites passed without increasing deadline",
+  "new_AI_calls": 0,
+  "physical_microphone_opened": false,
+  "physical_audio_opened": false,
+  "default_model_or_threshold_changed": false,
+  "stable_source_packages_overwritten": false,
+  "new_migration_package_built": false,
+  "full_app_regression": false,
+  "metadata_amendment": "Preserved accepted.json original; corrected missing Java25 -LTS suffix from actual saved service reports. No functional result or jar changed."
+}

@@ -1,3 +1,5 @@
+> 2026-12-01 D132／E130：当前0.9.1-development+D132修复模型退出后不释放会话及重试操作丢失；本机JAR已更新、同一StartDetection入口，原模型/阈值不变。40组Java17/25数字故障检查通过，图形交互当前未能核验，未冒称GUI/硬件验收。[恢复说明](docs/MODEL_RECOVERY_D132_ZH.md)。E130已有47/180训练原片，验证/测试未取，E131未训练，继续按持久限流。
+
 > 新研究进度：16个新来源原WAV校验与相位对照已完成；原默认YAMNet保留。迁移头代码已准备但数据受服务端限流，尚未真实训练。详[新音源实验](docs/US8K_PHASE_E129_ZH.md)、[迁移准备与恢复](docs/TRANSFER_DATA_E130_E131_ZH.md)、[入门学习](docs/LEARNING_EMBEDDINGS_E131_ZH.md)。App版本与现有启动方式不变。
 
 > 当前0.9.1-development已修复实时读取跨提示门控后不再产生检测窗口的问题。[方法、真实对照及限制](docs/CAPTURE_RECOVERY_D111_ZH.md)。正常仍从StartDetection.cmd／现有桌面快捷方式启动；启动不打开麦克风或自动播放。

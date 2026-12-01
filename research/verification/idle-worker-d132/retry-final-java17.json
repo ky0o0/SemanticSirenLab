@@ -1,0 +1,27 @@
+{
+  "physical_audio_opened": false,
+  "scope": "Own protocol worker and manually held leases; no actual model/microphone/playback",
+  "java_runtime": "17.0.21.1+2",
+  "checks": [
+    {
+      "factory_builds": 1,
+      "passed": true,
+      "scenario": "healthy-busy",
+      "state_after_release": "ready"
+    },
+    {
+      "factory_builds": 2,
+      "passed": true,
+      "scenario": "failed-busy",
+      "state_after_release": "ready"
+    },
+    {
+      "factory_builds": 1,
+      "passed": true,
+      "scenario": "close-pending",
+      "state_after_release": "closed"
+    }
+  ],
+  "new_AI_calls": 0,
+  "passed": true
+}

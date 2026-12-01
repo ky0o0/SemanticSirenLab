@@ -1,0 +1,9 @@
+{
+  "stage": "initial baseline probe before any fault injection",
+  "failure": "ProcessHandle metadata-based own-child guard refused termination; the combined parent/command predicate failed and individual values were not recorded",
+  "not_claimed": "No evidence yet which OS metadata predicate caused the initial refusal",
+  "fault_injected": false,
+  "recovery": "Explicit amendment uses only the actual Process object captured directly from this test's own factory-created WarningRuntime, matching its exact PID; never resolves an arbitrary external process for termination. Track every factory-owned Process for cleanup independently of optional OS command metadata.",
+  "new_AI_calls": 0,
+  "physical_audio_opened": false
+}
