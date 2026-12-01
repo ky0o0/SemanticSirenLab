@@ -1,0 +1,741 @@
+{
+  "metadata_slices": 8732,
+  "source_ids": 1297,
+  "source_id_fold_conflicts": {
+    "freesound:106905": [
+      1,
+      8
+    ],
+    "freesound:132016": [
+      1,
+      4
+    ],
+    "freesound:176638": [
+      1,
+      4
+    ],
+    "freesound:180937": [
+      1,
+      9
+    ],
+    "freesound:77751": [
+      2,
+      7
+    ]
+  },
+  "category_summary": [
+    {
+      "category": "air_conditioner",
+      "slices": 1000,
+      "source_ids": 64,
+      "foreground": 569,
+      "background": 431,
+      "shorter_than975ms": 0,
+      "shorter_than480ms": 0,
+      "minimum_seconds": 2.04075,
+      "maximum_seconds": 4.000000000000007,
+      "sum_slice_seconds": 3994.9287130000002,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "car_horn",
+      "slices": 429,
+      "source_ids": 125,
+      "foreground": 153,
+      "background": 276,
+      "shorter_than975ms": 131,
+      "shorter_than480ms": 75,
+      "minimum_seconds": 0.05451700000000015,
+      "maximum_seconds": 4.0,
+      "sum_slice_seconds": 1053.953286,
+      "known_source_overlap_slices": 86,
+      "known_source_overlap_ids": 31
+    },
+    {
+      "category": "children_playing",
+      "slices": 1000,
+      "source_ids": 158,
+      "foreground": 588,
+      "background": 412,
+      "shorter_than975ms": 0,
+      "shorter_than480ms": 0,
+      "minimum_seconds": 1.048434,
+      "maximum_seconds": 4.000000000000007,
+      "sum_slice_seconds": 3961.874525,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "dog_bark",
+      "slices": 1000,
+      "source_ids": 337,
+      "foreground": 645,
+      "background": 355,
+      "shorter_than975ms": 132,
+      "shorter_than480ms": 44,
+      "minimum_seconds": 0.119826,
+      "maximum_seconds": 4.000000000000007,
+      "sum_slice_seconds": 3148.749594,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "drilling",
+      "slices": 1000,
+      "source_ids": 119,
+      "foreground": 902,
+      "background": 98,
+      "shorter_than975ms": 54,
+      "shorter_than480ms": 4,
+      "minimum_seconds": 0.4168319999999994,
+      "maximum_seconds": 4.000000000000014,
+      "sum_slice_seconds": 3548.244036,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "engine_idling",
+      "slices": 1000,
+      "source_ids": 97,
+      "foreground": 916,
+      "background": 84,
+      "shorter_than975ms": 4,
+      "shorter_than480ms": 0,
+      "minimum_seconds": 0.7665590000000009,
+      "maximum_seconds": 4.0000000000000036,
+      "sum_slice_seconds": 3935.992542,
+      "known_source_overlap_slices": 64,
+      "known_source_overlap_ids": 6
+    },
+    {
+      "category": "gun_shot",
+      "slices": 374,
+      "source_ids": 117,
+      "foreground": 304,
+      "background": 70,
+      "shorter_than975ms": 88,
+      "shorter_than480ms": 21,
+      "minimum_seconds": 0.1662840000000001,
+      "maximum_seconds": 4.0,
+      "sum_slice_seconds": 616.7964929999998,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "jackhammer",
+      "slices": 1000,
+      "source_ids": 45,
+      "foreground": 731,
+      "background": 269,
+      "shorter_than975ms": 20,
+      "shorter_than480ms": 1,
+      "minimum_seconds": 0.391826,
+      "maximum_seconds": 4.0000000000000036,
+      "sum_slice_seconds": 3610.974722,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    },
+    {
+      "category": "siren",
+      "slices": 929,
+      "source_ids": 74,
+      "foreground": 269,
+      "background": 660,
+      "shorter_than975ms": 13,
+      "shorter_than480ms": 4,
+      "minimum_seconds": 0.26037900000000036,
+      "maximum_seconds": 4.000000000000014,
+      "sum_slice_seconds": 3632.701586,
+      "known_source_overlap_slices": 58,
+      "known_source_overlap_ids": 6
+    },
+    {
+      "category": "street_music",
+      "slices": 1000,
+      "source_ids": 166,
+      "foreground": 625,
+      "background": 375,
+      "shorter_than975ms": 0,
+      "shorter_than480ms": 0,
+      "minimum_seconds": 3.999999999999993,
+      "maximum_seconds": 4.000000000000002,
+      "sum_slice_seconds": 4000.0,
+      "known_source_overlap_slices": 0,
+      "known_source_overlap_ids": 0
+    }
+  ],
+  "known_source_overlap": [
+    {
+      "source_id": "freesound:100648",
+      "US8K_slices": 5,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_car_horn_f2_1"
+      ]
+    },
+    {
+      "source_id": "freesound:102871",
+      "US8K_slices": 16,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        2
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_102871_A_42"
+      ]
+    },
+    {
+      "source_id": "freesound:106014",
+      "US8K_slices": 5,
+      "classes": [
+        "engine_idling"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_engine_f2_1"
+      ]
+    },
+    {
+      "source_id": "freesound:106015",
+      "US8K_slices": 21,
+      "classes": [
+        "engine_idling"
+      ],
+      "folds": [
+        2
+      ],
+      "known_registry_entries": [
+        "esc_engine_f2_2"
+      ]
+    },
+    {
+      "source_id": "freesound:111671",
+      "US8K_slices": 23,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        5
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_111671_A_42",
+        "esc_v053_4_111671_B_42"
+      ]
+    },
+    {
+      "source_id": "freesound:125520",
+      "US8K_slices": 5,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        8
+      ],
+      "known_registry_entries": [
+        "esc_car_horn_f2_2"
+      ]
+    },
+    {
+      "source_id": "freesound:128465",
+      "US8K_slices": 9,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        6
+      ],
+      "known_registry_entries": [
+        "esc_v053_2_128465_A_43",
+        "esc_v053_2_128465_B_43"
+      ]
+    },
+    {
+      "source_id": "freesound:138465",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        8
+      ],
+      "known_registry_entries": [
+        "esc_v053_2_138465_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:141240",
+      "US8K_slices": 2,
+      "classes": [
+        "engine_idling"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_141240_A_44"
+      ]
+    },
+    {
+      "source_id": "freesound:145577",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        2
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_145577_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:153057",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        7
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_153057_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:155130",
+      "US8K_slices": 2,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        9
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_155130_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:155234",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        2
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_155234_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:161010",
+      "US8K_slices": 4,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        4
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_161010_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:17124",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "car_horn1"
+      ]
+    },
+    {
+      "source_id": "freesound:174840",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        3
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_174840_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:175845",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        1
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_175845_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:175846",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        4
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_175846_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:175855",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        4
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_175855_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:175856",
+      "US8K_slices": 3,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        8
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_175856_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:176631",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        3
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_176631_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:176638",
+      "US8K_slices": 5,
+      "classes": [
+        "car_horn",
+        "engine_idling"
+      ],
+      "folds": [
+        1,
+        4
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_176638_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:178402",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_178402_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:179860",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        6
+      ],
+      "known_registry_entries": [
+        "esc_car_horn_f5_1"
+      ]
+    },
+    {
+      "source_id": "freesound:179863",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        3
+      ],
+      "known_registry_entries": [
+        "esc_car_horn_f5_2"
+      ]
+    },
+    {
+      "source_id": "freesound:179865",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        3
+      ],
+      "known_registry_entries": [
+        "esc_v053_5_179865_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:179866",
+      "US8K_slices": 2,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        2
+      ],
+      "known_registry_entries": [
+        "esc_v053_5_179866_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:179868",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_v053_5_179868_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:180156",
+      "US8K_slices": 13,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        9
+      ],
+      "known_registry_entries": [
+        "esc_v053_5_180156_A_43",
+        "esc_v053_5_180156_B_43",
+        "esc_v053_5_180156_C_43"
+      ]
+    },
+    {
+      "source_id": "freesound:19026",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        1
+      ],
+      "known_registry_entries": [
+        "car_horn2"
+      ]
+    },
+    {
+      "source_id": "freesound:209992",
+      "US8K_slices": 27,
+      "classes": [
+        "engine_idling"
+      ],
+      "folds": [
+        7
+      ],
+      "known_registry_entries": [
+        "esc_engine_f5_1"
+      ]
+    },
+    {
+      "source_id": "freesound:26176",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        8
+      ],
+      "known_registry_entries": [
+        "esc_v053_1_26176_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:26177",
+      "US8K_slices": 3,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        5
+      ],
+      "known_registry_entries": [
+        "esc_v053_1_26177_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:28808",
+      "US8K_slices": 14,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_v053_1_28808_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:34952",
+      "US8K_slices": 8,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        6
+      ],
+      "known_registry_entries": [
+        "japan_fs_34952"
+      ]
+    },
+    {
+      "source_id": "freesound:42101",
+      "US8K_slices": 1,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        9
+      ],
+      "known_registry_entries": [
+        "esc_v053_2_42101_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:43802",
+      "US8K_slices": 3,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        6
+      ],
+      "known_registry_entries": [
+        "esc_siren_f2_1"
+      ]
+    },
+    {
+      "source_id": "freesound:43806",
+      "US8K_slices": 1,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        1
+      ],
+      "known_registry_entries": [
+        "esc_siren_f2_2"
+      ]
+    },
+    {
+      "source_id": "freesound:50661",
+      "US8K_slices": 6,
+      "classes": [
+        "engine_idling"
+      ],
+      "folds": [
+        4
+      ],
+      "known_registry_entries": [
+        "esc_v053_1_50661_A_44"
+      ]
+    },
+    {
+      "source_id": "freesound:54086",
+      "US8K_slices": 3,
+      "classes": [
+        "car_horn"
+      ],
+      "folds": [
+        10
+      ],
+      "known_registry_entries": [
+        "esc_v053_2_54086_A_43"
+      ]
+    },
+    {
+      "source_id": "freesound:62878",
+      "US8K_slices": 3,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        7
+      ],
+      "known_registry_entries": [
+        "esc_v053_3_62878_A_42",
+        "esc_v053_3_62878_B_42"
+      ]
+    },
+    {
+      "source_id": "freesound:90014",
+      "US8K_slices": 7,
+      "classes": [
+        "siren"
+      ],
+      "folds": [
+        3
+      ],
+      "known_registry_entries": [
+        "esc_v053_4_90014_A_42",
+        "esc_v053_4_90014_B_42"
+      ]
+    }
+  ],
+  "overlap_scope": "Known Freesound IDs in exactly3 pinned local registries only; source aliases/authors/pretraining overlap not exhaustively known",
+  "precision_recall_false_alarm_rate_computed": false,
+  "audio_downloaded": false,
+  "models_run": 0,
+  "human_reviews_in_this_project": 0,
+  "label_scope": "Published single target-class slice labels; not exhaustive two-target presence/absence or internal acoustic onset labels",
+  "complete": true,
+  "protocol_sha256": "cee95b295cf73c331bbc980535c23bdea168ff2303e17020cc82ae922782e730",
+  "index_md5_verified": true,
+  "index_sha256": "eb1773e82eb574fb4bf839e6ddae1c40025045bf14598791d2ead16e51350c23",
+  "csv_md5_verified_against_index": "5015c37ce7d54c0bb8cd40a0b5ee2074",
+  "csv_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "csv_transport_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "transport_line_ending_recovery": "unchanged",
+  "index_clip_paths_verified": 8732,
+  "audio_checksums_or_formats_verified": false,
+  "physical_audio_opened": false
+}

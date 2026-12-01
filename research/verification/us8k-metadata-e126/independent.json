@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "independently_counted_metadata_rows": 8732,
+  "source_ids": 1297,
+  "same_fsID_cross_fold_groups": {
+    "freesound:106905": [
+      1,
+      8
+    ],
+    "freesound:132016": [
+      1,
+      4
+    ],
+    "freesound:176638": [
+      1,
+      4
+    ],
+    "freesound:180937": [
+      1,
+      9
+    ],
+    "freesound:77751": [
+      2,
+      7
+    ]
+  },
+  "known_registry_overlap_ids": 42,
+  "categories": [
+    {
+      "category": "air_conditioner",
+      "slices": 1000,
+      "source_ids": 64
+    },
+    {
+      "category": "car_horn",
+      "slices": 429,
+      "source_ids": 125
+    },
+    {
+      "category": "children_playing",
+      "slices": 1000,
+      "source_ids": 158
+    },
+    {
+      "category": "dog_bark",
+      "slices": 1000,
+      "source_ids": 337
+    },
+    {
+      "category": "drilling",
+      "slices": 1000,
+      "source_ids": 119
+    },
+    {
+      "category": "engine_idling",
+      "slices": 1000,
+      "source_ids": 97
+    },
+    {
+      "category": "gun_shot",
+      "slices": 374,
+      "source_ids": 117
+    },
+    {
+      "category": "jackhammer",
+      "slices": 1000,
+      "source_ids": 45
+    },
+    {
+      "category": "siren",
+      "slices": 929,
+      "source_ids": 74
+    },
+    {
+      "category": "street_music",
+      "slices": 1000,
+      "source_ids": 166
+    }
+  ],
+  "metadata_index_paths_checked": 8732,
+  "audio_files_downloaded_or_verified": 0,
+  "actual_waveform_overlap_proven": false,
+  "models_run": 0,
+  "physical_audio_opened": false
+}

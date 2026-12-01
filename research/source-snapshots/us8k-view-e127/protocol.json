@@ -1,0 +1,21 @@
+{
+  "purpose": "Freeze a custom source-filtered metadata view after E126 found5 same-ID fold conflicts and42 known source IDs",
+  "timing": "After metadata inspection, before computing retained-view counts or cross-fold interval intersections; no audio/model data inspected",
+  "exclusion": "Exclude entire Freesound ID if present in any of3 prior registries, connected via known E125 conservative lineage to them, or listed in E126 same-ID cross-fold conflicts. Apply to every class and every original fold, no score filtering.",
+  "preserve": "Keep every remaining original class label/fold/start/end/salience string. No random resplit or removal of short slices. Do not assign train/val/test, collapse other labels to target-absent, or call this official10fold benchmark.",
+  "counterexample_followup": "For all5 discovered same-ID conflicts, count cross-fold source-time interval intersections. Metadata intervals are source extraction bounds, not proof of identical waveform bytes or within-slice target onset.",
+  "quality_limits": "Known IDs/lineage only; unknown author/pack aliases and upstream pretraining overlap remain. Two new Japanese candidates remain unscored. Published single class is not exhaustive negative ground truth.",
+  "export": "Full filtered original rows only ignored.runtime/us8k-e127. Public derived per-fold counts, whole-source exclusion reasons and conflict observations, no audio/HTML/full original CSV.",
+  "raw_metadata_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "hashes": {
+    "scripts/us8k_view_e127.py": "54499fb354bf0f9eda876f317d38a280682b33a80ccf353e3c6dbefb3f63fc0d",
+    "scripts/us8k_metadata_e126.py": "82d81ba2198b9e0fcaa364eb9f2c1533c69a5ef70a8b974a541c5a69247a8183",
+    "research/data/us8k-metadata-e126/summary.json": "28485dbb2b34acc55c3cbec9e3d9fd13cd2457477142fa102ee95061d41c0d13",
+    "research/data/lineage-guard-e125/known-edges.json": "38a694f52d6601c1dc6d051afd2d0cda2c602720cfcd92f39c8f99bf90b9a821",
+    "research/data/new-source-float-v053/sources.json": "f7a285c57735de5ce9e25c3ff9523de756c413dbacc1877c2787d171e8594637",
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    "research/data/japan-candidates-e123/sources.json": "bdb2115bf9e1205a94b7ee8b5c65c2f8d23914de379409182617f621befdeba3"
+  },
+  "model_calls": 0,
+  "physical_audio_opened": false
+}

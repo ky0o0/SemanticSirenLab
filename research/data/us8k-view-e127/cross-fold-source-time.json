@@ -1,0 +1,82 @@
+[
+  {
+    "source_id": "freesound:106905",
+    "slices": 7,
+    "classes": [
+      "engine_idling",
+      "siren"
+    ],
+    "folds": [
+      1,
+      8
+    ],
+    "cross_fold_pairs": 12,
+    "source_time_intersecting_pairs": 0,
+    "maximum_source_time_intersection_seconds": 0,
+    "waveform_identity_verified": false
+  },
+  {
+    "source_id": "freesound:132016",
+    "slices": 15,
+    "classes": [
+      "jackhammer",
+      "street_music"
+    ],
+    "folds": [
+      1,
+      4
+    ],
+    "cross_fold_pairs": 54,
+    "source_time_intersecting_pairs": 0,
+    "maximum_source_time_intersection_seconds": 0,
+    "waveform_identity_verified": false
+  },
+  {
+    "source_id": "freesound:176638",
+    "slices": 5,
+    "classes": [
+      "car_horn",
+      "engine_idling"
+    ],
+    "folds": [
+      1,
+      4
+    ],
+    "cross_fold_pairs": 6,
+    "source_time_intersecting_pairs": 1,
+    "maximum_source_time_intersection_seconds": 0.4879199999999999,
+    "waveform_identity_verified": false
+  },
+  {
+    "source_id": "freesound:180937",
+    "slices": 95,
+    "classes": [
+      "drilling",
+      "jackhammer"
+    ],
+    "folds": [
+      1,
+      9
+    ],
+    "cross_fold_pairs": 1264,
+    "source_time_intersecting_pairs": 57,
+    "maximum_source_time_intersection_seconds": 3.8966520000000173,
+    "waveform_identity_verified": false
+  },
+  {
+    "source_id": "freesound:77751",
+    "slices": 30,
+    "classes": [
+      "drilling",
+      "jackhammer"
+    ],
+    "folds": [
+      2,
+      7
+    ],
+    "cross_fold_pairs": 225,
+    "source_time_intersecting_pairs": 31,
+    "maximum_source_time_intersection_seconds": 3.9952380000000005,
+    "waveform_identity_verified": false
+  }
+]

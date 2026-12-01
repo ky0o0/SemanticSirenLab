@@ -1,0 +1,27 @@
+{
+  "purpose": "Official-fold/source-ID and label-granularity audit before new dataset/model use",
+  "timing": "After author-site/paper and Soundata index identity lookup; before CSV retrieval or slice/source counts",
+  "sources": {
+    "author_site": "https://urbansounddataset.weebly.com/urbansound8k.html",
+    "paper": "https://www.justinsalamon.com/uploads/4/3/9/4/4394963/salamon_urbansound_acmmm14.pdf",
+    "soundata_index": "https://zenodo.org/records/11176928/files/urbansound8k_index_1.0.json?download=1",
+    "index_published_md5": "1c4940e08c1305c49b592f3d9c103e6f",
+    "csv_transport": "https://huggingface.co/datasets/danavery/urbansound8K/resolve/main/UrbanSound8K.csv"
+  },
+  "limits": "Reuse already fetched1.2MB index and small Zenodo record; one CSV<=1MiB,25s timeout,no retries. No6GB archive/audio/weights or model. Metadata mirror accepted only if exact index checksum matches, allowing LF/CRLF-only bytes only when expectedMD5 proves them.",
+  "questions": [
+    "Check every filename/fsID/class/fold and all8732 index paths without reading audio",
+    "Count class/source/fold/salience and slice durations, including short warnings",
+    "Compare known original Freesound IDs across3 pinned prior registries; keep all overlaps visible",
+    "Separate slice extraction boundaries from exhaustive within-slice target onsets/negative labels"
+  ],
+  "caution": "Keep original10fold metadata unchanged; no random resplit or one-fold score presented as benchmark. Slice-duration sums double-count overlaps. No unseen confirmation or target-free background asserted.",
+  "licensing": "Zenodo original record currently reportsCC BY-NC4.0; Soundata conditions text cites3.0 while LICENSE_INFO cites4.0. Record discrepancy, retain noncommercial attribution conditions, do not redistribute audio or silently adopt mirror license.",
+  "hashes": {
+    "scripts/us8k_metadata_e126.py": "82d81ba2198b9e0fcaa364eb9f2c1533c69a5ef70a8b974a541c5a69247a8183",
+    "scripts/collect_japan_e123.py": "3f633cbd2088518638ddfdcb564042404082c765f96a581c871051d6afec5dde",
+    "research/data/new-source-float-v053/sources.json": "f7a285c57735de5ce9e25c3ff9523de756c413dbacc1877c2787d171e8594637",
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    "research/data/japan-candidates-e123/sources.json": "bdb2115bf9e1205a94b7ee8b5c65c2f8d23914de379409182617f621befdeba3"
+  }
+}

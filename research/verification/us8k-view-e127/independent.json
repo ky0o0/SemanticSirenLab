@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "retained_rows_exactly_equal_original_filtered_dicts": 8377,
+  "excluded_original_source_ids": 46,
+  "source_policy_independently_checked_with_union_components": true,
+  "cross_fold_source_time_pairs_checked": 1561,
+  "metadata_time_intersections": 89,
+  "waveform_identity_or_acoustic_overlap_verified": false,
+  "actual_model_or_training_calls": 0,
+  "physical_audio_opened": false
+}

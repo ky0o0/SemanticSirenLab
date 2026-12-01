@@ -1,0 +1,17 @@
+{
+  "source_url": "https://zenodo.org/api/records/1203745",
+  "raw_record_sha256": "5243ab14ad622eac090b6acb76df7b78b85d4dda671ed4cf4aa711081cf0881d",
+  "record_id": 1203745,
+  "record_declared_license": {
+    "id": "cc-by-nc-4.0"
+  },
+  "audio_archive": [
+    {
+      "key": "UrbanSound8K.tar.gz",
+      "size": 6023741708,
+      "checksum": "md5:9aa69802bbf37fb986f71ec1483a196e"
+    }
+  ],
+  "audio_archive_downloaded": false,
+  "scope": "Filtered source identity only; no creator contact details or raw record redistributed"
+}
