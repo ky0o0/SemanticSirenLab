@@ -1,0 +1,9 @@
+{
+  "study": "E140",
+  "question": "Is the existing non-held-out background inventory suitable for a false-alerts-per-hour experiment, and what duration and continuity can its records support?",
+  "scope": "Local samples/dataset and samples/esc-targets-v053 original clips whose source categories are rain/rain_negative, wind, engine, urban_traffic, crowd_conversation, music, bicycle_bell, church_bells, clock_alarm. Add E121 local URTSED train-domain station/day clips with labels NB/CN/SL/LV; exclude ambiguous warning-family HN/AL as well as target-category clips. Selection by metadata only, before duration totals; none is automatically negative. Do not access E130/E131, new holdouts, audio devices or scores.",
+  "counting": "Verify local SHA256, file frames, samplerate, channels and duration. Count identical file hashes once even across manifests; report distinct manifest source groups separately. File durations may cover multiple excerpts of one parent recording and their overlap is unknown. Conservative capacity retaining only the longest clip per declared group; continuity measured only within files; describe counts >=30s, >=60s and >=300s; never stitch/loop as independent time.",
+  "labels": "Check known E121 review entries and project review/annotation templates; accept no automatic negative. Stop for inspection if previously pending or blank forms have changed to contain claims. If no target-specific whole-clip absence labels exist, verified usable negative hours zero; no false alert rate, field estimate or threshold tuning.",
+  "rights": "Report local manifests' recorded dataset/source terms and provenance paths. Links to source pages retained; no blanket redistribution clearance or public upload. Ambiguous rights need review before new uses.",
+  "outputs": "Methods, deduplicated clip-level provenance and timing table, summary with grouping/coverage limitations; no private media copied or exported."
+}

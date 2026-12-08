@@ -1,0 +1,14 @@
+{
+  "method_sha256": "ce27bcfff158a37aeba00e4e8b2e7777c8503a8b549df77a6adefa9ca7d116b4",
+  "bound_files_verified": 11,
+  "synthetic_tests_passed": [
+    "test_balancing_and_extreme_logits",
+    "test_metrics_and_source_pairing",
+    "test_rejection"
+  ],
+  "test_audio_acquired": 0,
+  "test_audio_opened": 0,
+  "test_features_extracted": 0,
+  "test_clips_scored": 0,
+  "model_calls": 0
+}

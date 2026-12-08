@@ -1,0 +1,17 @@
+target,bg,db,hits,n,fraction,median_first_s,background_hits
+car_horn,city,10,3,8,0.375,0.415,0
+car_horn,city,5,2,8,0.25,0.655,0
+car_horn,city,0,2,8,0.25,4.015,0
+car_horn,city,-5,0,8,0.0,,0
+car_horn,crowd,10,2,8,0.25,0.655,0
+car_horn,crowd,5,1,8,0.125,4.735,0
+car_horn,crowd,0,1,8,0.125,4.255,0
+car_horn,crowd,-5,1,8,0.125,4.255,0
+siren,city,10,6,8,0.75,0.895,0
+siren,city,5,7,8,0.875,0.895,0
+siren,city,0,5,8,0.625,0.895,0
+siren,city,-5,4,8,0.5,2.335,0
+siren,crowd,10,7,8,0.875,0.895,0
+siren,crowd,5,5,8,0.625,0.895,0
+siren,crowd,0,5,8,0.625,1.375,0
+siren,crowd,-5,3,8,0.375,1.855,0

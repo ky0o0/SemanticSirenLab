@@ -1,0 +1,375 @@
+{
+  "study": "Horn duration gap; exploratory predeclaration",
+  "frozen_at": "2026-12-04T15:13:42.264282+09:00",
+  "source_sha256": "ff24876f5ebd8ecf3226aaf63ad3efa264f0eea15f5fee04c4977e615c2257db",
+  "csv_sha256": "b207f7a53f9e5eb02a5dd71d58fb8b66c88c24c0637b926dc72d9d400a6a2354",
+  "metadata_reference": "https://urbansounddataset.weebly.com/urbansound8k.html",
+  "cohort": [
+    {
+      "role": "train",
+      "filename": "18933-1-0-0.wav",
+      "fsID": "18933",
+      "fold": "6",
+      "md5": "af82dda690ff0276defff068dcd72325",
+      "slice_ms": "305.020000",
+      "occurrence_span_ms": "305.020000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "7389-1-4-7.wav",
+      "fsID": "7389",
+      "fold": "4",
+      "md5": "6977784543d5c5822efcfd96b8987fde",
+      "slice_ms": "4000.000000",
+      "occurrence_span_ms": "11500.000000",
+      "occurrence_slices": 16
+    },
+    {
+      "role": "train",
+      "filename": "179867-1-0-0.wav",
+      "fsID": "179867",
+      "fold": "1",
+      "md5": "9fc20aec938b0f03b71998dbfc373d1c",
+      "slice_ms": "540.789000",
+      "occurrence_span_ms": "540.789000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "176003-1-0-0.wav",
+      "fsID": "176003",
+      "fold": "4",
+      "md5": "66e3f75805e8817753fbfdd6876ab175",
+      "slice_ms": "1120.956000",
+      "occurrence_span_ms": "1120.956000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "187356-1-6-0.wav",
+      "fsID": "187356",
+      "fold": "4",
+      "md5": "d2ff78f69814d94d1156c969e4c945b0",
+      "slice_ms": "1699.104000",
+      "occurrence_span_ms": "1699.104000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "45256-1-0-0.wav",
+      "fsID": "45256",
+      "fold": "5",
+      "md5": "781656a4da98e8f9272263e248fdf4c9",
+      "slice_ms": "275.708000",
+      "occurrence_span_ms": "275.708000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "179864-1-0-0.wav",
+      "fsID": "179864",
+      "fold": "2",
+      "md5": "6bfe1d143d554646e8313ab2c0a0cb53",
+      "slice_ms": "803.677000",
+      "occurrence_span_ms": "803.677000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "44278-1-0-0.wav",
+      "fsID": "44278",
+      "fold": "4",
+      "md5": "876276a9d914054a98fee303625a781f",
+      "slice_ms": "1036.086000",
+      "occurrence_span_ms": "1036.086000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "203956-1-0-0.wav",
+      "fsID": "203956",
+      "fold": "4",
+      "md5": "26bd554e3d9a910058efed0860ac3039",
+      "slice_ms": "1335.698000",
+      "occurrence_span_ms": "1335.698000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "94401-1-0-0.wav",
+      "fsID": "94401",
+      "fold": "2",
+      "md5": "68dc5e259264a3cdc94be67bcbe2db3f",
+      "slice_ms": "1098.644000",
+      "occurrence_span_ms": "1098.644000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "199769-1-0-8.wav",
+      "fsID": "199769",
+      "fold": "3",
+      "md5": "4742060e8ed38be794ed3cfb6177f57d",
+      "slice_ms": "3999.999999999999000",
+      "occurrence_span_ms": "13000.000000",
+      "occurrence_slices": 19
+    },
+    {
+      "role": "train",
+      "filename": "184355-1-0-0.wav",
+      "fsID": "184355",
+      "fold": "1",
+      "md5": "81f654ae900d681186baf0208bf88f52",
+      "slice_ms": "662.848000",
+      "occurrence_span_ms": "662.848000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "82317-1-0-0.wav",
+      "fsID": "82317",
+      "fold": "6",
+      "md5": "95d1fb42d818a106c338fb164e90c773",
+      "slice_ms": "4000.000000",
+      "occurrence_span_ms": "4000.000000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "162703-1-0-0.wav",
+      "fsID": "162703",
+      "fold": "1",
+      "md5": "b7ef6b788c7f499475da1e41b4975ec1",
+      "slice_ms": "1159.167000",
+      "occurrence_span_ms": "1159.167000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "68657-1-0-0.wav",
+      "fsID": "68657",
+      "fold": "6",
+      "md5": "c41a9de15a5633c8d105b6936ff50dd7",
+      "slice_ms": "748.725000",
+      "occurrence_span_ms": "748.725000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "77509-1-0-0.wav",
+      "fsID": "77509",
+      "fold": "5",
+      "md5": "356ba8f27f3ba52d50705c7d612a84f1",
+      "slice_ms": "589.964000",
+      "occurrence_span_ms": "589.964000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "179858-1-0-0.wav",
+      "fsID": "179858",
+      "fold": "1",
+      "md5": "eecf94275a77477decec27574eb1fbdd",
+      "slice_ms": "346.089000",
+      "occurrence_span_ms": "346.089000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "175844-1-0-0.wav",
+      "fsID": "175844",
+      "fold": "2",
+      "md5": "e68772c6e6c45f609c7ea82c0250ed50",
+      "slice_ms": "893.812000",
+      "occurrence_span_ms": "893.812000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "179861-1-0-0.wav",
+      "fsID": "179861",
+      "fold": "5",
+      "md5": "f19c8332bafa7c638164db4778a6b5e6",
+      "slice_ms": "531.391000",
+      "occurrence_span_ms": "531.391000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "57607-1-0-0.wav",
+      "fsID": "57607",
+      "fold": "6",
+      "md5": "7857b7c54b8829e5430aace02aea985f",
+      "slice_ms": "497.582000",
+      "occurrence_span_ms": "497.582000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "72567-1-1-0.wav",
+      "fsID": "72567",
+      "fold": "2",
+      "md5": "bbfef667d48bf0d772d9bd6e566fec5d",
+      "slice_ms": "3210.109000",
+      "occurrence_span_ms": "3210.109000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "156194-1-0-0.wav",
+      "fsID": "156194",
+      "fold": "1",
+      "md5": "90fa8e883ba3c87b166668e84a29ba3d",
+      "slice_ms": "252.086000",
+      "occurrence_span_ms": "252.086000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "143115-1-0-0.wav",
+      "fsID": "143115",
+      "fold": "6",
+      "md5": "aa6d376c904fa453df35defcf2360547",
+      "slice_ms": "603.657000",
+      "occurrence_span_ms": "603.657000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "175849-1-0-0.wav",
+      "fsID": "175849",
+      "fold": "5",
+      "md5": "72b88329a01a88c9d624e2c2b12a1d57",
+      "slice_ms": "518.960000",
+      "occurrence_span_ms": "518.960000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "182474-1-0-0.wav",
+      "fsID": "182474",
+      "fold": "6",
+      "md5": "da545a06624442250f43718555b471f4",
+      "slice_ms": "1340.587000",
+      "occurrence_span_ms": "1340.587000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "118070-1-0-0.wav",
+      "fsID": "118070",
+      "fold": "3",
+      "md5": "8ea09af3024e9b5fa2a62eb55b04815c",
+      "slice_ms": "225.077000",
+      "occurrence_span_ms": "225.077000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "176634-1-0-0.wav",
+      "fsID": "176634",
+      "fold": "2",
+      "md5": "6f7856a5eecf733de873b0502fbaf960",
+      "slice_ms": "266.018000",
+      "occurrence_span_ms": "266.018000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "175847-1-0-0.wav",
+      "fsID": "175847",
+      "fold": "3",
+      "md5": "b8dca41c4631f86a8d2192aba86fa2b8",
+      "slice_ms": "816.510000",
+      "occurrence_span_ms": "816.510000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "71439-1-2-0.wav",
+      "fsID": "71439",
+      "fold": "5",
+      "md5": "17855ba4bee06b364bbc551e701947fd",
+      "slice_ms": "933.470000",
+      "occurrence_span_ms": "933.470000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "train",
+      "filename": "151359-1-0-0.wav",
+      "fsID": "151359",
+      "fold": "3",
+      "md5": "6078344e022b8b62343d832c2e83a6df",
+      "slice_ms": "142.100000",
+      "occurrence_span_ms": "142.100000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "162728-1-0-0.wav",
+      "fsID": "162728",
+      "fold": "7",
+      "md5": "9181f804cbeab52fa4d3bb842e2b50ba",
+      "slice_ms": "421.913000",
+      "occurrence_span_ms": "421.913000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "107090-1-0-0.wav",
+      "fsID": "107090",
+      "fold": "8",
+      "md5": "eca13b42dc64a49eee4cb5fc78b7d409",
+      "slice_ms": "598.922000",
+      "occurrence_span_ms": "598.922000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "34241-1-1-0.wav",
+      "fsID": "34241",
+      "fold": "7",
+      "md5": "0a1f198d383de8c6b4ed83e15290ab34",
+      "slice_ms": "1433.629000",
+      "occurrence_span_ms": "1433.629000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "83488-1-0-0.wav",
+      "fsID": "83488",
+      "fold": "7",
+      "md5": "d946b5f932be6d11564ab0e030a669cd",
+      "slice_ms": "580.999000",
+      "occurrence_span_ms": "580.999000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "164627-1-0-0.wav",
+      "fsID": "164627",
+      "fold": "7",
+      "md5": "a6d108988aa424a7bc2e5c094064b848",
+      "slice_ms": "1498.179000",
+      "occurrence_span_ms": "1498.179000",
+      "occurrence_slices": 1
+    },
+    {
+      "role": "validation",
+      "filename": "155283-1-1-0.wav",
+      "fsID": "155283",
+      "fold": "8",
+      "md5": "0ebf3b774b54c2d2e10b8c230d2daa37",
+      "slice_ms": "639.136000",
+      "occurrence_span_ms": "639.136000",
+      "occurrence_slices": 1
+    }
+  ],
+  "duration": "Duration proxy is extent of published slices of the same occurrence ID in its training/validation fold: max(end) minus min(start); boundaries <200, 200 through 500 inclusive, >500 ms. Record selected slice duration too. Not independently annotated active horn-on time. Only the originally selected slice is scored; no extra audio exposures.",
+  "model": "Official unmodified YAMNet channel 302. E131 r2 channel mean, 16k polyphase and gain 0.75. Study only the 30 training and 6 validation car_horn clips. One source per clip.",
+  "window": "Controlled digital silence before and after each clip; onset of excerpt at sample 16000. Common time origin. Each 15600-sample window with positive overlap with the excerpt is eligible; starts at nonnegative integer multiples of hop from time zero. Hops 7680,3840,2560 samples (480/240/160 ms). Score union of windows once; retain peaks, all window values and overlap evidence.",
+  "statistics": "Thresholds 0.20/0.15/0.10 inclusive. One clip is positive if any eligible window crosses. Publish numerator, denominator, fraction for every bin, threshold and hop, train/validation separately plus descriptive pooled table. Empty bins NA. Small denominators, single placement, silence context and unverified event duration limit inference. No threshold selection, classifier training or production change. No test audio or test scores.",
+  "durations_known_before_freeze": true,
+  "model_scores_examined_before_freeze": false
+}

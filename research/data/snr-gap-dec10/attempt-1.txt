@@ -1,0 +1,1 @@
+First invocation stopped at first new window with KeyError target: E129 row uses published class; E135 inputs.json supplies the target. No score release. Fixed metadata join by filename; parameters unchanged.

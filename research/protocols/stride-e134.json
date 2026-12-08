@@ -1,0 +1,19 @@
+{
+  "study": "E134",
+  "question": "Can evaluating 975 ms windows more often change first target-score crossings, and how much is lost by requiring consecutive threshold crossings?",
+  "status": "Exploratory reanalysis of already exposed E129 sources and scores. This protocol is recorded before computing the new policy comparisons. No threshold tuning.",
+  "inputs": {
+    "research/data/us8k-phase-e129/windows.csv": "78913e8f912afd335a7bcaa3583f81a664ae20caeb25e006e596e74b0b2d8dcb",
+    "research/protocols/us8k-phase-e129.json": "e3c98e3b95125f589b1bc5e5f8b949745bedcc4bc185d60e634088be33709bca",
+    "research/verification/us8k-audio-e128/assets.csv": "33f58d15f7f88b7962c286d8eb94e948773c72a08bb180a5785fa7448819688d"
+  },
+  "cohort": "All 16 E128/E129 source IDs. Two models: official YAMNet and EfficientAT MN04. Analyse the published dominant target per clip. Stratify by the original E129 metadata length <975ms and target. All 3 phases are repeated settings per ID.",
+  "timeline": "Canonical source placement at 32000 samples on 16 kHz, left edge inclusive, right exclusive. Map E129 read endpoints by subtracting source placement offset (0/2560/5120). Retain complete contexts with canonical endpoints 15600 through 123120 inclusive, every 2560 samples. All are available without interpolation. Verify every input hash by reconstructing this timeline from the original WAV and check scores against the local full-model checkpoint. Reject missing, duplicate or mismatched windows.",
+  "policies": "Threshold 0.20 inclusive; compare dense stride160ms confirmation1,2,4 against stride480ms confirmation1,2 for each of the three coarse grid offsets 0/160/320ms. Consecutive means successive evaluations of that grid, all windows overlapping the source and with score >= threshold. Reset streak on any nonqualifying window. Report first activation only; no cooldown, audio IO or prompt.",
+  "outputs": "All source/policy records, target and duration strata, per-coarse-offset paired first-read differences (coarse minus dense, both triggered only), losses/gains/both/neither. Primary 480x1 vs160x1; secondary same count2 and equal first-to-last 480ms spans (480x2 vs160x4). Full integer-frame times, including triggers after clip end if window overlaps. Source-count and phase-count denominators distinguished. Work as evaluations per second, not measured CPU. Synthetic silence only; event FPR/FNR, confidence, acoustic latency and test metrics undefined.",
+  "references": [
+    "https://urbansounddataset.weebly.com/urbansound8k.html",
+    "https://www.tensorflow.org/hub/tutorials/yamnet",
+    "research/protocols/us8k-phase-e129.json"
+  ]
+}

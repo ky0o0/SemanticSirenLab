@@ -1,0 +1,20 @@
+{
+  "study": "E137",
+  "motivation": "All eight previously explored E128 horn clips; E136 clean/dense .10 failures for fsIDs 87275,132073,185436 are named in advance. Does digital amplitude or channel mixing account for their below-threshold scores?",
+  "design": "Canonical 8s zero stream, placement2s, all43 fully observed 975ms contexts every160ms, pre-E135 fixed common gain as the measured E135 baseline (use exactly its stored value). For mono sources 'mean' only; for stereo retain arithmetic-mean, original left and original right paths even if identical, no invented binaural label. For each path apply baseline gain or scale entire resampled clip to RMS .02 or .06. No per-window normalization, noise, clipping or limiting. Run arithmetic mean at native rate before resampling with pinned E129 method. Calibrated acoustics not measured.",
+  "exceptions": "If canonical channel RMS zero, record unscalable RMS arms as skipped. If post-scaling absolute sample >1, record out-of-range arm and peak, do not drop file or reduce gain. Mono reports one channel path. Sources may have repeated or unequal stereo content. Level-standardization uses future samples; no deployment claim.",
+  "evaluation": "Unchanged YAMNet (16kHz CPU single-thread) only; reuse all E136 clean input scores if hashes match, no rerunning identical PCM. Save native outputs for all executed conditions, digital RMS/peak/gain/indices/hashes; source-overlap max horn score, first read at fixed .20/.10. Summarize all 8 sources, stratified matched mean/left/right changes and threshold crossings; report all 3 prespecified hard cases including failures. Channel-only with baseline gain conflates level and content; equal-RMS matched arms compare channel content at the same clip RMS. Conditions and channels are dependent. Exploratory deterministic controls, not classifier accuracy or a test of microphones/hearing.",
+  "pins": {
+    "research/verification/masking-stride-e136/audit.json": "5e00bc9deff3621dea328d165d7c53adb0db37e3b29fafb5b2c8de2ddddeedfd",
+    "research/data/masking-stride-e136/windows.csv": "227fe4393538e627c1c1ebc4c2425fde1d47185ad27a0fede8b7705807aab615",
+    "research/data/masking-e135/inputs.json": "55738ac70ef9aeea13aa2d33a6c3e84c41881b6eccc2b1e3ae20394ce8db56cf",
+    "research/verification/us8k-audio-e128/assets.csv": "33f58d15f7f88b7962c286d8eb94e948773c72a08bb180a5785fa7448819688d",
+    "backend/yamnet_backend.py": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded"
+  },
+  "references": [
+    "research/protocols/us8k-phase-e129.json",
+    "research/protocols/masking-stride-e136.json",
+    "https://www.tensorflow.org/hub/tutorials/yamnet",
+    "https://urbansounddataset.weebly.com/urbansound8k.html"
+  ]
+}

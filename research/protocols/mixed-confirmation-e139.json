@@ -1,0 +1,16 @@
+{
+  "study": "E139",
+  "design": "Exploratory paired policy replay on the E135 exposed sources. Recorded before new consecutive-window counts. Two recorded backgrounds; all 16 source IDs × 2 backgrounds × 3 ratios. Separately report matched background controls. Exclude clean-in-silence; E134 already addressed silence.",
+  "inputs": {
+    "research/data/masking-e135/windows.csv": "d52341164c58362966a0e6787a3d28e5f709794978e28dc954c6b8e1024b8ca5",
+    "research/data/masking-e135/source-crossings.csv": "d4a8f6cf724b8479611791d102bf85b791884c5868924837caeb4cd4135fd47e",
+    "research/verification/masking-e135/audit.json": "1f51acc64c367e0cd342c18b3b208535053e69fd7c34225d84f3ef27df06eeaf"
+  },
+  "decision": "Use original (unrounded) published-target score >=0.20. C1: first qualifying overlap. C2: first completion of two adjacent qualifying reads 7680 samples apart; a non-overlap/low score resets streak. No cooldown, cross-label or threshold tuning. Count all losses even if the score crossed several non-adjacent windows. Match C1 to original per-source first read.",
+  "outcomes": "By model and published target, report both trigger, C1-only, neither, source IDs with any loss, paired delay conditional on both (median and range), short vs longer E135 strata, counts by background/ratio, controls, full per-condition evidence. Per source six dependent mixtures; no field recall/false-alarm rate, independence claims or model retraining. Digital read-time differences only.",
+  "references": [
+    "research/protocols/masking-e135.json",
+    "research/protocols/stride-e134.json",
+    "research/protocols/paired-model-e138.json"
+  ]
+}

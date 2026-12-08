@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><title>E121 听音审核</title>
+<style>body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:960px;color:#17202b}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left}table{border-collapse:collapse;width:100%}button,input,select{font:inherit}header{position:sticky;top:0;background:white;padding:.6rem 0;border-bottom:2px solid #506a80}audio{max-width:100%}small{color:#456}</style>
+<h1>E121 听音审核</h1><p>每份原录音分警笛和汽车喇叭两行。听完整段后再选有或无；听不清可选“不确定”。每次切换来源需手动点击播放。先完成听评，再查看单独的来源与模型分数清单。</p>
+<header><label>审核者代号 <input id="who" size="12"></label> <button id="exp">导出审核 CSV</button> <span id="progress"></span><br><span id="now">请选择录音</span> <audio id="audio" controls preload="none"></audio></header>
+<p><small>本机浏览器尽量自动保存草稿。请在离开前导出 CSV 备份。导出格式与 review_gate_e121.py 兼容。</small></p>
+<table><thead><tr><th>录音</th><th>目标</th><th>时长</th><th>整段判断</th></tr></thead><tbody id="body"></tbody></table>
+<script>
+const rows=__REVIEW_ROWS__;
+const get=id=>document.getElementById(id), player=get('audio'), key='E121-'+rows[0].source_sha256+'-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const answer=saved.answer||{};get('who').value=saved.who||'';player.volume=.12;
+function update(){let note='';try{localStorage.setItem(key,JSON.stringify({answer,who:get('who').value}))}catch{note=' · 请导出备份'}get('progress').textContent=Object.values(answer).filter(a=>a.value).length+' / 54 已填写'+note}
+get('who').oninput=update;
+for(const [i,r] of rows.entries()){
+ const tr=get('body').insertRow(),btn=document.createElement('button');btn.textContent='载入 '+r.number;
+ btn.onclick=()=>{player.pause();player.src=r.audio;get('now').textContent='录音 '+r.number;player.load()};
+ tr.insertCell().append(btn);tr.insertCell().textContent=r.target==='siren'?'警笛':'汽车喇叭';tr.insertCell().textContent=r.seconds.toFixed(2)+' s';
+ const sel=document.createElement('select');for(const [v,t] of [['','待审核'],['1','听完整段：有'],['0','听完整段：无'],['?','不确定']])sel.add(new Option(t,v));
+ sel.value=answer[i]?.value||'';sel.onchange=()=>{if(sel.value&&!get('who').value.trim()){alert('请先填写审核者代号');sel.value=answer[i]?.value||'';return}answer[i]={value:sel.value,reviewer:get('who').value.trim(),utc:new Date().toISOString()};update()};tr.insertCell().append(sel)
+}
+const cols=['clip_id','source_group','source_sha256','target','status','present','coverage','reviewer','reviewed_utc','protocol'];
+get('exp').onclick=()=>{const lines=[cols];for(const [i,r] of rows.entries()){const a=answer[i],d={...r};
+ if(a?.value){const binary=a.value!=='?';Object.assign(d,{status:binary?'verified':'uncertain',present:binary?a.value:'',coverage:binary?'full_clip':'',reviewer:a.reviewer,reviewed_utc:a.utc})}
+ lines.push(cols.map(k=>d[k]||''))}
+ const data=lines.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='E121-reviews.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+update();
+</script></html>

@@ -1,0 +1,26 @@
+{
+  "roles": {
+    "train": {
+      "count": 180,
+      "target_count": 180,
+      "complete": true,
+      "manifest_sha256": "5e9b9ba2ca1e568e757007a25d954e10e722147fbdca45f5737f0faa282e7640",
+      "proof_sha256": "7e88a75992289971a0523041075ff29184f22240a720cc9f520d6f819ee68f49"
+    },
+    "validation": {
+      "count": 20,
+      "target_count": 36,
+      "complete": false,
+      "manifest_sha256": null,
+      "proof_sha256": "81392ea70bbd3bf62708162271536a5b59628c04b6242b6af63d87578987fa87"
+    }
+  },
+  "unique_source_ids": 200,
+  "unique_original_byte_hashes": 200,
+  "repeated_original_bytes": [],
+  "cross_role_repeated_bytes": 0,
+  "scope": "Original-file byte identity only. Re-encoding, excerpts, sessions, authors and pretraining overlap are unresolved.",
+  "inspected_audio_files": 0,
+  "model_calls": 0,
+  "test_audio_accessed": false
+}

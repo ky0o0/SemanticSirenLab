@@ -1,0 +1,18 @@
+{
+  "study": "E136",
+  "motivation": "Exploratory follow-up designed after E134 and E135 results: E135 had zero YAMNet horn crossings among 8 clips in the city -5dB condition. Test the scope of that observation, without tuning to these sources.",
+  "cohort": "All eight E135 published Car Horn excerpts, both fixed backgrounds, all three clip/background ratios, their paired background-only controls, and quiet baseline. Use unchanged prepared PCM and common gain; no new original sources. Known E130 exclusion and test lock maintained.",
+  "model": "Only default original YAMNet Keras CPU, mono 16kHz. Existing E135 coarse scores must be reused exactly, never rerun for timing. Cache each distinct additional PCM hash across conditions. Per-source local native checkpoint and exact method/implementation identity. No parameter fitting.",
+  "comparison": "975ms windows, integer read endpoints 15600..123120 inclusive. Dense step2560 versus original7680 samples, same first and last endpoint, exactly 43 vs 15 readings per stream. Thresholds .20(primary) and .10(previous exploratory comparator), one window confirms. No hysteresis or cooldown. Crossings on source-overlap windows only for all three stimuli. Report additional source IDs, earlier read endpoint conditional on both, and matched control coincidences, plus full timeline background-only crossings separately. No search or post-hoc pruning.",
+  "limits": "One original placement per source; earlier digital reading does not measure actual event onset or acoustic warnings. Repeated backgrounds are not independent negatives. No confidence calibration, false-alarm rate or default modifications. No extrapolation to headset/ThinkPad.",
+  "pins": {
+    "research/data/masking-e135/inputs.json": "55738ac70ef9aeea13aa2d33a6c3e84c41881b6eccc2b1e3ae20394ce8db56cf",
+    "research/data/masking-e135/windows.csv": "d52341164c58362966a0e6787a3d28e5f709794978e28dc954c6b8e1024b8ca5",
+    "research/verification/masking-e135/audit.json": "1f51acc64c367e0cd342c18b3b208535053e69fd7c34225d84f3ef27df06eeaf",
+    "scripts/study_masking_e135.py": "9dc67fc1e90f9c22578415d72b6a22be178af5ba2daa257f8724747fad6f01e4"
+  },
+  "references": [
+    "research/protocols/masking-e135.json",
+    "research/protocols/stride-e134.json"
+  ]
+}

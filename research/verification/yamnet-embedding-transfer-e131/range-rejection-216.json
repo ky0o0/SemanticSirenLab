@@ -1,0 +1,36 @@
+{
+  "method_sha256": "3d456a7e4033e558684d92916981f926e5b0df97134d3404593d546bbab476af",
+  "diagnostic_sha256": "e17358803fb1646a5d88fa6bf39f06582e2557b60a5ae39f7b3ec9403ea0272a",
+  "table_sha256": "1b95adc9aecc233675f2eea2a647f04bd4a65bf5c79520a8d4ea81410ec5ebb3",
+  "frozen_gain": 0.800000011920929,
+  "guard_limit": 1.00001,
+  "failed_files": 1,
+  "first_failure": {
+    "role": "train",
+    "filename": "135526-6-1-0.wav",
+    "original_sha256": "d7e367bccd10fd709d0d9ac6b04075954d2f71769cdbb6ae17b980f339de4df8",
+    "rate": 44100,
+    "channels": 2,
+    "source_peak": 1.0,
+    "mono_peak": 1.0,
+    "resampled_peak": 1.2560558319091797,
+    "scaled_peak": 1.0048446655273438,
+    "peak_sample_16k": 2166,
+    "exceedances": 1,
+    "scaled_sha256": "8a69167ae15beacc5b424b62a0df281a9b0219e83d2454852f72b34db0690a01"
+  },
+  "max_scaled_peak": 1.0048446655273438,
+  "failed_by_role": {
+    "train": 1,
+    "validation": 0
+  },
+  "examined_files": 216,
+  "samples_over_limit": 1,
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "soundfile": "0.12.1",
+  "test_audio_accessed": false,
+  "model_calls": 0,
+  "extractor_exit": 1,
+  "extractor_error": "ValueError: Fixed input-range preflight failed; no clipping/drop"
+}

@@ -1,0 +1,38 @@
+{
+  "analysis": "post-hoc",
+  "threshold": 0.2,
+  "comparator": ">=",
+  "original_release_sha256": "c9476f838a72df37ec40c0541faa86ff618df74b08c41b15074f0ed900578bae",
+  "source_clips": 36,
+  "native_windows": 216,
+  "targets": {
+    "car_horn": {
+      "all": {
+        "clips": 36,
+        "at_or_above": 2
+      },
+      "target_primary": {
+        "clips": 6,
+        "at_or_above": 2
+      },
+      "other_primary": {
+        "clips": 30,
+        "at_or_above": 0
+      }
+    },
+    "siren": {
+      "all": {
+        "clips": 36,
+        "at_or_above": 4
+      },
+      "target_primary": {
+        "clips": 6,
+        "at_or_above": 4
+      },
+      "other_primary": {
+        "clips": 30,
+        "at_or_above": 0
+      }
+    }
+  }
+}

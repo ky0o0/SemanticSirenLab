@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "independent_state_machine_cases": 384,
+  "checked_groups": 72,
+  "matched_control_cases": 192,
+  "model_calls": 0,
+  "sha256": {
+    "conditions.csv": "1154f3573d262cf06e867da91850939687af493ed4e3eeeb8f3809f2f1ec8d0d",
+    "strata.csv": "4ad370745fee55c4a27ac55dd423fe7ebd71045c9b3303ba7ec4dc3c39904dfd"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "method_sha256": "96d6cab4fe4139cd7cd8ce14cae6be15d3a2a9ee56a4d1618a2dee6a978fcd95",
+  "input_manifest_and_form_sha256": {
+    "samples/dataset/manifest.json": "e547ab882d9f0e672c134b316b416b4dbee043da1a831d8d56173f2d07f6d85e",
+    "samples/esc-targets-v053/manifest.json": "c8d03a9434999af9df834b6c3c160fd35ce156b46f77f909129b19e0983a73e5",
+    "research/data/review-e121/sources.json": "f0f4afb43a0e2e5811c84cbb56b813c10223206ddef16be12adddaced5451b57",
+    "research/data/review-e121/reviews-PENDING.csv": "0c7df898b24303d4dc394cdb3c41581df321a866304b3b4adac1f9dc713901db",
+    "research/data/annotations-template.csv": "9b91e7185bc05e412186d6ab5d7a18b67d9d649810025720091f7ecd051d52a4",
+    "research/data/threshold-d108/review-candidates-UNREVIEWED.csv": "4e182608b5e6c28582fb6813f676ac6e90435df0bedebb20feed7875cbfab82b"
+  },
+  "entries_by_manifest": {
+    "samples/dataset/manifest.json": 32,
+    "samples/esc-targets-v053/manifest.json": 15,
+    "research/data/review-e121/sources.json": 16
+  },
+  "unique_clip_bytes_count": 63,
+  "declared_groups": 62,
+  "seconds_each_distinct_file_once": 452.66043168934243,
+  "candidate_hours": 0.12573900880259511,
+  "seconds_one_longest_per_group": 447.66043168934243,
+  "longest_local_file": 29.466041666666666,
+  "files_at_least_seconds": {
+    "30": 0,
+    "60": 0,
+    "300": 0
+  },
+  "e121_pending_rows": 54,
+  "d108_unreviewed_rows": 13,
+  "reviewed_absent_hours": {
+    "siren": 0,
+    "car_horn": 0,
+    "both": 0
+  },
+  "field_alert_rate_per_hour": null,
+  "note": "Bounded inventory of listed sources and review records only; group identity does not prove independence. Clip-duration sum is not continuous time."
+}

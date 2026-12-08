@@ -1,0 +1,16 @@
+{
+  "purpose": "Local blinded review material preparation only, all two E123 candidates, neither used as held-out outcomes. No training, selection, labels, metrics or new model comparison.",
+  "method": "E121 file-mode Keras original. Average native channels, polyphase 16000 Hz, existing classifier_range. 15600 samples, hop 7680, final window padded. Both classes peak/mean/count and all window values separately stored offline. No score displayed in listening worksheet. Whole-clip pending/uncertain/present/absent only.",
+  "licensing": "CC0 and CC BY-NC, local noncommercial education only. No upload.",
+  "historical_e123": "Original collection remains immutable and unscored at collection time; both candidates now model-exposed by this separate authorized review preparation.",
+  "frozen_jst": "2026-12-04T23:43:04.444269+09:00",
+  "inputs_sha256": {
+    "scripts/e123_review_pack.py": "f50f2590f8a63ded55f2b2e4797b17b93efce8b93586e87dabd15f516a4acb1e",
+    "scripts/e121_review_pack.py": "1e29c2f267b5a63404daae2c7436e0cd376191be950d4861f08350104d7272bf",
+    "scripts/e121_review_sheet.html": "91b18e03ce13d0f92c3d8be80d2103728ee52cdd928ee579abf0b8cf559fe40d",
+    "research/data/japan-candidates-e123/sources.json": "bdb2115bf9e1205a94b7ee8b5c65c2f8d23914de379409182617f621befdeba3",
+    "vendor/yamnet-manifest.json": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c",
+    "backend/preprocessing.py": "f004e594bc5ff08a649d9e52055fd0619ff1555dc2b4107da95da8f9577fa82f",
+    "backend/yamnet_backend.py": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded"
+  }
+}

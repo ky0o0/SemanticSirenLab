@@ -1,0 +1,12 @@
+{
+  "task": "从原始冻结源码在新项目内隔离目录重跑R100再R101，使用原协议指纹选取完全相同的输入/源码，必要时从本地Git恢复对应字节。不得写入旧输出或读取本次识别测试集。用各自 numeric-only 生成 analysis.json，与各自发表版本做SHA和结构化比较。R101依赖本次R100输出而不与R100异构JSON直接比较。任何失配/缺件分别记录；若原始重跑受阻，另用报告源码从已发布数值验证并标明层级。",
+  "frozen_jst": "2026-12-04T23:36:47.968447+09:00",
+  "inputs_sha256": {
+    "research/protocols/causal-ablation-r100.json": "4ea5b9bacbde36a131656a281fbbeb621f510c452f8379386c2b85378145e9f0",
+    "research/protocols/causal-ablation-r100-execution.json": "3dae7b5b20731211259bf8684864306e43d040036e50609ce3f37eebc8f46458",
+    "research/protocols/boundary-sensitivity-r101.json": "331226e6f270c3817f1d3b7c476e26f78390b5d6b745d591202e5e386464af43",
+    "research/protocols/boundary-r101-execution.json": "66aaba829356161daaf4877664db6ff8a8b02841f4be95a6118d9fd7f2cb84ab",
+    "research/data/causal-r100/analysis.json": "e6aa2687e901ba0453209e0c056b816b1e78372e68b6062cc26e4f01db403dbd",
+    "research/data/boundary-r101/analysis.json": "7d49670b3368a6e0f81bdb4958ec5eecfb88bcaaf1fb908ed283dfa855a19cab"
+  }
+}

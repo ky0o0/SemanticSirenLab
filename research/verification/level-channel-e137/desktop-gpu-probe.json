@@ -1,0 +1,25 @@
+{
+  "date_jst": "2026-12-02",
+  "machine": "Gigabyte desktop",
+  "measurements": [
+    {
+      "command": "nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader",
+      "observed": "NVIDIA GeForce RTX 5060, 616.92, 8151 MiB"
+    },
+    {
+      "environment": ".venv-yamnet",
+      "tensorflow": "2.15.1",
+      "tf_test_is_built_with_cuda": false,
+      "tf_config_list_physical_devices_GPU": []
+    },
+    {
+      "environment": ".venv-efficientat",
+      "torch": "1.13.1+cpu",
+      "torch_version_cuda": null,
+      "torch_cuda_is_available": false,
+      "torch_cuda_device_count": 0
+    }
+  ],
+  "model_training_run": false,
+  "installed_or_updated_software": false
+}

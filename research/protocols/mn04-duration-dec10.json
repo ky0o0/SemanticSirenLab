@@ -1,0 +1,15 @@
+{
+  "scope": "用第1项完全相同的36个训练/验证来源、同一事件跨度分组和整数窗边界；同一数字静音和增益0.75，YAMNet直接引用原峰值。",
+  "method": "将每个原16k上下文独立polyphase重采样为32k，原版MN04 CPU，锁定原生527类第308通道。全批确认有限且峰值不超范围，否则停止、不另调增益。用同一>=阈值计算各来源任一窗越线，每行一个来源。",
+  "endpoints": "按三个时长组、三个hop、三个阈值、训练/验证/合并列出两模型分子分母和比例。空分母NA。记录各原窗PCM哈希、分数、复用的YAMNet分数。不同架构的相同阈值非等效校准。",
+  "frozen_jst": "2026-12-04T23:35:31.120058+09:00",
+  "inputs_sha256": {
+    "research/protocols/horn-duration-gap-r1.json": "5084bcb4904e3927c1a10d297092f0ad661b72006b1f636458f29d66ad061b2c",
+    "scripts/horn_duration_gap.py": "034116c989c1e9dffd457e1ff5a30823dae58ccf4a8f82dea053c31691d92a93",
+    "research/data/horn-duration-gap-r1/windows.csv": "c967b4afd57b4f2c4300d78bb577cced470b2a40f73cc1a2fb79c08a84ec2373",
+    "research/data/horn-duration-gap-r1/source-peaks.csv": "e45cfc9d42368055055990402f353e96bfc43be3ea5fca0f9d4aa8230ea26335",
+    "research/data/horn-duration-gap-r1/rates.csv": "5cae1a503a5ad9c8e2d6f0ffeb09c0069567b26bb349e6826a05777cff8f65d0",
+    "scripts/efficientat_study.py": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "research/protocols/efficientat-e113.json": "b6e564c807d0ede488bdeb9c4b7506c28dceffbd6d0cfb3657ed0b56cdcd8539"
+  }
+}

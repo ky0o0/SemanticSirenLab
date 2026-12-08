@@ -1,0 +1,74 @@
+{
+  "protocol_sha256": "2c2568938b94c9770c92cd7afb2e58e3a5d3c32c07050a480a06e84ddb2b11eb",
+  "heads": {
+    "embedding": {
+      "best_epoch": 4,
+      "stopped_epoch": 54,
+      "best_checkpoint_sha256": "c406efb1f3b613d7bf6ce07bd1ea69415ce781450fd868b1ff22db7a8e73d2d6",
+      "last_optimizer_sha256": "b906edd131b03be7c4a2c2157bda39acab007bbc8f516be4615095300e7c4430",
+      "validation_macro_f1": 0.7098701298701299,
+      "validation_published_label_agreement": 0.7222222222222222,
+      "selection_lock_sha256": "d6af45c25a5e2aa33bffc269299fc7c5bbc2954930e01dae440360da89686cca"
+    },
+    "posterior": {
+      "best_epoch": 3,
+      "stopped_epoch": 53,
+      "best_checkpoint_sha256": "4f49e38ddc4661735edaac73fbb8949fe96da0b0e61a673504f0f03cbf2feff0",
+      "last_optimizer_sha256": "8ba94bc552ee5b1d1e0048119a2af2976a69d283c9b45dbc748c16946fba0d19",
+      "validation_macro_f1": 0.6524025974025973,
+      "validation_published_label_agreement": 0.6666666666666666,
+      "selection_lock_sha256": "0d130bde8a53dbd5d319f42d1eee0d3810ae30838f15fde9416ceb79f5ec846e"
+    }
+  },
+  "validation_only": true,
+  "test_clips_read": 0,
+  "measure": "Post-selection descriptive validation AUC using the published primary label; 6 vs 30 per target, half credit for ties. Same source order; no event absence assumed.",
+  "targets": {
+    "Horn": {
+      "original": {
+        "wins": 180,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 1.0,
+        "median_target_score": 0.7999128103256226
+      },
+      "embedding": {
+        "wins": 180,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 1.0,
+        "median_target_score": 0.9759661808591245
+      },
+      "posterior": {
+        "wins": 165,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 0.9166666666666666,
+        "median_target_score": 0.2785267241287369
+      }
+    },
+    "Siren": {
+      "original": {
+        "wins": 174,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 0.9666666666666667,
+        "median_target_score": 0.2869875431060791
+      },
+      "embedding": {
+        "wins": 174,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 0.9666666666666667,
+        "median_target_score": 0.6611940698816212
+      },
+      "posterior": {
+        "wins": 176,
+        "ties": 0,
+        "pairs": 180,
+        "auc": 0.9777777777777777,
+        "median_target_score": 0.32200330176604786
+      }
+    }
+  }
+}

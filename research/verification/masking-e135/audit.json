@@ -1,0 +1,50 @@
+{
+  "e134_policies_independently_replayed": 288,
+  "e135": {
+    "verified_window_references": 6240,
+    "verified_source_pairs": 192,
+    "verified_groups": 24,
+    "unique_inputs": {
+      "yamnet": 2127,
+      "mn04": 2127
+    },
+    "maximum_clip_background_error_db": 4.6529503983094855e-07,
+    "maximum_mixed_minus_control_vs_clip_abs": 1.1920928955078125e-07,
+    "full_score_checkpoint_sha256": {
+      ".runtime/masking-e135/yamnet/83465-1-0-0.wav.npz": "3dff0d47a4ed63b8eecfbc9783d1dfb4d3e2b3b45cebc24c5f5bb26adcddef87",
+      ".runtime/masking-e135/yamnet/162540-1-2-0.wav.npz": "67092a9296c5be78a26a33d1f5427e8b5ab4a5edbbd4403e5cbd8401884ad34b",
+      ".runtime/masking-e135/yamnet/52102-1-0-0.wav.npz": "a87c214ca9869cb4a7018ab9ad346bc63e2cf60c24587515105ede555545d173",
+      ".runtime/masking-e135/yamnet/87275-1-3-0.wav.npz": "5420908018f695c0b7048a7723b956e5b252ead6bf40c5aa218d0b009f44adf2",
+      ".runtime/masking-e135/yamnet/132073-1-5-0.wav.npz": "4f43b69605db5cca88c8bd68246ff755fcf5c4b375bffa7354f6f6d4004b8094",
+      ".runtime/masking-e135/yamnet/72259-1-10-1.wav.npz": "bb61239561e1acc82a2b754c180d9f89dd416dd08e164201d226d14c24fb05ff",
+      ".runtime/masking-e135/yamnet/185436-1-4-0.wav.npz": "7436bd9529f8c5aa291f60c6b790ae156eb6e27830ce775077554eae970ad039",
+      ".runtime/masking-e135/yamnet/71309-1-0-2.wav.npz": "b4fbece6052837a8c395544a27d7004ec35919835f516d18f5ab1664e159745d",
+      ".runtime/masking-e135/yamnet/156868-8-1-0.wav.npz": "65bd4ceb286b5d181830a564eb52cffd36c6ed02374da4903414673a2c1ad57a",
+      ".runtime/masking-e135/yamnet/159754-8-2-0.wav.npz": "213a0c53d03207d4798136c5b569a27465f4d6477d23440cea7d27541a4abd25",
+      ".runtime/masking-e135/yamnet/43805-8-3-0.wav.npz": "b11da6d5400e4f4f31b0b60a7cece3cdd504fed5c251ab8ffb2f5ccadfdd9d51",
+      ".runtime/masking-e135/yamnet/159752-8-1-0.wav.npz": "efd84f497b18476ab340e628530a1119fd39b8b58e775feb69695d5f318cb3b3",
+      ".runtime/masking-e135/yamnet/159747-8-0-15.wav.npz": "03938bf3861abc2c332d19da3f6fcdc027e6631edb76b5101faf9387b3fc6444",
+      ".runtime/masking-e135/yamnet/22601-8-0-5.wav.npz": "cd5b421301bbd5308f14400a2d5d6ffdbe479e97b1149e02ae0ab2d45b923697",
+      ".runtime/masking-e135/yamnet/24347-8-0-6.wav.npz": "b3031c4817d11926ee8276cf7b6f204d37a22b7a65d1df43a8ab9fd6c3f4db1a",
+      ".runtime/masking-e135/yamnet/156869-8-0-9.wav.npz": "333f3d1abb66aeb4eb86ff0cfd37b91fabb606174539e8f1b41259d0828f7364",
+      ".runtime/masking-e135/mn04/83465-1-0-0.wav.npz": "77a4cc778ab631bdac5ee3d3e9d9237979dd292210b9f9187c0e047dfd379a42",
+      ".runtime/masking-e135/mn04/162540-1-2-0.wav.npz": "db1ed284a3d7c4668dbd60c00635a91eceb4648c06c988e76bd9c7337fb41164",
+      ".runtime/masking-e135/mn04/52102-1-0-0.wav.npz": "70ae44c82e62352a67265d7b44add07d81d65f794f7ae08a29adb5e07f58585c",
+      ".runtime/masking-e135/mn04/87275-1-3-0.wav.npz": "ff1ee793b817a3b6f6d5a647b113e8ef97d51b4d9f1e48f08b0adb924be9818f",
+      ".runtime/masking-e135/mn04/132073-1-5-0.wav.npz": "ff3e64315563f7b8e55729b8ea641b0982af94574e5885c82f10e12adbec19b9",
+      ".runtime/masking-e135/mn04/72259-1-10-1.wav.npz": "40bb551d4c2ca0cbb8042ac935632d27df5d679ed8ffab555846463a4664ec09",
+      ".runtime/masking-e135/mn04/185436-1-4-0.wav.npz": "ef2f71fb0db3568709477ede45a1b5b3d8ba43dfa29d339fba57889c8d80b610",
+      ".runtime/masking-e135/mn04/71309-1-0-2.wav.npz": "beca9b66f892c95843d42696e935b0591b7adf5f8d22416f769abc2337452f1e",
+      ".runtime/masking-e135/mn04/156868-8-1-0.wav.npz": "f4c33b5b375ab51b4df8ef209ad80957b4003e57c133608867c4d2f580a4525a",
+      ".runtime/masking-e135/mn04/159754-8-2-0.wav.npz": "f12c6fe8282f11f2d1a83d351eb0279bfcb81c86689688db9db2f84b7e22a7de",
+      ".runtime/masking-e135/mn04/43805-8-3-0.wav.npz": "ff3e24a67a3f880c956b9b28841331048c480295d7534f216716f9c1d420f2c8",
+      ".runtime/masking-e135/mn04/159752-8-1-0.wav.npz": "a52ed1c755e05526a52a8092e2a7efedc36dc42935d0b5e35134537259f2b3e2",
+      ".runtime/masking-e135/mn04/159747-8-0-15.wav.npz": "11b4003367d9402bfbaa8fed1328ab515292074354b9256db24c6e129b021bb3",
+      ".runtime/masking-e135/mn04/22601-8-0-5.wav.npz": "1b28c89654425d1d39d95c9051b63f131c83a7aa93ca9ee7e198aeaacec98f7e",
+      ".runtime/masking-e135/mn04/24347-8-0-6.wav.npz": "6aa9ad55abeda0c7f340f497e59ea4a0afba3b567d2d9ae4b5ec05b2f244a82d",
+      ".runtime/masking-e135/mn04/156869-8-0-9.wav.npz": "f183a011750bedd9145c7631710a26d49e87a1afbd53a9f1a5d537aa7285c0e4"
+    }
+  },
+  "new_model_calls_for_audit": 0,
+  "physical_audio_opened": false
+}

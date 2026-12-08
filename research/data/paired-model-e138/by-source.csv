@@ -1,0 +1,17 @@
+source_id,target,both,yamnet_only,mn04_only,neither,mn04_earlier,neither_all_six
+freesound:132073,car_horn,0,0,0,6,0,True
+freesound:156868,siren,0,2,0,4,0,False
+freesound:156869,siren,3,2,0,1,0,False
+freesound:159747,siren,5,1,0,0,0,False
+freesound:159752,siren,0,4,0,2,0,False
+freesound:159754,siren,0,4,0,2,0,False
+freesound:162540,car_horn,0,2,0,4,0,False
+freesound:185436,car_horn,0,0,0,6,0,True
+freesound:22601,siren,6,0,0,0,2,False
+freesound:24347,siren,2,3,0,1,0,False
+freesound:43805,siren,0,0,0,6,0,True
+freesound:52102,car_horn,0,2,0,4,0,False
+freesound:71309,car_horn,3,2,0,1,0,False
+freesound:72259,car_horn,0,0,0,6,0,True
+freesound:83465,car_horn,0,2,0,4,0,False
+freesound:87275,car_horn,0,0,0,6,0,True

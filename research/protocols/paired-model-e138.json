@@ -1,0 +1,17 @@
+{
+  "study": "E138",
+  "scope": "Exploratory secondary study, predeclared before pairing E135 outcomes; marginal E135 results already known. No new model calls or labels.",
+  "question": "At fixed 0.20, does EfficientAT MN04 ever supply a source-overlap threshold crossing unavailable from YAMNet, or an earlier first read? Do failures recur for a source in both backgrounds?",
+  "inputs": {
+    "research/data/masking-e135/source-crossings.csv": "d4a8f6cf724b8479611791d102bf85b791884c5868924837caeb4cd4135fd47e",
+    "research/data/masking-e135/windows.csv": "d52341164c58362966a0e6787a3d28e5f709794978e28dc954c6b8e1024b8ca5",
+    "research/verification/masking-e135/audit.json": "1f51acc64c367e0cd342c18b3b208535053e69fd7c34225d84f3ef27df06eeaf"
+  },
+  "cohort": "16 original IDs / 8 per published target. Per ID one clean baseline, 6 mixtures and 6 matched background-only controls; both official models, E135 480ms hop/975ms window and common bandwidth. Within-source repeated conditions.",
+  "outcomes": "For each ID/condition, report first read frame after whole clip placement for each model (empty if absent); both, YAMNet-only, MN04-only, neither. Per target/background/ratio report four counts and number earlier/later/tied among both. Separate source totals across the six mixtures for persistent non-crossings; count unique IDs with any MN04-only mixture or earlier MN04 read. Controls evaluated with published target for same overlap interval; repeat conditions and overlapping background clips are not independent negatives.",
+  "verification": "Independently reconstruct every first crossing from original window CSV and fixed read frame minus 32000, compare to component table. Never average scores across models. No fitted ensemble, test access, field FPR/FNR, acoustic delay or default changes.",
+  "references": [
+    "research/protocols/masking-e135.json",
+    "docs/DESKTOP_AI_E135_E137_ZH.md"
+  ]
+}

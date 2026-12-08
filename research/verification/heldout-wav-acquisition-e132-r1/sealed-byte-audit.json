@@ -1,0 +1,333 @@
+{
+  "protocol_sha256": "92558c5b08b902d3c092a423ee25576d01ecd35d360b791ca9174611c978db6f",
+  "independently_verified": 36,
+  "files": [
+    {
+      "filename": "167464-0-0-21.wav",
+      "fsID": "167464",
+      "fold": "10",
+      "expected_md5": "db1aed9db048f812297729531ad3be70",
+      "md5": "db1aed9db048f812297729531ad3be70",
+      "sha256": "d733000d253010a5c6debc9e89f07c1105fbc05714a62c3a02d7ea725c3ce122",
+      "bytes": 1058480
+    },
+    {
+      "filename": "189989-0-0-0.wav",
+      "fsID": "189989",
+      "fold": "9",
+      "expected_md5": "4a51a5e8a1742055ec0920a61021dbe8",
+      "md5": "4a51a5e8a1742055ec0920a61021dbe8",
+      "sha256": "6e7353922f17dd1ea2c84c62c16bc108269344e3c0c59f6298637d673f128f1f",
+      "bytes": 705644
+    },
+    {
+      "filename": "189985-0-0-3.wav",
+      "fsID": "189985",
+      "fold": "10",
+      "expected_md5": "45000bcbdfaffaee69150f7bed600ea4",
+      "md5": "45000bcbdfaffaee69150f7bed600ea4",
+      "sha256": "4357909f254bdf615bc00297a0a4b0d518418ba84b75a4fd3eb82586af2fda4d",
+      "bytes": 705644
+    },
+    {
+      "filename": "138468-1-0-0.wav",
+      "fsID": "138468",
+      "fold": "9",
+      "expected_md5": "030187a333f8fe151cfddd20f0fc06b3",
+      "md5": "030187a333f8fe151cfddd20f0fc06b3",
+      "sha256": "712698895eab52e78839f5d98df63a32bd46f7865bc80f4e93aacf9c9f07cc3a",
+      "bytes": 635084
+    },
+    {
+      "filename": "27068-1-0-0.wav",
+      "fsID": "27068",
+      "fold": "9",
+      "expected_md5": "ec5d5875ee480c227b03adbeede08f5b",
+      "md5": "ec5d5875ee480c227b03adbeede08f5b",
+      "sha256": "acfb5e48330d7ccb1c45f37ffe5ffc9f4efd575e2276f17437e766873ce8f91d",
+      "bytes": 38212
+    },
+    {
+      "filename": "26185-1-0-0.wav",
+      "fsID": "26185",
+      "fold": "9",
+      "expected_md5": "56cc59bf858e35c5e05b9a611e763d01",
+      "md5": "56cc59bf858e35c5e05b9a611e763d01",
+      "sha256": "f2555f97c9b3521df0cf3c5327465082c526d33e2c4b645b81a9f523bb8fbb0e",
+      "bytes": 58256
+    },
+    {
+      "filename": "2937-1-0-0.wav",
+      "fsID": "2937",
+      "fold": "10",
+      "expected_md5": "46cf1d2dc4afe3d6f97fb4733ef9ea88",
+      "md5": "46cf1d2dc4afe3d6f97fb4733ef9ea88",
+      "sha256": "c5ee62b828fd9757b7930b208ad35e5e8454de63ab5c44a5f929bcdd61a40388",
+      "bytes": 82952
+    },
+    {
+      "filename": "66115-1-0-0.wav",
+      "fsID": "66115",
+      "fold": "10",
+      "expected_md5": "79bc710062aec2c5294885da9ff86542",
+      "md5": "79bc710062aec2c5294885da9ff86542",
+      "sha256": "e8cd7941a54e301aba69c9fd8da645d22ba4262960e7fba485e5152ae9bd9c6a",
+      "bytes": 705644
+    },
+    {
+      "filename": "17074-1-0-0.wav",
+      "fsID": "17074",
+      "fold": "10",
+      "expected_md5": "839c77299d45c3aba43a7883333ff13b",
+      "md5": "839c77299d45c3aba43a7883333ff13b",
+      "sha256": "d69304b9d1cd6a9b8277b79ee25c0a7042383e2c4aa59a0824350f8c33517866",
+      "bytes": 151748
+    },
+    {
+      "filename": "161005-2-0-27.wav",
+      "fsID": "161005",
+      "fold": "9",
+      "expected_md5": "5955d9f27ccfd5223d8b2386b87bad57",
+      "md5": "5955d9f27ccfd5223d8b2386b87bad57",
+      "sha256": "c2ebcec67ae1bdbd7fd3bcbf5e3689edaeb21cdb0749c20cd1c0c8ba2894974e",
+      "bytes": 705644
+    },
+    {
+      "filename": "164194-2-0-11.wav",
+      "fsID": "164194",
+      "fold": "10",
+      "expected_md5": "fe6b807eb7faf70c53219166e7846df0",
+      "md5": "fe6b807eb7faf70c53219166e7846df0",
+      "sha256": "2966ef9a6d6096a69800c2943d34558515e3a454f190b6bbc309a3cf24438410",
+      "bytes": 1058480
+    },
+    {
+      "filename": "184449-2-0-33.wav",
+      "fsID": "184449",
+      "fold": "9",
+      "expected_md5": "e9d30a5dfb1b9af0bc0259f464d2665c",
+      "md5": "e9d30a5dfb1b9af0bc0259f464d2665c",
+      "sha256": "d0fb159601b36504bc2205dc7a409c2590adfeab078768e1a9be5c70f6791e25",
+      "bytes": 1152080
+    },
+    {
+      "filename": "128470-3-0-0.wav",
+      "fsID": "128470",
+      "fold": "10",
+      "expected_md5": "2384f96f4ed91fd2e842f3964fa13def",
+      "md5": "2384f96f4ed91fd2e842f3964fa13def",
+      "sha256": "6e8747d80801ca047e092c5a84873133d589028ac62309c40730eca8e342c251",
+      "bytes": 1058480
+    },
+    {
+      "filename": "17486-3-0-0.wav",
+      "fsID": "17486",
+      "fold": "10",
+      "expected_md5": "6dc88397dcf04b5e1fc38e8918d188fe",
+      "md5": "6dc88397dcf04b5e1fc38e8918d188fe",
+      "sha256": "283e297b2055f94c130080614a8c2c1deb323cdf948615bc75b9bb827c16e284",
+      "bytes": 114704
+    },
+    {
+      "filename": "184575-3-0-2.wav",
+      "fsID": "184575",
+      "fold": "9",
+      "expected_md5": "ae4abd38e328e02688ed098ff0695302",
+      "md5": "ae4abd38e328e02688ed098ff0695302",
+      "sha256": "e646cc55d9b95db4a767b6298a4ba2e08b1d68c907f991dc6d914762b81f71be",
+      "bytes": 705644
+    },
+    {
+      "filename": "71082-4-1-0.wav",
+      "fsID": "71082",
+      "fold": "9",
+      "expected_md5": "129f036a956e01346f11f1ba0a3a55e8",
+      "md5": "129f036a956e01346f11f1ba0a3a55e8",
+      "sha256": "e2cd127b4a10229e73b17c00d43d3ca011630f7e43bd1c1d28bf145702ed5cdf",
+      "bytes": 238220
+    },
+    {
+      "filename": "137815-4-0-0.wav",
+      "fsID": "137815",
+      "fold": "9",
+      "expected_md5": "fb0b4996ed3a534feeaa011288792010",
+      "md5": "fb0b4996ed3a534feeaa011288792010",
+      "sha256": "3056b123f0c8f572e414a9ddf2599004274d6fe36ebf3df8f0758e6eddbd75ad",
+      "bytes": 705644
+    },
+    {
+      "filename": "127538-4-2-0.wav",
+      "fsID": "127538",
+      "fold": "9",
+      "expected_md5": "4611358ab9f7703ecb4748f292106518",
+      "md5": "4611358ab9f7703ecb4748f292106518",
+      "sha256": "20834e475b4a5fa6576abbd8cab8faef9a4ae9d23a7b73a4a33d1ff577b0a38d",
+      "bytes": 352844
+    },
+    {
+      "filename": "187075-5-0-5.wav",
+      "fsID": "187075",
+      "fold": "9",
+      "expected_md5": "6e5b2c7b3acbc92408786097bdf9545c",
+      "md5": "6e5b2c7b3acbc92408786097bdf9545c",
+      "sha256": "15c52b43e707a1c5eaff0b905614d5d838408e5414b98ba492620f68ec971842",
+      "bytes": 705644
+    },
+    {
+      "filename": "62567-5-0-0.wav",
+      "fsID": "62567",
+      "fold": "9",
+      "expected_md5": "489a2579e4234a809a0c8999a7858f30",
+      "md5": "489a2579e4234a809a0c8999a7858f30",
+      "sha256": "acd18ca64a3f403daea965dd96185f27fb7a41a08b6d997a5164f4f6b202fc7a",
+      "bytes": 705644
+    },
+    {
+      "filename": "103438-5-0-0.wav",
+      "fsID": "103438",
+      "fold": "10",
+      "expected_md5": "e2eeb9ab1d3e7964e96f5275cdc18a6b",
+      "md5": "e2eeb9ab1d3e7964e96f5275cdc18a6b",
+      "sha256": "24911446e4a1b74fffe2ea92782cf9e52f7d25615713d0b73c66693c32526252",
+      "bytes": 705644
+    },
+    {
+      "filename": "25038-6-0-0.wav",
+      "fsID": "25038",
+      "fold": "9",
+      "expected_md5": "61c13f99c798aa0070c1786a10a26387",
+      "md5": "61c13f99c798aa0070c1786a10a26387",
+      "sha256": "5f55375c3b5e75d2cd5e06c55ef43a8399042da22565dc69ee116d67af1dc327",
+      "bytes": 296396
+    },
+    {
+      "filename": "136399-6-8-0.wav",
+      "fsID": "136399",
+      "fold": "9",
+      "expected_md5": "67b4d09955890d688eec8db32095bbe4",
+      "md5": "67b4d09955890d688eec8db32095bbe4",
+      "sha256": "47bb9cef97fec927e12f09abcf49288a595defb803a51e85de78fefbfeb1b9c2",
+      "bytes": 446426
+    },
+    {
+      "filename": "174287-6-0-0.wav",
+      "fsID": "174287",
+      "fold": "9",
+      "expected_md5": "e8efeb99c5f2f78a5617a456cd2ada16",
+      "md5": "e8efeb99c5f2f78a5617a456cd2ada16",
+      "sha256": "380ea50519709d2be51afff06ede261f9c74fe05ad4a1abfd9d5b9327e882299",
+      "bytes": 343512
+    },
+    {
+      "filename": "105029-7-0-4.wav",
+      "fsID": "105029",
+      "fold": "9",
+      "expected_md5": "b6ee18b0dd748c8e9dab49cfedba00b8",
+      "md5": "b6ee18b0dd748c8e9dab49cfedba00b8",
+      "sha256": "a38e1f3de16796bccaccdf883073ad777db1490067bda9514daf1256c696cac9",
+      "bytes": 705644
+    },
+    {
+      "filename": "178261-7-2-0.wav",
+      "fsID": "178261",
+      "fold": "10",
+      "expected_md5": "386c819c95babbfe1836af809c8ce101",
+      "md5": "386c819c95babbfe1836af809c8ce101",
+      "sha256": "85fb9bd8e04a000dfb237e2d714578618ce713838510ddb13cafd79c859e18e3",
+      "bytes": 1152080
+    },
+    {
+      "filename": "188813-7-0-0.wav",
+      "fsID": "188813",
+      "fold": "10",
+      "expected_md5": "ce5340d6a77d67ad385004db40d9332c",
+      "md5": "ce5340d6a77d67ad385004db40d9332c",
+      "sha256": "4120ad83ac79eb476af2d328064b8a7df6c8167a44d8608052f0c47c20405dfe",
+      "bytes": 483920
+    },
+    {
+      "filename": "88121-8-0-2.wav",
+      "fsID": "88121",
+      "fold": "10",
+      "expected_md5": "6efb6638d66fdaa2be4d47e34b0a60fb",
+      "md5": "6efb6638d66fdaa2be4d47e34b0a60fb",
+      "sha256": "49c055938121f3e658a4ae77696ca2185e6cb346584f5056aa1ac14657d331b4",
+      "bytes": 768044
+    },
+    {
+      "filename": "16772-8-0-0.wav",
+      "fsID": "16772",
+      "fold": "9",
+      "expected_md5": "b3ab0d6c2005393eb56dc22278f6b1a2",
+      "md5": "b3ab0d6c2005393eb56dc22278f6b1a2",
+      "sha256": "31c90725c2690df03e3dcd4d618dcf45ab0382e25d151ea17643be351fabb6fe",
+      "bytes": 348476
+    },
+    {
+      "filename": "159742-8-0-1.wav",
+      "fsID": "159742",
+      "fold": "10",
+      "expected_md5": "f89e982a7089f371e660b5a62889e161",
+      "md5": "f89e982a7089f371e660b5a62889e161",
+      "sha256": "08a7ddfae60b6b19f8d780b435b274a56fd2ed213878315ee1958d731d869006",
+      "bytes": 1152080
+    },
+    {
+      "filename": "208652-8-2-0.wav",
+      "fsID": "208652",
+      "fold": "10",
+      "expected_md5": "b424323568e5d899bbb674bddaa0c84a",
+      "md5": "b424323568e5d899bbb674bddaa0c84a",
+      "sha256": "d5f80c780cb9e175f48a6dee4c312f560cfc2e6a3cc76b2823fda04c052e668f",
+      "bytes": 262496
+    },
+    {
+      "filename": "165166-8-0-6.wav",
+      "fsID": "165166",
+      "fold": "10",
+      "expected_md5": "f0fc2f99fa6165794a7e9024ac31c013",
+      "md5": "f0fc2f99fa6165794a7e9024ac31c013",
+      "sha256": "711d7c788170fd624412b16523b157db4dc0c165b9c2e9d56644609339284de7",
+      "bytes": 705644
+    },
+    {
+      "filename": "66601-8-0-3.wav",
+      "fsID": "66601",
+      "fold": "9",
+      "expected_md5": "aa27c928cae73bf00588272850f1d6fa",
+      "md5": "aa27c928cae73bf00588272850f1d6fa",
+      "sha256": "b5e9018c48216725ed323548d1d0b6bd8764ab5cfd7a35723904bcba1f0f032b",
+      "bytes": 705644
+    },
+    {
+      "filename": "115418-9-0-11.wav",
+      "fsID": "115418",
+      "fold": "10",
+      "expected_md5": "dcb5411ab91e28915083d2ad36ad0834",
+      "md5": "dcb5411ab91e28915083d2ad36ad0834",
+      "sha256": "64cdca8d7b3ef466738d848eab1f29595577a466879d4764e6797a29533e9684",
+      "bytes": 1058480
+    },
+    {
+      "filename": "203424-9-0-18.wav",
+      "fsID": "203424",
+      "fold": "10",
+      "expected_md5": "5d7d7bc1df93174b262fed43f5a95034",
+      "md5": "5d7d7bc1df93174b262fed43f5a95034",
+      "sha256": "bc08b2ea41155514e1f3c09d09d07ff1245aabe357a774089ab6a7071b0a568b",
+      "bytes": 705644
+    },
+    {
+      "filename": "152570-9-1-63.wav",
+      "fsID": "152570",
+      "fold": "9",
+      "expected_md5": "c70992be9f2b47bb0ddaa29814bc0d75",
+      "md5": "c70992be9f2b47bb0ddaa29814bc0d75",
+      "sha256": "5d14fb43fc0b880848dd4df12258b47654d6835f1a5ea8948c8de335f04a8dde",
+      "bytes": 2304080
+    }
+  ],
+  "test_decodes": 0,
+  "feature_extractions": 0,
+  "scores": 0
+}

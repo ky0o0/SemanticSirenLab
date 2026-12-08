@@ -1,0 +1,57 @@
+{
+  "task": "New official-published10class primary clip-label classification; never reinterpret other8 as verified target-absent. No human exhaustive event labels or field FPR/FNR.",
+  "data": "E130 exact originalMD5,180train/36validation/36test fsID-groups, originalfold1-6/7-8/9-10; E127known lineage/source conflicts and E12916explored IDs excluded. Unknown aliases/author/pretraining independence not proved. Not official full10fold benchmark.",
+  "inputs": "Whole originalWAV channels arithmetic mean, polyphase16k, fixed0.75 gain allroles, no clipping/normalization/score-based deletion. If any input peak exceeds1 stop and retain failure; no test-driven gain change. Official variable-length YAMNet graph performs its original final padding. Means over ALL returned frames in float64 then float32; includes partial-tail effects. Offline clip classification, not current Live frame deployment.",
+  "features": "Same unchanged originalYAMNet forward yields1024 embedding mean and521 score mean for every clip. No gradients into backbone, no reloading per clip, no different audio by head. Original target score means retained as descriptive baseline, no handpicked10class mapping.",
+  "heads": "Two independently fitted linear10class softmax heads,1024x10+10 vs521x10+10. Not originalnetwork fine-tuning; differs from E115 posterior-only3class. No hidden-layer/feature-search/seed sweep. Train-only per-feature mean/std, floor0.001. Same sample weights, hyperparameters and stopping rule.",
+  "training_numpy_version": "1.24.4",
+  "hyperparameters": {
+    "seed": 20261201,
+    "learning_rate": 0.01,
+    "l2": 0.001,
+    "max_epochs": 1000,
+    "patience": 50,
+    "min_delta": 1e-05,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "standard_deviation_floor": 0.001,
+    "fixed_audio_gain": 0.75,
+    "checkpoint_every": 25
+  },
+  "loss": "Fullbatch class-balanced mean crossentropy +0.5*l2*sum(W**2), bias unpenalized; sampleweight=N/(10*count_train_class). Validation model selection by class-balanced crossentropy, no validation gradient/standardization. Adam beta.9/.999 epsilon1e-8; seeded Normal(0,.01)W,zero bias; checkpoint all moments/step/best/history every25epochs or stop.",
+  "selection": "Earliest improvement exceeding1e-5 validation class-balanced loss; stop50epochs without improvement or1000. Each head locks best weightsSHA+epoch and validation outputs before future test audio. Report both heads, no default replacement. No test access in this script. Future E132 must freeze test/threshold metrics and verify both head locks before acquiring test originals.",
+  "metrics": "Validation published10class top1 label agreement and macroF1, plus target scores; conditional on original dominant labels. No real-event accuracy,FPR/FNR,clinical/safety inference or calibrated confidence. No test metrics until untouched held-out test run after selection lock.",
+  "efficiency": "CPU single-thread, existing YAMNet environment for extraction/main environment for tiny linear heads; GPU not needed. Atomic per-source features/full optimizer checkpoints; resume from saved optimizer step, unsaved updates may repeat, completed source inference not repeated. No package/install/model downloads.",
+  "source_attribution": "Salamon/Jacoby/Bello UrbanSound8K, datasetnoncommercial conditions E126 retained. Audio/features/checkpoints stay local, no public weights.",
+  "data_protocol_sha256": "521c4e37ba0d2ca6e198bbd370be43a3cd268f71246ed4820bd4e574e23ebda9",
+  "hashes": {
+    "scripts/yamnet_embedding_transfer_e131.py": "68e0f779e95b32e6eb99b65453167d52f072469b83f2b8f086ad2cb041cb8d5d",
+    "backend/yamnet_backend.py": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+    "research/protocols/us8k-transfer-data-e130-r1.json": "521c4e37ba0d2ca6e198bbd370be43a3cd268f71246ed4820bd4e574e23ebda9",
+    "vendor/yamnet-manifest.json#canonical-json": "48603b3eddb3c79fbae57f6e1d81a87da227453ca67caad463b14c52db8ca302"
+  },
+  "official_method_reference": "https://www.tensorflow.org/tutorials/audio/transfer_learning_audio",
+  "models_run": 0,
+  "training_performed": false,
+  "physical_audio_opened": false,
+  "default_backend_changed": false,
+  "revision": {
+    "parent_sha256": "3d456a7e4033e558684d92916981f926e5b0df97134d3404593d546bbab476af",
+    "reason": "Authorized uniform input-gain change after retained r1 range failure.",
+    "future_e132_fixed_audio_gain": 0.75,
+    "test_audio_sealed": true,
+    "provenance_sha256": {
+      "research/protocols/us8k-transfer-data-e130-r2.json": "ff24876f5ebd8ecf3226aaf63ad3efa264f0eea15f5fee04c4977e615c2257db",
+      "research/verification/us8k-transfer-data-e130/identity-train180-val36.json": "80950f38fff4ef5a3bf6843ad8fc6b68d11f95541a8e62326a9f03eecf8e088f",
+      "scripts/run_embedding_transfer_e131_r2.py": "b7f77cad9352d286a4e90b5f84beba5793239b28a5f9eae1d2b5b9de5ac9b916",
+      "scripts/verify_paired_features_e131.py": "9d339b39138ccd2d87930d3a5f9411cbac1edbcf21188719edebd94992ea2d65",
+      "research/verification/yamnet-embedding-transfer-e131/range-rejection-216.json": "58a05615691b26683203b03c4889184bf0b5fb850ed8214db7568f8501a2d0ae",
+      "research/verification/yamnet-embedding-transfer-e131/range-rejection-216.csv": "1b95adc9aecc233675f2eea2a647f04bd4a65bf5c79520a8d4ea81410ec5ebb3",
+      "research/verification/us8k-transfer-data-e130/train-progress-180.json": "7e88a75992289971a0523041075ff29184f22240a720cc9f520d6f819ee68f49",
+      "research/data/us8k-transfer-data-e130/train-assets.json": "5e9b9ba2ca1e568e757007a25d954e10e722147fbdca45f5737f0faa282e7640",
+      "research/verification/us8k-transfer-data-e130/validation-progress-36.json": "7a263e4351ada9cfdd240eabaf7355856b6fb2ddea5c357447c6e4cc18436cad",
+      "research/data/us8k-transfer-data-e130/validation-assets.json": "7d5fa8078317b9f5f44fb5b020153bc2bf7587e5f6da16202b2060caf2d8431f"
+    }
+  }
+}

@@ -1,0 +1,1644 @@
+{
+  "protocol_sha256": "6b45fec337669b409c9fa3d924ba4a5790135b66252839ddcc305459c7ff5f16",
+  "script_sha256": "9dc67fc1e90f9c22578415d72b6a22be178af5ba2daa257f8724747fad6f01e4",
+  "common_gain": 0.33164021372795105,
+  "pre_gain_window_peak": 2.9851627349853516,
+  "models": [
+    "yamnet",
+    "mn04"
+  ],
+  "sources": [
+    {
+      "filename": "83465-1-0-0.wav",
+      "source_id": "freesound:83465",
+      "target": "car_horn",
+      "short": true,
+      "stop": 40320,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.5625699758529663,
+          "achieved_db": -4.999999605450135
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.5625699758529663,
+          "achieved_db": -4.999999605450135
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.1779002547264099,
+          "achieved_db": 5.000000002762736
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.1779002547264099,
+          "achieved_db": 5.000000002762736
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.05625699833035469,
+          "achieved_db": 15.000000275126792
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.05625699833035469,
+          "achieved_db": 15.000000275126792
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.8630505800247192,
+          "achieved_db": -4.9999998204414675
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.8630505800247192,
+          "achieved_db": -4.9999998204414675
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.27292054891586304,
+          "achieved_db": 5.000000439789348
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.27292054891586304,
+          "achieved_db": 5.000000439789348
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.08630505949258804,
+          "achieved_db": 15.000000032959546
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.08630505949258804,
+          "achieved_db": 15.000000032959546
+        }
+      ],
+      "input_sha256": "630a94dfb42470bf4826ada5084a7a949dafb0596c06030b2fd30e8852c14650",
+      "original_sha256": "f14c95de2d69d425043f663288ed102181a5d4c1c7fd1eeb55e5c570d89d12af"
+    },
+    {
+      "filename": "162540-1-2-0.wav",
+      "source_id": "freesound:162540",
+      "target": "car_horn",
+      "short": true,
+      "stop": 39448,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 12.641340255737305,
+          "achieved_db": -4.999999919169491
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 12.641340255737305,
+          "achieved_db": -4.999999919169491
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 3.9975428581237793,
+          "achieved_db": 4.9999999355910045
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 3.9975428581237793,
+          "achieved_db": 4.9999999355910045
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 1.2641340494155884,
+          "achieved_db": 14.999999921087191
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 1.2641340494155884,
+          "achieved_db": 14.999999921087191
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 22.103801727294922,
+          "achieved_db": -5.0000002188206905
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 22.103801727294922,
+          "achieved_db": -5.0000002188206905
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 6.989835739135742,
+          "achieved_db": 4.999999904662377
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 6.989835739135742,
+          "achieved_db": 4.999999904662377
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 2.2103800773620605,
+          "achieved_db": 15.000000158074032
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 2.2103800773620605,
+          "achieved_db": 15.000000158074032
+        }
+      ],
+      "input_sha256": "47d5605ca121189562a59493302b4050aff43b62189121a0d936afe81b91a2e2",
+      "original_sha256": "1136da2bbc84bd194d7ea8d9a206199edb636609df4f5dd9013932dd875eff5e"
+    },
+    {
+      "filename": "52102-1-0-0.wav",
+      "source_id": "freesound:52102",
+      "target": "car_horn",
+      "short": true,
+      "stop": 38720,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 2.1154463291168213,
+          "achieved_db": -5.000000016513667
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 2.1154463291168213,
+          "achieved_db": -5.000000016513667
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.668962836265564,
+          "achieved_db": 5.000000376381919
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.668962836265564,
+          "achieved_db": 5.000000376381919
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.21154463291168213,
+          "achieved_db": 14.999999984620036
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.21154463291168213,
+          "achieved_db": 14.999999984620036
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 3.7175352573394775,
+          "achieved_db": -5.000000038217242
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 3.7175352573394775,
+          "achieved_db": -5.000000038217242
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.1755878925323486,
+          "achieved_db": 4.9999997984818965
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.1755878925323486,
+          "achieved_db": 4.9999997984818965
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.3717535138130188,
+          "achieved_db": 15.00000025247995
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.3717535138130188,
+          "achieved_db": 15.00000025247995
+        }
+      ],
+      "input_sha256": "cf2569cdfd5d6dba649789fad9355851b2d3ddc19c8d0202c834f927260eb884",
+      "original_sha256": "e7659b58536a092e956f2176fa83ad5fd07aed04ea54f59d2480a54e93754c21"
+    },
+    {
+      "filename": "87275-1-3-0.wav",
+      "source_id": "freesound:87275",
+      "target": "car_horn",
+      "short": true,
+      "stop": 32960,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 5.552906036376953,
+          "achieved_db": -5.000000144291445
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 5.552906036376953,
+          "achieved_db": -5.000000144291445
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.7559829950332642,
+          "achieved_db": 5.0000002135617985
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.7559829950332642,
+          "achieved_db": 5.0000002135617985
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.5552905797958374,
+          "achieved_db": 15.000000223878304
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.5552905797958374,
+          "achieved_db": 15.000000223878304
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 9.47335147857666,
+          "achieved_db": -4.9999995710906635
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 9.47335147857666,
+          "achieved_db": -4.9999995710906635
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.995736837387085,
+          "achieved_db": 5.000000238868428
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.995736837387085,
+          "achieved_db": 5.000000238868428
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.9473351836204529,
+          "achieved_db": 15.000000083161877
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.9473351836204529,
+          "achieved_db": 15.000000083161877
+        }
+      ],
+      "input_sha256": "430eb37a4b3fe48afd4ba85a5f137315e161765a71bfbafc31af1041e3855fc1",
+      "original_sha256": "448f6dc60670fef98ff7111d3586032e07be6822858cc19770375eff9fd28dba"
+    },
+    {
+      "filename": "132073-1-5-0.wav",
+      "source_id": "freesound:132073",
+      "target": "car_horn",
+      "short": false,
+      "stop": 53743,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.12272292375564575,
+          "achieved_db": -4.999999753261772
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.12272292375564575,
+          "achieved_db": -4.999999753261772
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.03880839794874191,
+          "achieved_db": 4.999999815599153
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.03880839794874191,
+          "achieved_db": 4.999999815599153
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.012272292748093605,
+          "achieved_db": 14.999999982169314
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.012272292748093605,
+          "achieved_db": 14.999999982169314
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.17549367249011993,
+          "achieved_db": -5.000000061510645
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.17549367249011993,
+          "achieved_db": -5.000000061510645
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.0554959699511528,
+          "achieved_db": 5.000000259118282
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.0554959699511528,
+          "achieved_db": 5.000000259118282
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.017549367621541023,
+          "achieved_db": 14.999999756584014
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.017549367621541023,
+          "achieved_db": 14.999999756584014
+        }
+      ],
+      "input_sha256": "6f7d7c59d8f8449046683236f4961dd04e17e292dfa88721393aed517abf17c8",
+      "original_sha256": "02d57aae57554a744136e705cb9f0d7c85be1b6eb8fbee8ceaecea0fe6ef3e4d"
+    },
+    {
+      "filename": "72259-1-10-1.wav",
+      "source_id": "freesound:72259",
+      "target": "car_horn",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.9138333797454834,
+          "achieved_db": -4.999999770868111
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.9138333797454834,
+          "achieved_db": -4.999999770868111
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.6052072644233704,
+          "achieved_db": 5.000000082150984
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.6052072644233704,
+          "achieved_db": 5.000000082150984
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.19138334691524506,
+          "achieved_db": 14.99999981832385
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.19138334691524506,
+          "achieved_db": 14.99999981832385
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.952859401702881,
+          "achieved_db": -4.999999806174097
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.952859401702881,
+          "achieved_db": -4.999999806174097
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.9337761402130127,
+          "achieved_db": 5.0000001196206725
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.9337761402130127,
+          "achieved_db": 5.0000001196206725
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.2952859401702881,
+          "achieved_db": 15.000000193579691
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.2952859401702881,
+          "achieved_db": 15.000000193579691
+        }
+      ],
+      "input_sha256": "590b079bc09b540f194e4cb54f6d0de30377069867d6093484a3bc89559282a4",
+      "original_sha256": "0a943959ddd59345182fa2ef851520721ea41e800d38779d911daf9d730dfd6d"
+    },
+    {
+      "filename": "185436-1-4-0.wav",
+      "source_id": "freesound:185436",
+      "target": "car_horn",
+      "short": false,
+      "stop": 93120,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 2.757162570953369,
+          "achieved_db": -4.999999774822564
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 2.757162570953369,
+          "achieved_db": -4.999999774822564
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.8718913793563843,
+          "achieved_db": 5.000000035550362
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.8718913793563843,
+          "achieved_db": 5.000000035550362
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.27571627497673035,
+          "achieved_db": 14.999999662089767
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.27571627497673035,
+          "achieved_db": 14.999999662089767
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 4.373292446136475,
+          "achieved_db": -5.000000276507222
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 4.373292446136475,
+          "achieved_db": -5.000000276507222
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.3829565048217773,
+          "achieved_db": 4.999999697752881
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.3829565048217773,
+          "achieved_db": 4.999999697752881
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.4373292326927185,
+          "achieved_db": 14.999999959199513
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.4373292326927185,
+          "achieved_db": 14.999999959199513
+        }
+      ],
+      "input_sha256": "20d55b6aa9e6f14bff8283ef3a9f3fd19b3e3a2a7488fbf4034a42ccfe11756f",
+      "original_sha256": "669ffcfef115e5605ace45c9369f4b3cd19cd0471fcea57e536474e38053bf25"
+    },
+    {
+      "filename": "71309-1-0-2.wav",
+      "source_id": "freesound:71309",
+      "target": "car_horn",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 5.480258941650391,
+          "achieved_db": -5.0000002750700725
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 5.480258941650391,
+          "achieved_db": -5.0000002750700725
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.733009934425354,
+          "achieved_db": 5.000000267497844
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.733009934425354,
+          "achieved_db": 5.000000267497844
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.548025906085968,
+          "achieved_db": 14.999999534704962
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.548025906085968,
+          "achieved_db": 14.999999534704962
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 8.4555082321167,
+          "achieved_db": -5.000000176701307
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 8.4555082321167,
+          "achieved_db": -5.000000176701307
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.6738665103912354,
+          "achieved_db": 4.99999972206385
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.6738665103912354,
+          "achieved_db": 4.99999972206385
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.8455508351325989,
+          "achieved_db": 14.999999697410125
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.8455508351325989,
+          "achieved_db": 14.999999697410125
+        }
+      ],
+      "input_sha256": "4267e40495e44e1a515b109c153ba363a0ce1b0c0d107e0e867e86b2abf9607f",
+      "original_sha256": "1107213c5c3c7a44a463aa71312af21f4f58ba2782cb5d396a55d20c12a3a481"
+    },
+    {
+      "filename": "156868-8-1-0.wav",
+      "source_id": "freesound:156868",
+      "target": "siren",
+      "short": true,
+      "stop": 46856,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.9792941808700562,
+          "achieved_db": -5.000000050124051
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.9792941808700562,
+          "achieved_db": -5.000000050124051
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.6259077787399292,
+          "achieved_db": 4.999999930606035
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.6259077787399292,
+          "achieved_db": 4.999999930606035
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.19792941212654114,
+          "achieved_db": 15.000000215272127
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.19792941212654114,
+          "achieved_db": 15.000000215272127
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.953580617904663,
+          "achieved_db": -4.99999982104946
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.953580617904663,
+          "achieved_db": -4.99999982104946
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.9340042471885681,
+          "achieved_db": 4.99999973634873
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.9340042471885681,
+          "achieved_db": 4.99999973634873
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.2953580617904663,
+          "achieved_db": 15.000000177009676
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.2953580617904663,
+          "achieved_db": 15.000000177009676
+        }
+      ],
+      "input_sha256": "fb9101b2fbb6a98dab0214fd24a28312852455d62ef2f3f3fe32e7de11fb5962",
+      "original_sha256": "9d9a23406c68b92cf33f867f44738f9a11f1acda7f3f7c4243956a11060782c8"
+    },
+    {
+      "filename": "159754-8-2-0.wav",
+      "source_id": "freesound:159754",
+      "target": "siren",
+      "short": true,
+      "stop": 40960,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 4.509576320648193,
+          "achieved_db": -4.99999958062697
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 4.509576320648193,
+          "achieved_db": -4.99999958062697
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.4260532855987549,
+          "achieved_db": 5.000000179993095
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.4260532855987549,
+          "achieved_db": 5.000000179993095
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.45095765590667725,
+          "achieved_db": 14.999999956770822
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.45095765590667725,
+          "achieved_db": 14.999999956770822
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 6.952646255493164,
+          "achieved_db": -4.999999822658121
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 6.952646255493164,
+          "achieved_db": -4.999999822658121
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.198619842529297,
+          "achieved_db": 4.999999982938823
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 2.198619842529297,
+          "achieved_db": 4.999999982938823
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.6952646374702454,
+          "achieved_db": 15.000000026429976
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.6952646374702454,
+          "achieved_db": 15.000000026429976
+        }
+      ],
+      "input_sha256": "738e5cf92c884c2fa8a72f327e5f93ac017ca5a04f058ebcf08a5179be6d1cd5",
+      "original_sha256": "f45c11b1b11f4935848429afb5cd015721d3e7297767fa6302e42e17f480343c"
+    },
+    {
+      "filename": "43805-8-3-0.wav",
+      "source_id": "freesound:43805",
+      "target": "siren",
+      "short": true,
+      "stop": 37731,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 3.136826276779175,
+          "achieved_db": -4.999999883274869
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 3.136826276779175,
+          "achieved_db": -4.999999883274869
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.991951584815979,
+          "achieved_db": 4.999999949292178
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.991951584815979,
+          "achieved_db": 4.999999949292178
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.3136826455593109,
+          "achieved_db": 14.999999614015206
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.3136826455593109,
+          "achieved_db": 14.999999614015206
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 6.057433128356934,
+          "achieved_db": -4.999999953107613
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 6.057433128356934,
+          "achieved_db": -4.999999953107613
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.9155285358428955,
+          "achieved_db": 5.000000086191351
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.9155285358428955,
+          "achieved_db": 5.000000086191351
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.6057432889938354,
+          "achieved_db": 15.000000375937448
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.6057432889938354,
+          "achieved_db": 15.000000375937448
+        }
+      ],
+      "input_sha256": "5d74ee8071a8363c4acac0c4b572bfe827c8d951f2f883705ec3b28d6facb0d3",
+      "original_sha256": "2c977373e73360b12a3554060a27bf90c8f61a0fdb156761ff057089904b4a05"
+    },
+    {
+      "filename": "159752-8-1-0.wav",
+      "source_id": "freesound:159752",
+      "target": "siren",
+      "short": true,
+      "stop": 47448,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.636013925075531,
+          "achieved_db": -4.999999961539239
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.636013925075531,
+          "achieved_db": -4.999999961539239
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.20112526416778564,
+          "achieved_db": 4.999999968464818
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.20112526416778564,
+          "achieved_db": 4.999999968464818
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.06360138952732086,
+          "achieved_db": 15.00000044145802
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.06360138952732086,
+          "achieved_db": 15.00000044145802
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.955295205116272,
+          "achieved_db": -4.999999880534053
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 0.955295205116272,
+          "achieved_db": -4.999999880534053
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.3020908832550049,
+          "achieved_db": 4.999999699468195
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.3020908832550049,
+          "achieved_db": 4.999999699468195
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.09552951902151108,
+          "achieved_db": 15.00000025129924
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.09552951902151108,
+          "achieved_db": 15.00000025129924
+        }
+      ],
+      "input_sha256": "0eff9910e21bc70ba8857c9518bd9b6fede5ba7f37cde00f074e8cf683678e19",
+      "original_sha256": "6e06feede786ba9c6ca9d10f0366ab6bf81171664661201d1c8bd9f365978ccd"
+    },
+    {
+      "filename": "159747-8-0-15.wav",
+      "source_id": "freesound:159747",
+      "target": "siren",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.3816920518875122,
+          "achieved_db": -5.000000071626095
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.3816920518875122,
+          "achieved_db": -5.000000071626095
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.4369293749332428,
+          "achieved_db": 5.000000246284881
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.4369293749332428,
+          "achieved_db": 5.000000246284881
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.13816919922828674,
+          "achieved_db": 15.000000302105036
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.13816919922828674,
+          "achieved_db": 15.000000302105036
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.131816864013672,
+          "achieved_db": -4.9999999092856475
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.131816864013672,
+          "achieved_db": -4.9999999092856475
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.674139678478241,
+          "achieved_db": 5.000000166986941
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.674139678478241,
+          "achieved_db": 5.000000166986941
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.21318168938159943,
+          "achieved_db": 14.999999968682175
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.21318168938159943,
+          "achieved_db": 14.999999968682175
+        }
+      ],
+      "input_sha256": "31f15ac980f7d9bef237cc37f50d704ef2f97bddecfecdf4bd55014f3ecc83ea",
+      "original_sha256": "7252a81046aedf8063bfd94ccc575a57193c94296667d9ff6ee5733a435bd2cd"
+    },
+    {
+      "filename": "22601-8-0-5.wav",
+      "source_id": "freesound:22601",
+      "target": "siren",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 3.1896204948425293,
+          "achieved_db": -4.999999991125581
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 3.1896204948425293,
+          "achieved_db": -4.999999991125581
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.0086466073989868,
+          "achieved_db": 4.9999996299586575
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 1.0086466073989868,
+          "achieved_db": 4.9999996299586575
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.318962037563324,
+          "achieved_db": 15.000000331994093
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.318962037563324,
+          "achieved_db": 15.000000331994093
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 4.9212751388549805,
+          "achieved_db": -4.999999808441803
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 4.9212751388549805,
+          "achieved_db": -4.999999808441803
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.556243896484375,
+          "achieved_db": 4.999999892984825
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 1.556243896484375,
+          "achieved_db": 4.999999892984825
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.49212753772735596,
+          "achieved_db": 14.999999772620827
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.49212753772735596,
+          "achieved_db": 14.999999772620827
+        }
+      ],
+      "input_sha256": "4e1633eb808f935de599dac10fe310bd6c7ab2a65facff7085cfcf6f66b54ef8",
+      "original_sha256": "49ca09750c158f13326133e245b83a6b9c8afbe61e1b20a12bc3b5111369b4fc"
+    },
+    {
+      "filename": "24347-8-0-6.wav",
+      "source_id": "freesound:24347",
+      "target": "siren",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.7137978672981262,
+          "achieved_db": -5.0000003512587154
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 0.7137978672981262,
+          "achieved_db": -5.0000003512587154
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.22572270035743713,
+          "achieved_db": 4.999999825616426
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.22572270035743713,
+          "achieved_db": 4.999999825616426
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.07137978076934814,
+          "achieved_db": 15.000000371367781
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.07137978076934814,
+          "achieved_db": 15.000000371367781
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 1.1013208627700806,
+          "achieved_db": -4.999999913994806
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 1.1013208627700806,
+          "achieved_db": -4.999999913994806
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.3482682406902313,
+          "achieved_db": 4.999999971337989
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.3482682406902313,
+          "achieved_db": 4.999999971337989
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.11013209074735641,
+          "achieved_db": 14.99999973156795
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.11013209074735641,
+          "achieved_db": 14.99999973156795
+        }
+      ],
+      "input_sha256": "b19d56a471a8eacf0d344203a12094928c7cf49ef3dc91a02fcfcb9ae1f80b84",
+      "original_sha256": "26dfd90a444babc627d483fedc13fdc008ca03a63ea07ef4b5b2f5f8cd393feb"
+    },
+    {
+      "filename": "156869-8-0-9.wav",
+      "source_id": "freesound:156869",
+      "target": "siren",
+      "short": false,
+      "stop": 96000,
+      "labels": [
+        {
+          "kind": "clean",
+          "background": "",
+          "ratio_db": null,
+          "scale": 0.0,
+          "achieved_db": null
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.3845208883285522,
+          "achieved_db": -5.000000132877621
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": -5,
+          "scale": 1.3845208883285522,
+          "achieved_db": -5.000000132877621
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.43782395124435425,
+          "achieved_db": 4.999999793187902
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 5,
+          "scale": 0.43782395124435425,
+          "achieved_db": 4.999999793187902
+        },
+        {
+          "kind": "mix",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.13845208287239075,
+          "achieved_db": 15.000000239509033
+        },
+        {
+          "kind": "background",
+          "background": "city",
+          "ratio_db": 15,
+          "scale": 0.13845208287239075,
+          "achieved_db": 15.000000239509033
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.136181592941284,
+          "achieved_db": -5.0000004131633595
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": -5,
+          "scale": 2.136181592941284,
+          "achieved_db": -5.0000004131633595
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.6755198836326599,
+          "achieved_db": 5.000000220738344
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 5,
+          "scale": 0.6755198836326599,
+          "achieved_db": 5.000000220738344
+        },
+        {
+          "kind": "mix",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.21361814439296722,
+          "achieved_db": 15.000000192921366
+        },
+        {
+          "kind": "background",
+          "background": "crowd",
+          "ratio_db": 15,
+          "scale": 0.21361814439296722,
+          "achieved_db": 15.000000192921366
+        }
+      ],
+      "input_sha256": "0ef8683ac4cc5fa4e76e8a8c85a39168e0ac1444195be8a5863637919f3db417",
+      "original_sha256": "c87353cc96530303f1f38d256f5137251656b1d02faef766aa5e90ecf1a25647"
+    }
+  ]
+}

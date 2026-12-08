@@ -1,0 +1,42 @@
+{
+  "failure_retained": {
+    "stage": "R100 first prior grid anchor at line 104",
+    "environment": ".venv",
+    "error": "AssertionError: Prior grid anchor changed"
+  },
+  "successful_environment": ".venv-yamnet",
+  "versions": {
+    ".venv": "1.24.4 1.10.1 0.12.1",
+    ".venv-yamnet": "1.26.4 1.11.4 0.12.1"
+  },
+  "comparison": {
+    "causal-r100/analysis.json": {
+      "reference": "e6aa2687e901ba0453209e0c056b816b1e78372e68b6062cc26e4f01db403dbd",
+      "replay": "e6aa2687e901ba0453209e0c056b816b1e78372e68b6062cc26e4f01db403dbd",
+      "byte_equal": true,
+      "lf_equal": true,
+      "json_equal": true
+    },
+    "causal-r100/paired-contrasts.csv": {
+      "reference": "1f8a373a3f148c5437f824c6f9edb336e613bfa734b94f72f56793731303ca7d",
+      "replay": "1f8a373a3f148c5437f824c6f9edb336e613bfa734b94f72f56793731303ca7d",
+      "byte_equal": true,
+      "lf_equal": true,
+      "json_equal": null
+    },
+    "boundary-r101/analysis.json": {
+      "reference": "7d49670b3368a6e0f81bdb4958ec5eecfb88bcaaf1fb908ed283dfa855a19cab",
+      "replay": "7d49670b3368a6e0f81bdb4958ec5eecfb88bcaaf1fb908ed283dfa855a19cab",
+      "byte_equal": true,
+      "lf_equal": true,
+      "json_equal": true
+    },
+    "boundary-r101/paired-contrasts.csv": {
+      "reference": "0d8b974b3b8e6a17d0d43fc78cccbb7500461630a17a7bf920e0c3f2ca431fef",
+      "replay": "0d8b974b3b8e6a17d0d43fc78cccbb7500461630a17a7bf920e0c3f2ca431fef",
+      "byte_equal": true,
+      "lf_equal": true,
+      "json_equal": null
+    }
+  }
+}

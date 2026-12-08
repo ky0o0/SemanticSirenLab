@@ -1,0 +1,13 @@
+{
+  "question": "各8个 E135 探索来源，喇叭和警笛，原版 YAMNet；整段素材与街景或人群背景重叠段 RMS 数字比 +10/+5/0/-5 dB。野外目标片自身可能有背景。",
+  "method": "复用 E135 的 2s 放置、.975s 上下文、.48s hop、统一增益、重叠窗以及0.20含等号。-5和+5使用保存的首次帧，不重跑；0/+10按同一公式新混合，成对保留纯背景。检查增益及实际比值后评分。",
+  "endpoints": "报告每目标×背景×比值的命中录音数/8及首个合格窗读末相对插入时刻(秒，未越线空值)，逐来源及条件命中者中位数。不训练、不调参、不用测试集。",
+  "frozen_jst": "2026-12-04T23:33:45.425475+09:00",
+  "inputs_sha256": {
+    "research/data/masking-e135/inputs.json": "55738ac70ef9aeea13aa2d33a6c3e84c41881b6eccc2b1e3ae20394ce8db56cf",
+    "research/data/masking-e135/source-crossings.csv": "d4a8f6cf724b8479611791d102bf85b791884c5868924837caeb4cd4135fd47e",
+    "scripts/study_masking_e135.py": "9dc67fc1e90f9c22578415d72b6a22be178af5ba2daa257f8724747fad6f01e4",
+    "research/protocols/us8k-phase-e129.json": "e3c98e3b95125f589b1bc5e5f8b949745bedcc4bc185d60e634088be33709bca",
+    "research/protocols/masking-e135.json": "6b45fec337669b409c9fa3d924ba4a5790135b66252839ddcc305459c7ff5f16"
+  }
+}

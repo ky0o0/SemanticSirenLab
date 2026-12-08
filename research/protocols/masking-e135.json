@@ -1,0 +1,28 @@
+{
+  "study": "E135",
+  "status": "Exploratory, before new mixture scoring; all 16 sources previously exposed in E129 and excluded from E130. No training/test/external audio interaction.",
+  "question": "At matched source gain, do two recorded backgrounds and three clip-to-background RMS ratios suppress or create crossings? How often does background alone cross on the very same windows?",
+  "sources": "Use all E129 original source WAVs in E129 order, original metadata short <975ms. Use preset city (Freesound 479562) and crowd (845919), first 8s after full-file audio decoding/arithmetic mean/polyphase 16kHz. No excerpt chosen by scores. These two CC0 backgrounds may themselves contain target events. Target injection is the WHOLE field-recorded excerpt; RMS ratio is clip/background, not clean-event SNR.",
+  "conditions": "8s stream, original source starts 2.000s, retain entire clip. For each source clean-in-silence plus both backgrounds at -5,+5,+15dB, each with a mixture and matching background-only control (13 streams). RMS power within inserted source interval only, scale background while leaving source fixed. Use a single common amplitude factor <=1 for ALL streams of ALL sources, chosen by sample peaks before scores, including both model sample-rate paths; do not clip or independently normalize. Float32 mixtures and controls, identical across experiments.",
+  "grid": "Identical 15 read endpoints 15600+n*7680 samples, 975ms contexts, natural 16k and per-window polyphase upsample to 32k for MN04, no future input. Both see <=8kHz shared bandwidth. Official weights/CPU single thread; cache exact per-model PCM; no threshold tuning. Source-level progress is resumable.",
+  "outcomes": "Save both target scores each window, original input hashes, native full score arrays and checkpoint integrity locally. Primary: per model, source label, background, ratio: did any source-overlap window reach >=.20 in clean, mixed, matched background alone? compare clean-to-mixture losses/gains, both/neither, controls crossing; additional joint mixed/control outcomes. First threshold read measured relative to whole clip placement, not actual event onset. Retain failures and below-threshold scores. Primary denominator 8 source IDs per target within each background and ratio. Conditional/repeated comparisons, no significance, true recall/FPR or accuracy. No production interface or default change.",
+  "sources_sha256": {
+    "research/protocols/us8k-phase-e129.json": "e3c98e3b95125f589b1bc5e5f8b949745bedcc4bc185d60e634088be33709bca",
+    "samples/dataset/city.mp3": "47465774541814ec629368a4b05308fe90315b4db84f98c8283c5abb7a9db4b3",
+    "samples/dataset/crowd.mp3": "75cebe8e950ee613b640037c5f8dc33dea386a9ff175c51c9226f64f3fcd866c",
+    "scripts/study_us8k_phase_e129.py": "9fc8b145e25d756244894316d7f06327947504fe7c667c7b6580cb3743e8e4e2",
+    "scripts/efficientat_study.py": "de5a39b51b5924d4ff241a6384a5d1f294b8538681c623aee4f02005c38ddf0e",
+    "backend/yamnet_backend.py": "ca95f15b512a9d135941e5b742e0d35d0d0606a53c7fa74419f5adf97a87aded",
+    "config/efficientat-research.json": "0e5f207a1d05a36fc9bf69a9ed7d6f4be3fffdac12fb7287883ff12945bef66c",
+    "vendor/yamnet-manifest.json": "b4dc620c286b898b67e36c475c2be06db1dc1fac857133b7668bfe29157d621c"
+  },
+  "references": [
+    "https://freesound.org/people/craigsmith/sounds/479562/",
+    "https://freesound.org/people/nincamindza07/sounds/845919/",
+    "https://urbansounddataset.weebly.com/urbansound8k.html",
+    "https://www.tensorflow.org/hub/tutorials/yamnet",
+    "https://github.com/fschmid56/EfficientAT",
+    "research/protocols/us8k-phase-e129.json",
+    "samples/dataset/manifest.json"
+  ]
+}
