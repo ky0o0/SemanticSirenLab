@@ -1,0 +1,11 @@
+{
+  "scope": "Descriptive, previously model-exposed recordings. Counts of human labels already known before this plan. All 27 E121 and 2 E123 clips; each clip counts once per target.",
+  "decision": "Official original Keras YAMNet; car_horn channel 302, siren channel 390. Maximum over all saved review-pack windows >= 0.20 means clip positive, unrounded. Include padded final window from the existing file pipeline. No cooldown or temporal matching.",
+  "reference": "Join by clip ID, target, group and source SHA. Compare only full-clip verified 1/0. Enumerate uncertain separately with model call, never impute. Report counts by cohort and pooled. Fail on missing, duplicated or unmatched observations.",
+  "inputs_sha256": {
+    "research/data/review-comparison-dec11/originals/E121-reviews (1).csv": "92951f3c272d53423c468f5cdd03c6f8d9817c3b885f8f465444f02d451f776a",
+    "research/data/review-comparison-dec11/originals/E123-reviews.csv": "5c735ed5cada2ca18b2381b9d49fcb5fb599507c6b137febf3bc9121200a2e48",
+    ".runtime/e121-review-pack/sources-and-scores.csv": "43e8fd1c17ea9681cd168fd7fb80c0363e39f0fa64fbf7a3f39ca19d7f55b8cb",
+    ".runtime/e123-review-pack/sources-and-scores.csv": "654586aa5b2d9919a4a8fbb199710aaaca05f25a3f455829c3a61d5839fd69c0"
+  }
+}
