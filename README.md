@@ -10,6 +10,8 @@ A Windows desktop research prototype. It uses the official YAMNet model to detec
 
 This revision separates siren and horn confirmation and cooldown. Muted cues leave capture running. Audible cues still create an echo mask and a fresh context gap. The last user settings may differ from factory defaults. Run `python scripts/evidence_audit.py --check` to reproduce the retrospective results. The historical holdout is isolated within E130, with known prior source overlap across projects. The review includes 26 decisive recordings and three uncertain recordings. There is no continuous false-alarm rate or measured benefit to listeners.
 
+For the Japanese form, run `python scripts/survey_denominators.py responses.csv` locally. The tool reports question-specific denominators, skip patterns and multiple-choice counts. Keep response files outside this repository. Run `python tests/test_survey_denominators.py` on synthetic fixtures.
+
 ## Earlier status (2026-12-01 snapshot)
 
 - Version: 0.9.1-development + D132. Compatible with Java 17. Runs on CPU; no GPU needed.
