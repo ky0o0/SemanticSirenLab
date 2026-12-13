@@ -9,18 +9,19 @@ import java.util.List;
 
 /** Shared input-frame timeline; scalar levels only in a bounded in-memory history. No recording. */
 final class LiveMonitorView extends JPanel {
-    static final long RATE=44100,HISTORY=RATE*60,SPAN=RATE*30;
+    static final long RATE=44100,HISTORY=RATE*60*30,SPAN=RATE*30;static final int MAX_LEVELS=95_000,MAX_SCORES=4_000,WHOLE_BUCKETS=1_500;static final long MIN_SPAN=RATE*2;
     record Score(long end,double siren,double horn,boolean active,boolean cue){}
     record Snapshot(List<InputLevel.Sample> levels,List<Score> scores,long left,long right,long cursor,double sirenThreshold,double hornThreshold){}
     private final ArrayDeque<InputLevel.Sample> levels=new ArrayDeque<>();private final ArrayDeque<Score> scores=new ArrayDeque<>();
-    private long cursor=-1,generation=-1;private double sirenThreshold=.2,hornThreshold=.2;
+    private long cursor=-1,generation=-1;private boolean whole,live=true;private long viewSpan=SPAN,viewRight;private double sirenThreshold=.2,hornThreshold=.2;
     private volatile Snapshot display=new Snapshot(List.of(),List.of(),0,RATE*5,-1,.2,.2);
     private final JCheckBox rms=new JCheckBox(Ui.t("live.level.rms"),true),peak=new JCheckBox(Ui.t("live.level.peak"),true),markers=new JCheckBox(Ui.t("live.level.markers"),true),shading=new JCheckBox(Ui.t("live.level.shading"),true);
     private final Plot levelPlot=new Plot(false),scorePlot=new Plot(true);
     private final JSplitPane split=new JSplitPane(JSplitPane.VERTICAL_SPLIT,levelPlot,scorePlot);
     LiveMonitorView(){
-        super(new BorderLayout(4,4));JButton follow=new JButton(Ui.t("live.level.follow"));follow.addActionListener(e->{synchronized(this){cursor=-1;}refresh();});
-        JPanel options=Main.row(rms,peak,markers,shading,follow);add(options,BorderLayout.NORTH);add(split,BorderLayout.CENTER);
+        super(new BorderLayout(4,4));JButton follow=new JButton(Ui.t("live.level.follow"));follow.addActionListener(e->{synchronized(this){cursor=-1;live=true;whole=false;viewSpan=SPAN;}refresh();});
+        JButton all=new JButton(Ui.t("live.level.all"));all.addActionListener(e->{synchronized(this){whole=true;live=false;cursor=-1;}refresh();});
+        JPanel options=Main.row(rms,peak,markers,shading,follow,all);add(options,BorderLayout.NORTH);add(split,BorderLayout.CENTER);
         split.setResizeWeight(.65);split.setContinuousLayout(true);split.setOneTouchExpandable(true);
         split.addComponentListener(new ComponentAdapter(){private boolean initialized;public void componentResized(ComponentEvent e){if(!initialized&&split.getHeight()>300){initialized=true;split.setDividerLocation(.65);}}});
         for(JCheckBox option:new JCheckBox[]{rms,peak,markers,shading})option.addActionListener(e->refresh());setPreferredSize(new Dimension(650,560));
@@ -28,36 +29,79 @@ final class LiveMonitorView extends JPanel {
     synchronized void level(InputLevel.Sample sample){
         if(!levels.isEmpty()&&sample.endFrame()<=levels.getLast().endFrame())return;
         levels.addLast(sample);long cutoff=sample.endFrame()-HISTORY;
-        while(!levels.isEmpty()&&(levels.getFirst().endFrame()<cutoff||levels.size()>3100))levels.removeFirst();
+        while(!levels.isEmpty()&&(levels.getFirst().endFrame()<cutoff||levels.size()>MAX_LEVELS))levels.removeFirst();
         trimScores(cutoff);
     }
     synchronized void level(InputLevel.Sample sample,long run){if(run==generation)level(sample);}
-    void begin(long run){synchronized(this){generation=run;levels.clear();scores.clear();cursor=-1;}refresh();}
+    void begin(long run){synchronized(this){generation=run;levels.clear();scores.clear();cursor=-1;resetView();}refresh();}
+    private void resetView(){live=true;whole=false;viewSpan=SPAN;viewRight=0;}
     synchronized void add(double siren,double horn,long end,boolean active,boolean cue){
         if(!scores.isEmpty()&&end<=scores.getLast().end())return;
         scores.addLast(new Score(end,siren,horn,active,cue));trimScores(end-HISTORY);
     }
-    private void trimScores(long cutoff){while(!scores.isEmpty()&&(scores.getFirst().end()<cutoff||scores.size()>160))scores.removeFirst();}
+    private void trimScores(long cutoff){while(!scores.isEmpty()&&(scores.getFirst().end()<cutoff||scores.size()>MAX_SCORES))scores.removeFirst();}
     void thresholds(double siren,double horn){synchronized(this){sirenThreshold=siren;hornThreshold=horn;}refresh();}
-    void clear(){synchronized(this){levels.clear();scores.clear();cursor=-1;}refresh();}
+    void clear(){synchronized(this){levels.clear();scores.clear();cursor=-1;resetView();}refresh();}
+    private long first(){return !levels.isEmpty()?levels.getFirst().startFrame():!scores.isEmpty()?scores.getFirst().end():0;}
+    private long last(){return !levels.isEmpty()?levels.getLast().endFrame():!scores.isEmpty()?scores.getLast().end():0;}
+    /** Pan or zoom: a window that reaches the newest input follows live input again. */
+    void setView(long left,long right){
+        synchronized(this){
+            long end=last(),first=first(),total=Math.max(RATE*5,end-first),span=Math.min(Math.max(MIN_SPAN,right-left),total);
+            right=left+span;if(right>=end){right=end;live=true;}else live=false;
+            if(right-span<first)right=first+span;
+            whole=false;viewSpan=span;viewRight=right;
+        }
+        refresh();
+    }
     private void refresh(){
         synchronized(this){
             // Captured frames, not artificially padded file contexts, define the visible end.
-            long end=!levels.isEmpty()?levels.getLast().endFrame():!scores.isEmpty()?scores.getLast().end():0;
-            long left=Math.max(0,end-SPAN),right=Math.max(RATE*5,end);if(cursor>=0)cursor=Math.max(left,Math.min(end,cursor));
-            List<Score> naturalScores=levels.isEmpty()?List.copyOf(scores):scores.stream().filter(row->row.end()<=end).toList();
-            display=new Snapshot(List.copyOf(levels),naturalScores,left,right,cursor,sirenThreshold,hornThreshold);
+            long end=last(),first=first(),left,right;
+            if(whole){left=first;right=Math.max(first+RATE*5,end);}
+            else if(live){left=Math.max(0,end-viewSpan);right=Math.max(left+Math.min(viewSpan,RATE*5),end);}
+            else{left=Math.max(first,Math.min(viewRight,end)-viewSpan);right=left+viewSpan;}
+            if(cursor>=0)cursor=Math.max(left,Math.min(Math.min(end,right),cursor));
+            List<InputLevel.Sample> shownLevels=levelsIn(left,right);if(shownLevels.size()>WHOLE_BUCKETS)shownLevels=decimate(shownLevels,left,right);
+            List<Score> naturalScores=visibleScores(left,Math.min(right,levels.isEmpty()?Long.MAX_VALUE:end));
+            display=new Snapshot(List.copyOf(shownLevels),naturalScores,left,right,cursor,sirenThreshold,hornThreshold);
         }
         repaint();
+    }
+    /** Scores in view, plus the one just before it so an alert already active at the left edge is not drawn as a new onset. */
+    private List<Score> visibleScores(long left,long end){
+        ArrayList<Score> out=new ArrayList<>();Iterator<Score> it=scores.descendingIterator();
+        while(it.hasNext()){Score row=it.next();if(row.end()>end)continue;out.add(row);if(row.end()<left)break;}
+        Collections.reverse(out);return out;
+    }
+    /** Levels overlapping [left,right]; scans from the newest end, so the live view stays cheap while 30 min are kept. */
+    private List<InputLevel.Sample> levelsIn(long left,long right){
+        ArrayList<InputLevel.Sample> out=new ArrayList<>();Iterator<InputLevel.Sample> it=levels.descendingIterator();
+        while(it.hasNext()){InputLevel.Sample row=it.next();if(row.startFrame()>right)continue;if(row.endFrame()<left)break;out.add(row);}
+        Collections.reverse(out);return out;
+    }
+    /** Only when points would crowd the plot: at most WHOLE_BUCKETS points, keeping each bucket's maximum RMS and peak. */
+    private static List<InputLevel.Sample> decimate(List<InputLevel.Sample> rows,long left,long right){
+        long bucket=Math.max(1,(right-left+WHOLE_BUCKETS-1)/WHOLE_BUCKETS);ArrayList<InputLevel.Sample> out=new ArrayList<>();
+        long index=-1,start=0,stop=0;double rms=Double.NEGATIVE_INFINITY,peak=Double.NEGATIVE_INFINITY;boolean gated=false;
+        for(InputLevel.Sample row:rows){
+            long b=(row.endFrame()-left)/bucket;
+            if(b!=index||row.startFrame()!=stop){if(index>=0)out.add(new InputLevel.Sample(start,stop,rms,peak,gated));index=b;start=row.startFrame();rms=Double.NEGATIVE_INFINITY;peak=Double.NEGATIVE_INFINITY;gated=false;}
+            stop=row.endFrame();rms=Math.max(rms,row.rmsDbfs());peak=Math.max(peak,row.peakDbfs());gated|=row.echoSuppressed();
+        }
+        if(index>=0)out.add(new InputLevel.Sample(start,stop,rms,peak,gated));return out;
     }
     Snapshot snapshot(){return display;}
     static String db(double value){return Double.isInfinite(value)&&value<0?"−∞":String.format(Locale.ROOT,"%.1f",value);}
     private final class Plot extends JPanel {
         private final boolean scoresOnly;private static final int LEFT=58,RIGHT=18,TOP=65,BOTTOM=36;
         Plot(boolean score){scoresOnly=score;setMinimumSize(new Dimension(220,150));MouseAdapter pointer=new MouseAdapter(){
-            private void select(MouseEvent e){Snapshot s=display;double t=Math.max(0,Math.min(1,(e.getX()-LEFT)/(double)Math.max(1,getWidth()-LEFT-RIGHT)));synchronized(LiveMonitorView.this){cursor=Math.round(s.left()+t*(s.right()-s.left()));}refresh();}
-            public void mousePressed(MouseEvent e){select(e);}public void mouseDragged(MouseEvent e){select(e);}
-        };addMouseListener(pointer);addMouseMotionListener(pointer);}
+            private int pressX;private long pressLeft,pressRight;private boolean panning;
+            private double t(MouseEvent e){return Math.max(0,Math.min(1,(e.getX()-LEFT)/(double)Math.max(1,getWidth()-LEFT-RIGHT)));}
+            public void mousePressed(MouseEvent e){Snapshot s=display;pressX=e.getX();pressLeft=s.left();pressRight=s.right();panning=false;synchronized(LiveMonitorView.this){cursor=Math.round(s.left()+t(e)*(s.right()-s.left()));}refresh();}
+            public void mouseDragged(MouseEvent e){int dx=e.getX()-pressX;if(!panning&&Math.abs(dx)<4)return;panning=true;double perPixel=(pressRight-pressLeft)/(double)Math.max(1,getWidth()-LEFT-RIGHT);long shift=Math.round(-dx*perPixel);setView(pressLeft+shift,pressRight+shift);}
+            public void mouseWheelMoved(MouseWheelEvent e){Snapshot s=display;double t=t(e);long anchor=Math.round(s.left()+t*(s.right()-s.left()));long span=Math.round((s.right()-s.left())*Math.pow(1.25,e.getPreciseWheelRotation()));long left=anchor-Math.round(t*span);setView(left,left+span);}
+        };addMouseListener(pointer);addMouseMotionListener(pointer);addMouseWheelListener(pointer);}
         private int x(long frame,Snapshot s){return LEFT+(int)Math.round((frame-s.left())*(getWidth()-LEFT-RIGHT)/(double)Math.max(1,s.right()-s.left()));}
         private int y(double value){double normalized=scoresOnly?Math.max(0,Math.min(1,value)):(Math.max(-96,Math.min(0,value))+96)/96.;return TOP+(int)Math.round((1-normalized)*Math.max(1,getHeight()-TOP-BOTTOM));}
         protected void paintComponent(Graphics raw){

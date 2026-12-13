@@ -1944,6 +1944,11 @@
     "警告区間",
     "Warning intervals"
   ],
+  "live.level.all": [
+    "显示全部",
+    "全体を表示",
+    "Show all"
+  ],
   "live.level.follow": [
     "跟随最新",
     "最新を追従",
