@@ -1,0 +1,253 @@
+study,role,class,slice_file_name,freesound_id,fold,prior_v1_exposure,v1_records
+E130/E131/E132,train,air_conditioner,178686-0-0-57.wav,178686,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,air_conditioner,100852-0-0-28.wav,100852,5,not found in checked records,
+E130/E131/E132,train,air_conditioner,58806-0-0-0.wav,58806,3,not found in checked records,
+E130/E131/E132,train,air_conditioner,147926-0-0-2.wav,147926,2,not found in checked records,
+E130/E131/E132,train,air_conditioner,151977-0-0-13.wav,151977,1,not found in checked records,
+E130/E131/E132,train,air_conditioner,189986-0-0-0.wav,189986,6,not found in checked records,
+E130/E131/E132,train,air_conditioner,127872-0-0-0.wav,127872,2,not found in checked records,
+E130/E131/E132,train,air_conditioner,146709-0-0-20.wav,146709,4,not found in checked records,
+E130/E131/E132,train,air_conditioner,127873-0-0-0.wav,127873,1,not found in checked records,
+E130/E131/E132,train,air_conditioner,55018-0-0-106.wav,55018,4,not found in checked records,
+E130/E131/E132,train,air_conditioner,189023-0-0-4.wav,189023,2,not found in checked records,
+E130/E131/E132,train,air_conditioner,146690-0-0-8.wav,146690,2,not found in checked records,
+E130/E131/E132,train,air_conditioner,59277-0-0-0.wav,59277,1,not found in checked records,
+E130/E131/E132,train,air_conditioner,62461-0-0-2.wav,62461,4,not found in checked records,
+E130/E131/E132,train,air_conditioner,170245-0-0-0.wav,170245,5,not found in checked records,
+E130/E131/E132,train,car_horn,18933-1-0-0.wav,18933,6,not found in checked records,
+E130/E131/E132,train,car_horn,7389-1-4-7.wav,7389,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,179867-1-0-0.wav,179867,1,not found in checked records,
+E130/E131/E132,train,car_horn,176003-1-0-0.wav,176003,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,187356-1-6-0.wav,187356,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,45256-1-0-0.wav,45256,5,not found in checked records,
+E130/E131/E132,train,car_horn,179864-1-0-0.wav,179864,2,not found in checked records,
+E130/E131/E132,train,car_horn,44278-1-0-0.wav,44278,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,203956-1-0-0.wav,203956,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,94401-1-0-0.wav,94401,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,199769-1-0-8.wav,199769,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,184355-1-0-0.wav,184355,1,not found in checked records,
+E130/E131/E132,train,car_horn,82317-1-0-0.wav,82317,6,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,162703-1-0-0.wav,162703,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,68657-1-0-0.wav,68657,6,not found in checked records,
+E130/E131/E132,train,car_horn,77509-1-0-0.wav,77509,5,yes,traffic-sound-guardian-v1@1145968:research/bicycle-bell/results/20261102-v1/manifest.json
+E130/E131/E132,train,car_horn,179858-1-0-0.wav,179858,1,not found in checked records,
+E130/E131/E132,train,car_horn,175844-1-0-0.wav,175844,2,not found in checked records,
+E130/E131/E132,train,car_horn,179861-1-0-0.wav,179861,5,not found in checked records,
+E130/E131/E132,train,car_horn,57607-1-0-0.wav,57607,6,not found in checked records,
+E130/E131/E132,train,car_horn,72567-1-1-0.wav,72567,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,156194-1-0-0.wav,156194,1,not found in checked records,
+E130/E131/E132,train,car_horn,143115-1-0-0.wav,143115,6,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,car_horn,175849-1-0-0.wav,175849,5,not found in checked records,
+E130/E131/E132,train,car_horn,182474-1-0-0.wav,182474,6,not found in checked records,
+E130/E131/E132,train,car_horn,118070-1-0-0.wav,118070,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,176634-1-0-0.wav,176634,2,not found in checked records,
+E130/E131/E132,train,car_horn,175847-1-0-0.wav,175847,3,not found in checked records,
+E130/E131/E132,train,car_horn,71439-1-2-0.wav,71439,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,car_horn,151359-1-0-0.wav,151359,3,not found in checked records,
+E130/E131/E132,train,children_playing,174906-2-0-14.wav,174906,2,not found in checked records,
+E130/E131/E132,train,children_playing,196080-2-0-0.wav,196080,4,not found in checked records,
+E130/E131/E132,train,children_playing,88569-2-0-21.wav,88569,3,not found in checked records,
+E130/E131/E132,train,children_playing,192124-2-0-11.wav,192124,1,not found in checked records,
+E130/E131/E132,train,children_playing,206037-2-0-38.wav,206037,4,not found in checked records,
+E130/E131/E132,train,children_playing,196078-2-0-0.wav,196078,2,not found in checked records,
+E130/E131/E132,train,children_playing,109703-2-0-14.wav,109703,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,children_playing,133494-2-0-18.wav,133494,6,not found in checked records,
+E130/E131/E132,train,children_playing,196073-2-0-0.wav,196073,3,not found in checked records,
+E130/E131/E132,train,children_playing,196065-2-0-0.wav,196065,1,not found in checked records,
+E130/E131/E132,train,children_playing,85249-2-0-61.wav,85249,6,not found in checked records,
+E130/E131/E132,train,children_playing,17973-2-0-21.wav,17973,3,not found in checked records,
+E130/E131/E132,train,children_playing,80806-2-0-2.wav,80806,5,not found in checked records,
+E130/E131/E132,train,children_playing,196060-2-0-0.wav,196060,3,not found in checked records,
+E130/E131/E132,train,children_playing,192269-2-0-54.wav,192269,2,not found in checked records,
+E130/E131/E132,train,dog_bark,160092-3-0-0.wav,160092,2,not found in checked records,
+E130/E131/E132,train,dog_bark,125554-3-0-0.wav,125554,6,not found in checked records,
+E130/E131/E132,train,dog_bark,164311-3-1-0.wav,164311,6,not found in checked records,
+E130/E131/E132,train,dog_bark,138015-3-0-5.wav,138015,1,not found in checked records,
+E130/E131/E132,train,dog_bark,34872-3-0-1.wav,34872,5,not found in checked records,
+E130/E131/E132,train,dog_bark,181725-3-0-16.wav,181725,5,not found in checked records,
+E130/E131/E132,train,dog_bark,144885-3-0-0.wav,144885,3,not found in checked records,
+E130/E131/E132,train,dog_bark,200161-3-6-0.wav,200161,3,not found in checked records,
+E130/E131/E132,train,dog_bark,20015-3-0-12.wav,20015,5,not found in checked records,
+E130/E131/E132,train,dog_bark,203440-3-0-0.wav,203440,1,not found in checked records,
+E130/E131/E132,train,dog_bark,193394-3-0-4.wav,193394,1,not found in checked records,
+E130/E131/E132,train,dog_bark,65381-3-0-6.wav,65381,5,not found in checked records,
+E130/E131/E132,train,dog_bark,69883-3-0-5.wav,69883,2,not found in checked records,
+E130/E131/E132,train,dog_bark,117048-3-0-25.wav,117048,3,not found in checked records,
+E130/E131/E132,train,dog_bark,54545-3-0-2.wav,54545,2,not found in checked records,
+E130/E131/E132,train,drilling,103199-4-0-3.wav,103199,3,not found in checked records,
+E130/E131/E132,train,drilling,76086-4-0-36.wav,76086,2,not found in checked records,
+E130/E131/E132,train,drilling,77774-4-0-2.wav,77774,5,not found in checked records,
+E130/E131/E132,train,drilling,180125-4-2-15.wav,180125,5,not found in checked records,
+E130/E131/E132,train,drilling,50413-4-0-3.wav,50413,5,not found in checked records,
+E130/E131/E132,train,drilling,71088-4-0-0.wav,71088,6,not found in checked records,
+E130/E131/E132,train,drilling,66623-4-0-1.wav,66623,6,not found in checked records,
+E130/E131/E132,train,drilling,118723-4-0-0.wav,118723,2,not found in checked records,
+E130/E131/E132,train,drilling,14110-4-0-2.wav,14110,4,not found in checked records,
+E130/E131/E132,train,drilling,205874-4-5-0.wav,205874,5,not found in checked records,
+E130/E131/E132,train,drilling,66622-4-0-2.wav,66622,3,not found in checked records,
+E130/E131/E132,train,drilling,59594-4-0-3.wav,59594,2,not found in checked records,
+E130/E131/E132,train,drilling,95562-4-0-0.wav,95562,3,not found in checked records,
+E130/E131/E132,train,drilling,165642-4-0-0.wav,165642,1,not found in checked records,
+E130/E131/E132,train,drilling,46668-4-0-1.wav,46668,2,not found in checked records,
+E130/E131/E132,train,engine_idling,119455-5-0-5.wav,119455,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,engine_idling,143604-5-0-0.wav,143604,1,not found in checked records,
+E130/E131/E132,train,engine_idling,50455-5-0-0.wav,50455,6,not found in checked records,
+E130/E131/E132,train,engine_idling,146186-5-0-1.wav,146186,1,not found in checked records,
+E130/E131/E132,train,engine_idling,144007-5-0-5.wav,144007,4,not found in checked records,
+E130/E131/E132,train,engine_idling,166101-5-0-2.wav,166101,3,not found in checked records,
+E130/E131/E132,train,engine_idling,91533-5-0-1.wav,91533,5,not found in checked records,
+E130/E131/E132,train,engine_idling,143970-5-0-0.wav,143970,2,not found in checked records,
+E130/E131/E132,train,engine_idling,154758-5-0-11.wav,154758,4,not found in checked records,
+E130/E131/E132,train,engine_idling,151877-5-1-0.wav,151877,4,not found in checked records,
+E130/E131/E132,train,engine_idling,95077-5-0-0.wav,95077,3,not found in checked records,
+E130/E131/E132,train,engine_idling,177592-5-0-5.wav,177592,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,engine_idling,195451-5-0-4.wav,195451,3,not found in checked records,
+E130/E131/E132,train,engine_idling,17853-5-0-11.wav,17853,3,not found in checked records,
+E130/E131/E132,train,engine_idling,89948-5-0-0.wav,89948,1,not found in checked records,
+E130/E131/E132,train,gun_shot,159704-6-0-0.wav,159704,6,not found in checked records,
+E130/E131/E132,train,gun_shot,158979-6-0-0.wav,158979,6,not found in checked records,
+E130/E131/E132,train,gun_shot,84254-6-0-0.wav,84254,5,not found in checked records,
+E130/E131/E132,train,gun_shot,174290-6-0-0.wav,174290,1,not found in checked records,
+E130/E131/E132,train,gun_shot,35800-6-0-0.wav,35800,2,not found in checked records,
+E130/E131/E132,train,gun_shot,36403-6-0-0.wav,36403,6,not found in checked records,
+E130/E131/E132,train,gun_shot,122690-6-0-0.wav,122690,1,not found in checked records,
+E130/E131/E132,train,gun_shot,196400-6-0-0.wav,196400,1,not found in checked records,
+E130/E131/E132,train,gun_shot,23161-6-0-0.wav,23161,4,not found in checked records,
+E130/E131/E132,train,gun_shot,135526-6-1-0.wav,135526,3,not found in checked records,
+E130/E131/E132,train,gun_shot,159702-6-4-0.wav,159702,6,not found in checked records,
+E130/E131/E132,train,gun_shot,157799-6-0-0.wav,157799,4,not found in checked records,
+E130/E131/E132,train,gun_shot,77247-6-0-0.wav,77247,5,not found in checked records,
+E130/E131/E132,train,gun_shot,64346-6-0-0.wav,64346,6,not found in checked records,
+E130/E131/E132,train,gun_shot,145608-6-2-0.wav,145608,2,not found in checked records,
+E130/E131/E132,train,jackhammer,203929-7-3-2.wav,203929,2,not found in checked records,
+E130/E131/E132,train,jackhammer,171305-7-28-0.wav,171305,4,not found in checked records,
+E130/E131/E132,train,jackhammer,174276-7-4-0.wav,174276,1,not found in checked records,
+E130/E131/E132,train,jackhammer,110621-7-0-2.wav,110621,4,not found in checked records,
+E130/E131/E132,train,jackhammer,178260-7-6-0.wav,178260,5,not found in checked records,
+E130/E131/E132,train,jackhammer,90013-7-0-6.wav,90013,5,not found in checked records,
+E130/E131/E132,train,jackhammer,148463-7-3-7.wav,148463,4,not found in checked records,
+E130/E131/E132,train,jackhammer,169098-7-0-2.wav,169098,2,not found in checked records,
+E130/E131/E132,train,jackhammer,165774-7-8-0.wav,165774,5,not found in checked records,
+E130/E131/E132,train,jackhammer,31884-7-1-1.wav,31884,3,not found in checked records,
+E130/E131/E132,train,jackhammer,98223-7-7-0.wav,98223,1,not found in checked records,
+E130/E131/E132,train,jackhammer,22883-7-74-0.wav,22883,4,not found in checked records,
+E130/E131/E132,train,jackhammer,103074-7-1-2.wav,103074,1,not found in checked records,
+E130/E131/E132,train,jackhammer,165775-7-1-0.wav,165775,2,not found in checked records,
+E130/E131/E132,train,jackhammer,165039-7-4-1.wav,165039,3,not found in checked records,
+E130/E131/E132,train,siren,158608-8-0-10.wav,158608,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,118279-8-0-4.wav,118279,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,54898-8-0-9.wav,54898,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,70740-8-0-0.wav,70740,6,not found in checked records,
+E130/E131/E132,train,siren,159751-8-0-4.wav,159751,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,91396-8-0-2.wav,91396,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,30823-8-0-0.wav,30823,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,157648-8-0-0.wav,157648,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,188004-8-0-1.wav,188004,6,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,94636-8-0-4.wav,94636,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,159753-8-0-3.wav,159753,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,159738-8-0-9.wav,159738,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,40722-8-0-7.wav,40722,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,164782-8-0-6.wav,164782,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,siren,123688-8-0-13.wav,123688,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,121528-8-1-0.wav,121528,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,74726-8-2-0.wav,74726,6,not found in checked records,
+E130/E131/E132,train,siren,75490-8-1-0.wav,75490,6,not found in checked records,
+E130/E131/E132,train,siren,203913-8-1-4.wav,203913,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,siren,159743-8-0-0.wav,159743,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,159750-8-0-5.wav,159750,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,40717-8-0-3.wav,40717,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,66996-8-1-0.wav,66996,2,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,42117-8-0-9.wav,42117,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,135160-8-0-7.wav,135160,6,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,train,siren,28426-8-0-0.wav,28426,5,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,164053-8-3-0.wav,164053,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,90846-8-0-0.wav,90846,3,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,157867-8-0-2.wav,157867,1,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,siren,94020-8-1-0.wav,94020,4,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,train,street_music,98680-9-0-3.wav,98680,6,not found in checked records,
+E130/E131/E132,train,street_music,42954-9-0-5.wav,42954,4,not found in checked records,
+E130/E131/E132,train,street_music,93065-9-0-17.wav,93065,3,not found in checked records,
+E130/E131/E132,train,street_music,196384-9-0-15.wav,196384,2,not found in checked records,
+E130/E131/E132,train,street_music,194458-9-1-75.wav,194458,4,not found in checked records,
+E130/E131/E132,train,street_music,26270-9-0-3.wav,26270,1,not found in checked records,
+E130/E131/E132,train,street_music,99157-9-0-22.wav,99157,4,not found in checked records,
+E130/E131/E132,train,street_music,172460-9-0-100.wav,172460,5,not found in checked records,
+E130/E131/E132,train,street_music,139951-9-0-33.wav,139951,1,not found in checked records,
+E130/E131/E132,train,street_music,6508-9-0-1.wav,6508,5,not found in checked records,
+E130/E131/E132,train,street_music,89442-9-0-34.wav,89442,6,not found in checked records,
+E130/E131/E132,train,street_music,98202-9-1-27.wav,98202,2,not found in checked records,
+E130/E131/E132,train,street_music,73277-9-0-0.wav,73277,1,not found in checked records,
+E130/E131/E132,train,street_music,94631-9-1-16.wav,94631,3,not found in checked records,
+E130/E131/E132,train,street_music,93193-9-1-22.wav,93193,2,not found in checked records,
+E130/E131/E132,validation,air_conditioner,35382-0-0-1.wav,35382,7,not found in checked records,
+E130/E131/E132,validation,air_conditioner,189981-0-0-3.wav,189981,7,not found in checked records,
+E130/E131/E132,validation,air_conditioner,54383-0-0-2.wav,54383,8,not found in checked records,
+E130/E131/E132,validation,car_horn,162728-1-0-0.wav,162728,7,not found in checked records,
+E130/E131/E132,validation,car_horn,107090-1-0-0.wav,107090,8,not found in checked records,
+E130/E131/E132,validation,car_horn,34241-1-1-0.wav,34241,7,not found in checked records,
+E130/E131/E132,validation,car_horn,83488-1-0-0.wav,83488,7,not found in checked records,
+E130/E131/E132,validation,car_horn,164627-1-0-0.wav,164627,7,not found in checked records,
+E130/E131/E132,validation,car_horn,155283-1-1-0.wav,155283,8,not found in checked records,
+E130/E131/E132,validation,children_playing,160016-2-0-13.wav,160016,8,not found in checked records,
+E130/E131/E132,validation,children_playing,175296-2-0-128.wav,175296,7,not found in checked records,
+E130/E131/E132,validation,children_playing,54914-2-0-26.wav,54914,8,not found in checked records,
+E130/E131/E132,validation,dog_bark,44110-3-3-0.wav,44110,8,not found in checked records,
+E130/E131/E132,validation,dog_bark,155299-3-1-0.wav,155299,7,not found in checked records,
+E130/E131/E132,validation,dog_bark,103076-3-2-0.wav,103076,8,not found in checked records,
+E130/E131/E132,validation,drilling,57696-4-0-4.wav,57696,7,not found in checked records,
+E130/E131/E132,validation,drilling,96159-4-1-0.wav,96159,8,not found in checked records,
+E130/E131/E132,validation,drilling,104625-4-0-66.wav,104625,7,not found in checked records,
+E130/E131/E132,validation,engine_idling,113202-5-0-2.wav,113202,8,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,validation,engine_idling,113216-5-0-3.wav,113216,8,not found in checked records,
+E130/E131/E132,validation,engine_idling,186940-5-0-0.wav,186940,8,not found in checked records,
+E130/E131/E132,validation,gun_shot,7065-6-0-0.wav,7065,8,not found in checked records,
+E130/E131/E132,validation,gun_shot,7068-6-0-0.wav,7068,8,not found in checked records,
+E130/E131/E132,validation,gun_shot,7067-6-0-0.wav,7067,7,not found in checked records,
+E130/E131/E132,validation,jackhammer,97606-7-2-0.wav,97606,7,not found in checked records,
+E130/E131/E132,validation,jackhammer,68080-7-0-1.wav,68080,8,not found in checked records,
+E130/E131/E132,validation,jackhammer,14772-7-7-0.wav,14772,7,not found in checked records,
+E130/E131/E132,validation,siren,107357-8-1-16.wav,107357,7,not found in checked records,
+E130/E131/E132,validation,siren,105289-8-1-3.wav,105289,7,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,validation,siren,96657-8-0-3.wav,96657,8,not found in checked records,
+E130/E131/E132,validation,siren,71177-8-2-0.wav,71177,8,not found in checked records,
+E130/E131/E132,validation,siren,57323-8-0-10.wav,57323,7,not found in checked records,
+E130/E131/E132,validation,siren,133473-8-0-2.wav,133473,8,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json | traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,validation,street_music,189825-9-0-2.wav,189825,8,not found in checked records,
+E130/E131/E132,validation,street_music,99179-9-0-53.wav,99179,8,not found in checked records,
+E130/E131/E132,validation,street_music,165192-9-0-160.wav,165192,7,not found in checked records,
+E130/E131/E132,test,air_conditioner,167464-0-0-21.wav,167464,10,not found in checked records,
+E130/E131/E132,test,air_conditioner,189989-0-0-0.wav,189989,9,not found in checked records,
+E130/E131/E132,test,air_conditioner,189985-0-0-3.wav,189985,10,not found in checked records,
+E130/E131/E132,test,car_horn,138468-1-0-0.wav,138468,9,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,test,car_horn,27068-1-0-0.wav,27068,9,not found in checked records,
+E130/E131/E132,test,car_horn,26185-1-0-0.wav,26185,9,not found in checked records,
+E130/E131/E132,test,car_horn,2937-1-0-0.wav,2937,10,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,test,car_horn,66115-1-0-0.wav,66115,10,not found in checked records,
+E130/E131/E132,test,car_horn,17074-1-0-0.wav,17074,10,not found in checked records,
+E130/E131/E132,test,children_playing,161005-2-0-27.wav,161005,9,not found in checked records,
+E130/E131/E132,test,children_playing,164194-2-0-11.wav,164194,10,not found in checked records,
+E130/E131/E132,test,children_playing,184449-2-0-33.wav,184449,9,not found in checked records,
+E130/E131/E132,test,dog_bark,128470-3-0-0.wav,128470,10,not found in checked records,
+E130/E131/E132,test,dog_bark,17486-3-0-0.wav,17486,10,not found in checked records,
+E130/E131/E132,test,dog_bark,184575-3-0-2.wav,184575,9,not found in checked records,
+E130/E131/E132,test,drilling,71082-4-1-0.wav,71082,9,not found in checked records,
+E130/E131/E132,test,drilling,137815-4-0-0.wav,137815,9,not found in checked records,
+E130/E131/E132,test,drilling,127538-4-2-0.wav,127538,9,yes,traffic-sound-guardian-v1@1145968:research/bicycle-bell/results/20261102-v1/manifest.json
+E130/E131/E132,test,engine_idling,187075-5-0-5.wav,187075,9,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,test,engine_idling,62567-5-0-0.wav,62567,9,not found in checked records,
+E130/E131/E132,test,engine_idling,103438-5-0-0.wav,103438,10,not found in checked records,
+E130/E131/E132,test,gun_shot,25038-6-0-0.wav,25038,9,not found in checked records,
+E130/E131/E132,test,gun_shot,136399-6-8-0.wav,136399,9,not found in checked records,
+E130/E131/E132,test,gun_shot,174287-6-0-0.wav,174287,9,not found in checked records,
+E130/E131/E132,test,jackhammer,105029-7-0-4.wav,105029,9,not found in checked records,
+E130/E131/E132,test,jackhammer,178261-7-2-0.wav,178261,10,not found in checked records,
+E130/E131/E132,test,jackhammer,188813-7-0-0.wav,188813,10,not found in checked records,
+E130/E131/E132,test,siren,88121-8-0-2.wav,88121,10,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json
+E130/E131/E132,test,siren,16772-8-0-0.wav,16772,9,not found in checked records,
+E130/E131/E132,test,siren,159742-8-0-1.wav,159742,10,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,test,siren,208652-8-2-0.wav,208652,10,yes,traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json
+E130/E131/E132,test,siren,165166-8-0-6.wav,165166,10,not found in checked records,
+E130/E131/E132,test,siren,66601-8-0-3.wav,66601,9,not found in checked records,
+E130/E131/E132,test,street_music,115418-9-0-11.wav,115418,10,not found in checked records,
+E130/E131/E132,test,street_music,203424-9-0-18.wav,203424,10,not found in checked records,
+E130/E131/E132,test,street_music,152570-9-1-63.wav,152570,9,not found in checked records,

@@ -1,0 +1,61 @@
+{
+  "checked_v1_records": {
+    "traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json": 206,
+    "traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json": 420,
+    "traffic-sound-guardian-v1@1145968:research/bicycle-bell/results/20261102-v1/manifest.json": 935
+  },
+  "e130_rows": 252,
+  "by_role": {
+    "train": {
+      "total": 180,
+      "exposed": 45
+    },
+    "validation": {
+      "total": 36,
+      "exposed": 3
+    },
+    "test": {
+      "total": 36,
+      "exposed": 7
+    }
+  },
+  "test_exposed": [
+    {
+      "class": "car_horn",
+      "slice_file_name": "138468-1-0-0.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json"
+    },
+    {
+      "class": "car_horn",
+      "slice_file_name": "2937-1-0-0.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json"
+    },
+    {
+      "class": "drilling",
+      "slice_file_name": "127538-4-2-0.wav",
+      "v1_records": "traffic-sound-guardian-v1@1145968:research/bicycle-bell/results/20261102-v1/manifest.json"
+    },
+    {
+      "class": "engine_idling",
+      "slice_file_name": "187075-5-0-5.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json"
+    },
+    {
+      "class": "siren",
+      "slice_file_name": "88121-8-0-2.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/scale/RESULTS.json"
+    },
+    {
+      "class": "siren",
+      "slice_file_name": "159742-8-0-1.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json"
+    },
+    {
+      "class": "siren",
+      "slice_file_name": "208652-8-2-0.wav",
+      "v1_records": "traffic-sound-guardian-v1@e1b54b0:research/yamnet/large/RESULTS.json"
+    }
+  ],
+  "target_test_exposed": 5,
+  "target_test_total": 12
+}
