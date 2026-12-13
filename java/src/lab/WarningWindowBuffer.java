@@ -3,9 +3,12 @@ import java.util.function.Consumer;
 
 /** Exact-sample detector windows, independent of capture/read chunk boundaries. */
 final class WarningWindowBuffer {
-    static final int WINDOW=42998,HOP=21168;
+    static final int WINDOW=42998,HOP=21168,SHORT_HOP=7056;
     record Window(long endFrame,float[] mono){}
-    private final float[] ring=new float[WINDOW];
+    private final float[] ring=new float[WINDOW];private final int hop;
+    WarningWindowBuffer(){this(HOP);}
+    WarningWindowBuffer(int hop){if(hop<1||hop>WINDOW)throw new IllegalArgumentException("Hop must be 1..WINDOW frames");this.hop=hop;}
+    int hop(){return hop;}
     private int write;
     private long seen,nextEnd=WINDOW,nextInput=-1;
 
@@ -31,7 +34,7 @@ final class WarningWindowBuffer {
             if(seen==nextEnd){
                 float[] mono=new float[WINDOW];int tail=WINDOW-write;
                 System.arraycopy(ring,write,mono,0,tail);System.arraycopy(ring,0,mono,tail,write);
-                sink.accept(new Window(inputStart+consumed,mono));nextEnd+=HOP;
+                sink.accept(new Window(inputStart+consumed,mono));nextEnd+=hop;
             }
         }
         nextInput=end;

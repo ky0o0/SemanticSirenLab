@@ -9,21 +9,24 @@ import java.util.concurrent.atomic.*;
 final class DetectionEngine implements AutoCloseable {
     interface Listener{void score(WarningBackend.Score score,double inputSeconds);void status(String text);void finished(String text);default void inputLevel(InputLevel.Sample sample){}default void prepared()throws Exception{}}
     private final Path root;private final Listener listener;private final DetectorService models;private final AtomicBoolean running=new AtomicBoolean();private final Object gateLock=new Object();
-    private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile String cleanupWarning="";
+    private volatile WarningBackend backend;private volatile AudioInputStream stream;private volatile TargetDataLine capture;private volatile long suppressedUntil;private volatile boolean cueActive;private Thread thread;private volatile boolean microphone;private volatile int hop=WarningBackend.HOP;private volatile String cleanupWarning="";
     DetectionEngine(Path root,Listener listener){this(root,listener,null);}
     DetectionEngine(Path root,Listener listener,DetectorService models){this.root=root;this.listener=listener;this.models=models;}
-    void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){
+    void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){start(file,mic,explicitMicrophone,WarningBackend.HOP);}
+    /** liveHop applies to microphone input only; recorded files keep the 480ms grid their logs and replay assume. */
+    void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone,int liveHop){
+        if(liveHop!=WarningBackend.HOP&&liveHop!=WarningWindowBuffer.SHORT_HOP)throw new IllegalArgumentException("Unsupported hop");
         if(file==null&&!explicitMicrophone)throw new IllegalStateException("Microphone requires explicit user action");
-        if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;cleanupWarning="";
+        if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;hop=microphone?liveHop:WarningBackend.HOP;cleanupWarning="";
         thread=new Thread(()->run(file,mic),"warning-input");thread.setDaemon(true);thread.start();
     }
-    boolean running(){return running.get();}boolean microphone(){return microphone;}
+    boolean running(){return running.get();}boolean microphone(){return microphone;}int hop(){return hop;}
     boolean echoSuppressed(){return microphone&&(cueActive||System.nanoTime()<suppressedUntil);}
     void cueStarted(){synchronized(gateLock){if(microphone){cueActive=true;WarningBackend b=backend;if(b!=null)b.enabled(false);}}}
     void cueEnded(){synchronized(gateLock){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}}
     private void run(Path file,AudioEngine.Device mic){String finish="检测结束；恢复音乐音量";boolean blocked=false;Path directory=null;
         try{
-            listener.status(DetectorBackend.label()+" · loading classifier (not extraction)…");WarningBackend created=new WarningBackend(root,()->!running.get(),true,models);backend=created;if(!running.get())return;
+            listener.status(DetectorBackend.label()+" · loading classifier (not extraction)…");WarningBackend created=new WarningBackend(root,()->!running.get(),true,models,hop);backend=created;if(!running.get())return;
             int channels=2;
             if(file!=null){AudioInputStream raw=AudioSystem.getAudioInputStream(file.toFile());try{stream=AudioSystem.getAudioInputStream(AudioEngine.STEREO,raw);}catch(Exception e){raw.close();throw e;}}
             else{

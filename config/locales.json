@@ -899,6 +899,16 @@
     "通知間隔(s)",
     "Cue cooldown (s)"
   ],
+  "d.hop": [
+    "Live 检查间隔",
+    "Live 判定間隔",
+    "Live check interval"
+  ],
+  "d.hop.note": [
+    "只用于麦克风 Live，下次开始时生效；文件检测固定 480 ms。160 ms 会多算约 3 倍，误报变化未测",
+    "マイク Live のみ、次回開始時に反映。ファイル検出は 480 ms 固定。160 ms は計算量が約3倍、誤報への影響は未測定",
+    "Microphone Live only, applies at next start; file detection stays 480 ms. 160 ms costs about 3x compute; effect on false alarms not measured"
+  ],
   "d.ratio": [
     "剩余音乐比例",
     "音楽の残り音量",

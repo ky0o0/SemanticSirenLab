@@ -14,15 +14,17 @@ final class WarningBackend implements AutoCloseable {
     private final WarningRuntime runtime;private final DetectorService service;private final DetectorService.Lease lease;private final BooleanSupplier cancelled;
     private final ArrayBlockingQueue<Window> queue=new ArrayBlockingQueue<>(1);
     private final AtomicBoolean closed=new AtomicBoolean();private volatile Score latest;private volatile String error;private boolean processing;
-    private final WarningWindowBuffer windows=new WarningWindowBuffer();private long generation,skipped,offered,completed;private boolean enabled=true;
+    private final WarningWindowBuffer windows;private long generation,skipped,offered,completed;private boolean enabled=true;
     private final Thread thread;private final ArrayBlockingQueue<Score> results;
     WarningBackend(Path root,BooleanSupplier cancelled)throws Exception{this(root,cancelled,false,null);}
     WarningBackend(Path root,BooleanSupplier cancelled,boolean retainResults)throws Exception{this(root,cancelled,retainResults,null);}
-    WarningBackend(Path root,BooleanSupplier cancelled,boolean retainResults,DetectorService service)throws Exception{
-        this.cancelled=cancelled;this.service=service;results=retainResults?new ArrayBlockingQueue<>(64):null;
+    WarningBackend(Path root,BooleanSupplier cancelled,boolean retainResults,DetectorService service)throws Exception{this(root,cancelled,retainResults,service,HOP);}
+    WarningBackend(Path root,BooleanSupplier cancelled,boolean retainResults,DetectorService service,int hop)throws Exception{
+        windows=new WarningWindowBuffer(hop);this.cancelled=cancelled;this.service=service;results=retainResults?new ArrayBlockingQueue<>(64):null;
         if(service==null){lease=null;runtime=new WarningRuntime(root,cancelled);}else{lease=service.acquire(cancelled);runtime=lease.runtime();}
         thread=new Thread(this::run,"warning-classifier-client");thread.setDaemon(true);thread.start();
     }
+    int hop(){return windows.hop();}
     synchronized void enabled(boolean value){if(enabled!=value){enabled=value;generation++;windows.reset();skipped+=queue.size();queue.clear();if(results!=null)results.clear();latest=null;}}
     synchronized void offer(float[] stereo,int offset,int frames){offer(stereo,offset,frames,windows.nextInput());}
     synchronized void offer(float[] stereo,int offset,int frames,long inputStartFrame){
