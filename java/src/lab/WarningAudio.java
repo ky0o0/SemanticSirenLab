@@ -21,7 +21,13 @@ final class WarningAudio implements AutoCloseable {
     synchronized void armed(boolean value){armed=value;status=armed?"Output enabled; indoor low-volume test only":"Output OFF; silent processing";if(!armed){closeLine(musicLine);musicLine=null;stopCue();}}
     boolean armed(){return armed;}
     void device(AudioEngine.Device value){device=value;}
-    void volumes(double music,double cue){musicVolume=Math.max(0,Math.min(.25,music));cueVolume=Math.max(0,Math.min(.25,cue));}
+    synchronized void volumes(double music,double cue){
+        if(!Double.isFinite(music)||!Double.isFinite(cue))throw new IllegalArgumentException("Nonfinite gain");
+        musicVolume=Math.max(0,Math.min(.25,music));
+        cueVolume=Math.max(0,Math.min(.25,cue));
+        if(cueVolume==0&&cueCompletion!=null)stopCue();
+    }
+    boolean cueAudibleRequested(){return armed&&cueVolume>0;}
     static short scale(short sample,double base,double factor){return (short)Math.round(Math.max(-32768,Math.min(32767,sample*base*factor)));}
     static byte[] builtinCue(){int n=(int)(44100*.24);byte[] pcm=new byte[n*4];for(int i=0;i<n;i++){double t=i/44100.;double edge=Math.min(1,Math.min(i/441.,(n-1-i)/441.));short v=(short)(Math.sin(2*Math.PI*(t<.12?880:660)*t)*.15*edge*32767);for(int ch=0;ch<2;ch++){pcm[i*4+ch*2]=(byte)v;pcm[i*4+ch*2+1]=(byte)(v>>8);}}return pcm;}
     static byte[] readPcm(Path file,double maxSeconds)throws Exception{
@@ -40,9 +46,11 @@ final class WarningAudio implements AutoCloseable {
         }catch(Exception e){outputFailed(false,token,e);}finally{synchronized(this){if(musicGeneration.get()==token){musicPlaying=false;closeLine(musicLine);musicLine=null;}}}},"warning-music");t.setDaemon(true);t.start();
     }
     synchronized void cue(byte[] pcm,Runnable beforeActual,Runnable afterActual){
-        cueRequests.incrementAndGet();if(!armed){status="Silent cue request (no output opened)";return;}
-        stopCue();long token=cueGeneration.get();beforeActual.run();cueCompletion=afterActual;Thread t=new Thread(()->{SourceDataLine line=null;try{
-            synchronized(this){if(!armed||cueGeneration.get()!=token)return;line=openLine();cueLine=line;}byte[] scaled=pcm.clone();for(int i=0;i<scaled.length;i+=2){short x=(short)((pcm[i]&255)|(pcm[i+1]<<8));short y=scale(x,cueVolume,1);scaled[i]=(byte)y;scaled[i+1]=(byte)(y>>8);}
+        // Zero cue gain is the visual + ducking condition. Do not open a line,
+        // suppress capture, or throw away the next detector window for silence.
+        cueRequests.incrementAndGet();if(!cueAudibleRequested()){status="Silent cue request (no output opened)";return;}
+        stopCue();double gain=cueVolume;long token=cueGeneration.get();beforeActual.run();cueCompletion=afterActual;Thread t=new Thread(()->{SourceDataLine line=null;try{
+            synchronized(this){if(!armed||cueGeneration.get()!=token)return;line=openLine();cueLine=line;}byte[] scaled=pcm.clone();for(int i=0;i<scaled.length;i+=2){short x=(short)((pcm[i]&255)|(pcm[i+1]<<8));short y=scale(x,gain,1);scaled[i]=(byte)y;scaled[i+1]=(byte)(y>>8);}
             writeFully(line,scaled,scaled.length,()->armed&&cueGeneration.get()==token,true);
             long until=System.nanoTime()+500_000_000L;while(line.isOpen()&&line.available()<line.getBufferSize()&&System.nanoTime()<until&&armed&&cueGeneration.get()==token)PacedClock.await(System.nanoTime()+5_000_000L);
         }catch(Exception e){outputFailed(true,token,e);}finally{closeLine(line);synchronized(this){if(cueGeneration.get()==token){cueLine=null;completeCue();}}}},"warning-cue");t.setDaemon(true);t.start();

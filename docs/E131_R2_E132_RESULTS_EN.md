@@ -1,5 +1,7 @@
 # YAMNet transfer learning for traffic warning sounds: validation and held-out results
 
+**Scope correction.** Holdout refers to the E130 split. Prior V1 records share 7/36 test source IDs, including 5/12 target sources and one exact file hash. These sources cannot all be called unseen across projects. This alone does not establish training on test labels. The original scores stand. [Cross-check](../research/data/remediation/results.json)
+
 On the ten-class task, the head using YAMNet's internal embeddings matched 28 of the 36 held-out clips' published primary labels. The head using the original output scores matched 22. The prespecified primary metric, ten-class macro F1, was **0.7936** and **0.5948**, respectively, a difference of **+0.1988**. The test set contained six car horn clips and six siren clips. [Frozen test results](../research/data/heldout-primary-label-e132-r1/test-release.json)
 
 ## Models and recording splits

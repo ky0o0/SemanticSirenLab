@@ -1,0 +1,264 @@
+{
+  "exposure": {
+    "bell_test_positive": {
+      "n": 41,
+      "same_sha_in_scale": 41
+    },
+    "test": {
+      "groups": 36,
+      "prior_source_ids": [
+        "freesound:127538",
+        "freesound:138468",
+        "freesound:159742",
+        "freesound:187075",
+        "freesound:208652",
+        "freesound:2937",
+        "freesound:88121"
+      ]
+    },
+    "test_exact_sha_ids": [
+      "freesound:138468"
+    ],
+    "test_targets": {
+      "groups": 12,
+      "prior_source_ids": [
+        "freesound:138468",
+        "freesound:159742",
+        "freesound:208652",
+        "freesound:2937",
+        "freesound:88121"
+      ]
+    },
+    "train": {
+      "groups": 180,
+      "prior_source_ids": [
+        "freesound:109703",
+        "freesound:118070",
+        "freesound:118279",
+        "freesound:119455",
+        "freesound:121528",
+        "freesound:123688",
+        "freesound:135160",
+        "freesound:143115",
+        "freesound:157648",
+        "freesound:157867",
+        "freesound:158608",
+        "freesound:159738",
+        "freesound:159743",
+        "freesound:159750",
+        "freesound:159751",
+        "freesound:159753",
+        "freesound:162703",
+        "freesound:164053",
+        "freesound:164782",
+        "freesound:176003",
+        "freesound:177592",
+        "freesound:178686",
+        "freesound:187356",
+        "freesound:188004",
+        "freesound:199769",
+        "freesound:203913",
+        "freesound:203956",
+        "freesound:28426",
+        "freesound:30823",
+        "freesound:40717",
+        "freesound:40722",
+        "freesound:42117",
+        "freesound:44278",
+        "freesound:54898",
+        "freesound:66996",
+        "freesound:71439",
+        "freesound:72567",
+        "freesound:7389",
+        "freesound:77509",
+        "freesound:82317",
+        "freesound:90846",
+        "freesound:91396",
+        "freesound:94020",
+        "freesound:94401",
+        "freesound:94636"
+      ]
+    },
+    "validation": {
+      "groups": 36,
+      "prior_source_ids": [
+        "freesound:105289",
+        "freesound:113202",
+        "freesound:133473"
+      ]
+    }
+  },
+  "parity": {
+    "0.1": {
+      "original_float": {
+        "class_decision_changed": 0,
+        "either_changed": 0,
+        "either_gained": 0,
+        "either_lost": 0,
+        "windows": 732
+      },
+      "v1_asset": {
+        "class_decision_changed": 53,
+        "either_changed": 46,
+        "either_gained": 16,
+        "either_lost": 30,
+        "windows": 732
+      }
+    },
+    "0.2": {
+      "original_float": {
+        "class_decision_changed": 0,
+        "either_changed": 0,
+        "either_gained": 0,
+        "either_lost": 0,
+        "windows": 732
+      },
+      "v1_asset": {
+        "class_decision_changed": 78,
+        "either_changed": 75,
+        "either_gained": 10,
+        "either_lost": 65,
+        "windows": 732
+      }
+    },
+    "0.35": {
+      "original_float": {
+        "class_decision_changed": 0,
+        "either_changed": 0,
+        "either_gained": 0,
+        "either_lost": 0,
+        "windows": 732
+      },
+      "v1_asset": {
+        "class_decision_changed": 127,
+        "either_changed": 126,
+        "either_gained": 12,
+        "either_lost": 114,
+        "windows": 732
+      }
+    }
+  },
+  "recordings": {
+    "either_hits_wrong_class_only_at_020": 1,
+    "excluded_uncertain": 3,
+    "included": 26,
+    "thresholds": {
+      "0.1": {
+        "car_horn": {
+          "FN": 2,
+          "FP": 2,
+          "TN": 22,
+          "TP": 0
+        },
+        "either": {
+          "FN": 2,
+          "FP": 1,
+          "TN": 14,
+          "TP": 9
+        },
+        "siren": {
+          "FN": 1,
+          "FP": 1,
+          "TN": 16,
+          "TP": 8
+        }
+      },
+      "0.2": {
+        "car_horn": {
+          "FN": 2,
+          "FP": 1,
+          "TN": 23,
+          "TP": 0
+        },
+        "either": {
+          "FN": 2,
+          "FP": 0,
+          "TN": 15,
+          "TP": 9
+        },
+        "siren": {
+          "FN": 1,
+          "FP": 0,
+          "TN": 17,
+          "TP": 8
+        }
+      }
+    },
+    "verified_negative_files_in_e140": 13,
+    "verified_negative_seconds_in_e140": 130.0
+  },
+  "scope": "post hoc, correlated mixtures and recorded windows, no device or listener measurement",
+  "timing": {
+    "counts": {
+      "car_horn_160_all": {
+        "at_least_150ms_left": 6,
+        "before_clip_end": 7,
+        "conditions": 48,
+        "crossing": 13,
+        "sources": 8
+      },
+      "car_horn_160_long": {
+        "at_least_150ms_left": 4,
+        "before_clip_end": 4,
+        "conditions": 24,
+        "crossing": 7,
+        "sources": 4
+      },
+      "car_horn_160_short": {
+        "at_least_150ms_left": 2,
+        "before_clip_end": 3,
+        "conditions": 24,
+        "crossing": 6,
+        "sources": 4
+      },
+      "car_horn_480_all": {
+        "at_least_150ms_left": 3,
+        "before_clip_end": 6,
+        "conditions": 48,
+        "crossing": 11,
+        "sources": 8
+      },
+      "car_horn_480_long": {
+        "at_least_150ms_left": 3,
+        "before_clip_end": 3,
+        "conditions": 24,
+        "crossing": 5,
+        "sources": 4
+      },
+      "car_horn_480_short": {
+        "at_least_150ms_left": 0,
+        "before_clip_end": 3,
+        "conditions": 24,
+        "crossing": 6,
+        "sources": 4
+      },
+      "siren_480_all": {
+        "at_least_150ms_left": 26,
+        "before_clip_end": 29,
+        "conditions": 48,
+        "crossing": 32,
+        "sources": 8
+      },
+      "siren_480_long": {
+        "at_least_150ms_left": 22,
+        "before_clip_end": 22,
+        "conditions": 24,
+        "crossing": 22,
+        "sources": 4
+      },
+      "siren_480_short": {
+        "at_least_150ms_left": 4,
+        "before_clip_end": 7,
+        "conditions": 24,
+        "crossing": 10,
+        "sources": 4
+      }
+    },
+    "paired_150ms_net_change_by_changed_source": {
+      "freesound:162540": 1,
+      "freesound:71309": 1,
+      "freesound:83465": 1
+    },
+    "shared_horn_windows": 720
+  }
+}
