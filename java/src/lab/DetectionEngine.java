@@ -15,11 +15,26 @@ final class DetectionEngine implements AutoCloseable {
     void start(Path file,AudioEngine.Device mic,boolean explicitMicrophone){
         if(file==null&&!explicitMicrophone)throw new IllegalStateException("Microphone requires explicit user action");
         if(!running.compareAndSet(false,true))throw new IllegalStateException("Detection already running");microphone=file==null;cleanupWarning="";
+        maskedFrames=rebuildFrames=0;remainingContext=0;
         thread=new Thread(()->run(file,mic),"warning-input");thread.setDaemon(true);thread.start();
     }
     boolean running(){return running.get();}boolean microphone(){return microphone;}
+    private volatile long maskedFrames, rebuildFrames;
+    private int remainingContext;
+    // Count real discarded and fresh re-priming frames separately. A short read
+    // that straddles the end of a mask cannot be assumed echo-free.
+    void accountCapture(boolean blocked,int frames){
+        if(blocked){maskedFrames+=frames;remainingContext=WarningBackend.WINDOW;}
+        else if(remainingContext>0){
+            int n=Math.min(remainingContext,frames);
+            remainingContext-=n;
+            rebuildFrames+=n;
+        }
+    }
+    long maskedFrames(){return maskedFrames;}
+    long rebuildFrames(){return rebuildFrames;}
     boolean echoSuppressed(){return microphone&&(cueActive||System.nanoTime()<suppressedUntil);}
-    void cueStarted(){synchronized(gateLock){if(microphone){cueActive=true;WarningBackend b=backend;if(b!=null)b.enabled(false);}}}
+    void cueStarted(){synchronized(gateLock){if(microphone){cueActive=true;remainingContext=WarningBackend.WINDOW;WarningBackend b=backend;if(b!=null)b.enabled(false);}}}
     void cueEnded(){synchronized(gateLock){if(microphone){suppressedUntil=System.nanoTime()+350_000_000L;cueActive=false;}}}
     private void run(Path file,AudioEngine.Device mic){String finish="检测结束；恢复音乐音量";boolean blocked=false;Path directory=null;
         try{
@@ -50,7 +65,9 @@ final class DetectionEngine implements AutoCloseable {
                     // actual backend state on EVERY read, not only a local flag edge.
                     // Hold the same lock through offer so cueStarted cannot be undone
                     // by a stale enable decision from the capture thread.
-                    synchronized(gateLock){suppress=cueActive||System.nanoTime()<suppressedUntil;created.enabled(!suppress);if(!suppress)created.offer(stereo,0,valid,total);}
+                    synchronized(gateLock){suppress=microphone&&(cueActive||readStart<suppressedUntil);
+                        if(microphone)accountCapture(suppress,valid);
+                        created.enabled(!suppress);if(!suppress)created.offer(stereo,0,valid,total);}
                     double offerMs=(System.nanoTime()-offerStart)/1e6;
                     if(suppress!=blocked){blocked=suppress;listener.status(suppress?"提示音回声屏蔽；此时存在检测盲区":"重新收集约975ms上下文");}
                     listener.inputLevel(InputLevel.measure(stereo,valid,total+valid,suppress));total+=valid;
@@ -72,7 +89,7 @@ final class DetectionEngine implements AutoCloseable {
                 if(created.skipped()>0)finish+="；警告：跳过"+created.skipped()+"个上下文，结果不完整";
             }finally{if(csv!=null)csv.close();if(clock!=null)clock.close();if(directory!=null){Map<String,Object> delivery=new LinkedHashMap<>();delivery.put("results_delivered",delivered);delivery.put("backend_completed",created.completed());delivery.put("all_completed_results_delivered",delivered==created.completed());delivery.put("input_ticks",ticks);delivery.put("input_ticks_late_over_20ms",lateTicks);delivery.put("maximum_input_late_ms",maxLate);delivery.put("maximum_read_decode_ms",maxRead);delivery.put("maximum_result_dispatch_and_score_log_ms",maxDispatch);Files.writeString(directory.resolve("delivery.json"),Json.pretty(delivery));}}
         }catch(Exception e){if(running.get()){finish="检测错误，恢复音乐："+Ui.publicText(e.toString());if(directory!=null)try{Files.writeString(directory.resolve("failure.json"),Json.pretty(Map.of("complete",false,"failure",Ui.publicText(e.toString()),"physical_microphone_opened",false)));}catch(IOException ignored){}}}
-        finally{running.set(false);closeResources();listener.finished(finish+(cleanupWarning.isEmpty()?"":" · "+cleanupWarning));}
+        finally{running.set(false);closeResources();listener.finished(finish+(microphone?String.format(Locale.ROOT," · masked %.1f ms / rebuilding %.1f ms",maskedFrames/44.1,rebuildFrames/44.1):"")+(cleanupWarning.isEmpty()?"":" · "+cleanupWarning));}
     }
     private long deliver(WarningBackend created,BufferedWriter csv,long total,long origin)throws IOException{long count=0;WarningBackend.Score score;while((score=created.pollResult())!=null){long dispatch=System.nanoTime();listener.score(score,total/44100.);if(csv!=null)write(csv,score,total,origin,dispatch);count++;}return count;}
     private static String fileSha(Path file)throws Exception{var digest=java.security.MessageDigest.getInstance("SHA-256");try(InputStream in=Files.newInputStream(file)){byte[] block=new byte[65536];int n;while((n=in.read(block))>=0){if(n>0)digest.update(block,0,n);}}return HexFormat.of().formatHex(digest.digest());}
