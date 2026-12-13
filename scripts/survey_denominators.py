@@ -89,8 +89,25 @@ def audit(stream):
                 q23_people_per_choice=dict(sorted(options.items())), checks=dict(checks))
 
 
+def reconcile_poster(result):
+    """Check published marginals only. Never impute the missing 31 or coerce answers."""
+    expected = {'rows': 457, 'q11_answered': 426, 'yes': 250, 'no': 127, 'unsure': 49}
+    observed = dict(rows=result['rows'], q11_answered=result['by_question']['11']['answered'])
+    observed.update({k: result['q11'].get(k, 0) for k in ('yes', 'no', 'unsure')})
+    return {k: {'poster': value, 'observed': observed[k]}
+            for k, value in expected.items() if observed[k] != value}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('csv_file', type=Path)
-    with parser.parse_args().csv_file.open(encoding='utf-8-sig', newline='') as stream:
-        print(json.dumps(audit(stream), indent=2))
+    parser.add_argument('--reconcile-poster', action='store_true',
+                        help='Compare final published counts only after separately verifying inclusion and deduplication')
+    args = parser.parse_args()
+    with args.csv_file.open(encoding='utf-8-sig', newline='') as stream:
+        result = audit(stream)
+    if args.reconcile_poster:
+        result['poster_mismatches'] = reconcile_poster(result)
+    print(json.dumps(result, indent=2))
+    if result.get('poster_mismatches'):
+        raise SystemExit(1)
