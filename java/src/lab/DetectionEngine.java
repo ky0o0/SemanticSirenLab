@@ -28,7 +28,7 @@ final class DetectionEngine implements AutoCloseable {
             if(file!=null){AudioInputStream raw=AudioSystem.getAudioInputStream(file.toFile());try{stream=AudioSystem.getAudioInputStream(AudioEngine.STEREO,raw);}catch(Exception e){raw.close();throw e;}}
             else{
                 if(mic==null)throw new IOException("没有选择麦克风");TargetDataLine chosen=null;
-                for(float rate:new float[]{44100,48000}){for(int ch:new int[]{1,2}){AudioFormat fmt=new AudioFormat(rate,16,ch,true,false);Mixer mixer=AudioSystem.getMixer(mic.info());DataLine.Info info=new DataLine.Info(TargetDataLine.class,fmt);if(!mixer.isLineSupported(info))continue;TargetDataLine candidate=(TargetDataLine)mixer.getLine(info);try{candidate.open(fmt,(int)(rate*.1)*ch*2);chosen=candidate;channels=ch;break;}catch(Exception e){candidate.close();}}if(chosen!=null)break;}
+                for(float rate:new float[]{44100,48000}){for(int ch:new int[]{1,2}){AudioFormat fmt=new AudioFormat(rate,16,ch,true,false);Mixer mixer=AudioSystem.getMixer(mic.info());DataLine.Info info=new DataLine.Info(TargetDataLine.class,fmt);if(!mixer.isLineSupported(info))continue;TargetDataLine candidate=(TargetDataLine)mixer.getLine(info);try{candidate.open(fmt,(int)(rate*.5)*ch*2);chosen=candidate;channels=ch;break;}catch(Exception e){candidate.close();}}if(chosen!=null)break;}
                 if(chosen==null)throw new IOException("麦克风不支持44.1/48kHz PCM");capture=chosen;AudioInputStream nativeInput=new AudioInputStream(chosen);try{stream=AudioSystem.getAudioInputStream(new AudioFormat(44100,16,channels,true,false),nativeInput);}catch(Exception e){nativeInput.close();throw e;}chosen.start();
             }
             String sourceSha=file==null?"":fileSha(file);
