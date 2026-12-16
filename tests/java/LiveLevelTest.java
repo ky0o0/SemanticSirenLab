@@ -20,8 +20,8 @@ public final class LiveLevelTest {
             view.level(new InputLevel.Sample(0,44100,-10,-3,false));view.add(.4,.1,42998,true,true);view.add(.4,.1,64166,true,false);view.thresholds(.2,.2);check(view.snapshot().right()==44100*5,"Initial timeline wrong");
             check(view.snapshot().scores().size()==1&&view.snapshot().scores().get(0).end()==42998,"Artificial EOF context plotted beyond natural input");
             view.begin(42);view.level(new InputLevel.Sample(100000,100882,-10,-3,false),41);view.thresholds(.2,.2);check(view.snapshot().levels().isEmpty(),"Prior-run callback contaminated new timeline");view.level(new InputLevel.Sample(0,882,-20,-10,false),42);view.thresholds(.2,.2);check(view.snapshot().levels().size()==1,"Current-run input rejected");
-            for(String language:List.of("zh","ja","en")){Ui.language=language;for(String key:List.of("live.level.title","live.level.note","live.level.no.score","live.level.follow"))check(!Ui.t(key).equals(key),"Locale missing");}
-        });checks.add("60second capped memory, shared30second axis, threshold changes and reset");checks.add("all live level controls and limits localized in3languages");
+            for(String language:List.of("zh","ja","en")){Ui.language=language;for(String key:List.of("live.level.title","live.level.note","live.level.no.score","live.level.follow","live.level.all","d.hop","d.hop.note"))check(!Ui.t(key).equals(key),"Locale missing");}
+        });checks.add("default 30second follow window on a shared axis, threshold changes and reset; 30 min history and Show all are covered by LiveChartZoomTest and LiveHopChartTest");checks.add("all live level controls and limits localized in3languages");
         Path out=Path.of(args[1]);Files.createDirectories(out.getParent());Files.writeString(out,Json.pretty(Map.of("passed",true,"checks",checks,"java_runtime",System.getProperty("java.runtime.version"),"physical_microphone_opened",false,"physical_audio_opened",false,"new_AI_calls",0,"scope","Synthetic level formulas / chart model, not physical SPL")));System.out.println("PASS "+checks.size()+" input-level / shared-axis groups");
     }
 }

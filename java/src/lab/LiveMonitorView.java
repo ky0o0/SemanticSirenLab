@@ -9,7 +9,7 @@ import java.util.List;
 
 /** Shared input-frame timeline; scalar levels only in a bounded in-memory history. No recording. */
 final class LiveMonitorView extends JPanel {
-    static final long RATE=44100,HISTORY=RATE*60*30,SPAN=RATE*30;static final int MAX_LEVELS=95_000,MAX_SCORES=4_000,WHOLE_BUCKETS=1_500;static final long MIN_SPAN=RATE*2;
+    static final long RATE=44100,HISTORY=RATE*60*30,SPAN=RATE*30;static final int MAX_LEVELS=95_000,MAX_SCORES=12_000,WHOLE_BUCKETS=1_500;static final long MIN_SPAN=RATE*2;
     record Score(long end,double siren,double horn,boolean active,boolean cue){}
     record Snapshot(List<InputLevel.Sample> levels,List<Score> scores,long left,long right,long cursor,double sirenThreshold,double hornThreshold){}
     private final ArrayDeque<InputLevel.Sample> levels=new ArrayDeque<>();private final ArrayDeque<Score> scores=new ArrayDeque<>();
@@ -20,7 +20,7 @@ final class LiveMonitorView extends JPanel {
     private final JSplitPane split=new JSplitPane(JSplitPane.VERTICAL_SPLIT,levelPlot,scorePlot);
     LiveMonitorView(){
         super(new BorderLayout(4,4));JButton follow=new JButton(Ui.t("live.level.follow"));follow.addActionListener(e->{synchronized(this){cursor=-1;live=true;whole=false;viewSpan=SPAN;}refresh();});
-        JButton all=new JButton(Ui.t("live.level.all"));all.addActionListener(e->{synchronized(this){whole=true;live=false;cursor=-1;}refresh();});
+        JButton all=new JButton(Ui.t("live.level.all"));all.addActionListener(e->showAll());
         JPanel options=Main.row(rms,peak,markers,shading,follow,all);add(options,BorderLayout.NORTH);add(split,BorderLayout.CENTER);
         split.setResizeWeight(.65);split.setContinuousLayout(true);split.setOneTouchExpandable(true);
         split.addComponentListener(new ComponentAdapter(){private boolean initialized;public void componentResized(ComponentEvent e){if(!initialized&&split.getHeight()>300){initialized=true;split.setDividerLocation(.65);}}});
@@ -33,7 +33,14 @@ final class LiveMonitorView extends JPanel {
         trimScores(cutoff);
     }
     synchronized void level(InputLevel.Sample sample,long run){if(run==generation)level(sample);}
-    void begin(long run){synchronized(this){generation=run;levels.clear();scores.clear();cursor=-1;resetView();}refresh();}
+    /** Score spacing of the current run: 480 ms default, 160 ms when Live uses the short hop. */
+    private volatile long hop=WarningBackend.HOP;
+    long hop(){return hop;}
+    /** Two scores are drawn as one line only when they are adjacent windows of the run's own hop. */
+    static boolean joins(long previous,long end,long hop){return previous>=0&&end-previous==hop;}
+    void showAll(){synchronized(this){whole=true;live=false;cursor=-1;}refresh();}
+    void begin(long run){begin(run,WarningBackend.HOP);}
+    void begin(long run,long runHop){if(runHop<1)throw new IllegalArgumentException("hop");hop=runHop;synchronized(this){generation=run;levels.clear();scores.clear();cursor=-1;resetView();}refresh();}
     private void resetView(){live=true;whole=false;viewSpan=SPAN;viewRight=0;}
     synchronized void add(double siren,double horn,long end,boolean active,boolean cue){
         if(!scores.isEmpty()&&end<=scores.getLast().end())return;
@@ -108,7 +115,7 @@ final class LiveMonitorView extends JPanel {
             super.paintComponent(raw);Snapshot s=display;Graphics2D g=(Graphics2D)raw.create();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);g.setColor(Ui.chartBackground());g.fillRect(0,0,getWidth(),getHeight());
             int width=Math.max(1,getWidth()-LEFT-RIGHT),height=Math.max(1,getHeight()-TOP-BOTTOM);long selected=s.cursor()<0?(s.levels().isEmpty()?s.right():s.levels().get(s.levels().size()-1).endFrame()):s.cursor();
             g.setColor(Ui.foreground());g.drawString(Ui.t(scoresOnly?"live.level.scores":"live.level.title"),10,19);
-            if(scoresOnly){Score selectedScore=null;for(Score row:s.scores())if(row.end()<=selected&&selected-row.end()<WarningBackend.HOP)selectedScore=row;
+            if(scoresOnly){Score selectedScore=null;for(Score row:s.scores())if(row.end()<=selected&&selected-row.end()<hop)selectedScore=row;
                 g.drawString(selectedScore==null?Ui.t("live.level.no.score"):String.format(Locale.ROOT,"Siren %.3f  ·  Car Horn %.3f  ·  %.2fs",selectedScore.siren(),selectedScore.horn(),selected/44100.),10,40);
             }else{
                 InputLevel.Sample sample=null;for(var row:s.levels())if(row.startFrame()<=selected&&row.endFrame()>=selected)sample=row;
@@ -120,7 +127,7 @@ final class LiveMonitorView extends JPanel {
             if(shading.isSelected())for(int i=0;i<s.scores().size();i++){Score row=s.scores().get(i);if(row.active()){long end=i+1<s.scores().size()?s.scores().get(i+1).end():s.right();g.setColor(new Color(220,82,82,25));g.fillRect(x(row.end(),s),TOP,Math.max(1,x(end,s)-x(row.end(),s)),height);}}
             if(scoresOnly){
                 g.setStroke(new BasicStroke(1,BasicStroke.CAP_BUTT,BasicStroke.JOIN_MITER,10,new float[]{5,5},0));for(int c=0;c<2;c++){g.setColor(c==0?new Color(67,171,236):new Color(238,156,66));int yy=y(c==0?s.sirenThreshold():s.hornThreshold());g.drawLine(LEFT,yy,getWidth()-RIGHT,yy);}
-                g.setStroke(new BasicStroke(1.5f));for(int c=0;c<2;c++){g.setColor(c==0?new Color(67,171,236):new Color(238,156,66));Path2D line=new Path2D.Double();long previous=-1;for(Score row:s.scores()){if(row.end()>s.right())continue;int xx=x(row.end(),s),yy=y(c==0?row.siren():row.horn());if(previous>=0&&row.end()-previous==WarningBackend.HOP)line.lineTo(xx,yy);else{line.moveTo(xx,yy);g.fillOval(xx-2,yy-2,4,4);}previous=row.end();}g.draw(line);}
+                g.setStroke(new BasicStroke(1.5f));for(int c=0;c<2;c++){g.setColor(c==0?new Color(67,171,236):new Color(238,156,66));Path2D line=new Path2D.Double();long previous=-1;for(Score row:s.scores()){if(row.end()>s.right())continue;int xx=x(row.end(),s),yy=y(c==0?row.siren():row.horn());if(joins(previous,row.end(),hop))line.lineTo(xx,yy);else{line.moveTo(xx,yy);g.fillOval(xx-2,yy-2,4,4);}previous=row.end();}g.draw(line);}
             }else{
                 for(int c=0;c<2;c++){if(c==0&&!rms.isSelected()||c==1&&!peak.isSelected())continue;g.setColor(c==0?new Color(67,171,236):new Color(72,189,147));g.setStroke(new BasicStroke(c==0?1.6f:1));Path2D line=new Path2D.Double();long previous=-1;for(var row:s.levels()){int xx=x(row.endFrame(),s),yy=y(c==0?row.rmsDbfs():row.peakDbfs());if(previous==row.startFrame())line.lineTo(xx,yy);else{line.moveTo(xx,yy);g.fillOval(xx-1,yy-1,3,3);}previous=row.endFrame();}g.draw(line);}
             }

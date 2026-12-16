@@ -1,3 +1,5 @@
+> 2026-12-16T10:00:00+09:00 test/hop-chart-combined（Claude，云端）：合并 feature/selectable-hop 与 feature/live-chart-zoom，修复 Codex 12-14 审查的两个高级问题（图表按实际 hop 连线；分数容量 12,000 条可存 30 分钟 160 ms）。未改、待处理的中级问题：(1) 电平抽稀取桶内最大值，游标落在低电平处仍可能显示峰值（LiveMonitorView 电平抽稀/游标读数）；(2) DetectionWindow 过期判断保持 480 ms，已加注释说明是有意的抖动容差，如需按 hop 缩短另议。尚未做：ThinkPad 上的 LiveHopBackendTest/DetectorResultDeliveryTest 回归、打包、真机 Live 480 vs 160 ms 对比（需本人在场）。
+
 > 2026-12-04T23:46:56+09:00 12月10日队列 第12项：本批自主工作结束。完整交接 docs/DESKTOP_RESEARCH_HANDOFF_20261204_ZH.md。收尾核对涵盖新增E123协议与22份历史协议副本，共94份方法/协议、11份清单。本人待办为听评58项、需要实际喇叭时长时补起止标注、公开图片前逐图核权。
 
 > 2026-12-04T23:44:57+09:00 12月10日队列 第11项：已按公开策略复查当前工作区与忽略区，复用既有Git历史审查，未读取封存内容。工作区2处通用目录前缀，旧历史1个MP3，239张图片需逐图复核。相对路径清单 .runtime/publication-dec10，旧历史证据 docs/PUBLICATION_AUDIT_20261204_ZH.md。
