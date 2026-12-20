@@ -1934,6 +1934,16 @@
     "入力ピーク",
     "Input peak"
   ],
+  "live.level.music": [
+    "音乐电平（内置播放器）",
+    "音楽レベル（内蔵プレーヤー）",
+    "Music level (built-in player)"
+  ],
+  "live.level.music.short": [
+    "音乐",
+    "音楽",
+    "Music"
+  ],
   "live.level.markers": [
     "警告触发线",
     "警告の開始線",

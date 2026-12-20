@@ -16,7 +16,7 @@ final class PcmTransport implements AutoCloseable {
     private volatile Path file;
     private volatile long frames,position,seek=-1,generation;
     private volatile boolean playing,loop,closed;
-    private volatile double appliedFactor=1;private volatile long processedFrames;
+    private volatile double appliedFactor=1;private volatile long processedFrames;private volatile double levelDbfs=Double.NEGATIVE_INFINITY;private volatile long levelNanos;
     private volatile SourceDataLine line;
     private Thread thread;
     PcmTransport(BooleanSupplier armed,Supplier<AudioEngine.Device> device,DoubleSupplier volume,DoubleSupplier factor,Consumer<String> failure){
@@ -38,7 +38,10 @@ final class PcmTransport implements AutoCloseable {
     synchronized void stop(){pause();position=0;seek=0;}
     synchronized void seek(long frame){position=Math.max(0,Math.min(frames,frame));seek=position;closeLine();if(thread!=null)thread.interrupt();}
     synchronized void outputPolicyChanged(){closeLine();if(thread!=null)thread.interrupt();}
-    long frames(){return frames;}long position(){return position;}boolean playing(){return playing;}Path file(){return file;}double appliedFactor(){return appliedFactor;}long processedFrames(){return processedFrames;}
+    long frames(){return frames;}long position(){return position;}boolean playing(){return playing;}Path file(){return file;}double appliedFactor(){return appliedFactor;}
+    /** Uncalibrated RMS of the post-gain PCM last handed to output; negative infinity when not playing or stale (>300ms). */
+    double levelDbfs(){return !playing||System.nanoTime()-levelNanos>300_000_000L?Double.NEGATIVE_INFINITY:levelDbfs;}
+    static double pcmRmsDbfs(byte[] pcm,int count){double sum=0;int n=count/2;for(int i=0;i+1<count;i+=2){double x=(short)((pcm[i]&255)|(pcm[i+1]<<8))/32768.;sum+=x*x;}return n<=0||sum==0?Double.NEGATIVE_INFINITY:10*Math.log10(sum/n);}long processedFrames(){return processedFrames;}
     private synchronized SourceDataLine output(long id)throws Exception{
         if(id!=generation||!playing)return null;
         if(!armed.getAsBoolean()){closeLine();return null;}
@@ -58,7 +61,7 @@ final class PcmTransport implements AutoCloseable {
                 if(count==0||count%4!=0)throw new IOException("Invalid PCM read");
                 double factorValue=Math.max(0,Math.min(1,factor.getAsDouble()));double gain=Math.max(0,Math.min(.25,volume.getAsDouble()))*factorValue;
                 for(int i=0;i<count;i+=2){short sample=(short)((pcm[i]&255)|(pcm[i+1]<<8));int out=(int)Math.round(sample*gain);pcm[i]=(byte)out;pcm[i+1]=(byte)(out>>8);}
-                appliedFactor=factorValue;processedFrames+=count/4;SourceDataLine out=output(id);
+                levelDbfs=pcmRmsDbfs(pcm,count);levelNanos=System.nanoTime();appliedFactor=factorValue;processedFrames+=count/4;SourceDataLine out=output(id);
                 if(out!=null){int written=0;while(written<count&&id==generation&&playing&&seek<0&&armed.getAsBoolean()&&line==out){int n;try{n=out.write(pcm,written,count-written);}catch(Exception e){if(id!=generation||!playing||seek>=0||!armed.getAsBoolean()||line!=out)break;throw e;}if(id!=generation||!playing||seek>=0||!armed.getAsBoolean()||line!=out)break;if(n<=0||n>count-written||n%4!=0)throw new IOException("Invalid preview output write");written+=n;}}
                 deadline+=(count/4)*1_000_000_000L/44100;
                 while(id==generation&&playing&&seek<0&&System.nanoTime()<deadline){java.util.concurrent.locks.LockSupport.parkNanos(Math.min(10_000_000L,deadline-System.nanoTime()));Thread.interrupted();}
